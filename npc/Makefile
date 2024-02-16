@@ -6,3 +6,4 @@ sim:
 	verilator -Wall --cc --trace --exe --build vsrc/top.v csrc/main.cpp
 			
 include ../Makefile
+include $(NVBOARD_HOME)/scripts/nvboard.mk
