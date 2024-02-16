@@ -1,12 +1,11 @@
-STUID = ysyx_22040000
-STUNAME = 张三
+STUID = ysyx_
+STUNAME = 杨致远
 
 # DO NOT modify the following code!!!
 
 TRACER = tracer-ysyx
 GITFLAGS = -q --author='$(TRACER) <tracer@ysyx.org>' --no-verify --allow-empty
 
-YSYX_HOME = $(NEMU_HOME)/..
 WORK_BRANCH = $(shell git rev-parse --abbrev-ref HEAD)
 WORK_INDEX = $(YSYX_HOME)/.git/index.$(WORK_BRANCH)
 TRACER_BRANCH = $(TRACER)
