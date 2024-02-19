@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <nvboard.h>
+#include "/home/yzy/ysyx-workbench/nvboard.h"
 int main() {
 	nvboard_bind_all_pins(&dut);  //绑定引脚
 	nvboard_init();               //开发板初始化
