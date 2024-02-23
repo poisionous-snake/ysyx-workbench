@@ -99,7 +99,7 @@ static int cmd_x(char *args){
 	sscanf(N,"%d",&len);
 	sscanf(start,"%x",&addr);
 	for(int i = 0;i < len;i++){
-		printf("%08x\n",paddr_read(addr,4));
+		printf("%x\n",paddr_read(addr,4));
 		addr += 4;
 	}
 	return 0;
