@@ -211,7 +211,7 @@ word_t expr(char *e, bool *success){
   /* TODO: Insert codes to evaluate the expression. */
   printf("Total %d tokens.\n",nr_token);
   printf("The result is %d.\n",eval(0,nr_token-1));
-  return 0;
+  return eval(0,nr_token-1);
 }
 
 bool check_parentheses(int p, int q){
