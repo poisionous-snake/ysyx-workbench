@@ -25,8 +25,8 @@ static int choose(int n){
 }//generate random number
 
 // this should be enough
-static char buf[65] = {};
-static char code_buf[65 + 256] = {}; // a little larger than `buf`
+static char buf[32] = {};
+static char code_buf[32 + 256] = {}; // a little larger than `buf`
 static char *code_format =
 "#include <stdio.h>\n"
 "int main() { "
