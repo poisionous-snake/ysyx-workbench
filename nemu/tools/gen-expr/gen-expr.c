@@ -56,7 +56,7 @@ static void gen_num(void){
       start += step;
     }
   }
-  gen_space();
+  //gen_space();
 }
 static void gen(char c){
   int step = snprintf(start,end-start,"%c",c);
