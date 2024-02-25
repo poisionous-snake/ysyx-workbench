@@ -20,15 +20,13 @@
 #include <assert.h>
 #include <string.h>
 
-int choose(int n){
-  srand((unsigned)time(NULL));
-  int ret_val = rand()%n;
-  return ret_val;
+static int choose(int n){
+  return rand()%n;
 }//generate random number
 
 // this should be enough
 static char buf[65536] = {};
-static char code_buf[65536 + 128] = {}; // a little larger than `buf`
+static char code_buf[65536 + 256] = {}; // a little larger than `buf`
 static char *code_format =
 "#include <stdio.h>\n"
 "int main() { "
@@ -38,48 +36,42 @@ static char *code_format =
 "}";
 
 static char * start = NULL;
-static char * end = buf + sizeof(buf)/sizeof(buf[0]);
+static char * end = buf + (sizeof(buf)/sizeof(buf[0]));
 
 static void gen_space(){
   int size = choose(4);
   if(start < end){
     int step = snprintf(start,end-start,"%*s",size,"");
-    if(step){
+    if(step>0){
       start += step;
     }
   }
 } 
 
 static void gen_num(void){
-  int ret_val = choose(20);
+  int num = choose(INT8_MAX);
   if(start < end){
-    int step = snprintf(start,end-start,"%d",ret_val);
-    if(step){
+    int step = snprintf(start,end-start,"%d",num);
+    if(step>0){
       start += step;
     }
   }
   gen_space();
 }
-
-static void gen_rand_op(void){
-  srand((unsigned)time(NULL));
-  int i = rand()%4;
-  char op;
-  switch(i){
-    case 0: op='+';break;
-    case 1: op='-';break;
-    case 2: op='*';break;
-    default: op='/';break;
-  }
-  int step = snprintf(start,end-start,"%c",op);
-  if(step){
-    start += step;
+static void gen(char c){
+  int step = snprintf(start,end-start,"%c",c);
+  if(start < end){
+    if(step>0){
+      start += step;
+    }
   }
 }
 
-static void gen(char c){
-  int step = snprintf(start,end-start,"%c",c);
-  if(step) start += step;
+static char ops[] = {'+','-','*','/'};
+static void gen_rand_op(void){
+  int i = choose(sizeof(ops));
+  char op = ops[i];
+  gen(op);
 }
 
 static void gen_rand_expr() {
@@ -99,6 +91,8 @@ int main(int argc, char *argv[]) {
   }
   int i;
   for (i = 0; i < loop; i ++) {
+    start = buf;
+
     gen_rand_expr();
 
     sprintf(code_buf, code_format, buf);
@@ -108,14 +102,15 @@ int main(int argc, char *argv[]) {
     fputs(code_buf, fp);
     fclose(fp);
 
-    int ret = system("gcc /tmp/.code.c -o /tmp/.expr");
+    int ret = system("gcc /tmp/.code.c -Wall -Werror -o /tmp/.expr");
     if (ret != 0) continue;
 
     fp = popen("/tmp/.expr", "r");
     assert(fp != NULL);
 
-    int result;
-    ret = fscanf(fp, "%d", &result);
+    uint32_t result;
+    int _ = fscanf(fp, "%u", &result);
+    _ = _;
     pclose(fp);
 
     printf("%u %s\n", result, buf);
