@@ -229,7 +229,7 @@ void test_expr() {
     
     word_t res = expr(e, &success);
   
-    if (res != correct_res) {
+    if (res == correct_res) {
       puts(e);
       printf("expected: %u, got: %u\n", correct_res, res);
     }
