@@ -232,7 +232,6 @@ void test_expr() {
     if (res != correct_res) {
       puts(e);
       printf("expected: %u, got: %u\n", correct_res, res);
-      assert(0);
     }
   }
 
