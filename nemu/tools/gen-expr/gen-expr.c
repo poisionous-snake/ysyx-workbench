@@ -20,6 +20,12 @@
 #include <assert.h>
 #include <string.h>
 
+int choose(int n){
+  srand((unsigned)time(NULL));
+  int ret_val = rand()%n;
+  return ret_val;
+}//generate random number
+
 // this should be enough
 static char buf[65536] = {};
 static char code_buf[65536 + 128] = {}; // a little larger than `buf`
@@ -31,8 +37,57 @@ static char *code_format =
 "  return 0; "
 "}";
 
+static char * start = NULL;
+static char * end = buf + sizeof(buf)/sizeof(buf[0]);
+
+static void gen_space(){
+  int size = choose(4);
+  if(start < end){
+    int step = snprintf(start,end-start,"%*s",size,"");
+    if(step){
+      start += step;
+    }
+  }
+} 
+
+static void gen_num(void){
+  int ret_val = choose(20);
+  if(start < end){
+    int step = snprintf(start,end-start,"%d",ret_val);
+    if(step){
+      start += step;
+    }
+  }
+  gen_space();
+}
+
+static void gen_rand_op(void){
+  srand((unsigned)time(NULL));
+  int i = rand()%4;
+  char op;
+  switch(i){
+    case 0: op='+';break;
+    case 1: op='-';break;
+    case 2: op='*';break;
+    default: op='/';break;
+  }
+  int step = snprintf(start,end-start,"%c",op);
+  if(step){
+    start += step;
+  }
+}
+
+static void gen(char c){
+  int step = snprintf(start,end-start,"%c",c);
+  if(step) start += step;
+}
+
 static void gen_rand_expr() {
-  buf[0] = '\0';
+  switch (choose(3)) {
+  case 0: gen_num(); break;
+  case 1: gen('('); gen_rand_expr(); gen(')'); break;
+  default: gen_rand_expr(); gen_rand_op(); gen_rand_expr(); break;
+  }
 }
 
 int main(int argc, char *argv[]) {
