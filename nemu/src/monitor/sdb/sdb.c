@@ -230,7 +230,7 @@ void test_expr() {
     printf("len = %ld\n",len);
     
     e[nread-1] = '\0';
-    
+    puts(e);
     uint32_t res = expr(e, &success);
   
     if (1){
