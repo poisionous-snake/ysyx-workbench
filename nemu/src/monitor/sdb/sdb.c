@@ -218,11 +218,11 @@ void test_expr() {
 
   //char *e = NULL;
   word_t correct_res;
-  size_t len = 60;
+  size_t len = 0;
   ssize_t nread;
   bool success = false;
 
-  while (true) {
+  while (1) {
     char * e = NULL;
 
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
@@ -234,7 +234,6 @@ void test_expr() {
     uint32_t res = expr(e, &success);
   
     if (1){
-      //puts(e);
       printf("%ld %ld %s expected: %u, got: %d\n",len,nread,e, correct_res, res);
     }
     if(e){
