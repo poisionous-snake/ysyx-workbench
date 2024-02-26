@@ -239,10 +239,10 @@ void test_expr() {
     }
 
     if(e){
-      printf("Free successfully\n");
+      Log("Free successfully\n");
       free(e);
     }else{
-      printf("Error e ");
+      Log("Error e ");
     }
     printf("---------------------------------------------\n");
   }
