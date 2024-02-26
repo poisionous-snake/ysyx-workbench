@@ -214,11 +214,11 @@ void sdb_mainloop() {
 }
 void test_expr() {
   FILE *fp = fopen("/home/yzy/ysyx-workbench/nemu/tools/gen-expr/input", "r");
-  if (fp == NULL) perror("test_expr error");
+  if (fp == NULL) perror("input error");
 
   //char *e = NULL;
   word_t correct_res;
-  size_t len = 0;
+  size_t len = 60;
   ssize_t nread;
   bool success = false;
 
