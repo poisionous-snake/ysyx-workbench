@@ -227,7 +227,7 @@ void test_expr() {
 
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
     nread = getline(&e, &len, fp);
-    printf("%ld",len);
+    printf("len = %ld\n",len);
     
     e[nread-1] = '\0';
     
