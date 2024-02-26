@@ -230,18 +230,21 @@ void test_expr() {
     printf("len = %ld\n",len);
     
     e[nread-1] = '\0';
-    puts(e);
+    puts(e);/************/
     uint32_t res = expr(e, &success);
   
     if (1){
       printf("%ld %ld e = %s expected: %u, got: %d\n",len,nread,e, correct_res, res);
+      /************************/
     }
+
     if(e){
       printf("Free successfully\n");
       free(e);
     }else{
       printf("Error e ");
     }
+    printf("************************8");
   }
 
   fclose(fp);
