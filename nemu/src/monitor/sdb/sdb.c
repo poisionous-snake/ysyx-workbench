@@ -238,7 +238,7 @@ void test_expr() {
       printf("%ld %ld %s expected: %u, got: %u\n",len,nread,e, correct_res, res);
     }
     if(e){
-      printf("Free successfully");
+      printf("Free successfully\n");
       free(e);
     }else{
       printf("Error e ");
