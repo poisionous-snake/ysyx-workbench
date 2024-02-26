@@ -223,16 +223,19 @@ void test_expr() {
   bool success = false;
 
   while (true) {
+    char * e = NULL;
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
     read = getline(&e, &len, fp);
+    
     e[read-1] = '\0';
     
     word_t res = expr(e, &success);
   
     if (1) {
-      puts(e);
+      //puts(e);
       printf("%s expected: %u, got: %u\n",e, correct_res, res);
     }
+   
   }
 
   fclose(fp);
