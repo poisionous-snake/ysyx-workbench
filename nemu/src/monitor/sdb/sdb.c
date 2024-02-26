@@ -240,7 +240,9 @@ void test_expr() {
   }
 
   fclose(fp);
-  if (e)  {printf("Free e succcessflly");free(e);};
+  if (e)  {printf("Free e succcessflly");free(e);}else{
+    printf("Error.");
+  }
 
   Log("expr test pass");
 }
