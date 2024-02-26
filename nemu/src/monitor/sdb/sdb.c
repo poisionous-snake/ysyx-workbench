@@ -231,7 +231,7 @@ void test_expr() {
   
     if (1) {
       puts(e);
-      printf("expected: %u, got: %u\n", correct_res, res);
+      printf("%s expected: %u, got: %u\n",e, correct_res, res);
     }
   }
 
