@@ -200,7 +200,7 @@ word_t expr(char *e, bool *success){
   }else{
     *success = true;
   }
-
+  printf("*********%d*****",nr_token);
   for (int i = 0; i < nr_token; i ++) {
     if (tokens[i].type == '*' && tokens[i + 1].type == HEX ) {
       tokens[i].type = DEREF;
