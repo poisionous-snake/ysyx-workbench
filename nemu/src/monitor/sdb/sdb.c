@@ -235,7 +235,7 @@ void test_expr() {
   
     if (1){
       //puts(e);
-      printf("%s expected: %u, got: %u\n",e, correct_res, res);
+      printf("%ld%ld %s expected: %u, got: %u\n",len,nread,e, correct_res, res);
     }
     if(e){
       printf("Free successfully");
@@ -254,7 +254,7 @@ void init_sdb() {
   /* Compile the regular expressions. */
   init_regex();
 
-  //test_expr();
+  test_expr();
   /* Initialize the watchpoint pool. */
   init_wp_pool();
 }
