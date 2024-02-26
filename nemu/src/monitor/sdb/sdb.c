@@ -232,7 +232,7 @@ void test_expr() {
     assert(success);
 
     puts(e);
-    printf("expected: %u, got: %u\n", correct_res, res);
+    printf("expected: %u, real: %u\n", correct_res, res);
   }
 
   fclose(fp);
@@ -245,7 +245,9 @@ void init_sdb() {
   /* Compile the regular expressions. */
   init_regex();
 
+  /* Test the expr part. */
   //test_expr();
+
   /* Initialize the watchpoint pool. */
   init_wp_pool();
 }
