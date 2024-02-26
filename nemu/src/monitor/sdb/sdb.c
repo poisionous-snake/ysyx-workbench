@@ -232,8 +232,8 @@ void test_expr() {
     assert(success);
 
     
-      puts(e);
-      printf("expected: %u, got: %u\n", correct_res, res);
+    puts(e);
+    printf("expected: %u, got: %u\n", correct_res, res);
      
     
   }
