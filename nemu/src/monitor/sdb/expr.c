@@ -244,8 +244,8 @@ uint32_t eval(int p, int q){
     /* Bad expression */
   }else if (p == q) {
     if(tokens[p].type==NUM){
-      char *ptr;
-      return strtoul(tokens[q].str,&ptr,10);
+      //char *ptr;
+      return atoi(tokens[q].str);
     }else if(tokens[p].type==HEX){
       char *ptr;
       return strtoul(tokens[p].str,&ptr,16);
