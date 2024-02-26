@@ -219,15 +219,16 @@ void test_expr() {
   char *e = NULL;
   word_t correct_res;
   size_t len = 0;
-  ssize_t read;
+  ssize_t nread;
   bool success = false;
 
   while (true) {
-    char * e = NULL;
+    e = NULL;
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
-    read = getline(&e, &len, fp);
+    nread = getline(&e, &len, fp);
+    printf("%ld",len);
     
-    e[read-1] = '\0';
+    e[nread-1] = '\0';
     
     word_t res = expr(e, &success);
   
