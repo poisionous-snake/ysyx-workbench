@@ -234,7 +234,7 @@ void test_expr() {
     uint32_t res = expr(e, &success);
   
     if (1){
-      printf("%ld %ld %s expected: %u, got: %d\n",len,nread,e, correct_res, res);
+      printf("%ld %ld e = %s expected: %u, got: %d\n",len,nread,e, correct_res, res);
     }
     if(e){
       printf("Free successfully\n");
