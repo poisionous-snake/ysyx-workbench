@@ -231,7 +231,7 @@ void test_expr() {
     
     e[nread-1] = '\0';
     
-    word_t res = expr(e, &success);
+    uint32_t res = expr(e, &success);
   
     if (1){
       //puts(e);
