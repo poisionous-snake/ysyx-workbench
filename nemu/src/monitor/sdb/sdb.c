@@ -214,40 +214,31 @@ void sdb_mainloop() {
 }
 void test_expr() {
   FILE *fp = fopen("/home/yzy/ysyx-workbench/nemu/tools/gen-expr/input", "r");
-  if (fp == NULL) perror("input error");
+  if (fp == NULL) perror("test_expr error");
 
-  //char *e = NULL;
+  char *e = NULL;
   word_t correct_res;
   size_t len = 0;
-  ssize_t nread;
+  ssize_t read;
   bool success = false;
 
-  while (1) {
-    char * e = NULL;
-
+  while (true) {
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
-    nread = getline(&e, &len, fp);
-    printf("len = %ld\n",len);
+    read = getline(&e, &len, fp);
+    e[read-1] = '\0';
     
-    e[nread-1] = '\0';
-    puts(e);/************/
-    uint32_t res = expr(e, &success);
-  
-    if (1){
-      printf("%ld %ld e = %s expected: %u, got: %u\n",len,nread,e, correct_res, res);
-      /************************/
+    word_t res = expr(e, &success);
+    
+    assert(success);
+    if (res != correct_res) {
+      puts(e);
+      printf("expected: %u, got: %u\n", correct_res, res);
+      assert(0);
     }
-
-    if(e){
-      Log("Free successfully\n");
-      free(e);
-    }else{
-      Log("Error e ");
-    }
-    printf("---------------------------------------------\n");
   }
 
   fclose(fp);
+  if (e) free(e);
 
   Log("expr test pass");
 }
