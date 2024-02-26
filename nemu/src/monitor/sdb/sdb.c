@@ -216,14 +216,15 @@ void test_expr() {
   FILE *fp = fopen("/home/yzy/ysyx-workbench/nemu/tools/gen-expr/input", "r");
   if (fp == NULL) perror("test_expr error");
 
-  char *e = NULL;
+  //char *e = NULL;
   word_t correct_res;
   size_t len = 0;
   ssize_t nread;
   bool success = false;
 
   while (true) {
-    e = NULL;
+    char * e = NULL;
+
     if(fscanf(fp, "%u ", &correct_res) == -1) break;
     nread = getline(&e, &len, fp);
     printf("%ld",len);
@@ -232,17 +233,19 @@ void test_expr() {
     
     word_t res = expr(e, &success);
   
-    if (1) {
+    if (1){
       //puts(e);
       printf("%s expected: %u, got: %u\n",e, correct_res, res);
     }
-   
+    if(e){
+      printf("Free successfully");
+      free(e);
+    }else{
+      printf("Error e ");
+    }
   }
 
   fclose(fp);
-  if (e)  {printf("Free e succcessflly");free(e);}else{
-    printf("Error.");
-  }
 
   Log("expr test pass");
 }
