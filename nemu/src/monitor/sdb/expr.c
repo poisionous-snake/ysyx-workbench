@@ -333,7 +333,7 @@ uint32_t eval(const int p,const int q){
     word_t val1 , val2;
     val1 = eval(p, op - 1);
     val2 = eval(op + 1, q);
-    printf("p=%d,q=%d,op=%d\n",p,q,op);
+    //printf("p=%d,q=%d,op=%d\n",p,q,op);
     switch (tokens[op].type) {
       case '+': return val1 + val2; 
       case '-': return val1 - val2;
