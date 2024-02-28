@@ -241,6 +241,7 @@ bool check_parentheses(int p, int q){
 word_t paddr_read(paddr_t addr, int len);
 uint32_t eval(int p, int q){
   if (p > q) {
+    printf("%d %d\n",p,q);
     assert(0);
     /* Bad expression */
   }else if (p == q) {
@@ -272,6 +273,7 @@ uint32_t eval(int p, int q){
     /* The expression is surrounded by a matched pair of parentheses.
      * If that is the case, just throw away the parentheses.
      */
+    printf("%d %d\n",p,q);
     return eval(p + 1, q - 1);
   }else {
     int op = -1;
@@ -285,22 +287,23 @@ uint32_t eval(int p, int q){
       //LOW precedence to HIGH precedence
       if(tokens[i].type == AND || tokens[i].type == OR){
         level = 5;
+        putchar(op);
         op = i;
       }
       if(level<5 && (tokens[i].type == TK_EQ || tokens[i].type == NOT_EQ)){
-        level = 4;
+        level = 4;putchar(op);
         op = i;
       }
       if(level<4 && (tokens[i].type == '+'||tokens[i].type == '-')){
-        level = 3;
+        level = 3;putchar(op);
         op = i;
       }
       if(level<3 && (tokens[i].type == '*'||tokens[i].type == '/')){
-        level = 2;
+        level = 2;putchar(op);
         op = i;
       }
       if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
-        op = i;
+        op = i;putchar(op);
       }
     }
 
@@ -315,6 +318,7 @@ uint32_t eval(int p, int q){
     }
 /**************************/
     word_t val1 , val2;
+    //printf("%d %d 5d",p ,op,q);
     val1 = eval(p, op - 1);
     val2 = eval(op + 1, q);
     
