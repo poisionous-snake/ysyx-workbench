@@ -280,18 +280,29 @@ uint32_t eval(const int p,const int q){
     int op = -1;
     int level = 0;//precedence level
     for(int i = p;i <= q;i++){
-      int par = 0;
+      
       if(tokens[i].type == '('){
+        int par = 0;
         par++;
+        /*
         while(tokens[i].type != ')'){
           i++; par--;
         }
         if(par == 0){
           continue;
+        }*/
+        while(par != 0){
+           i++;
+           if(tokens[i].type == ')'){
+            par--;
+           }else if(tokens[i].type == '('){
+            par++;
+           }
         }
+        
       }//rule out those in ()
       //LOW precedence to HIGH precedence
-      else {
+      //else {
       if(tokens[i].type == AND || tokens[i].type == OR){
         level = 5;
         printf("op = %d\n",i);
@@ -311,7 +322,7 @@ uint32_t eval(const int p,const int q){
       }
       if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
         op = i;printf("op = %d\n",i);
-      }}
+      }//}
     }
 
     if(tokens[op].type == TK_NEG ){
