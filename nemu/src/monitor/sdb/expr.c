@@ -144,6 +144,7 @@ static bool make_token(char *e) {
               break;
           case NUM:
               tokens[nr_token].type = NUM;
+              tokens[nr_token].str[1] = 0;
               strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
               nr_token ++;
               break;
@@ -247,7 +248,7 @@ uint32_t eval(const int p,const int q){
   }else if (p == q) {
     if(tokens[p].type==NUM){
       //char *ptr;
-      return atoi(tokens[q].str);
+      return (unsigned int)atoi(tokens[q].str);
     }else if(tokens[p].type==HEX){
       char *ptr;
       return strtoul(tokens[p].str,&ptr,16);
