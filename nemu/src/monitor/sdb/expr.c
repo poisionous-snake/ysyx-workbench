@@ -280,9 +280,14 @@ uint32_t eval(const int p,const int q){
     int op = -1;
     int level = 0;//precedence level
     for(int i = p;i <= q;i++){
+      int par = 0;
       if(tokens[i].type == '('){
+        par++;
         while(tokens[i].type != ')'){
-          i++;
+          i++; par--;
+        }
+        if(par == 0){
+          continue;
         }
       }//rule out those in ()
       //LOW precedence to HIGH precedence
