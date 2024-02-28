@@ -21,7 +21,7 @@ static WP wp_pool[NR_WP] = {};
 
 void wp_difftest() {
   WP* h = head;
-  while (h->next) {
+  while (h&&h->expr) {
     bool _;
     word_t new = expr(h->expr, &_);
     if (h->old_value != new) {
