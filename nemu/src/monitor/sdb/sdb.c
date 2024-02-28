@@ -232,7 +232,7 @@ void test_expr() {
     assert(success);
 
     puts(e);
-    printf("expected: %u, real: %u\n", correct_res, res);
+    printf("expression: %s, expected: %u, real: %u\n",e, correct_res, res);
   }
 
   fclose(fp);
