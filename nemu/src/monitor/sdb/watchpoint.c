@@ -21,7 +21,7 @@ static WP wp_pool[NR_WP] = {};
 
 void wp_difftest() {
   WP* h = head;
-  while (h) {
+  while (h->next) {
     bool _;
     word_t new = expr(h->expr, &_);
     if (h->old_value != new) {
@@ -30,7 +30,7 @@ void wp_difftest() {
         "New value = %u\n"
         , h->NO, h->expr, h->old_value, new);
       h->old_value = new;
-      //nemu_state.state = NEMU_STOP;
+      nemu_state.state = NEMU_STOP;
     }
     h = h->next;
   }
