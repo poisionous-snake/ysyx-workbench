@@ -245,7 +245,7 @@ bool check_parentheses(const int p,const int q){
 word_t paddr_read(paddr_t addr, int len);
 uint32_t eval(const int p,const int q){
   if (p > q) {
-    //printf("p>q:p = %d, q = %d\n",p,q);
+    printf("p>q:p = %d, q = %d\n",p,q);
     assert(0);
     /* Bad expression */
   }else if (p == q) {
