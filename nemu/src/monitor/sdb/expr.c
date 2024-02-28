@@ -95,7 +95,7 @@ typedef struct token {
   char str[32];
 } Token;
 
-static Token tokens[64] __attribute__((used)) = {};
+static Token tokens[64] __attribute__((used)) = {};/*RECTIFIED*/
 static int nr_token __attribute__((used))  = 0;
 //__attribute__ 添加特定的声明来指示编译器执行某些操作
 
@@ -210,9 +210,8 @@ word_t expr(char *e, bool *success){
     }
   }
   /* TODO: Insert codes to evaluate the expression. */
-  printf("nr_token = %d.\n",nr_token);
   printf("Total %d tokens.\n",nr_token);
-  printf("The result is %u.\n",eval(0,nr_token-1));
+  printf("The result is %d.\n",eval(0,nr_token-1));
   return eval(0,nr_token-1);
 }
 
@@ -242,7 +241,7 @@ bool check_parentheses(const int p,const int q){
 word_t paddr_read(paddr_t addr, int len);
 uint32_t eval(const int p,const int q){
   if (p > q) {
-    printf("p>q:%d %d\n",p,q);
+    //printf("p>q:p = %d, q = %d\n",p,q);
     assert(0);
     /* Bad expression */
   }else if (p == q) {
@@ -274,7 +273,7 @@ uint32_t eval(const int p,const int q){
     /* The expression is surrounded by a matched pair of parentheses.
      * If that is the case, just throw away the parentheses.
      */
-    printf("parenthess:%d %d\n",p,q);
+    //printf("parentheses:p = %d,q =  %d\n",p,q);
     return eval(p + 1, q - 1);
   }else {
     int op = -1;
@@ -284,13 +283,6 @@ uint32_t eval(const int p,const int q){
       if(tokens[i].type == '('){
         int par = 0;
         par++;
-        /*
-        while(tokens[i].type != ')'){
-          i++; par--;
-        }
-        if(par == 0){
-          continue;
-        }*/
         while(par != 0){
            i++;
            if(tokens[i].type == ')'){
@@ -302,27 +294,30 @@ uint32_t eval(const int p,const int q){
         
       }//rule out those in ()
       //LOW precedence to HIGH precedence
-      //else {
       if(tokens[i].type == AND || tokens[i].type == OR){
         level = 5;
-        printf("op = %d\n",i);
+        //printf("op = %d\n",i);
         op = i;
       }
       if(level<5 && (tokens[i].type == TK_EQ || tokens[i].type == NOT_EQ)){
-        level = 4;printf("op = %d\n",i);
+        level = 4;
+        //printf("op = %d\n",i);
         op = i;
       }
       if(level<4 && (tokens[i].type == '+'||tokens[i].type == '-')){
-        level = 3;printf("op = %d\n",i);
+        level = 3;
+        //printf("op = %d\n",i);
         op = i;
       }
       if(level<3 && (tokens[i].type == '*'||tokens[i].type == '/')){
-        level = 2;printf("op = %d\n",i);
+        level = 2;
+        //printf("op = %d\n",i);
         op = i;
       }
       if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
-        op = i;printf("op = %d\n",i);
-      }//}
+        op = i;
+        //printf("op = %d\n",i);
+      }
     }
 
     if(tokens[op].type == TK_NEG ){
@@ -336,7 +331,6 @@ uint32_t eval(const int p,const int q){
     }
 
     word_t val1 , val2;
-    //printf("%d %d 5d",p ,op,q);
     val1 = eval(p, op - 1);
     val2 = eval(op + 1, q);
     printf("p=%d,q=%d,op=%d\n",p,q,op);
