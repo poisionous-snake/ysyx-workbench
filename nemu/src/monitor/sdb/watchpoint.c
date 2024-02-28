@@ -30,6 +30,7 @@ void wp_difftest() {
         "New value = %u\n"
         , h->NO, h->expr, h->old_value, new);
       h->old_value = new;
+      nemu_state.state = NEMU_STOP;
     }
     h = h->next;
   }
