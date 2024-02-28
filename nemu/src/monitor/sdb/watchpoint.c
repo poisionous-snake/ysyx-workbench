@@ -19,6 +19,22 @@
 
 static WP wp_pool[NR_WP] = {};
 
+void wp_difftest() {
+  WP* h = head;
+  while (h) {
+    bool _;
+    word_t new = expr(h->expr, &_);
+    if (h->old_value != new) {
+      printf("Watchpoint %d: %s\n"
+        "Old value = %u\n"
+        "New value = %u\n"
+        , h->NO, h->expr, h->old_value, new);
+      h->old_value = new;
+    }
+    h = h->next;
+  }
+}
+
 void init_wp_pool() {
   int i;
   for (i = 0; i < NR_WP; i ++) {
@@ -96,22 +112,4 @@ void create_watchpoint(char* args){
   printf("Create watchpoint No.%d successfully.\n", p -> NO);
 }
 
-void is_change (void){
-for(int i = 0 ; i < NR_WP; i ++){
-    if(wp_pool[i].flag){
-      bool success = false;
-      int tmp = expr(wp_pool[i].expr,&success);
-      if(success){
-        if(tmp != wp_pool[i].old_value){
-          nemu_state.state = NEMU_STOP;
-          printf("NOT EQ\n");
-          return ;
-        }
-      }else{
-        printf("Expression error.\n");
-        assert(0);
-      }
-    }
-  }
-}
   

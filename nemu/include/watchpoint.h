@@ -22,6 +22,6 @@ static WP *free_ __attribute__((unused));
 void init_wp_pool();
 WP* new_wp();
 void free_wp(WP *wp);
-void is_change (void);
+void wp_difftest(void); 
 
 #endif

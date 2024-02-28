@@ -147,6 +147,7 @@ static bool make_token(char *e) {
               for(int i = 0;i<32;i++){
                 tokens[nr_token].str[i] = 0;
               }
+              //clean the area
               strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
               nr_token ++;
               break;
