@@ -210,6 +210,7 @@ word_t expr(char *e, bool *success){
     }
   }
   /* TODO: Insert codes to evaluate the expression. */
+  printf("%d \n",nr_token);
   printf("Total %d tokens.\n",nr_token);
   printf("The result is %u.\n",eval(0,nr_token-1));
   return eval(0,nr_token-1);
