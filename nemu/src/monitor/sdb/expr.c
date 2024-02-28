@@ -144,7 +144,9 @@ static bool make_token(char *e) {
               break;
           case NUM:
               tokens[nr_token].type = NUM;
-              tokens[nr_token].str[1] = 0;
+              for(int i = 0;i<32;i++){
+                tokens[nr_token].str[i] = 0;
+              }
               strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
               nr_token ++;
               break;
