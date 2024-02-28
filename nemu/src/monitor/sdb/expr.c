@@ -216,7 +216,7 @@ word_t expr(char *e, bool *success){
   return eval(0,nr_token-1);
 }
 
-bool check_parentheses(int p, int q){
+bool check_parentheses(const int p,const int q){
   if(tokens[p].type == '(' && tokens[q].type == ')'){
     int top = 0;
     for(int i = p; i < q ; i++){
@@ -240,7 +240,7 @@ bool check_parentheses(int p, int q){
 }  
 
 word_t paddr_read(paddr_t addr, int len);
-uint32_t eval(int p, int q){
+uint32_t eval(const int p,const int q){
   if (p > q) {
     printf("p>q:%d %d\n",p,q);
     assert(0);
@@ -309,7 +309,7 @@ uint32_t eval(int p, int q){
     }
 
     if(tokens[op].type == TK_NEG ){
-      return eval(op+1,q)*-1;
+      return eval(op+1,q)*(-1);
     }
 
     if(tokens[op].type == DEREF){
