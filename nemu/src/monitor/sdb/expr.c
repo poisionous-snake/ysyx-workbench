@@ -286,6 +286,7 @@ uint32_t eval(const int p,const int q){
         }
       }//rule out those in ()
       //LOW precedence to HIGH precedence
+      else {
       if(tokens[i].type == AND || tokens[i].type == OR){
         level = 5;
         printf("op = %d\n",i);
@@ -305,7 +306,7 @@ uint32_t eval(const int p,const int q){
       }
       if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
         op = i;printf("op = %d\n",i);
-      }
+      }}
     }
 
     if(tokens[op].type == TK_NEG ){
