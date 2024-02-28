@@ -242,7 +242,7 @@ bool check_parentheses(int p, int q){
 word_t paddr_read(paddr_t addr, int len);
 uint32_t eval(int p, int q){
   if (p > q) {
-    printf("%d %d\n",p,q);
+    printf("p>q:%d %d\n",p,q);
     assert(0);
     /* Bad expression */
   }else if (p == q) {
@@ -274,7 +274,7 @@ uint32_t eval(int p, int q){
     /* The expression is surrounded by a matched pair of parentheses.
      * If that is the case, just throw away the parentheses.
      */
-    printf("%d %d\n",p,q);
+    printf("parenthess:%d %d\n",p,q);
     return eval(p + 1, q - 1);
   }else {
     int op = -1;
