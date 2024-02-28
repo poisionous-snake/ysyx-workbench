@@ -288,23 +288,23 @@ uint32_t eval(const int p,const int q){
       //LOW precedence to HIGH precedence
       if(tokens[i].type == AND || tokens[i].type == OR){
         level = 5;
-        putchar(op);
+        printf("op = %d\n",i);
         op = i;
       }
       if(level<5 && (tokens[i].type == TK_EQ || tokens[i].type == NOT_EQ)){
-        level = 4;putchar(op);
+        level = 4;printf("op = %d\n",i);
         op = i;
       }
       if(level<4 && (tokens[i].type == '+'||tokens[i].type == '-')){
-        level = 3;putchar(op);
+        level = 3;printf("op = %d\n",i);
         op = i;
       }
       if(level<3 && (tokens[i].type == '*'||tokens[i].type == '/')){
-        level = 2;putchar(op);
+        level = 2;printf("op = %d\n",i);
         op = i;
       }
       if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
-        op = i;putchar(op);
+        op = i;printf("op = %d\n",i);
       }
     }
 
@@ -317,21 +317,21 @@ uint32_t eval(const int p,const int q){
       addr=eval(p+1,q);
       return vaddr_read(addr,4);
     }
-/**************************/
+
     word_t val1 , val2;
     //printf("%d %d 5d",p ,op,q);
     val1 = eval(p, op - 1);
     val2 = eval(op + 1, q);
     printf("p=%d,q=%d,op=%d\n",p,q,op);
     switch (tokens[op].type) {
-      case '+': return val1 + val2; printf("%d %d",val1,val2);
-      case '-': return val1 - val2; printf("%d %d",val1,val2);
-      case '*': return val1 * val2;printf("%d %d",val1,val2);
+      case '+': return val1 + val2; 
+      case '-': return val1 - val2;
+      case '*': return val1 * val2;
       case '/': if(!val2){
                   printf("Division can't be zero.\n");
                   return 0;
                 }else{
-                  return val1 / val2;printf("%d %d",val1,val2);
+                  return val1 / val2;
                 }
       case OR: return val1 || val2;
       case AND: return val1 && val2;
