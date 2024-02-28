@@ -211,7 +211,7 @@ word_t expr(char *e, bool *success){
   }
   /* TODO: Insert codes to evaluate the expression. */
   printf("Total %d tokens.\n",nr_token);
-  printf("The result is %d.\n",eval(0,nr_token-1));
+  printf("The result is %d(signed) OR %u(unsigned).\n",eval(0,nr_token-1),eval(0,nr_token-1));
   return eval(0,nr_token-1);
 }
 
