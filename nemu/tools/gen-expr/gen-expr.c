@@ -26,7 +26,7 @@ static int choose(int n){
 
 // this should be enough
 static char buf[64] = {};
-static char code_buf[63 + 256] = {}; // a little larger than `buf`
+static char code_buf[64 + 256] = {}; // a little larger than `buf`
 static char *code_format =
 "#include <stdio.h>\n"
 "int main() { "
