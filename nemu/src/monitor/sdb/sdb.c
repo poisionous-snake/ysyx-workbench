@@ -233,7 +233,7 @@ void test_expr() {
     if(correct_res == res){
       printf("Expression: %s, expected: %u, real: %u(unsigned) OR %d(signed).\n",e, correct_res, res,res);
     }else{
-      printf("Wrong answer! Expected: %u, real %u.\n",correct_res,res);
+      printf("Wrong answer! Expression: %s, expected: %u, real %u.\n",e,correct_res,res);
     }
   }
 
