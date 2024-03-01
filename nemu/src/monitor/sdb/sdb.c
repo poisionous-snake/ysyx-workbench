@@ -230,9 +230,11 @@ void test_expr() {
     word_t res = expr(e, &success);
     
     assert(success);
-
-    puts(e);
-    printf("expression: %s, expected: %u, real: %u\n",e, correct_res, res);
+    if(correct_res == res){
+      printf("Expression: %s, expected: %u, real: %u(unsigned) OR %d(signed).\n",e, correct_res, res,res);
+    }else{
+      printf("Wrong answer! Expected: %u, real %u.\n",correct_res,res);
+    }
   }
 
   fclose(fp);
