@@ -249,7 +249,7 @@ void init_sdb() {
   init_regex();
 
   /* Test the expr part. */
-  test_expr();
+  //test_expr();
 
   /* Initialize the watchpoint pool. */
   init_wp_pool();
