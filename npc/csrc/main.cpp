@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
 				top->a = a;
 				top->b = b;
 				top->eval();
-				vcd->dump(cur_time);
+				//vcd->dump(cur_time);
 				cur_time++;
 				printf("a = %d, b = %d, f = %d\n", a, b, top->f);
 				assert(top->f == (a ^ b));
