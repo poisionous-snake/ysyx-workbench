@@ -3,7 +3,7 @@ module top(
     input a,
     input b,
     output f);
-    always @(posedge clk){
-        f = a ^ b;
-    }
+    always @(posedge clk) begin
+       f = a ^b; 
+    end
 endmodule
