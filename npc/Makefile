@@ -7,5 +7,9 @@ sim:
 			
 wave:
 
+PHONEY:clean
+
+clean:
+
 include ../Makefile
 include $(NVBOARD_HOME)/scripts/nvboard.mk

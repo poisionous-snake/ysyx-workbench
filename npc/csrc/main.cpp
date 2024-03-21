@@ -36,16 +36,17 @@ int main(int argc, char** argv) {
 		vcd->open("wave.vcd");
     // Simulate until $finish
     while (!Verilated::gotFinish()) {
-				int a = rand() & 1;
-				int b = rand() & 1;
-				top->a = a;
-				top->b = b;
-				top->eval();
-				//vcd->dump(cur_time);
-				cur_time++;
-				printf("a = %d, b = %d, f = %d\n", a, b, top->f);
-				assert(top->f == (a ^ b));
-        // Evaluate model
+		int a = rand() & 1;
+		int b = rand() & 1;
+		top ->clk = 0;
+		top->a = a;
+		top->b = b;
+		top->eval();
+		vcd->dump(cur_time);
+		cur_time++;
+		printf("a = %d, b = %d, f = %d\n", a, b, top->f);
+		assert(top->f == (a ^ b));
+    // Evaluate model
     }
 
     // Final model cleanup
@@ -53,7 +54,7 @@ int main(int argc, char** argv) {
 
     // Destroy model
     delete top;
-		delete vcd;
+	  delete vcd;
 
     // Return good completion status
     return 0;
