@@ -4,6 +4,6 @@ module top(
     input b,
     output f);
     always @(posedge clk){
-        assign f = a ^ b;
+        f = a ^ b;
     }
 endmodule
