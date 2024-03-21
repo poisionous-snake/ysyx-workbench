@@ -3,5 +3,7 @@ module top(
     input a,
     input b,
     output f);
-    assign f = a^b;
+    always @(posedge clk){
+        assign f = a ^ b;
+    }
 endmodule
