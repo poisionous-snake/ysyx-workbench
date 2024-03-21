@@ -34,11 +34,12 @@ int main(int argc, char** argv) {
     Vtop* top = new Vtop{contextp};
 		top->trace(vcd,0);
 		vcd->open("wave.vcd");
+    top->clk=0;
     // Simulate until $finish
     while (!Verilated::gotFinish()) {
 		int a = rand() & 1;
 		int b = rand() & 1;
-		top ->clk = 0;
+    top->clk= !top->clk;
 		top->a = a;
 		top->b = b;
 		top->eval();
