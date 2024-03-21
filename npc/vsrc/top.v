@@ -4,6 +4,6 @@ module top(
     input b,
     output f);
     always @(posedge clk) begin
-       f <= a ^b; 
+       f[0] <= a ^b; 
     end
 endmodule
