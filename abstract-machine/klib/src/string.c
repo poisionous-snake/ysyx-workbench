@@ -9,7 +9,7 @@ size_t strlen(const char *s) {
   while(*(s + ret_val)){
     ret_val++;
   }
-  return ret_val;
+  return ret_val+1;
 }
 
 char *strcpy(char *dst, const char *src) {
@@ -47,13 +47,21 @@ char *strcat(char *dest, const char *src) {
 
 int strcmp(const char *s1, const char *s2) {
   size_t i;
-  for(i = 0;s1[i]!=0 || s2[i] != 0;i++){
-    if(s1[i] == s2[2]){
-      continue;
-    }else{
-      return 1;
+
+  if(strlen(s1) < strlen(s2)){
+    return s2[strlen(s2)-1];
+  }else if(strlen(s1)> strlen(s2)){
+    return s1[strlen(s1)-1];
+  }else{
+    for(i = 0;i<strlen(s1);i++){
+      if(s1[i]==s2[i]){
+        continue;
+      }else{
+        return s1[i]-s2[i];
+      }
     }
   }
+ 
   return 0;
 }
 
@@ -74,16 +82,17 @@ void *memset(void *s, int c, size_t n) {
   return s;
 }
 
-void *memmove(void *dst, const void *src, size_t n) {
-  panic("Not implemented");
+void *memmove(void *dest, const void *src, size_t n) {
+
+  return dest;
 }
 
 void *memcpy(void *out, const void *in, size_t n) {
-  panic("Not implemented");
+  return out;
 }
 
 int memcmp(const void *s1, const void *s2, size_t n) {
-  panic("Not implemented");
+  return 0;
 }
 
 #endif
