@@ -5,6 +5,8 @@
 
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
+static char num2str[] = "0123456789ABCDEF";
+
 int printf(const char *fmt, ...) {
   //va_list args;
   //va_start(args, fmt);
@@ -22,22 +24,38 @@ int vsprintf(char *str, const char *format, va_list args) {
             switch (*format) {
                 case 'd': {
                     int value = va_arg(args, int);
-                    count += sprintf(str + count, "%d", value);
+                    if(value==0){
+                        str[count++] = '0';
+                    } 
+                    if(value<0){
+                        str[count++] = '-';
+                        value = -(value);
+                    }
+                    char tmp[128];
+                    int tmp_size;
+                    for(tmp_size = 0; value /= 10; tmp_size++){
+                        tmp[tmp_size]=num2str[value%10];
+                    }
+                    for(int i = tmp_size-1; i>=0; i--){
+                        str[count++] = tmp[i];
+                    }
                     break;
                 }
                 case 'f': {
-                    double value = va_arg(args, double);
-                    count += sprintf(str + count, "%f", value);
+                    //double value = va_arg(args, double);
+                    
                     break;
                 }
                 case 's': {
                     char *value = va_arg(args, char*);
-                    count += sprintf(str + count, "%s", value);
+                    for(int i = 0; value[i] != '\0'; i++){
+                        str[count++]=value[i];
+                    }
                     break;
                 }
                 case 'c': {
-                    char value = va_arg(args, int);
-                    count += sprintf(str + count, "%c", value); 
+                    //char value = va_arg(args, int);
+                    
                     break;
                 }
                 // 其他格式指令的处理...
@@ -57,10 +75,10 @@ int vsprintf(char *str, const char *format, va_list args) {
 }
 
 int sprintf(char *str, const char *format, ...) {
-  va_list args;
-  va_start(args, format);
-  int result = vsprintf(str, format, args);
-  va_end(args);
+  va_list ap;
+  va_start(ap, format);
+  int result = vsprintf(str, format, ap);
+  va_end(ap);
   return result;
 }
 
@@ -73,11 +91,11 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
 }
 
 int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
-    int count = 0;
-    while (*fmt != '\0' && count < n - 1) {
-        if (*fmt == '%') {
-        fmt++;
-        switch (*fmt) {
+int count = 0;
+  while (*fmt != '\0' && count < n - 1) {
+      if (*fmt == '%') {
+          fmt++;
+          switch (*fmt) {
               case 'd':
                   count += snprintf(out + count, n - count, "%d", va_arg(ap, int));
                   break;
@@ -96,7 +114,6 @@ int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
           }
       } else {
           *out++ = *fmt++;
-            *out = ' ';
           count++;
       }
   }
