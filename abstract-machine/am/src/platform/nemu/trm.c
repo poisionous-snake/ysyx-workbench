@@ -12,11 +12,10 @@ static const char mainargs[] = MAINARGS;
 
 void putch(char ch) {
   outb(SERIAL_PORT, ch);
-}
+}//putchar
 
 void halt(int code) {
   nemu_trap(code);
-
   // should not reach here
   while (1);
 }
