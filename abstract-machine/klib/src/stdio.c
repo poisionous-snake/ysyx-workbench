@@ -38,6 +38,7 @@ int vsprintf(char *str, const char *format, va_list args) {
                 case 'c': {
                     int value = va_arg(args, int);
                     count += sprintf(str + count, "%c", value); 
+                    break;
                 }
                 // 其他格式指令的处理...
                 default: {
