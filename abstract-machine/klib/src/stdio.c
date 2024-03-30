@@ -36,7 +36,7 @@ int vsprintf(char *str, const char *format, va_list args) {
                     break;
                 }
                 case 'c': {
-                    int value = va_arg(args, int);
+                    char value = va_arg(args, int);
                     count += sprintf(str + count, "%c", value); 
                     break;
                 }
