@@ -73,11 +73,11 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
 }
 
 int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
-int count = 0;
-  while (*fmt != '\0' && count < n - 1) {
-      if (*fmt == '%') {
-          fmt++;
-          switch (*fmt) {
+    int count = 0;
+    while (*fmt != '\0' && count < n - 1) {
+        if (*fmt == '%') {
+        fmt++;
+        switch (*fmt) {
               case 'd':
                   count += snprintf(out + count, n - count, "%d", va_arg(ap, int));
                   break;
@@ -96,6 +96,7 @@ int count = 0;
           }
       } else {
           *out++ = *fmt++;
+            *out = ' ';
           count++;
       }
   }
