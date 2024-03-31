@@ -13,6 +13,7 @@ void init_ibuf(void) {
 void inst_record(Decode * s){
     cur -> pc = s->pc ;
     cur -> inst = s->isa.inst.val ;
+    cur = (iNode *)cur -> next;
 }
 
 void display_iring(void){
