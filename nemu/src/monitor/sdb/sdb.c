@@ -17,6 +17,7 @@
 #include <cpu/cpu.h>
 #include <readline/readline.h>
 #include <readline/history.h>
+#include <trace.h>
 #include "sdb.h"
 
 static int is_batch_mode = false;
@@ -257,4 +258,7 @@ void init_sdb() {
 
   /* Initialize the watchpoint pool. */
   init_wp_pool();
+
+  /* Initialize the itrace pool. */
+  init_ibuf();
 }

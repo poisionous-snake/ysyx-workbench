@@ -1,0 +1,25 @@
+#include<trace.h>
+#include <cpu/cpu.h>
+#include <cpu/ifetch.h>
+#include <cpu/decode.h>
+static iNode ibuf[MAX_IRINGBUF] = {};
+
+void init_ibuf() {
+  int i;
+  for (i = 0; i < MAX_IRINGBUF; i ++) {
+    ibuf[i].next = (struct ItraceNode *)(i == MAX_IRINGBUF - 1 ? &ibuf[0] : &ibuf[i + 1]);
+  }
+} 
+
+void inst_record(Decode * s){
+    cur -> pc = s->pc ;
+    cur -> inst = s->isa.inst.val ;
+}
+
+void display_iring(void){
+    cur = (iNode *)cur -> next ;
+    while(cur){
+        cur = (iNode *)cur -> next ;
+        printf("Inst:");
+    }
+}
