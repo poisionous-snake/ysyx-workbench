@@ -26,7 +26,7 @@ void display_iring(void){
         char *p;
         p = buf;
     p += sprintf(buf, "%s" FMT_WORD ": %08x ", " --> ", cur->pc, cur->inst);
-    disassemble(p, buf+sizeof(buf)-p, cur->pc, (uint8_t *)&ibuf->inst, 4);
+    disassemble(p, buf+sizeof(buf)-p, cur->pc, (uint8_t *)&cur->inst, 4);
 
     
     puts(buf);
