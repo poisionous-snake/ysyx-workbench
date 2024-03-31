@@ -95,7 +95,7 @@ static void statistic() {
 
 void display_iring(void);
 void assert_fail_msg() {
-  //display_iring();/*MODIFIED*/
+  display_iring();/*MODIFIED*/
   isa_reg_display();
   statistic();
 }
