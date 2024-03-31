@@ -13,7 +13,9 @@ void init_ibuf(void) {
 void inst_record(Decode * s){
     printf("GGG\n");
     cur -> pc = s->pc ;
+    printf("FFF\n");
     cur -> inst = s->isa.inst.val ;
+    printf("YYY\n");
     cur = (iNode *)cur -> next;
 }
 
