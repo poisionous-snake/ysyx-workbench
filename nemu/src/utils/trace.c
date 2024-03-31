@@ -2,7 +2,7 @@
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
-static iNode ibuf[MAX_IRINGBUF] = {};
+static iNode ibuf[MAX_IRINGBUF]__attribute__((unused)) = {};
 
 void init_ibuf() {
   for (int i = 0; i < MAX_IRINGBUF; i ++) {
