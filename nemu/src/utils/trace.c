@@ -25,8 +25,8 @@ void display_iring(void){
         char buf[128]; // 128 should be enough!
         char *p;
         p = buf;
-    p += sprintf(buf, "%08x: %08x ", cur->pc, cur->inst);
-    disassemble(p, buf+sizeof(buf)-p, cur->pc, (uint8_t *)&cur->inst, 4);
+        p += sprintf(buf, "%08x: %08x           ", cur->pc, cur->inst);
+        disassemble(p, buf+sizeof(buf)-p, cur->pc, (uint8_t *)&cur->inst, 4);
 
     printf("[itrace]");
     puts(buf);
