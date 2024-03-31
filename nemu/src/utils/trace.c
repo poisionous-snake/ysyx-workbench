@@ -17,8 +17,7 @@ void inst_record(Decode * s){
 
 void display_iring(void){
     cur = (iNode *)cur -> next ;
-    for(int i = 0 ;i<MAX_IRINGBUF;i++){
-        cur = (iNode *)cur -> next ;
-        printf("Inst:"); 
+    for(int i = 0 ;i < MAX_IRINGBUF;i++){
+        cur = (iNode *)cur -> next;
     }
 }
