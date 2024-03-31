@@ -18,9 +18,7 @@ void inst_record(Decode * s){
 }
 
 void display_iring(void){
-    cur = (iNode *)cur -> next ;
     for(int i = 0 ;i < MAX_IRINGBUF;i++){
-        cur = (iNode *)cur -> next;
         void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
         char buf[128]; // 128 should be enough!
         char *p;
@@ -29,6 +27,7 @@ void display_iring(void){
         disassemble(p, buf+sizeof(buf)-p, cur->pc, (uint8_t *)&cur->inst, 4);
         printf("[itrace]");
         puts(buf);
+        cur = (iNode *)cur -> next;
     }
 }
 
