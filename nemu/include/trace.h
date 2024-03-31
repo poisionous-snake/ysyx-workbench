@@ -2,7 +2,7 @@
 #define TRACE_H
 
 #include<common.h>
-#define MAX_IRINGBUF 32
+#define MAX_IRINGBUF 8
 
 typedef struct ItrceNode{
     word_t pc;
