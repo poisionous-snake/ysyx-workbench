@@ -93,8 +93,8 @@ static void statistic() {
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
 
-void display_iring(void);
 void assert_fail_msg() {
+  void display_iring(void);//declaration
   display_iring();/*MODIFIED*/
   isa_reg_display();
   statistic();
