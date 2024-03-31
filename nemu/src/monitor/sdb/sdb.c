@@ -258,7 +258,7 @@ void init_sdb() {
 
   /* Initialize the watchpoint pool. */
   init_wp_pool();
-
+  printf("Ready to init ibuf.\n");
   /* Initialize the itrace pool. */
   init_ibuf();
 }
