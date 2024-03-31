@@ -21,6 +21,6 @@ void display_iring(void){
     cur = (iNode *)cur -> next ;
     for(int i = 0 ;i < MAX_IRINGBUF;i++){
         cur = (iNode *)cur -> next;
-        printf("%x",cur -> inst);
+        printf("%x\n",cur -> inst);
     }
 }
