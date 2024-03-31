@@ -20,6 +20,6 @@ void display_iring(void){
     cur = (iNode *)cur -> next ;
     while(cur){
         cur = (iNode *)cur -> next ;
-        printf("Inst:");
+        printf("Inst:"); 
     }
 }
