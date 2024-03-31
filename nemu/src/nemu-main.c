@@ -30,6 +30,7 @@ int main(int argc, char *argv[]) {
 
   /* Start engine. */
   engine_start();
-
+  void display_iring();
+  display_iring();
   return is_exit_status_bad();
 }
