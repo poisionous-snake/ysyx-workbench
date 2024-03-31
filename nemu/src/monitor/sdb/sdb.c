@@ -252,7 +252,7 @@ void test_expr() {
 void init_sdb() {
   /* Compile the regular expressions. */
   init_regex();
-
+  printf("Reg!\n");
   /* Test the expr part. */
   //test_expr();
 
