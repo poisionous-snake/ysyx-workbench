@@ -260,5 +260,5 @@ void init_sdb() {
   init_wp_pool();
 
   /* Initialize the itrace pool. */
-  //init_ibuf();
+  init_ibuf();
 }
