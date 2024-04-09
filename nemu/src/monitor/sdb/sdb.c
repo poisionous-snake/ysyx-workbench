@@ -178,8 +178,6 @@ void sdb_set_batch_mode() {
 }
 
 void sdb_mainloop() {
-  //sdb_set_batch_mode();
-
   /*Check batchmode*/
   if (is_batch_mode) {
     cmd_c(NULL);

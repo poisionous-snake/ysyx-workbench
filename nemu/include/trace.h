@@ -14,5 +14,7 @@ static iNode * cur __attribute__((unused));
 void init_ibuf(void);
 void display_pread(paddr_t addr, int len);
 void display_pwrite(paddr_t addr, int len, word_t data);
+void trace_func_call(paddr_t pc, paddr_t target, bool is_tail);
+void trace_func_ret(paddr_t pc);
 
 #endif
