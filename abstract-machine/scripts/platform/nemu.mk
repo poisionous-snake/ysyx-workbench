@@ -13,7 +13,6 @@ LDFLAGS   += -T $(AM_HOME)/scripts/linker.ld \
 LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
 NEMUFLAGS += -e $(IMAGE).elf        # parse elf
-NEMUFLAGS += -b
 
 ifdef USER_ELF
 ifneq ($(wildcard $(USER_ELF)),)
