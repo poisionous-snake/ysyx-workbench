@@ -398,7 +398,7 @@ static void init_tail_rec_list() {
 
 /* ELF64 as default */
 void parse_elf(const char *elf_file) {
-  if (elf_file == NULL) return;
+  if (elf_file == NULL) {Log("Wrong");return;}
   
 	Log("specified ELF file: %s", elf_file);
   int fd = open(elf_file, O_RDONLY|O_SYNC);

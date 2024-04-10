@@ -14,12 +14,6 @@ LDFLAGS   += --gc-sections -e _start
 NEMUFLAGS += -l $(shell dirname $(IMAGE).elf)/nemu-log.txt
 NEMUFLAGS += -e $(IMAGE).elf        # parse elf
 
-ifdef USER_ELF
-ifneq ($(wildcard $(USER_ELF)),)
-	NEMUFLAGS += -e $(USER_ELF)
-endif
-endif
-
 CFLAGS += -DMAINARGS=\"$(mainargs)\"
 CFLAGS += -I$(AM_HOME)/am/src/platform/nemu/include
 .PHONY: $(AM_HOME)/am/src/platform/nemu/trm.c

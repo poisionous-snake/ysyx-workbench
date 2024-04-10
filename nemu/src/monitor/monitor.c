@@ -115,7 +115,7 @@ void init_monitor(int argc, char *argv[]) {
   /* Open the log file. */
   init_log(log_file);
 
-  /*parse */
+  /* Parse elf_file. */
   parse_elf(elf_file);
 
   /* Initialize memory. */
