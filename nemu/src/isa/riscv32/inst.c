@@ -86,7 +86,7 @@ static int decode_exec(Decode *s) {
                                                                   trace_func_call(s->pc, s->dnpc,false);
                                                                 } else if (rd == 0 && imm == 0) {
                                                                   trace_func_call(s->pc, s->dnpc,true); // jr rs1 -> jalr x0, 0(rs1), which may be other control flow e.g. 'goto','for'
-                                                                } s -> dnpc += imm -4;);  
+                                                                } s -> dnpc += imm ;);  
   INSTPAT("??????? ????? ????? 100 ????? 00100 11", xori   , I, R(rd) = src1 ^ imm);
   INSTPAT("??????? ????? ????? 110 ????? 00100 11", ori    , I, R(rd) = src1 | imm);
   INSTPAT("??????? ????? ????? 000 ????? 00100 11", addi   , I, R(rd) = src1 + imm); 
