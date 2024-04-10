@@ -101,7 +101,7 @@ static void read_symbol_table(int fd, Elf32_Ehdr eh, Elf32_Shdr sh_tbl[], int sy
   ftrace_write(" num    value            type size       name\n");
   ftrace_write("====================================================\n");
   for (int i = 0; i < sym_count; i++) {
-    ftrace_write(" %-3d    %08x %-4d %-10d %s\n",
+    ftrace_write(" %-3d      %08x       %-4d       %-10d %s\n",
       i,
       sym_tbl[i].st_value, 
       ELF32_ST_TYPE(sym_tbl[i].st_info),
