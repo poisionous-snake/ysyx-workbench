@@ -473,7 +473,7 @@ void trace_func_ret(paddr_t pc) {
 	if (call_depth <= 2) return; // ignore _trm_init & main
 
 	int i = find_symbol_func(pc, false);
-	ftrace_write(FMT_PADDR ": %*sret [%s]\n",
+	printf("[ftrace]"FMT_PADDR ": %*sret [%s]\n",
 		pc,
 		(call_depth-3)*2, "",
 		i>=0?symbol_tbl[i].name:"???"
