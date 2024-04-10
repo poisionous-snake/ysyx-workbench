@@ -449,7 +449,7 @@ void trace_func_call(paddr_t pc, paddr_t target, bool is_tail) {
 	int i = find_symbol_func(target, true);
 	printf("[ftrace]" FMT_PADDR ": %*scall [%s@" FMT_PADDR "]\n",
 		pc,
-		(call_depth-3)*2, " ",
+		call_depth*2, " ",
 		symbol_tbl[i].name,
 		target
 	);
@@ -465,7 +465,7 @@ void trace_func_ret(paddr_t pc) {
 	int i = find_symbol_func(pc, false);
 	printf("[ftrace]" FMT_PADDR ": %*sret [%s]\n",
 		pc,
-		(call_depth-3)*2, " ",
+		call_depth*2, " ",
 		symbol_tbl[i].name
 	);
 	
