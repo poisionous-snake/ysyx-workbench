@@ -6,7 +6,7 @@
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
-#define ftrace_write log_write
+#define ftrace_write Log
 static iNode ibuf[MAX_IRINGBUF]= {};
 
 void init_ibuf(void) {
