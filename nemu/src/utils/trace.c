@@ -476,7 +476,7 @@ void trace_func_ret(paddr_t pc) {
 	printf("[ftrace]"FMT_PADDR ": %*sret [%s]\n",
 		pc,
 		(call_depth-3)*2, "",
-		i>=0?symbol_tbl[i].name:"???"
+		symbol_tbl[i].name
 	);
 	
 	--call_depth;
