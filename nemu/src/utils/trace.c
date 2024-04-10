@@ -445,7 +445,6 @@ static void remove_tail_rec() {
 void trace_func_call(paddr_t pc, paddr_t target, bool is_tail) {
 	if (symbol_tbl == NULL) return;
 
-	++call_depth;
 	int i = find_symbol_func(target, true);
 	printf("[ftrace]" FMT_PADDR ": %*scall [%s@" FMT_PADDR "]\n",
 		pc,
@@ -453,6 +452,7 @@ void trace_func_call(paddr_t pc, paddr_t target, bool is_tail) {
 		symbol_tbl[i].name,
 		target
 	);
+	call_depth++;
 
 	if (is_tail) {
 		insert_tail_rec(pc, target);
@@ -469,7 +469,7 @@ void trace_func_ret(paddr_t pc) {
 		symbol_tbl[i].name
 	);
 	
-	--call_depth;
+	call_depth--;
 
 	TailRecNode *node = tail_rec_head->next;
 	if (node != NULL) {
