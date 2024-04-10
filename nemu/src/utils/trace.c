@@ -425,7 +425,7 @@ static int find_symbol_func(paddr_t target, bool is_call) {
 			}
 		}
 	}
-	return i<symbol_tbl_size?i:-1;
+	return i;
 }
 
 static void insert_tail_rec(paddr_t pc, paddr_t depend) {
