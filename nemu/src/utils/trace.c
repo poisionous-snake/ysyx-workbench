@@ -228,7 +228,7 @@ static void display_elf_hedaer(Elf32_Ehdr eh) {
 	}
 
 	/* Entry point */
-	ftrace_write("Entry point\t= 0x%08x\n", eh.e_entry);
+	Log("Entry point\t= 0x%08x\n", eh.e_entry);
 
 	/* ELF header size in bytes */
 	ftrace_write("ELF header size\t= 0x%08x\n", eh.e_ehsize);
