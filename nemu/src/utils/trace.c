@@ -37,11 +37,11 @@ void display_iring(void){
 }
 
 void display_pread(paddr_t addr, int len) {
- // printf("[mtrace]pread  at " FMT_PADDR " len=%d\n", addr, len);
+	printf("[mtrace]pread  at " FMT_PADDR " len=%d\n", addr, len);
 }
 
 void display_pwrite(paddr_t addr, int len, word_t data) {
- // printf("[mwrite]pwrite at " FMT_PADDR " len=%d, data=" FMT_WORD "\n", addr, len, data);
+	printf("[mwrite]pwrite at " FMT_PADDR " len=%d, data=" FMT_WORD "\n", addr, len, data);
 }
 
 /*Appended*/
