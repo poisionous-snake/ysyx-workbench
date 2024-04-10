@@ -46,11 +46,6 @@ void display_pwrite(paddr_t addr, int len, word_t data) {
 
 /*Appended*/
 typedef struct {
-  word_t pc;
-  uint32_t inst;
-} ItraceNode;
-
-typedef struct {
 	char name[32]; // func name, 32 should be enough
 	paddr_t addr;
 	unsigned char info;
