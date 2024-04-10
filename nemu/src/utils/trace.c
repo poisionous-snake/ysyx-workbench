@@ -53,8 +53,8 @@ typedef struct {
 } SymEntry;
 
 SymEntry *symbol_tbl = NULL; // dynamic allocated
-static int symbol_tbl_size = 0;
-static int call_depth = 0;
+ int symbol_tbl_size = 0;
+ int call_depth = 0;
 
 typedef struct tail_rec_node {
 	paddr_t pc;
