@@ -37,11 +37,11 @@ void display_iring(void){
 }
 
 void display_pread(paddr_t addr, int len) {
-  printf("[mtrace]pread  at " FMT_PADDR " len=%d\n", addr, len);
+ // printf("[mtrace]pread  at " FMT_PADDR " len=%d\n", addr, len);
 }
 
 void display_pwrite(paddr_t addr, int len, word_t data) {
-  printf("[mwrite]pwrite at " FMT_PADDR " len=%d, data=" FMT_WORD "\n", addr, len, data);
+ // printf("[mwrite]pwrite at " FMT_PADDR " len=%d, data=" FMT_WORD "\n", addr, len, data);
 }
 
 /*Appended*/
@@ -452,7 +452,7 @@ void trace_func_call(paddr_t pc, paddr_t target, bool is_tail) {
 	int i = find_symbol_func(target, true);
 	printf("[ftrace]"FMT_PADDR ": %*scall [%s@" FMT_PADDR "]\n",
 		pc,
-		(call_depth-3)*2, "",
+		(call_depth-3)*2, " ",
 		symbol_tbl[i].name,
 		target
 	);
@@ -470,7 +470,7 @@ void trace_func_ret(paddr_t pc) {
 	int i = find_symbol_func(pc, false);
 	printf("[ftrace]"FMT_PADDR ": %*sret [%s]\n",
 		pc,
-		(call_depth-3)*2, "",
+		(call_depth-3)*2, " ",
 		symbol_tbl[i].name
 	);
 	
