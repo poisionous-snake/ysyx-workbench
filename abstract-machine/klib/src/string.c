@@ -78,20 +78,43 @@ int strncmp(const char *s1, const char *s2, size_t n) {
 }
 
 void *memset(void *s, int c, size_t n) {
-  
+  char * tmp = (char *)s ;
+  for(int i = 0; i < n; i++){
+    tmp[i] = c;
+  }
   return s;
 }
 
 void *memmove(void *dest, const void *src, size_t n) {
-
+  char * tmp = (char *)dest ;
+  const char * tmp2 = (const char *)src ;
+  for(int i = 0; i<n; i++){
+    tmp[i] = tmp2[i];
+  }
   return dest;
 }
 
 void *memcpy(void *out, const void *in, size_t n) {
+  char *pdst = (char *)out;
+  char *psrc = (char *)in;
+  if (pdst > psrc && pdst < psrc + n) {
+    pdst = pdst + n - 1;
+    psrc = psrc + n - 1;
+    while (n--) *pdst-- = *psrc--;
+    } else {
+    while (n--) *pdst++ = *psrc++;
+  }
   return out;
 }
 
 int memcmp(const void *s1, const void *s2, size_t n) {
+  const char * tmp = (const char * )s1;
+  const char * tmp2 = (const char * )s2;
+  for(int i = 0; i < n; i++){
+    if(tmp[i]==tmp2[i]) continue;
+    else return tmp[i] - tmp2[i];
+  } 
+
   return 0;
 }
 

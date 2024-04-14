@@ -8,16 +8,11 @@
 static char num2str[] = "0123456789ABCDEF";
 
 int printf(const char *fmt, ...) {
-  //va_list args;
-  //va_start(args, fmt);
-  //int count = vfprintf(stdout, fmt, args);
-  //va_end(args);
-  //return count;
-  return 0;
+    return 0;
 }
 
 int vsprintf(char *str, const char *format, va_list args) {
-  int count = 0;
+    int count = 0;
     while (*format != '\0') {
         if (*format == '%') {
             format++; // 跳过'%'字符
