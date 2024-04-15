@@ -167,6 +167,22 @@ default n
 help
   Enable watchpoint with a reference design.
   Note that this will significantly reduce the performance of NEMU.
+  
+config MTRACE
+depends on TARGET_NATIVE_ELF 
+bool "Enable mtrace"
+default n
+help
+  Enable mtrace 
+  Note that this will significantly reduce the performance of NEMU.
+  
+config FTRACE
+depends on TARGET_NATIVE_ELF
+bool "Enable ftrace"
+default n
+help 
+  Enable ftrace
+  Note that this will significantly reduce the performance of NEMU.
 
 choice
   prompt "Reference design"
