@@ -46,6 +46,12 @@ int main(int argc, char** argv) {
 		vcd->dump(cur_time);
 		cur_time++;
 		printf("a = %d, b = %d, f = %d\n", a, b, top->f);
+    while (???) {
+    ...
+    top->inst = pmem_read(top->pc);
+    top->eval();
+    ...
+  }
     // Evaluate model
     }
 
