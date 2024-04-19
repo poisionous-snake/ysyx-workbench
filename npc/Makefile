@@ -21,6 +21,7 @@ checkformat:
 
 clean:
 	-rm -rf $(BUILD_DIR)
+	-rm -rf obj_dir
 
 .PHONY: test verilog help reformat checkformat clean
 
@@ -36,12 +37,13 @@ $(BIN):$(VSRCS) $(CSRCS)
     
 build: $(BIN)
 
-sim:
+sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f V$(TOPNAME).mk V$(TOPNAME)
 
-wave:
+wave: sim 
+	@echo "### WAVE ###"
 	gtkwave waveform.vcd
 
 -include ../Makefile
