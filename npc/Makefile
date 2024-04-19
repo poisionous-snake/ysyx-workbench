@@ -30,7 +30,7 @@ CSRCS = ./main.cpp
 VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).sv)
 BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
 
-$(BIN):$(VSRCS) $(CSRCS)
+$(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	verilator  --trace --x-assign unique --x-initial unique \
 	-cc $(VSRCS) --exe $(CSRCS)
