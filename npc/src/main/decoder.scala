@@ -11,7 +11,3 @@ class Decoder(val width: Int) extends Module {
             io.out(i) := (io.in === i.U)
               }
 }
-
-object Decoder extends App {
-    chisel3.Driver.execute(args, () => new Decoder(4))
-}
