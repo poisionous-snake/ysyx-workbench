@@ -1,4 +1,4 @@
-mport chisel3._
+import chisel3._
 import chisel3.util._
 
 class Decoder(val width: Int) extends Module {
