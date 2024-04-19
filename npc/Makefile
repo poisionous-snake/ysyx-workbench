@@ -1,5 +1,5 @@
 BUILD_DIR = ./build
-
+SCALA_FILE = $(shell find ./src/main/scala -name '*.scala')
 PRJ = playground
 
 test:
@@ -22,7 +22,15 @@ checkformat:
 clean:
 	-rm -rf $(BUILD_DIR)
 
-TOPNAME = Top
+TEST ?=
+ifeq ($(TEST),)
+# ifeq ($(filter $(TEST_GOALS), $(MAKECMDGOALS)),)
+include ./script/sim.mk
+else
+include ./script/tsim.mk
+endif
+
+TOPNAME = top
 VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).v)
 BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
 
@@ -37,8 +45,9 @@ $(BIN): $(VSRCS) $(CSRCS)
 
 .PHONY: test verilog help reformat checkformat clean
 
-sim:
+build: $(BIN)
+sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "Write this Makefile by yourself."
-
+	$(BIN)
 -include ../Makefile
