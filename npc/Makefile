@@ -24,8 +24,24 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
+TOPNAME = GCD
+CSRCS = ./main.cpp 
+VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).sv)
+BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
+
+$(BIN):$(VSRCS) $(CSRCS)
+	@echo "### VERILATING ###"
+	verilator  --trace --x-assign unique --x-initial unique \
+	-cc $(VSRCS) --exe $(CSRCS)
+    
+build: $(BIN)
+
 sim:
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
-	@echo "Write this Makefile by yourself."
+	@echo "### RUN ###"
+	make -C obj_dir -f V$(TOPNAME).mk V$(TOPNAME)
+
+wave:
+	gtkwave waveform.vcd
 
 -include ../Makefile
