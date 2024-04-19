@@ -22,6 +22,19 @@ checkformat:
 clean:
 	-rm -rf $(BUILD_DIR)
 
+TOPNAME = Top
+VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).v)
+BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
+
+$(BIN): $(VSRCS) $(CSRCS)
+	verilator --build --exe -cc -O3 --x-assign unique --x-initial unique --noassert --timing --trace \
+	-Wno-lint \
+	--top-module $(TOPNAME) --Mdir $(BUILD_DIR)/obj_dir -o $@ \
+	$(addprefix -CFLAGS , $(CFLAGS)) \
+	$(addprefix -LDFLAGS , $(LDFLAGS)) \
+	$^ \
+
+
 .PHONY: test verilog help reformat checkformat clean
 
 sim:

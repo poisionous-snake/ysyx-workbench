@@ -7,7 +7,8 @@ object Elaborate extends App {
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
   circt.stage.ChiselStage.emitSystemVerilogFile(new Decoder.Decoder(10), args, firtoolOptions)
-   circt.stage.ChiselStage.emitSystemVerilogFile(new gcd.GCD(), args, firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new gcd.GCD(), args, firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new Top.Top(), args, firtoolOptions)
 
   
 }
