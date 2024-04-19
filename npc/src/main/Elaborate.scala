@@ -6,6 +6,6 @@ object Elaborate extends App {
     "disallowPackedArrays",
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
-  circt.stage.ChiselStage.emitSystemVerilogFile(new Decoder.Decoder(), args, firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new Decoder.Decoder(10), args, firtoolOptions)
   
 }
