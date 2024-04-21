@@ -76,11 +76,11 @@ static int decode_exec(Decode *s) {
   INSTPAT("??????? ????? ????? 010 ????? 01000 11", sw     , S, Mw(src1 + imm, 4, src2)); 
   INSTPAT("??????? ????? ????? 001 ????? 01000 11", sh     , S, Mw(src1 + imm, 2, src2));
   INSTPAT("??????? ????? ????? ??? ????? 11011 11", jal    , J, R(rd) = s -> pc + 4;
-                                                                s->dnpc += imm - 4; 
+                                                                s->dnpc += imm ;//PPPP 
                                                                 if (rd == 1)  // x1: return address for jumps
                                                                   trace_func_call(s->pc, s->dnpc, false);); 
   INSTPAT("??????? ????? ????? 000 ????? 11001 11", jalr   , I, R(rd) = s -> pc + 4; 
-                                                                s->dnpc = (src1+imm) & ~(word_t)1;
+                                                                s->dnpc = (src1 + imm) & ~(word_t)1;
                                                                 if (s->isa.inst.val == 0x00008067) {
                                                                   trace_func_ret(s->pc); // ret -> jalr x0, 0(x1)
                                                                 } else if (rd == 1) {
