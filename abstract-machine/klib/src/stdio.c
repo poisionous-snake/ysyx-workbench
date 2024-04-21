@@ -8,7 +8,15 @@
 static char num2str[] = "0123456789ABCDEF";
 
 int printf(const char *fmt, ...) {
-    return 0;
+    va_list args;
+    va_start(args, fmt);
+    char buffer[1024] = { 0 };
+    int result = vsprintf(buffer, fmt, args);
+    va_end(args);
+    for(int i = 0; buffer[i]; i++){
+        putch(buffer[i]);
+    }
+    return result;
 }
 
 int vsprintf(char *str, const char *format, va_list args) {
