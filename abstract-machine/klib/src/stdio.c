@@ -14,7 +14,7 @@ int printf(const char *fmt, ...) {
     int result = vsprintf(buffer, fmt, args);
     va_end(args);
     for(int i = 0; buffer[i]; i++){
-        //putch(buffer[i]);
+        putch(buffer[i]);
     }
     return result;
 }
