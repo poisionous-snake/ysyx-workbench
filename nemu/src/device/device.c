@@ -17,7 +17,7 @@
 #include <utils.h>
 #include <device/alarm.h>
 #ifndef CONFIG_TARGET_AM
-#include <SDL2/SDL.h>
+#include <SDL2/SDL.h> //
 #endif
 
 void init_map();
@@ -75,7 +75,7 @@ void sdl_clear_event_queue() {
 
 void init_device() {
   IFDEF(CONFIG_TARGET_AM, ioe_init());
-  init_map();
+  init_map();//initialize
 
   IFDEF(CONFIG_HAS_SERIAL, init_serial());
   IFDEF(CONFIG_HAS_TIMER, init_timer());
