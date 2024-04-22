@@ -23,9 +23,9 @@ static char type_id(const char * str){
     int cnt;
     for(; *str != '%' && *str; str++, cnt++){
         switch(*str){
-            case 'd': printf("d"); return 'd'; break;
-            case 'c': return 'c'; break;
-            case 'f': return 'f'; break;
+            case 'd': return 'd'; 
+            case 'c': return 'c'; 
+            case 'f': return 'f';
             default:  ;
         }
     }
