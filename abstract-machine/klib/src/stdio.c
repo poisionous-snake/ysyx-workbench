@@ -39,6 +39,7 @@ int vsprintf(char *str, const char *format, va_list args) {
             format++; // 跳过'%'字符
             switch (type_id(format)) {
                 case 'd': {
+                    putch('d');
                     int value = va_arg(args, int);
                     if(value==0){
                         str[count++] = '0';
