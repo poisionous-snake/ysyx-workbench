@@ -48,7 +48,7 @@ int vsprintf(char *str, const char *format, va_list args) {
                         str[count++] = '-';
                         value = -(value);
                     }
-                    char tmp[128];
+                    char tmp[512];
                     int tmp_size;
                     for(tmp_size = 0; value; tmp_size++){
                         tmp[tmp_size]=num2str[value%10];
