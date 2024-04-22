@@ -19,17 +19,17 @@ int printf(const char *fmt, ...) {
     return result;
 }
 
-static char type_id(const char * str){
+static int type_id(const char * str){
     int cnt = 0;
     for(; *str != '%' && *str; str++, cnt++){
         switch(*str){
-            case 'd': return 'd'; 
-            case 'c': return 'c'; 
-            case 'f': return 'f';
+            case 'd': return cnt; 
+            case 'c': return cnt; 
+            case 'f': return cnt;
             default:  ;
         }
     }
-    str -= cnt; return '@';
+    return 0;
 }
 
 int vsprintf(char *str, const char *format, va_list args) {
@@ -37,7 +37,8 @@ int vsprintf(char *str, const char *format, va_list args) {
     while (*format != '\0') {
         if (*format == '%') {
             format++; // 跳过'%'字符
-            switch (type_id(format)) {
+            format += type_id(format);
+            switch (*format) {
                 case 'd': {
                     int value = va_arg(args, int);
                     if(value==0){
