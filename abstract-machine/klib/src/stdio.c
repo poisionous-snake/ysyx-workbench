@@ -20,7 +20,7 @@ int printf(const char *fmt, ...) {
 }
 
 static char type_id(const char * str){
-    int cnt;
+    int cnt = 0;
     for(; *str != '%' && *str; str++, cnt++){
         switch(*str){
             case 'd': return 'd'; 
@@ -38,8 +38,6 @@ int vsprintf(char *str, const char *format, va_list args) {
         if (*format == '%') {
             format++; // 跳过'%'字符
             switch (type_id(format)) {
-                case '0': 
-                case '2':
                 case 'd': {
                     int value = va_arg(args, int);
                     if(value==0){
