@@ -39,7 +39,7 @@ int vsprintf(char *str, const char *format, va_list args) {
             format++; // 跳过'%'字符
             switch (type_id(format)) {
                 case '0':
-                    format+=2;
+                    ++format;++format;
                 case 'd': {
                     int value = va_arg(args, int);
                     if(value==0){
