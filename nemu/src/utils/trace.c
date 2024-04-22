@@ -6,8 +6,20 @@
 #include <cpu/cpu.h>
 #include <cpu/ifetch.h>
 #include <cpu/decode.h>
+#include <device/map.h>
 #define ftrace_write Log
 static iNode ibuf[MAX_IRINGBUF]= {};
+
+void trace_dread(paddr_t addr, int len, IOMap *map) {
+	Log("[dtrace]read %10s at " FMT_PADDR ",%d\n",
+		map->name, addr, len);
+}
+
+void trace_dwrite(paddr_t addr, int len, word_t data, IOMap *map) {
+	Log("[dtrace]write %10s at " FMT_PADDR ",%d with " FMT_WORD "\n",
+		map->name, addr, len, data);
+}
+
 
 void init_ibuf(void) {
     cur = (iNode *)&ibuf[0];
