@@ -109,7 +109,7 @@ int snprintf(char *out, size_t n, const char *fmt, ...) {
 }
 
 int vsnprintf(char *out, size_t n, const char *fmt, va_list ap) {
-int count = 0;
+  int count = 0;
   while (*fmt != '\0' && count < n - 1) {
       if (*fmt == '%') {
           fmt++;
