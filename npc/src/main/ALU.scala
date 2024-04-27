@@ -1,4 +1,6 @@
+package ALU
 import chisel3._
+
 import chisel3.util._
 class ALUIO extends Bundle{
     val rs1data = Input(UInt(32.W))
