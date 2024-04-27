@@ -11,4 +11,5 @@ class ALUIO extends Bundle{
 }
 class ALU extends Module {
     val io = IO(new ALUIO)
+    io.reslut := rs1data + rs2data
 }
