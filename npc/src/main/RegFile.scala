@@ -9,7 +9,7 @@ class RegFileIO extends Bundle {
   val WriteData  = Input(UInt(32.W))
   val OutData1 = Output(UInt(32.W))
   val OutData2 = Output(UInt(32.W))
-  val rdwen = input(UInt(32.W))
+  val rdwen = Input(UInt(32.W))
 }
 
 class RegFile extends Module {
@@ -25,5 +25,5 @@ class RegFile extends Module {
     regOfVe(io.rs1) := io.WriteData
   }
   io.OutData1 := regOfVec(io.rs1)
-  io.OutData2 := regOfVec(io,rs2)
+  io.OutData2 := regOfVec(io.rs2)
 }
