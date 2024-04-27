@@ -8,5 +8,5 @@ object Elaborate extends App {
   ).reduce(_ + "," + _))
   circt.stage.ChiselStage.emitSystemVerilogFile(new gcd.GCD(), args, firtoolOptions)
   circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args, firtoolOptions)
-  circt.stage.ChiselStage.emitSystemVerilogFile(new RegFile.regfile(), args, firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new RegFile.RegFile(), args, firtoolOptions)
 }
