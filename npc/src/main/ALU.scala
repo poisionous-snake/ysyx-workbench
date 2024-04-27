@@ -5,7 +5,7 @@ class ALUIO extends Bundle{
     val rs1data = Input(UInt(32.W))
     val imm = Input(UInt(32.W))
     val op_code = Input(UInt(3.W))
-    val reslut = Output(UInt(.W))
+    val reslut = Output(UInt(32.W))
 }
 class ALU extends Module {
     val io = IO(new ALUIO)
