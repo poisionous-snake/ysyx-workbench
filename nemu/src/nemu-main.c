@@ -29,7 +29,9 @@ int main(int argc, char *argv[]) {
 #endif
   /* Start engine. */
   engine_start();
+#ifdef CONFIG_ITRACE
   void display_iring();
   display_iring();
+#endif
   return is_exit_status_bad();
 }

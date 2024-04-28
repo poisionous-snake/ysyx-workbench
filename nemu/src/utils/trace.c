@@ -33,7 +33,7 @@ void inst_record(Decode * s){
     cur -> inst = s->isa.inst.val ;
     cur = (iNode *)cur -> next;
 }
-
+#ifdef CONFIG_ITRACE
 void display_iring(void){
     for(int i = 0 ;i < MAX_IRINGBUF;i++){
         void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
@@ -47,6 +47,7 @@ void display_iring(void){
         cur = (iNode *)cur -> next;
     }
 }
+#endif
 
 void display_pread(paddr_t addr, int len) {
 	printf("[mtrace]pread  at " FMT_PADDR " len=%d\n", addr, len);

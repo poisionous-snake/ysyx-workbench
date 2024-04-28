@@ -94,8 +94,10 @@ static void statistic() {
 }
 
 void assert_fail_msg() {
+#ifdef CONFIG_ITRACE
   void display_iring(void);//declaration
   display_iring();/*MODIFIED*/
+#endif
   isa_reg_display();
   statistic();
 }
