@@ -22,7 +22,7 @@ object ALU_op extends ChiselEnum{
 class ALUIO extends Bundle{
     val data1 = Input(UInt(32.W))
     val data2 = Input(UInt(32.W))
-    val op_code = Input(UInt(4.W))
+    val op_code = Input(ALU_op(4.W))
     val result = Output(UInt(32.W))
 }
 
