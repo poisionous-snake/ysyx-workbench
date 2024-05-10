@@ -20,14 +20,14 @@ object ALU_op extends ChiselEnum{
 class ALUIO extends Bundle{
     val data1 = Input(UInt(32.W))
     val data2 = Input(UInt(32.W))
-    ALU_op op_code = Input(UInt(4.W))
+    val op_code = Input(UInt(4.W))
     val result = Output(UInt(32.W))
 }
 
 class ALU extends Module {
     val io = IO(new ALUIO)
     when (io.op_code ===  ALU_op.op_add ){
-        io.reslut := io.data1 + io.data2
+        io.result := io.data1 + io.data2
     }
     .elsewhen(io.op_code === ALU_op.op_sub ){
         io.result := io.data1 - io.data2
