@@ -2,13 +2,27 @@
 #include <verilated.h>
 #include <verilated_vcd_c.h>
 #include <VALU.h>
-VALU * dut = new VALU;
-int main(){
+
+#define MAX_SIM_TIME 300
+
+
+int main(int argc, char** argv, char** env){
+    srand(time(NULL));
+    Verilated::commandArgs(argv, argv);
+    VALU *dut = new VALU;
+
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
 
+    while(sim_time < MAX_SIM_TIME){
+        dut->clk ^= 1;
+        dut->eval();
+        sim_time++;
+    }
     printf("Hello CPP\n");
+    m_trace->close();
+    delete DUT;
     return 0;
 }
