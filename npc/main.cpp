@@ -2,7 +2,7 @@
 #include <verilated.h>
 #include <verilated_vcd_c.h>
 #include <VALU.h>
-VGCD * dut = new VALU;
+VALU * dut = new VALU;
 int main(){
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
