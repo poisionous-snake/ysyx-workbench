@@ -3,18 +3,18 @@ import chisel3._
 
 import chisel3.util._
 object ALU_op extends ChiselEnum{
-    val op_add   = Value(b0000.U) 
-    val op_sub   = Value(b0001.U)
-    val op_slt   = Value(b0010.U)
-    val op_sltu  = Value(b0011.U)
-    val op_and   = Value(b0100.U) 
-    val op_nor   = Value(b0101.U)
-    val op_or    = Value(b0110.U)
-    val op_xor   = Value(b0111.U)
-    val op_sll   = Value(b1000.U)
-    val op_srl   = Value(b1001.U)
-    val op_sra   = Value(b1010.U)
-    val op_lui   = Value(b1011.U)
+    val op_add   = Value(b0000.U(4.W)) 
+    val op_sub   = Value(b0001.U(4.W))
+    val op_slt   = Value(b0010.U(4.W))
+    val op_sltu  = Value(b0011.U(4.W))
+    val op_and   = Value(b0100.U(4.W)) 
+    val op_nor   = Value(b0101.U(4.W))
+    val op_or    = Value(b0110.U(4.W))
+    val op_xor   = Value(b0111.U(4.W))
+    val op_sll   = Value(b1000.U(4.W))
+    val op_srl   = Value(b1001.U(4.W))
+    val op_sra   = Value(b1010.U(4.W))
+    val op_lui   = Value(b1011.U(4.W))
 }
 
 class ALUIO extends Bundle{
