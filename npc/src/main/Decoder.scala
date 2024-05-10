@@ -2,7 +2,6 @@ import chisel3._
 import chisel3.util.BitPat
 import chisel3.util.experimental.decode._
 
-object inst extend ChiselEnum
 class DocoderIO extends Bundle{
     val Inst =input(UInt(32.W))
     val rd1 = ouput(UInt(5.W))
@@ -13,5 +12,6 @@ class DocoderIO extends Bundle{
     val op = output(UInt(5.W))
 }
 class Decoder extends Module {
+  val io = IO(new DocoderIO)
     
 }
