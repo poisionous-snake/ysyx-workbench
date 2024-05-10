@@ -2,7 +2,7 @@ package ALU
 import chisel3._
 
 import chisel3.util._
-object ALU_op extends ChiselEnum{
+object ALU_op {
     val op_add   = Value(0x0.U(4.W)) 
     val op_sub   = Value(0x1.U(4.W))
     val op_slt   = Value(0x2.U(4.W))
@@ -26,25 +26,25 @@ class ALUIO extends Bundle{
 
 class ALU extends Module {
     val io = IO(new ALUIO)
-    when (io.op_code ===  ALU_op.op_add ){
+    when (io.op_code ===  op_add ){
         io.result := io.data1 + io.data2
     }
-    .elsewhen(io.op_code === ALU_op.op_sub ){
+    .elsewhen(io.op_code === op_sub ){
         io.result := io.data1 - io.data2
     }
-    .elsewhen(io.op_code === ALU_op.op_slt ){
+    .elsewhen(io.op_code === op_slt ){
         io.result := io.data1 - io.data2
     }
-    .elsewhen(io.op_code === ALU_op.op_sltu ){
+    .elsewhen(io.op_code === op_sltu ){
         
     }   
-    .elsewhen(io.op_code === ALU_op.op_and){
+    .elsewhen(io.op_code === op_and){
         io.result := io.data1 & io.data2
     }
-    .elsewhen(io.op_code === ALU_op.op_or){
+    .elsewhen(io.op_code === op_or){
         io.result := io.data1 | io.data2
     }
-    .elsewhen(io.op_code === ALU_op.op_nor){
+    .elsewhen(io.op_code === op_nor){
         io.result := ~(io.data1 | io.data2)
     }
 }
