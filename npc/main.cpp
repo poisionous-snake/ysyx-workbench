@@ -17,12 +17,12 @@ int main(int argc, char** argv, char** env){
     m_trace -> open("waveform.vcd");
 
     while(sim_time < MAX_SIM_TIME){
-        dut->clk ^= 1;
+        dut->clock ^= 1;
         dut->eval();
         sim_time++;
     }
     printf("Hello CPP\n");
     m_trace->close();
-    delete DUT;
+    delete dut;
     return 0;
 }
