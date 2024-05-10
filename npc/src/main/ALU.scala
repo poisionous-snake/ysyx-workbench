@@ -21,7 +21,7 @@ class ALUIO extends Bundle{
     val data1 = Input(UInt(32.W))
     val data2 = Input(UInt(32.W))
     ALU_op op_code = Input(UInt(4.W))
-    val reslut = Output(UInt(32.W))
+    val result = Output(UInt(32.W))
 }
 
 class ALU extends Module {
