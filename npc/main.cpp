@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include <verilated.h>
 #include <verilated_vcd_c.h>
-#include <VGCD.h>
+#include <VALU.h>
 VGCD * dut = new VALU;
 int main(){
     Verilated::traceEverOn(true);
