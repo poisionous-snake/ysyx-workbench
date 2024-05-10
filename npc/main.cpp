@@ -4,11 +4,11 @@
 #include <VALU.h>
 
 #define MAX_SIM_TIME 300
-
+vlunit64_t sim_time = 0;
 
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
-    Verilated::commandArgs(argv, argv);
+    Verilated::commandArgs(argc, argv);
     VALU *dut = new VALU;
 
     Verilated::traceEverOn(true);
