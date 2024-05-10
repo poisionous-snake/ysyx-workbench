@@ -9,6 +9,7 @@ AM_SRCS += riscv/npc/libgcc/div.S \
            riscv/npc/libgcc/ashldi3.c \
            riscv/npc/libgcc/unused.c
 
+NPCFLAGS += --log=$(shell dirname $(IMAGE).elf)/npc-log.txt
 run: image
 	$(MAKE) -C $(NPC_HOME) dir=$(dir) IMG=$(IMAGE).bin ARGS="$(NPCFLAGS)" sim
 	
