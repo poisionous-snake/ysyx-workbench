@@ -25,7 +25,7 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
-TOPNAME = GCD
+TOPNAME = ALU
 CSRCS = ./main.cpp 
 VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).sv)
 BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
