@@ -45,8 +45,9 @@ class ALU extends Module {
     }
     .elsewhen(io.op_code === ALU_op.op_or){
         io.result := io.data1 | io.data2
-    }
-    .elsewhen(io.op_code === ALU_op.op_nor){
+    }.elsewhen(io.op_code === ALU_op.op_nor){
         io.result := ~(io.data1 | io.data2)
+    }.otherwise{
+        io.result := 0;
     }
 }
