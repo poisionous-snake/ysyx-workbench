@@ -19,13 +19,15 @@ int main(int argc, char** argv, char** env){
     while(sim_time < MAX_SIM_TIME){
         dut->clock ^= 1;
         dut->eval();
-        dut -> io_op_code = rand() % 2;
-        dut -> io_data1 = rand() % 44;
-        dut -> io_data2 = rand() % 11;
+        if(dut->clock == 1){
+            dut -> io_op_code = rand() % 2;
+            dut -> io_data1 = rand() % 44;
+            dut -> io_data2 = rand() % 11;
+        }
         m_trace->dump(sim_time);
         sim_time++;
     }
-    
+
     m_trace->close();
     delete dut;
     return 0;
