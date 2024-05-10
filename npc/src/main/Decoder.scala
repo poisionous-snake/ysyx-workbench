@@ -13,20 +13,5 @@ class DocoderIO extends Bundle{
     val op = output(UInt(5.W))
 }
 class Decoder extends Module {
-    val io = IO(new DocoderIO)
-    val table = TruthTable(
-    Map(
-      BitPat("b001") -> BitPat("b?"),
-      BitPat("b010") -> BitPat("b?"),
-      BitPat("b100") -> BitPat("b1"),
-      BitPat("b101") -> BitPat("b1"),
-      BitPat("b111") -> BitPat("b1")
-    ),
-    BitPat("b0"))
-  val input = IO(Input(UInt(3.W)))
-  val output = IO(Output(UInt(1.W)))
-  val rd = 
-  val src1 = 
-  val src2 =  
-  output := decoder(input, table)
+    
 }
