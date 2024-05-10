@@ -26,25 +26,25 @@ class ALUIO extends Bundle{
 
 class ALU extends Module {
     val io = IO(new ALUIO)
-    when (foo ===  ALU_op.op_add ){
+    when (op_code ===  ALU_op.op_add ){
         io.reslut := io.data1 + io.data2
     }
-    .elsewhen(foo === ALU_op.op_sub ){
+    .elsewhen(op_code === ALU_op.op_sub ){
         io.result := io.data1 - io.data2
     }
-    .elsewhen(foo === ALU_op.op_slt ){
+    .elsewhen(op_code === ALU_op.op_slt ){
         io.result := io.data1 - io.data2
     }
-    .elsewhen(foo === ALU_op.op_sltu ){
+    .elsewhen(op_code === ALU_op.op_sltu ){
         
     }   
-    .elsewhen(foo === ALU_op.op_and){
+    .elsewhen(op_code === ALU_op.op_and){
         io.result := io.data1 & io.data2
     }
-    .elsewhen(foo === ALU_op.op_or){
+    .elsewhen(op_code === ALU_op.op_or){
         io.result := io.data1 | io.data2
     }
-    .elsewhen(foo === ALU_op.op_nor){
+    .elsewhen(op_code === ALU_op.op_nor){
         io.result := ~(io.data1 | io.data2)
     }
 }
