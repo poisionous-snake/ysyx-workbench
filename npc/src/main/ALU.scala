@@ -38,7 +38,7 @@ class ALU extends Module {
         io.result := io.data1 - io.data2
     }
     .elsewhen(io.op_code === ALU_op.op_sltu ){
-        
+        io.result := io.data1
     }   
     .elsewhen(io.op_code === ALU_op.op_and){
         io.result := io.data1 & io.data2
