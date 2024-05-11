@@ -1,6 +1,8 @@
 package top
 package PC 
 package PCPlus4
+import chisel3._
+import chisel3.util._
 class top extends Module{ 
     val io = IO(new Bundle{
         val out = Output(UInt(32.W))
