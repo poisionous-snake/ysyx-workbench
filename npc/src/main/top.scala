@@ -1,1 +1,15 @@
 package top
+package PC 
+package PCPlus4
+class top extends Module{ 
+    val io = IO(new Bundle{
+        val out = Output(UInt(32.W))
+
+    })
+    val pc = Module(new PC)
+    pc.io.PCNext =  0x80000000
+
+    pc.io.PCNext <> PCPlus.io.PC_new
+    pc.io.PCPlus <> PC.io.PC
+    io.out := PC.io.pc
+}
