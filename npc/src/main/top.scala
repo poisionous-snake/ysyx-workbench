@@ -1,6 +1,6 @@
 package top
-import PC 
-import PCPlus4
+import PC._
+import PCPlus4._
 import chisel3._
 import chisel3.util._
 class top extends Module{ 
