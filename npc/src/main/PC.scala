@@ -8,10 +8,11 @@ class PCIO extends Bundle{
 
 class PC extends Module{
     val io = IO(new PCIO)
+    PC := PCNext
 }
 
 class PCPlus4 extends Module{
     val PC = IO(Input(UInt(32.W)))
     val PC_new = IO(Output(UInt(32.W)))
-    PC_new := PC+4.U(32.W);
+    PC_new = PC+4.U(32.W);
 }
