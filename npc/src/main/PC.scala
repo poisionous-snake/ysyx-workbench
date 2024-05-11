@@ -16,5 +16,5 @@ class PCPlus4 extends Module{
         val PC = IO(Input(UInt(32.W)))
         val PC_new = IO(Output(UInt(32.W)))
     })
-    io.PC_new = io.PC+4.U(32.W);
+    io.PC_new := io.PC+4.U(32.W);
 }
