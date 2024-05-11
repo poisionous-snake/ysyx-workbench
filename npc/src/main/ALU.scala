@@ -20,34 +20,39 @@ object ALU_op extends ChiselEnum{
 }
 
 class ALUIO extends Bundle{
-    val data1 = Input(UInt(32.W))
-    val data2 = Input(UInt(32.W))
-    val op_code = Input(ALU_op())
-    val result = Output(UInt(32.W))
+    val data1   =  Input(UInt(32.W))
+    val data2   =  Input(UInt(32.W))
+    val op_code =  Input(ALU_op())
+    val result  =  Output(UInt(32.W))
 }
 
 class ALU extends Module {
     val io = IO(new ALUIO)
     when (io.op_code ===  ALU_op.op_add ){
         io.result := io.data1 + io.data2
-    }
-    .elsewhen(io.op_code === ALU_op.op_sub ){
+    }.elsewhen(io.op_code === ALU_op.op_sub ){
         io.result := io.data1 - io.data2
-    }
-    .elsewhen(io.op_code === ALU_op.op_slt ){
+    }.elsewhen(io.op_code === ALU_op.op_slt ){
         io.result := io.data1 - io.data2
-    }
-    .elsewhen(io.op_code === ALU_op.op_sltu ){
+    }.elsewhen(io.op_code === ALU_op.op_sltu ){
         io.result := io.data1
-    }   
-    .elsewhen(io.op_code === ALU_op.op_and){
+    }.elsewhen(io.op_code === ALU_op.op_and){
         io.result := io.data1 & io.data2
-    }
-    .elsewhen(io.op_code === ALU_op.op_or){
+    }.elsewhen(io.op_code === ALU_op.op_or){
         io.result := io.data1 | io.data2
     }.elsewhen(io.op_code === ALU_op.op_nor){
         io.result := ~(io.data1 | io.data2)
+    }.elsewhen(io.op_code === ALU_op.op_xor){
+        io.result :=    io.data1^io.data2 
+    }.elsewhen(io.op_code === ALU_op.op_sll){
+        io.result := io.data1 << io.data2
+    }.elsewhen(io.op_code === ALU_op.op_srl){
+        io.result := io.data1 >> io.data2
+    }.elsewhen(io.op_code === ALU_op.op_sra){
+        io.result := io.data1
+    }.elsewhen(io.op_code === ALU_op.op_lui){
+        io.result := io.data1
     }.otherwise{
-        io.result := 0.U(32.W);
+        io.result := io.data1
     }
 }

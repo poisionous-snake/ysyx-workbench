@@ -1,10 +1,16 @@
 import chisel3._
 import chisel3.util._
 class PCIO extends Bundle{
-    val ControllerCode = Input(UInt(32.W))
-    val MemResult = Input(UInt(32.W))
-    val Addr =Output(UInt(32.W))
+    val PCNext = Input(UInt(32.W))
+    val PC = Output(UInt(32.W))
 }
+
 class PC extends Module{
     val io = IO(new PCIO)
+}
+
+class PCPlus4 extends Modules{
+    val PC = IO(Input(UInt(32.W)))
+    val PC_new = IO(Output(UInt(32.W)))
+    PC_new := PC+4;
 }
