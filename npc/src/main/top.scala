@@ -1,6 +1,6 @@
 package top
-package PC 
-package PCPlus4
+import PC 
+import PCPlus4
 import chisel3._
 import chisel3.util._
 class top extends Module{ 
@@ -9,6 +9,7 @@ class top extends Module{
 
     })
     val pc = Module(new PC)
+    val PCPLus = Module(new PCPLUS)
     pc.io.PCNext =  0x80000000
 
     pc.io.PCNext <> PCPlus.io.PC_new
