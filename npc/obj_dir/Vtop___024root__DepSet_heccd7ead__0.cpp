@@ -17,11 +17,11 @@ VL_INLINE_OPT void Vtop___024root___nba_sequent__TOP__0(Vtop___024root* vlSelf) 
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___nba_sequent__TOP__0\n"); );
     // Body
-    vlSelf->top__DOT__pc__DOT__io_PC_REG = (vlSelf->top__DOT___PCPlus_io_PC_new 
-                                            - (IData)(0x80000000U));
-    vlSelf->io_out = vlSelf->top__DOT__pc__DOT__io_PC_REG;
+    vlSelf->top__DOT__pc__DOT__io_PC_REG_1 = (vlSelf->top__DOT___PCPlus_io_PC_new 
+                                              - (IData)(0x80000000U));
+    vlSelf->io_out = vlSelf->top__DOT__pc__DOT__io_PC_REG_1;
     vlSelf->top__DOT___PCPlus_io_PC_new = ((IData)(4U) 
-                                           + vlSelf->top__DOT__pc__DOT__io_PC_REG);
+                                           + vlSelf->top__DOT__pc__DOT__io_PC_REG_1);
 }
 
 void Vtop___024root___eval_nba(Vtop___024root* vlSelf) {
@@ -67,7 +67,7 @@ void Vtop___024root___eval(Vtop___024root* vlSelf) {
 #ifdef VL_DEBUG
                     Vtop___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/top.sv", 91, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/top.sv", 93, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -82,7 +82,7 @@ void Vtop___024root___eval(Vtop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 Vtop___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/top.sv", 91, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/top.sv", 93, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             Vtop___024root___eval_nba(vlSelf);
