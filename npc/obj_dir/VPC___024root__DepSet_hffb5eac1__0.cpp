@@ -18,9 +18,9 @@ VL_INLINE_OPT void VPC___024root___nba_sequent__TOP__0(VPC___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___nba_sequent__TOP__0\n"); );
     // Body
     vlSelf->PC__DOT__pcReg = ((IData)(vlSelf->reset)
-                               ? 0x80000000U : ((IData)(4U) 
-                                                + vlSelf->PC__DOT__pcReg));
+                               ? 0x80000000U : vlSelf->io_ts1);
     vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
+    vlSelf->io_ts1 = ((IData)(4U) + vlSelf->PC__DOT__pcReg);
 }
 
 void VPC___024root___eval_nba(VPC___024root* vlSelf) {

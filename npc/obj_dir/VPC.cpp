@@ -14,6 +14,7 @@ VPC::VPC(VerilatedContext* _vcontextp__, const char* _vcname__)
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
     , io_pc{vlSymsp->TOP.io_pc}
+    , io_ts1{vlSymsp->TOP.io_ts1}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
