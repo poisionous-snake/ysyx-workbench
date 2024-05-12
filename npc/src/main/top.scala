@@ -13,5 +13,5 @@ class top extends Module{
     pc.io.PCNext := 0x80000000.U
 
     pc.io.PCNext <> PCPlus.io.PC_new
-    io.out := pc.io.pc
+    io.out := pc.io.PC
 }
