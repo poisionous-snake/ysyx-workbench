@@ -28,7 +28,6 @@ class VPC VL_NOT_FINAL : public VerilatedModel {
     VL_IN8(&clock,0,0);
     VL_IN8(&reset,0,0);
     VL_OUT(&io_pc,31,0);
-    VL_OUT(&io_ts1,31,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.
