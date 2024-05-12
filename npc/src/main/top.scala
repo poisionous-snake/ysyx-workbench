@@ -8,5 +8,5 @@ class top extends Module{
         val out = Output(UInt(32.W))
     })
     val pc = Module(new PC)
-    io.out := pc.io.pc
+    io.out <> pc.io.pc
 }
