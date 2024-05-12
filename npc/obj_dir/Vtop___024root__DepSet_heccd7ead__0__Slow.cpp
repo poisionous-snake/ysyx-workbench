@@ -79,9 +79,9 @@ VL_ATTR_COLD void Vtop___024root___stl_sequent__TOP__0(Vtop___024root* vlSelf) {
     Vtop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vtop___024root___stl_sequent__TOP__0\n"); );
     // Body
-    vlSelf->io_out = vlSelf->top__DOT__pc__DOT__io_PC_REG;
+    vlSelf->io_out = vlSelf->top__DOT__pc__DOT__tmp;
     vlSelf->top__DOT___PCPlus_io_PC_new = ((IData)(4U) 
-                                           + vlSelf->top__DOT__pc__DOT__io_PC_REG);
+                                           + vlSelf->top__DOT__pc__DOT__tmp);
 }
 
 VL_ATTR_COLD void Vtop___024root___eval_stl(Vtop___024root* vlSelf) {
@@ -133,6 +133,6 @@ VL_ATTR_COLD void Vtop___024root___ctor_var_reset(Vtop___024root* vlSelf) {
     vlSelf->reset = VL_RAND_RESET_I(1);
     vlSelf->io_out = VL_RAND_RESET_I(32);
     vlSelf->top__DOT___PCPlus_io_PC_new = VL_RAND_RESET_I(32);
-    vlSelf->top__DOT__pc__DOT__io_PC_REG = VL_RAND_RESET_I(32);
+    vlSelf->top__DOT__pc__DOT__tmp = VL_RAND_RESET_I(32);
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
 }
