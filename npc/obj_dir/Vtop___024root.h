@@ -18,8 +18,7 @@ class Vtop___024root final : public VerilatedModule {
     CData/*0:0*/ __Vtrigrprev__TOP__clock;
     CData/*0:0*/ __VactContinue;
     VL_OUT(io_out,31,0);
-    IData/*31:0*/ top__DOT___PCPlus_io_PC_new;
-    IData/*31:0*/ top__DOT__pc__DOT__pc;
+    IData/*31:0*/ top__DOT__pc__DOT__pcReg;
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VactIterCount;
     VlTriggerVec<1> __VstlTriggered;
