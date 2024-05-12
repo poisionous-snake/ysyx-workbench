@@ -20,7 +20,7 @@ import chisel3._
 import chisel3.util.MuxCase
 import chisel3.util.MuxLookup
 
-class PC(conf: CoreConfig) extends Module {
+class PC extends Module {
 
   val io = IO(new Bundle {
     val dnpc  = Input(UInt(32.W))
