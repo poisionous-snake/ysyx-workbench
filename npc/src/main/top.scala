@@ -15,6 +15,5 @@ class top extends Module{
 
     pc.io.PCNext <> PCPlus.io.PC_new
     pc.io.PC <> PCPlus.io.PC
-    pc.clock.step(1)
     io.out := pc.io.PC
 }
