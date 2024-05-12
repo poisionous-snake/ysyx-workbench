@@ -9,10 +9,10 @@ class top extends Module{
 
     })
     val pc = Module(new PC)
-    val PCPLus = Module(new PCPlus4)
-    pc.io.PCNext :=  0x80000000
+    val PCPlus = Module(new PCPlus4)
+    pc.io.PCNext :=  0x80000000U
 
     pc.io.PCNext <> PCPlus.io.PC_new
-    pc.io.PCPlus <> PC.io.PC
-    io.out := PC.io.pc
+    pc.io.PCPlus <> pc.io.PC
+    io.out := pc.io.pc
 }
