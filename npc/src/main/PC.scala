@@ -23,14 +23,14 @@ import chisel3.util.MuxLookup
 class PC(conf: CoreConfig) extends Module {
 
   val io = IO(new Bundle {
-    val dnpc  = Input(UInt(conf.xlen.W))
+    val dnpc  = Input(UInt(32.W))
     val taken = Input(Bool()) // taken dnpc or not
-    val pc    = Output(UInt(conf.xlen.W))
-    val npc   = Output(UInt(conf.xlen.W))
+    val pc    = Output(UInt(32.W))
+    val npc   = Output(UInt(32.W))
     val stall = Input(UInt(5.W))
   })
 
-  val init = conf.ypcStart.U(conf.xlen.W)
+  val init = 0x80000000L.U
   val snpc = io.pc + 4.U
 
   io.npc := Mux(io.taken, io.dnpc, snpc)
