@@ -1,6 +1,5 @@
 package top
 import PC._
-import PCPlus4._
 import chisel3._
 import chisel3.Clock._
 import chisel3.util._
