@@ -27,6 +27,8 @@ class VPC VL_NOT_FINAL : public VerilatedModel {
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clock,0,0);
     VL_IN8(&reset,0,0);
+    VL_IN8(&io_taken,0,0);
+    VL_IN8(&io_stall,4,0);
     VL_IN(&io_dnpc,31,0);
     VL_OUT(&io_pc,31,0);
     VL_OUT(&io_npc,31,0);

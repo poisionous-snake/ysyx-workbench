@@ -14,15 +14,19 @@ VL_ATTR_COLD void VPC___024root__trace_init_sub__TOP__0(VPC___024root* vlSelf, V
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+3,"io_dnpc", false,-1, 31,0);
-    tracep->declBus(c+4,"io_pc", false,-1, 31,0);
-    tracep->declBus(c+5,"io_npc", false,-1, 31,0);
+    tracep->declBit(c+4,"io_taken", false,-1);
+    tracep->declBus(c+5,"io_pc", false,-1, 31,0);
+    tracep->declBus(c+6,"io_npc", false,-1, 31,0);
+    tracep->declBus(c+7,"io_stall", false,-1, 4,0);
     tracep->pushNamePrefix("PC ");
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+3,"io_dnpc", false,-1, 31,0);
-    tracep->declBus(c+4,"io_pc", false,-1, 31,0);
-    tracep->declBus(c+5,"io_npc", false,-1, 31,0);
-    tracep->declBus(c+6,"pcReg", false,-1, 31,0);
+    tracep->declBit(c+4,"io_taken", false,-1);
+    tracep->declBus(c+5,"io_pc", false,-1, 31,0);
+    tracep->declBus(c+6,"io_npc", false,-1, 31,0);
+    tracep->declBus(c+7,"io_stall", false,-1, 4,0);
+    tracep->declBus(c+8,"pcReg", false,-1, 31,0);
     tracep->popNamePrefix(1);
 }
 
@@ -69,7 +73,9 @@ VL_ATTR_COLD void VPC___024root__trace_full_sub_0(VPC___024root* vlSelf, Verilat
     bufp->fullBit(oldp+1,(vlSelf->clock));
     bufp->fullBit(oldp+2,(vlSelf->reset));
     bufp->fullIData(oldp+3,(vlSelf->io_dnpc),32);
-    bufp->fullIData(oldp+4,(vlSelf->io_pc),32);
-    bufp->fullIData(oldp+5,(vlSelf->io_npc),32);
-    bufp->fullIData(oldp+6,(vlSelf->PC__DOT__pcReg),32);
+    bufp->fullBit(oldp+4,(vlSelf->io_taken));
+    bufp->fullIData(oldp+5,(vlSelf->io_pc),32);
+    bufp->fullIData(oldp+6,(vlSelf->io_npc),32);
+    bufp->fullCData(oldp+7,(vlSelf->io_stall),5);
+    bufp->fullIData(oldp+8,(vlSelf->PC__DOT__pcReg),32);
 }
