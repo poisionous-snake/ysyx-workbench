@@ -8,6 +8,7 @@ class PCIO extends Bundle{
 
 class PC extends Module{
     val io = IO(new PCIO)
+    io.pc := 0x80000000L.U
     val snpc = io.pc + 4.U
     io.pc := snpc 
 
