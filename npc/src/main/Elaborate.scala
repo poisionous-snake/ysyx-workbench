@@ -6,8 +6,8 @@ object Elaborate extends App {
     "disallowPackedArrays",
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
-  circt.stage.ChiselStage.emitSystemVerilogFile(new PCPlus4.PCPlus4(), args, firtoolOptions)
-  circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args, firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new top.top(), args, firtoolOptions)
+  //circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args, firtoolOptions)
   //circt.stage.ChiselStage.emitSystemVerilogFile(new RegFile.RegFile(), args, firtoolOptions)
   //circt.stage.ChiselStage.emitSystemVerilogFile(new Controller.Controller(), args , firtoolOptions)  
 }
