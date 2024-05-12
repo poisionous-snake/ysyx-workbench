@@ -24,10 +24,9 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pc ");
     tracep->declBit(c+1,"clock", false,-1);
-    tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+4,"io_PCNext", false,-1, 31,0);
     tracep->declBus(c+3,"io_PC", false,-1, 31,0);
-    tracep->declBus(c+5,"io_PC_REG", false,-1, 31,0);
+    tracep->declBus(c+5,"io_PC_REG_1", false,-1, 31,0);
     tracep->popNamePrefix(2);
 }
 
@@ -74,6 +73,6 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
     bufp->fullBit(oldp+1,(vlSelf->clock));
     bufp->fullBit(oldp+2,(vlSelf->reset));
     bufp->fullIData(oldp+3,(vlSelf->io_out),32);
-    bufp->fullIData(oldp+4,(((IData)(4U) + vlSelf->top__DOT__pc__DOT__io_PC_REG)),32);
-    bufp->fullIData(oldp+5,(vlSelf->top__DOT__pc__DOT__io_PC_REG),32);
+    bufp->fullIData(oldp+4,(((IData)(4U) + vlSelf->top__DOT__pc__DOT__io_PC_REG_1)),32);
+    bufp->fullIData(oldp+5,(vlSelf->top__DOT__pc__DOT__io_PC_REG_1),32);
 }
