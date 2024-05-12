@@ -18,12 +18,7 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+3,"io_out", false,-1, 31,0);
-    tracep->pushNamePrefix("pc ");
-    tracep->declBit(c+1,"clock", false,-1);
-    tracep->declBit(c+2,"reset", false,-1);
-    tracep->declBus(c+3,"io_pc", false,-1, 31,0);
-    tracep->declBus(c+4,"pcReg", false,-1, 31,0);
-    tracep->popNamePrefix(2);
+    tracep->popNamePrefix(1);
 }
 
 VL_ATTR_COLD void Vtop___024root__trace_init_top(Vtop___024root* vlSelf, VerilatedVcd* tracep) {
@@ -69,5 +64,4 @@ VL_ATTR_COLD void Vtop___024root__trace_full_sub_0(Vtop___024root* vlSelf, Veril
     bufp->fullBit(oldp+1,(vlSelf->clock));
     bufp->fullBit(oldp+2,(vlSelf->reset));
     bufp->fullIData(oldp+3,(vlSelf->io_out),32);
-    bufp->fullIData(oldp+4,(vlSelf->top__DOT__pc__DOT__pcReg),32);
 }
