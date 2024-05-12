@@ -20,6 +20,7 @@ VL_ATTR_COLD void VPC___024root__trace_init_sub__TOP__0(VPC___024root* vlSelf, V
     tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+3,"io_pc", false,-1, 31,0);
     tracep->declBus(c+4,"io_ts1", false,-1, 31,0);
+    tracep->declBus(c+5,"pcReg", false,-1, 31,0);
     tracep->popNamePrefix(1);
 }
 
@@ -67,4 +68,5 @@ VL_ATTR_COLD void VPC___024root__trace_full_sub_0(VPC___024root* vlSelf, Verilat
     bufp->fullBit(oldp+2,(vlSelf->reset));
     bufp->fullIData(oldp+3,(vlSelf->io_pc),32);
     bufp->fullIData(oldp+4,(vlSelf->io_ts1),32);
+    bufp->fullIData(oldp+5,(vlSelf->PC__DOT__pcReg),32);
 }

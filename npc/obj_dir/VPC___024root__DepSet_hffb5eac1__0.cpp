@@ -12,10 +12,25 @@ void VPC___024root___eval_act(VPC___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___eval_act\n"); );
 }
 
+VL_INLINE_OPT void VPC___024root___nba_sequent__TOP__0(VPC___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VPC__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___nba_sequent__TOP__0\n"); );
+    // Body
+    vlSelf->PC__DOT__pcReg = ((IData)(vlSelf->reset)
+                               ? 0x80000000U : vlSelf->io_ts1);
+    vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
+    vlSelf->io_ts1 = ((IData)(4U) + vlSelf->PC__DOT__pcReg);
+}
+
 void VPC___024root___eval_nba(VPC___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VPC__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___eval_nba\n"); );
+    // Body
+    if (vlSelf->__VnbaTriggered.at(0U)) {
+        VPC___024root___nba_sequent__TOP__0(vlSelf);
+    }
 }
 
 void VPC___024root___eval_triggers__act(VPC___024root* vlSelf);
@@ -31,7 +46,7 @@ void VPC___024root___eval(VPC___024root* vlSelf) {
     VPC__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___eval\n"); );
     // Init
-    VlTriggerVec<0> __VpreTriggered;
+    VlTriggerVec<1> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body
@@ -51,7 +66,7 @@ void VPC___024root___eval(VPC___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VPC___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/PC.sv", 2, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/PC.sv", 53, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -66,7 +81,7 @@ void VPC___024root___eval(VPC___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VPC___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/PC.sv", 2, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/PC.sv", 53, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VPC___024root___eval_nba(vlSelf);
