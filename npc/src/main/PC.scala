@@ -13,6 +13,6 @@ class PC extends Module{
     val pcReg = RegInit(0x80000000L.U(32.W))
     val snpc = pcReg + 4.U(32.W)
     io.ts1 := snpc 
-    pcReg :>= snpc 
+    pcReg :<>= snpc 
     io.pc := pcReg
 }
