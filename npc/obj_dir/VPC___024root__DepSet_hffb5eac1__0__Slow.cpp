@@ -80,6 +80,7 @@ VL_ATTR_COLD void VPC___024root___stl_sequent__TOP__0(VPC___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___stl_sequent__TOP__0\n"); );
     // Body
     vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
+    vlSelf->io_npc = ((IData)(8U) + vlSelf->PC__DOT__pcReg);
 }
 
 VL_ATTR_COLD void VPC___024root___eval_stl(VPC___024root* vlSelf) {
@@ -129,7 +130,9 @@ VL_ATTR_COLD void VPC___024root___ctor_var_reset(VPC___024root* vlSelf) {
     // Body
     vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
+    vlSelf->io_dnpc = VL_RAND_RESET_I(32);
     vlSelf->io_pc = VL_RAND_RESET_I(32);
+    vlSelf->io_npc = VL_RAND_RESET_I(32);
     vlSelf->PC__DOT__pcReg = VL_RAND_RESET_I(32);
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
 }

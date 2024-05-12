@@ -25,8 +25,10 @@ void VPC___024root__trace_chg_sub_0(VPC___024root* vlSelf, VerilatedVcd::Buffer*
     // Body
     bufp->chgBit(oldp+0,(vlSelf->clock));
     bufp->chgBit(oldp+1,(vlSelf->reset));
-    bufp->chgIData(oldp+2,(vlSelf->io_pc),32);
-    bufp->chgIData(oldp+3,(vlSelf->PC__DOT__pcReg),32);
+    bufp->chgIData(oldp+2,(vlSelf->io_dnpc),32);
+    bufp->chgIData(oldp+3,(vlSelf->io_pc),32);
+    bufp->chgIData(oldp+4,(vlSelf->io_npc),32);
+    bufp->chgIData(oldp+5,(vlSelf->PC__DOT__pcReg),32);
 }
 
 void VPC___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
