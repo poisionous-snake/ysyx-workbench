@@ -24,6 +24,7 @@ VL_ATTR_COLD void Vtop___024root__trace_init_sub__TOP__0(Vtop___024root* vlSelf,
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pc ");
     tracep->declBit(c+1,"clock", false,-1);
+    tracep->declBit(c+2,"reset", false,-1);
     tracep->declBus(c+4,"io_PCNext", false,-1, 31,0);
     tracep->declBus(c+3,"io_PC", false,-1, 31,0);
     tracep->declBus(c+5,"io_PC_REG_1", false,-1, 31,0);
