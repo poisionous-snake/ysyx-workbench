@@ -19,7 +19,7 @@ int main(int argc, char** argv, char** env){
         if(sim_time <= 3){ 
             dut -> reset = 1;
         }else{
-            //dut -> reset = 0;
+            dut -> reset = 0;
         }
         dut->clock ^= 1;
         dut->eval();
