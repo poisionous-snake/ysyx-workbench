@@ -12,6 +12,6 @@ class PC extends Module{
     //io.PC := RegInit(BigInt("80000000",16).U)
     //io.PC := RegNext(io.PCNext, BigInt("80000000",16).U)
     //io.PC := io.PCNext
-    pc := io.PCNext
     io.PC := pc
+    pc := io.PCNext
 }
