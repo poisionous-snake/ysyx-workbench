@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include <verilated.h>
 #include <verilated_vcd_c.h>
-#include <VALU.h>
+#include <Vtop.h>
 
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
@@ -9,7 +9,7 @@ vluint64_t sim_time = 0;
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
-    VALU *dut = new VALU;
+    Vtop *dut = new Vtop;
 
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
@@ -20,9 +20,6 @@ int main(int argc, char** argv, char** env){
         dut->clock ^= 1;
         dut->eval();
         if(dut->clock == 1){
-            dut -> io_op_code = rand() % 2;
-            dut -> io_data1 = rand() % 44;
-            dut -> io_data2 = rand() % 11;
         }
         m_trace->dump(sim_time);
         sim_time++;
