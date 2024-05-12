@@ -8,6 +8,5 @@ class PCIO extends Bundle{
 
 class PC extends Module{
     val io = IO(new PCIO)
-    val tmp = RegNext(io.PCNext, init = 0x10.U)
-    io.PC := tmp
+    io.PC := RegNext(io.PCNext, BigInt("80000000",16).U)
 }
