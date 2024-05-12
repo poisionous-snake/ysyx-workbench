@@ -80,7 +80,7 @@ VL_ATTR_COLD void VPC___024root___stl_sequent__TOP__0(VPC___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___stl_sequent__TOP__0\n"); );
     // Body
     vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
-    vlSelf->io_npc = ((IData)(8U) + vlSelf->PC__DOT__pcReg);
+    vlSelf->io_npc = ((IData)(4U) + vlSelf->PC__DOT__pcReg);
 }
 
 VL_ATTR_COLD void VPC___024root___eval_stl(VPC___024root* vlSelf) {

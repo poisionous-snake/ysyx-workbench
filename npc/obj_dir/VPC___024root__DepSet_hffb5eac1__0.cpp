@@ -20,7 +20,7 @@ VL_INLINE_OPT void VPC___024root___nba_sequent__TOP__0(VPC___024root* vlSelf) {
     vlSelf->PC__DOT__pcReg = ((IData)(vlSelf->reset)
                                ? 0x80000000U : vlSelf->io_npc);
     vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
-    vlSelf->io_npc = ((IData)(8U) + vlSelf->PC__DOT__pcReg);
+    vlSelf->io_npc = ((IData)(4U) + vlSelf->PC__DOT__pcReg);
 }
 
 void VPC___024root___eval_nba(VPC___024root* vlSelf) {
