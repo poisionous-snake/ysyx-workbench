@@ -10,7 +10,7 @@ class top extends Module{
     })
     val pc = Module(new PC)
     val PCPlus = Module(new PCPlus4)
-    pc.io.PCNext := 0x80000000.U
+    pc.io.PCNext := BigInt("80000000",16).U
 
     pc.io.PCNext <> PCPlus.io.PC_new
     io.out := pc.io.PC
