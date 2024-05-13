@@ -16,7 +16,6 @@ class VPC___024root final : public VerilatedModule {
     VL_IN8(clock,0,0);
     VL_IN8(reset,0,0);
     CData/*0:0*/ __Vtrigrprev__TOP__clock;
-    CData/*0:0*/ __VactDidInit;
     CData/*0:0*/ __VactContinue;
     VL_OUT(io_pc,31,0);
     IData/*31:0*/ PC__DOT__pcReg;

@@ -127,10 +127,9 @@ VL_ATTR_COLD void VPC___024root___ctor_var_reset(VPC___024root* vlSelf) {
     VPC__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___ctor_var_reset\n"); );
     // Body
-    vlSelf->clock = 0;
+    vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
     vlSelf->io_pc = VL_RAND_RESET_I(32);
     vlSelf->PC__DOT__pcReg = VL_RAND_RESET_I(32);
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
-    vlSelf->__VactDidInit = 0;
 }
