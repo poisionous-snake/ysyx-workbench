@@ -13,7 +13,7 @@ int main(int argc, char** argv, char** env){
 
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
-    dut -> trace(m_trace, 5);
+    dut -> trace(m_trace, 0);
     m_trace -> open("waveform.vcd");
     dut -> clock = 0;
     //dut -> reset = 1;
