@@ -9,8 +9,6 @@ class PCIO extends Bundle{
 
 class PC extends Module{
    val io = IO(new PCIO) 
-   val pcReg = RegInit(0x80000000L.U(32.W))
-   io.pc := pcReg + 4.U
-   //pcReg := pcReg + 4.U
-   //io.pc := pcReg 
+   val pcReg = RegNext(io.pc + 4,0x80000000L.U(32.W))
+   io.pc := pcReg
 }
