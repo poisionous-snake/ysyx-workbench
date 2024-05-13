@@ -32,7 +32,7 @@ BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator  --trace --x-assign unique --x-initial unique \
+	verilator  --trace \
 	-cc $(VSRCS) --exe $(CSRCS)
     
 build: $(BIN)
