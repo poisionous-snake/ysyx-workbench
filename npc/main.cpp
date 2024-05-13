@@ -15,14 +15,16 @@ int main(int argc, char** argv, char** env){
     VerilatedVcdC *m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
-    //dut -> clock = 1;
+    dut -> clock = 0;
     //dut -> reset = 1;
     while(sim_time < MAX_SIM_TIME){
         dut -> reset = 0 ;
         if(sim_time == 0 || sim_time == 1){ 
-            //dut -> reset = 1;
+            dut -> reset = 0;
+        }else if(sim_time == 2){
+           dut -> reset = 1;
         }else{
-           // dut -> reset = 0;
+            dut -> reset = 0 ;
         }
         if(sim_time % 2 == 1){
             dut->clock ^= 1;
