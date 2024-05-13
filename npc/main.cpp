@@ -7,16 +7,15 @@
 vluint64_t sim_time = 0;
 
 int main(int argc, char** argv, char** env){
+    top -> eval();
     srand(time(NULL));
     //Verilated::commandArgs(argc, argv);
     VPC *dut = new VPC;
 
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
-    dut -> trace(m_trace, 0);
+    dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
-    dut -> clock = 0;
-    //dut -> reset = 1;
     while(sim_time < MAX_SIM_TIME){
         dut -> reset = 0 ;
         if(sim_time == 0 || sim_time == 1){ 
