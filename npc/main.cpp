@@ -17,12 +17,15 @@ int main(int argc, char** argv, char** env){
     m_trace -> open("waveform.vcd");
     dut -> reset = 1;
     while(sim_time < MAX_SIM_TIME){
-        if(sim_time <= 3){ 
+        
+        if(sim_time < 1){ 
             dut -> reset = 1;
         }else{
             dut -> reset = 0;
         }
-        dut->clock ^= 1;
+        if(sim_time % 2 == 0){
+            dut->clock ^= 1;
+        }
         dut->eval();
         if(dut->clock == 1){
             //dut -> io_op_code = rand() % 2;
