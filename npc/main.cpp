@@ -16,23 +16,10 @@ int main(int argc, char** argv, char** env){
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
     while(sim_time < MAX_SIM_TIME){
-        //dut -> reset = 0 ;
-        if(sim_time == 0 || sim_time == 1){ 
-            //dut -> reset = 0;
-        }else if(sim_time == 2){
-           //dut -> reset = 1;
-        }else{
-            //dut -> reset = 0 ;
-        }
-        //if(sim_time % 2 == 1){
+        if(sim_time % 2 == 1){
             dut->clock ^= 1;
-        //}
-        dut->eval();
-        if(dut->clock == 1){
-            //dut -> io_op_code = rand() % 2;
-            //dut -> io_data1 = rand() % 44;
-            //dut -> io_data2 = rand() % 11;
         }
+        dut->eval();
         m_trace->dump(sim_time);
         sim_time++;
     }
