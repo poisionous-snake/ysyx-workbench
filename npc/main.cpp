@@ -17,7 +17,7 @@ int main(int argc, char** argv, char** env){
     m_trace -> open("waveform.vcd");
     dut -> reset = 1;
     while(sim_time < MAX_SIM_TIME){
-        if(sim_time == 0){ 
+        if(sim_time <= 3){ 
             dut -> reset = 1;
         }else{
             dut -> reset = 0;
