@@ -13,11 +13,7 @@ VPC::VPC(VerilatedContext* _vcontextp__, const char* _vcname__)
     , vlSymsp{new VPC__Syms(contextp(), _vcname__, this)}
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
-    , io_taken{vlSymsp->TOP.io_taken}
-    , io_stall{vlSymsp->TOP.io_stall}
-    , io_dnpc{vlSymsp->TOP.io_dnpc}
     , io_pc{vlSymsp->TOP.io_pc}
-    , io_npc{vlSymsp->TOP.io_npc}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context

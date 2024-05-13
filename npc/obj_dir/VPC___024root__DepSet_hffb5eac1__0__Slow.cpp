@@ -80,9 +80,6 @@ VL_ATTR_COLD void VPC___024root___stl_sequent__TOP__0(VPC___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___stl_sequent__TOP__0\n"); );
     // Body
     vlSelf->io_pc = vlSelf->PC__DOT__pcReg;
-    vlSelf->PC__DOT___snpc_T = ((IData)(4U) + vlSelf->PC__DOT__pcReg);
-    vlSelf->io_npc = ((IData)(vlSelf->io_taken) ? vlSelf->io_dnpc
-                       : ((IData)(4U) + vlSelf->PC__DOT__pcReg));
 }
 
 VL_ATTR_COLD void VPC___024root___eval_stl(VPC___024root* vlSelf) {
@@ -94,21 +91,6 @@ VL_ATTR_COLD void VPC___024root___eval_stl(VPC___024root* vlSelf) {
         VPC___024root___stl_sequent__TOP__0(vlSelf);
     }
 }
-
-#ifdef VL_DEBUG
-VL_ATTR_COLD void VPC___024root___dump_triggers__ico(VPC___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VPC__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VPC___024root___dump_triggers__ico\n"); );
-    // Body
-    if ((1U & (~ (IData)(vlSelf->__VicoTriggered.any())))) {
-        VL_DBG_MSGF("         No triggers active\n");
-    }
-    if (vlSelf->__VicoTriggered.at(0U)) {
-        VL_DBG_MSGF("         'ico' region trigger index 0 is active: Internal 'ico' trigger - first iteration\n");
-    }
-}
-#endif  // VL_DEBUG
 
 #ifdef VL_DEBUG
 VL_ATTR_COLD void VPC___024root___dump_triggers__act(VPC___024root* vlSelf) {
@@ -147,12 +129,7 @@ VL_ATTR_COLD void VPC___024root___ctor_var_reset(VPC___024root* vlSelf) {
     // Body
     vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
-    vlSelf->io_dnpc = VL_RAND_RESET_I(32);
-    vlSelf->io_taken = VL_RAND_RESET_I(1);
     vlSelf->io_pc = VL_RAND_RESET_I(32);
-    vlSelf->io_npc = VL_RAND_RESET_I(32);
-    vlSelf->io_stall = VL_RAND_RESET_I(5);
     vlSelf->PC__DOT__pcReg = VL_RAND_RESET_I(32);
-    vlSelf->PC__DOT___snpc_T = VL_RAND_RESET_I(32);
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
 }
