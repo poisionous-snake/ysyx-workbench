@@ -15,6 +15,7 @@ int main(int argc, char** argv, char** env){
     VerilatedVcdC *m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
+    dut -> closk = 0;
     dut -> reset = 0;
     while(sim_time < MAX_SIM_TIME){
         //dut -> reset = 1 ;
@@ -23,7 +24,7 @@ int main(int argc, char** argv, char** env){
         }else{
             dut -> reset = 0;
         }
-        if(sim_time % 2 == 0){
+        if(sim_time % 2 == 1){
             dut->clock ^= 1;
         }
         dut->eval();
