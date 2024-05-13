@@ -7,9 +7,8 @@
 vluint64_t sim_time = 0;
 
 int main(int argc, char** argv, char** env){
-    top -> eval();
     srand(time(NULL));
-    //Verilated::commandArgs(argc, argv);
+    Verilated::commandArgs(argc, argv);
     VPC *dut = new VPC;
 
     Verilated::traceEverOn(true);
