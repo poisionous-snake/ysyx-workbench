@@ -32,7 +32,7 @@ BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator  --trace \
+	verilator  --trace --x-initial-edge\
 	-cc $(VSRCS) --exe $(CSRCS)
     
 build: $(BIN)
@@ -41,7 +41,7 @@ sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f V$(TOPNAME).mk V$(TOPNAME)
-	./obj_dir/V$(TOPNAME) +verilator+reset
+	./obj_dir/V$(TOPNAME) 
 
 wave: sim 
 	@echo "### WAVE ###"
