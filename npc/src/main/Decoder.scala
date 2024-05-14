@@ -70,7 +70,7 @@ class Decoder extends Module {
     List(
       0.U,0.U,0.U,0.U,0.U,0.U
 
-    )
+    ),
 
     Array(
       Inst.add -> List(
