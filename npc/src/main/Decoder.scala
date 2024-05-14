@@ -58,7 +58,8 @@ class DocoderIO extends Bundle{
     val rd = Output(UInt(5.W))
     val rs1 = Output(UInt(5.W))
     val rs2 = Output(UInt(5.W))
-    val opcode = Output(UInt(7.W))
+    val funct3 = Output(UInt(3.W))
+    val funct7 = Output(UInt(30))
     val imm = Output(UInt(25.W))
     val op = Output(UInt(7.W))
 }
@@ -69,28 +70,37 @@ class Decoder extends Module {
     io.Inst,
     //Default output
     List(
-      0.U,0.U,0.U,0.U,0.U,0.U
-
-    ),
-
-    Array(
-      Inst.add -> List(
-        io.Inst(11, 7),
+      //0.U,0.U,0.U,0.U,0.U,0.U
+      io.Inst(11, 7),
         io.Inst(19,15),
         io.Inst(24,20),
         io.Inst( 6, 0),
+        io.Inst(14,12),
+        io.Inst(30)
         io.Inst(31, 7),
         io.Inst( 6, 0)
-      )
 
-    )
+    ),
+
+    //Array(
+     // Inst.add -> List(
+      //  io.Inst(11, 7),
+       // io.Inst(19,15),
+       // io.Inst(24,20),
+       // io.Inst( 6, 0),
+       // io.Inst(31, 7),
+       // io.Inst( 6, 0)
+     // )
+
+//    )
   )
   //列表分发变量
-  val rd :: rs1 :: rs2 :: opcode :: imm :: op :: Nil = decodersignals
+  val rd :: rs1 :: rs2 :: funct3 :: funct7 :: imm :: op :: Nil = decodersignals
   io.rd  := rd.asUInt
   io.rs1 := rs1
   io.rs2 := rs2
-  io.opcode := opcode
+  io.funct3 := funct3
+  io.funct7 := funct7
   io.imm := imm
   io.op := op
 }
