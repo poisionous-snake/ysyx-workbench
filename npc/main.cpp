@@ -7,6 +7,7 @@
 vluint64_t sim_time = 0;
 
 void cpu_init(){
+    /*
     top -> clock = 0;
     top -> rst = 0;
     top -> eval();
@@ -18,6 +19,7 @@ void cpu_init(){
     m_trace -> dump(sim_time);
     sim_time ++;
     top -> rst_n = 1;
+    */
 }
 
 void exec_once(VerilatedVcdC * m_trace){
