@@ -1,5 +1,6 @@
 package Decoder
 import chisel3._
+improt Chisel3.util._
 import chisel3.util.BitPat
 import chisel3.util.experimental.decode._
 
