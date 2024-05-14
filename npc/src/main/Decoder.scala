@@ -76,7 +76,7 @@ class Decoder extends Module {
         io.Inst(24,20),
         io.Inst( 6, 0),
         io.Inst(14,12),
-        io.Inst(30)
+        io.Inst(30),
         io.Inst(31, 7),
         io.Inst( 6, 0)
 
