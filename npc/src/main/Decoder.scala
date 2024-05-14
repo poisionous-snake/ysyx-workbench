@@ -59,7 +59,7 @@ class DocoderIO extends Bundle{
     val rs1 = Output(UInt(5.W))
     val rs2 = Output(UInt(5.W))
     val funct3 = Output(UInt(3.W))
-    val funct7 = Output(UInt(30))
+    val funct7 = Output(UInt(1.W))
     val imm = Output(UInt(25.W))
     val op = Output(UInt(7.W))
 }
