@@ -74,11 +74,11 @@ class Decoder extends Module {
 
     Array(
       Inst.add -> List(
-        io.Inst(11, 7)
-        io.Inst(19,15)
-        io.inst(24,20)
-        io.inst( 6, 0)
-        io.Inst(31, 7)
+        io.Inst(11, 7),
+        io.Inst(19,15),
+        io.inst(24,20),
+        io.inst( 6, 0),
+        io.Inst(31, 7),
         io.Inst( 6, 0)
       )
 
