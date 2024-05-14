@@ -10,35 +10,14 @@ VL_INLINE_OPT void VDecoder___024root___ico_sequent__TOP__0(VDecoder___024root* 
     if (false && vlSelf) {}  // Prevent unused
     VDecoder__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VDecoder___024root___ico_sequent__TOP__0\n"); );
-    // Init
-    CData/*0:0*/ Decoder__DOT___decodersignals_T_7;
-    Decoder__DOT___decodersignals_T_7 = 0;
     // Body
-    Decoder__DOT___decodersignals_T_7 = (0x33U == (
-                                                   (0x1fc00U 
-                                                    & (vlSelf->io_Inst 
-                                                       >> 0xfU)) 
-                                                   | ((0x380U 
-                                                       & (vlSelf->io_Inst 
-                                                          >> 5U)) 
-                                                      | (0x7fU 
-                                                         & vlSelf->io_Inst))));
-    if (Decoder__DOT___decodersignals_T_7) {
-        vlSelf->io_rd = (0x1fU & (vlSelf->io_Inst >> 7U));
-        vlSelf->io_rs1 = (0x1fU & (vlSelf->io_Inst 
-                                   >> 0xfU));
-        vlSelf->io_rs2 = (0x1fU & (vlSelf->io_Inst 
-                                   >> 0x14U));
-        vlSelf->io_imm = (vlSelf->io_Inst >> 7U);
-        vlSelf->io_opcode = (0x7fU & vlSelf->io_Inst);
-    } else {
-        vlSelf->io_rd = 0U;
-        vlSelf->io_rs1 = 0U;
-        vlSelf->io_rs2 = 0U;
-        vlSelf->io_imm = 0U;
-        vlSelf->io_opcode = 0U;
-    }
-    vlSelf->io_op = vlSelf->io_opcode;
+    vlSelf->io_rd = (0x1fU & (vlSelf->io_Inst >> 7U));
+    vlSelf->io_rs1 = (0x1fU & (vlSelf->io_Inst >> 0xfU));
+    vlSelf->io_rs2 = (0x1fU & (vlSelf->io_Inst >> 0x14U));
+    vlSelf->io_funct3 = (7U & (vlSelf->io_Inst >> 0xcU));
+    vlSelf->io_funct7 = (1U & (vlSelf->io_Inst >> 0x1eU));
+    vlSelf->io_imm = (vlSelf->io_Inst >> 7U);
+    vlSelf->io_op = (0x7fU & vlSelf->io_Inst);
 }
 
 void VDecoder___024root___eval_ico(VDecoder___024root* vlSelf) {

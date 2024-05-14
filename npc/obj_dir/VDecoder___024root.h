@@ -18,7 +18,8 @@ class VDecoder___024root final : public VerilatedModule {
     VL_OUT8(io_rd,4,0);
     VL_OUT8(io_rs1,4,0);
     VL_OUT8(io_rs2,4,0);
-    VL_OUT8(io_opcode,6,0);
+    VL_OUT8(io_funct3,2,0);
+    VL_OUT8(io_funct7,0,0);
     VL_OUT8(io_op,6,0);
     CData/*0:0*/ __VactContinue;
     VL_IN(io_Inst,31,0);

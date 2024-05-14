@@ -30,7 +30,8 @@ class VDecoder VL_NOT_FINAL : public VerilatedModel {
     VL_OUT8(&io_rd,4,0);
     VL_OUT8(&io_rs1,4,0);
     VL_OUT8(&io_rs2,4,0);
-    VL_OUT8(&io_opcode,6,0);
+    VL_OUT8(&io_funct3,2,0);
+    VL_OUT8(&io_funct7,0,0);
     VL_OUT8(&io_op,6,0);
     VL_IN(&io_Inst,31,0);
     VL_OUT(&io_imm,24,0);

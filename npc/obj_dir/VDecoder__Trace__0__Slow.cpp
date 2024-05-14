@@ -17,9 +17,10 @@ VL_ATTR_COLD void VDecoder___024root__trace_init_sub__TOP__0(VDecoder___024root*
     tracep->declBus(c+4,"io_rd", false,-1, 4,0);
     tracep->declBus(c+5,"io_rs1", false,-1, 4,0);
     tracep->declBus(c+6,"io_rs2", false,-1, 4,0);
-    tracep->declBus(c+7,"io_opcode", false,-1, 6,0);
-    tracep->declBus(c+8,"io_imm", false,-1, 24,0);
-    tracep->declBus(c+9,"io_op", false,-1, 6,0);
+    tracep->declBus(c+7,"io_funct3", false,-1, 2,0);
+    tracep->declBit(c+8,"io_funct7", false,-1);
+    tracep->declBus(c+9,"io_imm", false,-1, 24,0);
+    tracep->declBus(c+10,"io_op", false,-1, 6,0);
     tracep->pushNamePrefix("Decoder ");
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
@@ -27,9 +28,10 @@ VL_ATTR_COLD void VDecoder___024root__trace_init_sub__TOP__0(VDecoder___024root*
     tracep->declBus(c+4,"io_rd", false,-1, 4,0);
     tracep->declBus(c+5,"io_rs1", false,-1, 4,0);
     tracep->declBus(c+6,"io_rs2", false,-1, 4,0);
-    tracep->declBus(c+7,"io_opcode", false,-1, 6,0);
-    tracep->declBus(c+8,"io_imm", false,-1, 24,0);
-    tracep->declBus(c+7,"io_op", false,-1, 6,0);
+    tracep->declBus(c+7,"io_funct3", false,-1, 2,0);
+    tracep->declBit(c+8,"io_funct7", false,-1);
+    tracep->declBus(c+9,"io_imm", false,-1, 24,0);
+    tracep->declBus(c+10,"io_op", false,-1, 6,0);
     tracep->popNamePrefix(1);
 }
 
@@ -79,7 +81,8 @@ VL_ATTR_COLD void VDecoder___024root__trace_full_sub_0(VDecoder___024root* vlSel
     bufp->fullCData(oldp+4,(vlSelf->io_rd),5);
     bufp->fullCData(oldp+5,(vlSelf->io_rs1),5);
     bufp->fullCData(oldp+6,(vlSelf->io_rs2),5);
-    bufp->fullCData(oldp+7,(vlSelf->io_opcode),7);
-    bufp->fullIData(oldp+8,(vlSelf->io_imm),25);
-    bufp->fullCData(oldp+9,(vlSelf->io_op),7);
+    bufp->fullCData(oldp+7,(vlSelf->io_funct3),3);
+    bufp->fullBit(oldp+8,(vlSelf->io_funct7));
+    bufp->fullIData(oldp+9,(vlSelf->io_imm),25);
+    bufp->fullCData(oldp+10,(vlSelf->io_op),7);
 }

@@ -29,9 +29,10 @@ void VDecoder___024root__trace_chg_sub_0(VDecoder___024root* vlSelf, VerilatedVc
     bufp->chgCData(oldp+3,(vlSelf->io_rd),5);
     bufp->chgCData(oldp+4,(vlSelf->io_rs1),5);
     bufp->chgCData(oldp+5,(vlSelf->io_rs2),5);
-    bufp->chgCData(oldp+6,(vlSelf->io_opcode),7);
-    bufp->chgIData(oldp+7,(vlSelf->io_imm),25);
-    bufp->chgCData(oldp+8,(vlSelf->io_op),7);
+    bufp->chgCData(oldp+6,(vlSelf->io_funct3),3);
+    bufp->chgBit(oldp+7,(vlSelf->io_funct7));
+    bufp->chgIData(oldp+8,(vlSelf->io_imm),25);
+    bufp->chgCData(oldp+9,(vlSelf->io_op),7);
 }
 
 void VDecoder___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

@@ -16,7 +16,8 @@ VDecoder::VDecoder(VerilatedContext* _vcontextp__, const char* _vcname__)
     , io_rd{vlSymsp->TOP.io_rd}
     , io_rs1{vlSymsp->TOP.io_rs1}
     , io_rs2{vlSymsp->TOP.io_rs2}
-    , io_opcode{vlSymsp->TOP.io_opcode}
+    , io_funct3{vlSymsp->TOP.io_funct3}
+    , io_funct7{vlSymsp->TOP.io_funct7}
     , io_op{vlSymsp->TOP.io_op}
     , io_Inst{vlSymsp->TOP.io_Inst}
     , io_imm{vlSymsp->TOP.io_imm}

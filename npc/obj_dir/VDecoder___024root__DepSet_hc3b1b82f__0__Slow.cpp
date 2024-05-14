@@ -134,7 +134,8 @@ VL_ATTR_COLD void VDecoder___024root___ctor_var_reset(VDecoder___024root* vlSelf
     vlSelf->io_rd = VL_RAND_RESET_I(5);
     vlSelf->io_rs1 = VL_RAND_RESET_I(5);
     vlSelf->io_rs2 = VL_RAND_RESET_I(5);
-    vlSelf->io_opcode = VL_RAND_RESET_I(7);
+    vlSelf->io_funct3 = VL_RAND_RESET_I(3);
+    vlSelf->io_funct7 = VL_RAND_RESET_I(1);
     vlSelf->io_imm = VL_RAND_RESET_I(25);
     vlSelf->io_op = VL_RAND_RESET_I(7);
 }
