@@ -33,20 +33,19 @@ int main(int argc, char** argv, char** env){
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
 
-    top -> clock = 0;
-    top -> rst = 1;
-    top -> eval();
-    m_trace -> dump(main_time);
-    sim_time ++;
-    top -> rst = 1;
-    top -> clk = 1;
-    top -> eval();
+   dut -> clock = 0;
+   dut -> rst = 1;
+   dut -> eval();
     m_trace -> dump(sim_time);
     sim_time ++;
-    top -> rst_n = 0;
+    dut -> rst = 1;
+    dut -> clk = 1;
+    dut -> eval();
+    m_trace -> dump(sim_time);
+    sim_time ++;
+    dut -> rst = 0;
 
     while(sim_time < MAX_SIM_TIME && sim_time >= 1){
-        if(sim_time )
         dut->clock ^= 1;
         dut->eval();
         m_trace->dump(sim_time);
