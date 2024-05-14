@@ -65,11 +65,11 @@ class DocoderIO extends Bundle{
 }
 class Decoder extends Module {
   val io = IO(new DocoderIO)
-  io.rd     = io.Inst(11, 7),
-  io.rs1    = io.Inst(19,15),
-  io.rs2    = io.Inst(24,20),
-  io.funct3 = io.Inst(14,12),
-  io.funct7 = io.Inst(30),
-  io.imm    = io.Inst(31, 7),
-  io.op     = io.Inst( 6, 0)
+  io.rd     := io.Inst(11, 7)
+  io.rs1    := io.Inst(19,15)
+  io.rs2    := io.Inst(24,20)
+  io.funct3 := io.Inst(14,12)
+  io.funct7 := io.Inst(30)
+  io.imm    := io.Inst(31, 7)
+  io.op     := io.Inst( 6, 0)
 }
