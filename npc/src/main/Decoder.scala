@@ -65,42 +65,11 @@ class DocoderIO extends Bundle{
 }
 class Decoder extends Module {
   val io = IO(new DocoderIO)
-  val decodersignals = ListLookup(
-    //Input signal
-    io.Inst,
-    //Default output
-    List(
-      //0.U,0.U,0.U,0.U,0.U,0.U
-      io.Inst(11, 7),
-        io.Inst(19,15),
-        io.Inst(24,20),
-        io.Inst( 6, 0),
-        io.Inst(14,12),
-        io.Inst(30),
-        io.Inst(31, 7),
-        io.Inst( 6, 0)
-
-    ),
-
-    //Array(
-     // Inst.add -> List(
-      //  io.Inst(11, 7),
-       // io.Inst(19,15),
-       // io.Inst(24,20),
-       // io.Inst( 6, 0),
-       // io.Inst(31, 7),
-       // io.Inst( 6, 0)
-     // )
-
-//    )
-  )
-  //列表分发变量
-  val rd :: rs1 :: rs2 :: funct3 :: funct7 :: imm :: op :: Nil = decodersignals
-  io.rd  := rd.asUInt
-  io.rs1 := rs1
-  io.rs2 := rs2
-  io.funct3 := funct3
-  io.funct7 := funct7
-  io.imm := imm
-  io.op := op
+  io.rd     = io.Inst(11, 7),
+  io.rs1    = io.Inst(19,15),
+  io.rs2    = io.Inst(24,20),
+  io.funct3 = io.Inst(14,12),
+  io.funct7 = io.Inst(30),
+  io.imm    = io.Inst(31, 7),
+  io.op     = io.Inst( 6, 0)
 }
