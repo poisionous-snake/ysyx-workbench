@@ -1,6 +1,6 @@
 package Decoder
 import chisel3._
-import Chisel3.util._
+import chisel3.util._
 import chisel3.util.BitPat
 import chisel3.util.experimental.decode._
 
@@ -86,11 +86,11 @@ class Decoder extends Module {
     )
   )
   //列表分发变量
-  val rd :: rs1 :: rs2 :: opcode :: imm :: op :: Nil = decodersignals
-  io.rd  := rd.U 
-  io.rs1 := rs1
-  io.rs2 := rs2
-  io.opcode := opcode
-  io.imm := imm
-  io.op := op
+  io.rd :: io.rs1 :: io.rs2 :: io.opcode :: io.imm :: io.op :: Nil := decodersignals
+  //io.rd  := rd.U 
+  //io.rs1 := rs1
+  //io.rs2 := rs2
+  //io.opcode := opcode
+  //io.imm := imm
+  //io.op := op
 }
