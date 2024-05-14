@@ -41,7 +41,7 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 1;
-    dut -> clk = 1;
+    dut -> clock = 1;
     dut -> eval();
     m_trace -> dump(sim_time);
     sim_time ++;
