@@ -1,5 +1,6 @@
 package CtrlUnit 
-
+import chisel3._
+import chisel3.util._
 class CtrlUnitIO extends Bundle{
     val op = Input(UInt(7.W))
     val funct3 = Input(UInt(3.W))
