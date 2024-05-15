@@ -1,5 +1,6 @@
 package Extend 
-
+import chisel3._
+import chisel3.util._
 class ExtendIO extends Bundle{
     val ImmSrc = Input(UInt(2.W))
     val Imm    = Input(UInt(25.W))
