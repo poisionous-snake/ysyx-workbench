@@ -18,11 +18,11 @@ class RegFile extends Module {
   // Reg of Vec of 32-bit UInts initialized to zero
   // Note that Seq.fill constructs 4 32-bit UInt literals with the value 0
   // VecInit(...) then constructs a Wire of these literals
-  // The Reg is then initialized to the value of the Wire (which gives it the same type)
+  //The Reg is then initialized to the value of the Wire (which gives it the same type)
   val initRegOfVec = RegInit(VecInit(Seq.fill(32)(0.U(32.W))))
   //regOfVe(io.rd1) := io.WriteData
   when(io.rdwen){
-    regOfVec(io.rs1) := io.WriteData
+    regOfVec(io.rd) := io.WriteData
   }
   io.OutData1 := regOfVec(io.rs1)
   io.OutData2 := regOfVec(io.rs2)
