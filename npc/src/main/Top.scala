@@ -8,7 +8,7 @@ class Top extends Module{
         val Inst = Input(UInt(32.W))
         }
     )
-    val Extend = new Extend() 
+    val Extend = Module(new Extend()) 
     io.Inst := 0.U
 }
 
