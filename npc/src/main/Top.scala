@@ -21,12 +21,14 @@ class Top extends Module{
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
     Decoder.io.funct7 <> CtrlUnit.io.funct7
-    Decoder.io.rs1  <> ALU.io.rs1
-    Decoder.io.rs2  <> ALU.io.rs2
-    Decoder.io.rd   <> ALU.io.rd 
+    Decoder.io.rs1  <> RegFile.io.rs1
+    Decoder.io.rs2  <> RegFile.io.rs2
+    Decoder.io.rd   <> RegFile.io.rd 
     Decoder.io.imm  <> Extend.io.Imm
     CtrlUnit.io.ImmSrc <> Extend.io.ImmSrc
-    CtrlUnit.io.RegWrite <> RedFile.io.rdwen
+    CtrlUnit.io.RegWrite <> RegFile.io.rdwen
+    RegFile.io.OutData1 <> ALU.io.data2
+    RegFile.io.OutData2 <> ALU.io.data1
 
 
     
