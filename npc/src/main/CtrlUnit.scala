@@ -68,7 +68,7 @@ class CtrlUnit extends Module{
     io.ResultSrc := 0.U
     io.ALUCtrl := 0.U
     io.ALUSrc := 0.U
-    io.ImmSrc := ImmSrc
+    io.ImmSrc := immSrc
     io.RegWrite := 0.U
     
 }
