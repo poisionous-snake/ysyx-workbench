@@ -3,7 +3,7 @@ import PC._
 import chisel3._
 import chisel3.util._
 import CtrlUnit._ 
-inport ALU._
+import ALU._
 import RegFile._
 import Extend._
 import Decoder._
