@@ -29,6 +29,8 @@ class Top extends Module{
     CtrlUnit.io.RegWrite <> RegFile.io.rdwen
     RegFile.io.OutData1 <> ALU.io.data2
     RegFile.io.OutData2 <> ALU.io.data1
+    ALU.io.Zero <> CtrlUnit.io.Zero
+    ALU.io.op_code <> CtrlUnit.io.ALUCtrl
 
 
     
