@@ -33,7 +33,7 @@ class CtrlUnit extends Module{
     //Main Decoder
     val decodersignals = ListLookup(
         // Input signal 
-        io.op
+        io.op,
         // Default Output
         List(
             0.U(5.W)
@@ -59,7 +59,7 @@ class CtrlUnit extends Module{
             )
         )
     )
-    io.ImmSrc::Nil := decodersignals
+    io.ImmSrc::Nil = decodersignals
  
     //ALU Decoder
 
@@ -69,7 +69,7 @@ class CtrlUnit extends Module{
     io.ResultSrc := 0.U
     io.ALUCtrl := 0.U
     io.ALUSrc := 0.U
-    io.ImmSrc := ImmSrc
+    //io.ImmSrc := ImmSrc
     io.RegWrite := 0.U
     
 }
