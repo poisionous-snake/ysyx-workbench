@@ -59,7 +59,7 @@ class CtrlUnit extends Module{
             )
         )
     )
-    io.ImmSrc::Nil = decodersignals
+    val ImmSrc::Nil = decodersignals
  
     //ALU Decoder
 
@@ -69,7 +69,7 @@ class CtrlUnit extends Module{
     io.ResultSrc := 0.U
     io.ALUCtrl := 0.U
     io.ALUSrc := 0.U
-    //io.ImmSrc := ImmSrc
+    io.ImmSrc := ImmSrc
     io.RegWrite := 0.U
     
 }
