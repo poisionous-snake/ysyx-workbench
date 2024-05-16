@@ -50,10 +50,10 @@ class CtrlUnit extends Module{
                 "b00100".U
 
             ),
-            SlimInst.TYPE_I_ALU->Inst(
+            SlimInst.TYPE_I_ALU->list(
                 "b10000".U
             ),
-            SlimInst.TYPE_I_LOAD->Inst(
+            SlimInst.TYPE_I_LOAD->list(
                 "b10000".U
             )
         )
