@@ -46,14 +46,14 @@ class CtrlUnit extends Module{
             SlimInst.TYPE_J->List(
                 "b00010".U
             ),
-            SlimInst.TYPE_B->list(
+            SlimInst.TYPE_B->List(
                 "b00100".U
 
             ),
-            SlimInst.TYPE_I_ALU->list(
+            SlimInst.TYPE_I_ALU->List(
                 "b10000".U
             ),
-            SlimInst.TYPE_I_LOAD->list(
+            SlimInst.TYPE_I_LOAD->List(
                 "b10000".U
             )
         )
