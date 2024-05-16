@@ -59,7 +59,7 @@ class CtrlUnit extends Module{
             )
         )
     )
-    val ImmSrc::Nil = decodersignals
+    io.ImmSrc::Nil := decodersignals
  
     //ALU Decoder
 
@@ -67,7 +67,6 @@ class CtrlUnit extends Module{
     //io.PCSrc := (io.Zero & Branch) | Jump 
     io.PCSrc := 0.U
     io.ResultSrc := 0.U
-    io.MemResult := 0.U
     io.ALUCtrl := 0.U
     io.ALUSrc := 0.U
     io.ImmSrc := ImmSrc
