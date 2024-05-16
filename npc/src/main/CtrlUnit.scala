@@ -21,7 +21,7 @@ class CtrlUnitIO extends Bundle{
     val ALUCtrl = Output(UInt(3.W))
     val ALUSrc = Output(UInt(1.W))
     val ImmSrc = Output(UInt(5.W))
-    val RegWirte = Output(UInt(1.W))
+    val RegWrite = Output(UInt(1.W))
 }
 
 class CtrlUnit extends Module{
