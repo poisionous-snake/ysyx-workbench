@@ -58,7 +58,7 @@ class CtrlUnit extends Module{
             )
         )
     )
-    val ImmSrc = decodersignals
+    val ImmSrc::Nil = decodersignals
  
     //ALU Decoder
 
