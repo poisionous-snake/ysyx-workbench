@@ -41,25 +41,24 @@ class CtrlUnit extends Module{
         ),
         Array(
             SlimInst.TYPE_R->List (
-                UInt("b00000")
+                "b00000".U
             ),
             SlimInst.TYPE_J->List(
-                UInt("b00010")
+                "b00010".U
             ),
             SlimInst.TYPE_B->list(
-                UInt("b00100")
+                "b00100".U
 
             ),
             SlimInst.TYPE_I_ALU->Inst(
-                UInt("b10000")
+                "b10000".U
             ),
             SlimInst.TYPE_I_LOAD->Inst(
-                UInt("b10000")
-
+                "b10000".U
             )
         )
     )
-    val ImmSrc::Nil = decodersignals
+    val ImmSrc = decodersignals
  
     //ALU Decoder
 
