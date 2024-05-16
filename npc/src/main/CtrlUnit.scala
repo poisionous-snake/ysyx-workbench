@@ -64,14 +64,14 @@ class CtrlUnit extends Module{
     //ALU Decoder
 
 
-    io.PCSrc := (io.Zero & Branch) | Jump 
-    val io.PCSrc := 0.U
-    val io.ResultSrc := 0.U
-    val io.MemResult := 0.U
-    val io.ALUCtrl := 0.U
-    val io.ALUSrc := 0.U
-    val io.ImmSrc := ImmSrc
-    val io.RegWrite := 0.U
+    //io.PCSrc := (io.Zero & Branch) | Jump 
+    io.PCSrc := 0.U
+    io.ResultSrc := 0.U
+    io.MemResult := 0.U
+    io.ALUCtrl := 0.U
+    io.ALUSrc := 0.U
+    io.ImmSrc := ImmSrc
+    io.RegWrite := 0.U
     
 }
 
