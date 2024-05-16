@@ -9,7 +9,6 @@ class Top extends Module{
         }
     )
     val Extend = Module(new Extend()) 
-    io.Inst := 0.U
 }
 
 
