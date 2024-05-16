@@ -10,6 +10,7 @@ import Decoder._
 class Top extends Module{ 
     val io = IO(new Bundle{
         val Inst = Input(UInt(32.W))
+        val WriteData = Input(UInt(32.W))
         }
     )
     val Decoder = Module(new Decoder())
@@ -31,6 +32,7 @@ class Top extends Module{
     RegFile.io.OutData2 <> ALU.io.data1
     ALU.io.Zero <> CtrlUnit.io.Zero
     ALU.io.op_code <> CtrlUnit.io.ALUCtrl
+    io.WriteData <> RegFile.io.WriteData
 
 
     
