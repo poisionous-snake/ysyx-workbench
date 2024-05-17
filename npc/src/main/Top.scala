@@ -34,7 +34,6 @@ class Top extends Module{
     ALU.io.op_code <> CtrlUnit.io.ALUCtrl
     io.WriteData <> RegFile.io.WriteData
 
-
     
 }
 

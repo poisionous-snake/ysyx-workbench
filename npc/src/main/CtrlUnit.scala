@@ -1,6 +1,7 @@
 package CtrlUnit 
 import chisel3._
 import chisel3.util._
+import ALU._
 
 object SlimInst{
     def TYPE_S      = BitPat("b0100011")
@@ -36,41 +37,77 @@ class CtrlUnit extends Module{
         io.op,
         // Default Output
         List(
-            0.U(5.W)
-
+            0.U(5.W),  // ImmSrc
+            0.U(1.W),  // RegWrite
+            0.U(1.W),   // MemWrite
+            0.U(1.W),      //ALUSrc  0 -> no Imm , 1 -> Imm 
+            0.U(1.W),          //Jump 
+            0.U(1.W)           //Branch
         ),
         Array(
             SlimInst.TYPE_R->List (
-                "b00000".U
+                "b00000".U,
+                "b1".U,
+                "b0".U,
+                "b0".U,
+                0.U(1.W),         //Jump 
+                0.U(1.W)           //Branch
             ),
             SlimInst.TYPE_J->List(
-                "b00010".U
+                "b00010".U,
+                "b1".U,
+                "b0".U,
+                "b1".U,
+                0.U(1.W),          //Jump 
+                0.U(1.W)           //Branch
             ),
             SlimInst.TYPE_B->List(
-                "b00100".U
+                "b00100".U,
+                "b0".U,
+                "b0".U,
+                "b0".U,
+                0.U,          //Jump 
+                1.U          //Branch
 
             ),
             SlimInst.TYPE_I_ALU->List(
-                "b10000".U
+                "b10000".U,
+                "b1".U,
+                "b0".U,
+                "b1".U,
+                0.U,          //Jump 
+                0.U        //Branch
             ),
             SlimInst.TYPE_I_LOAD->List(
-                "b10000".U
+                "b10000".U,
+                "b1".U,
+                "b0".U,
+                "b0".U,
+                0.U,          //Jump 
+                0.U           //Branch
+            ),
+            SlimInst.TYPE_S-> List(
+                "b01000".U,
+                "b0".U,
+                "b1".U,
+                "b1".U,
+                0.U(1.W),          //Jump 
+                0.U(1.W)           //Branch
             )
         )
     )
-    val immSrc::Nil = decodersignals
+    val immSrc::regWrite::memWrite::aluSrc::jump::branch::Nil = decodersignals
  
     //ALU Decoder
 
 
-    //io.PCSrc := (io.Zero & Branch) | Jump 
-    io.PCSrc := 0.U
+    io.PCSrc := (io.Zero & Branch) | Jump 
     io.ResultSrc := 0.U
     io.ALUCtrl := 0.U
-    io.ALUSrc := 0.U
+    io.ALUSrc := aluSrc
     io.ImmSrc := immSrc
-    io.MemWrite := 0.U
-    io.RegWrite := 0.U
+    io.MemWrite := memWrite
+    io.RegWrite := regWrite
     
 }
 
