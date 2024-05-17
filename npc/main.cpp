@@ -7,14 +7,20 @@
 #include<verilated_dpi.h>
 #include <verilated_vcd_c.h>
 #include <VInstMem.h>
+#include <VInstMem___024root.h>
 
 #include<readline/readline.h>
 #include<readline/history.h>
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
-uint32_t pmem_read(uint32_t){
+static VInstMem * dut = NULL;
 
+
+void load_prog(const char * bin){
+    FILE * fp = fopen(bin, "r");
+    fread(&dut->rootp->InstMem__DOT__M_ext__DOT__Memory, 1, 1024, fp);
+    fclose(fp);
 }
 void cpu_init(){
     /*
@@ -35,7 +41,7 @@ void cpu_init(){
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
-    VInstMem *dut = new VInstMem;
+    dut = new VInstMem;
 
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
