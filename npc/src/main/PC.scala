@@ -13,6 +13,6 @@ class PC extends Module{
    val snpc = pcReg + 4.U
    pcReg := pcReg + 4.U
    // 0-> snpc, 1->dnpc 
-   pcReg := Mux(io.PCSrc , snpc, io.dnpc)
+   pcReg := Mux(io.PCSrc.asBool() , snpc, io.dnpc)
    io.pc := pcReg
 }
