@@ -97,10 +97,11 @@ class CtrlUnit extends Module{
         )
     )
     val immSrc::regWrite::memWrite::aluSrc::jump::branch::Nil = decodersignals
- 
+ ALUOp := 0.U
     //ALU Decoder
 
-
+    Jump := jump 
+    Branch := branch
     io.PCSrc := (io.Zero & Branch) | Jump 
     io.ResultSrc := 0.U
     io.ALUCtrl := 0.U
