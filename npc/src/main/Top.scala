@@ -17,6 +17,7 @@ class Top extends Module{
     val Extend = Module(new Extend()) 
     val CtrlUnit = Module(new CtrlUnit())
     val RegFile = Module(new RegFile())
+    //val PC = Module(new PC())
     val ALU = Module(new ALU())
     io.Inst <> Decoder.io.Inst
     Decoder.io.op <> CtrlUnit.io.op
