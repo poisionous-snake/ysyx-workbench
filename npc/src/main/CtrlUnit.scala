@@ -50,15 +50,15 @@ class CtrlUnit extends Module{
                 "b1".U,
                 "b0".U,
                 "b0".U,
-                0.U(1.W),         //Jump 
-                0.U(1.W)           //Branch
+                "b0".U,         //Jump 
+                0.U           //Branch
             ),
             SlimInst.TYPE_J->List(
                 "b00010".U,
                 "b1".U,
                 "b0".U,
                 "b1".U,
-                0.U(1.W),          //Jump 
+                0.U,          //Jump 
                 0.U(1.W)           //Branch
             ),
             SlimInst.TYPE_B->List(
