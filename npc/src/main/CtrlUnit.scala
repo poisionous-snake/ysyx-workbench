@@ -28,9 +28,9 @@ class CtrlUnitIO extends Bundle{
 class CtrlUnit extends Module{
     val io = IO(new CtrlUnitIO)
     //Internal signals
-    val ALUOp = UInt(2.W) // for ALU Decoder 
-    val Branch = UInt(1.W)
-    val Jump = UInt(1.W)
+    val ALUOp = Wire(UInt(2.W)) // for ALU Decoder 
+    val Branch = Wire(UInt(1.W))
+    val Jump = Wire(UInt(1.W))
     //Main Decoder
     val decodersignals = ListLookup(
         // Input signal 
@@ -51,23 +51,23 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,
                 "b0".U,         //Jump 
-                0.U           //Branch
+                "b0".U           //Branch
             ),
             SlimInst.TYPE_J->List(
                 "b00010".U,
                 "b1".U,
                 "b0".U,
                 "b1".U,
-                0.U,          //Jump 
-                0.U(1.W)           //Branch
+                "b0".U,          //Jump 
+                "b0".U(1.W)           //Branch
             ),
             SlimInst.TYPE_B->List(
                 "b00100".U,
                 "b0".U,
                 "b0".U,
                 "b0".U,
-                0.U,          //Jump 
-                1.U          //Branch
+                "b0".U,          //Jump 
+                "b1".U          //Branch
 
             ),
             SlimInst.TYPE_I_ALU->List(
@@ -91,8 +91,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b1".U,
                 "b1".U,
-                0.U(1.W),          //Jump 
-                0.U(1.W)           //Branch
+                0.U,          //Jump 
+                0.U           //Branch
             )
         )
     )
