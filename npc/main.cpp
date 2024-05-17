@@ -68,6 +68,7 @@ int main(int argc, char** argv, char** env){
     
 
     while( sim_time < MAX_SIM_TIME && sim_time >= 1){
+        dut-> io_PC += 4 ;
         dut->clock ^= 1;
         dut->eval();
         m_trace->dump(sim_time);
