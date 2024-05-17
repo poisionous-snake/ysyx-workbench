@@ -42,7 +42,7 @@ int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
     dut = new VInstMem;
-
+    load_prog(argv[1]);
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
