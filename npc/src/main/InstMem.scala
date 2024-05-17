@@ -10,5 +10,5 @@ class InstMem extends Module{
     })
     val M = Mem(1024/4,UInt(32.W))
     loadMemoryFromFileInline(M,"dummy-riscv32-nemu.bin")
-    io.Inst := M(io.PC(30,0))//discard 8 from 0x8???????
+    io.Inst := M(io.PC(31,0))//discard 8 from 0x8???????
 }
