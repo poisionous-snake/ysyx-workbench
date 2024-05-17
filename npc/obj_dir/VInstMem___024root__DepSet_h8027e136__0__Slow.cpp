@@ -12,32 +12,10 @@ VL_ATTR_COLD void VInstMem___024root___eval_static(VInstMem___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VInstMem___024root___eval_static\n"); );
 }
 
-VL_ATTR_COLD void VInstMem___024root___eval_initial__TOP(VInstMem___024root* vlSelf);
-
 VL_ATTR_COLD void VInstMem___024root___eval_initial(VInstMem___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VInstMem__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VInstMem___024root___eval_initial\n"); );
-    // Body
-    VInstMem___024root___eval_initial__TOP(vlSelf);
-}
-
-VL_ATTR_COLD void VInstMem___024root___eval_initial__TOP(VInstMem___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VInstMem__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VInstMem___024root___eval_initial__TOP\n"); );
-    // Init
-    VlWide<6>/*191:0*/ __Vtemp_heaa8a4aa__0;
-    // Body
-    __Vtemp_heaa8a4aa__0[0U] = 0x2e62696eU;
-    __Vtemp_heaa8a4aa__0[1U] = 0x6e656d75U;
-    __Vtemp_heaa8a4aa__0[2U] = 0x7633322dU;
-    __Vtemp_heaa8a4aa__0[3U] = 0x72697363U;
-    __Vtemp_heaa8a4aa__0[4U] = 0x6d6d792dU;
-    __Vtemp_heaa8a4aa__0[5U] = 0x6475U;
-    VL_READMEM_N(true, 32, 256, 0, VL_CVT_PACK_STR_NW(6, __Vtemp_heaa8a4aa__0)
-                 ,  &(vlSelf->InstMem__DOT__M_ext__DOT__Memory)
-                 , 0, ~0ULL);
 }
 
 VL_ATTR_COLD void VInstMem___024root___eval_final(VInstMem___024root* vlSelf) {
@@ -70,7 +48,7 @@ VL_ATTR_COLD void VInstMem___024root___eval_settle(VInstMem___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VInstMem___024root___dump_triggers__stl(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/InstMem.sv", 78, "", "Settle region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/InstMem.sv", 77, "", "Settle region did not converge.");
             }
             vlSelf->__VstlIterCount = ((IData)(1U) 
                                        + vlSelf->__VstlIterCount);
