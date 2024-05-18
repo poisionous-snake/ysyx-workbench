@@ -1,20 +1,21 @@
-#include<stdio.h>
-#include<assert.h>
-#include<stdlib.h>
-#include<stdint.h>
+#include <stdio.h>
+#include <assert.h>
+#include <stdlib.h>
+#include <stdint.h>
 
 #include <verilated.h>
-#include<verilated_dpi.h>
+#include <verilated_dpi.h>
 #include <verilated_vcd_c.h>
 #include <VInstMem.h>
 #include <VInstMem___024root.h>
 
-#include<readline/readline.h>
-#include<readline/history.h>
+#include <readline/readline.h>
+#include <readline/history.h>
+
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
-static VInstMem * dut = NULL;
+static VTop * dut = NULL;
 
 
 void load_prog(const char * bin){
@@ -41,7 +42,7 @@ void cpu_init(){
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
-    dut = new VInstMem;
+    dut = new Top;
     load_prog(argv[1]);
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;

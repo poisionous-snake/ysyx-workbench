@@ -9,6 +9,6 @@ class InstMem extends Module{
         val Inst = Output(UInt(32.W))
     })
     val M = Mem(1024/4,UInt(32.W))
-    loadMemoryFromFileInline(M,"dummy-riscv32-nemu.bin")
-    io.Inst := M(io.PC(31,0))//discard 8 from 0x8???????
+    loadMemoryFromFileInline(M, "prog.hex")
+    io.Inst := M(io.PC(31,1))//discard 8 from 0x8??????? To mention our pc add by 4 but M only need to add 1 
 }

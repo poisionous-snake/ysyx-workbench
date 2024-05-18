@@ -10,6 +10,7 @@ object SlimInst{
     def TYPE_J      = BitPat("b1101111")
     def TYPE_I_ALU  = BitPat("b0010011")
     def TYPE_I_LOAD = BitPat("b0000011")
+    def TYPE_I_E    = BitPat("b1110011")
 }
 class CtrlUnitIO extends Bundle{
     val Zero = Input(UInt(1.W))
@@ -97,7 +98,7 @@ class CtrlUnit extends Module{
         )
     )
     val immSrc::regWrite::memWrite::aluSrc::jump::branch::Nil = decodersignals
- ALUOp := 0.U
+    ALUOp := 0.U
     //ALU Decoder
 
     Jump := jump 

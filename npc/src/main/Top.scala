@@ -1,7 +1,8 @@
 package Top
-import PC._
 import chisel3._
 import chisel3.util._
+import InstMem._
+import PC._
 import CtrlUnit._ 
 import ALU._
 import RegFile._
@@ -9,7 +10,7 @@ import Extend._
 import Decoder._
 class Top extends Module{ 
     val io = IO(new Bundle{
-        val Inst = Input(UInt(32.W))
+        //val Inst = Input(UInt(32.W))
         val WriteData = Input(UInt(32.W))
         }
     )
@@ -17,9 +18,10 @@ class Top extends Module{
     val Extend = Module(new Extend()) 
     val CtrlUnit = Module(new CtrlUnit())
     val RegFile = Module(new RegFile())
-    //val PC = Module(new PC())
+    val PC = Module(new PC())
     val ALU = Module(new ALU())
-    io.Inst <> Decoder.io.Inst
+    val InstMem = Module(new InstMem())
+    InstMem.io.Inst <> Decoder.io.Inst
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
     Decoder.io.funct7 <> CtrlUnit.io.funct7
@@ -29,13 +31,16 @@ class Top extends Module{
     Decoder.io.imm  <> Extend.io.Imm
     CtrlUnit.io.ImmSrc <> Extend.io.ImmSrc
     CtrlUnit.io.RegWrite <> RegFile.io.rdwen
-    RegFile.io.OutData1 <> ALU.io.data2
+    CtrlUnit.io.ALUSrc <> ALU.io.ALUSrc 
+    CtrlUnit.io.PCSrc <> PC.io.PCSrc
+    CtrlUnit.io.ALUCtrl <> ALU.io.op_code
+    RegFile.io.OutData1 <> ALU.io.data2_R
     RegFile.io.OutData2 <> ALU.io.data1
+    Extend.io.ImmExt <> ALU.io.data2_I
     ALU.io.Zero <> CtrlUnit.io.Zero
     ALU.io.op_code <> CtrlUnit.io.ALUCtrl
     io.WriteData <> RegFile.io.WriteData
-
-    
+    PC.io.dnpc <> PCTarget.io.dnpc      
 }
 
 
