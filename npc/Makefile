@@ -32,7 +32,7 @@ BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/InstMem.sv
+	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/VTop.sv
 	verilator  --trace  \
 	-cc $(VSRCS) --exe $(CSRCS)
     
