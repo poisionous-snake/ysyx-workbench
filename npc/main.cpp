@@ -18,7 +18,7 @@
 vluint64_t sim_time = 0;
 
 static VTop * dut = NULL;
-static VerilatedVcdC *m_trace = new VerilatedVcdC;
+VerilatedVcdC *m_trace = new VerilatedVcdC;
 
 void load_prog(const char * bin){
     FILE * fp = fopen(bin, "r");
