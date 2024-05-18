@@ -31,6 +31,7 @@ void step() {
     dut->eval(); 
     dut->clock = 1; 
     dut->eval(); 
+    sim_time++;
 }
 
 void reset(int n) { 
