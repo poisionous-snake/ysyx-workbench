@@ -34,10 +34,10 @@ void dump(void){
 void step() { 
     dut->clock = 0; 
     dut->eval(); 
-    m_trace->dump(sim_time);
-    sim_time++;
+    dump();
     dut->clock = 1; 
     dut->eval(); 
+    dump();
 }
 
 void reset(int n) { 
