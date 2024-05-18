@@ -33,21 +33,21 @@ class ALU extends Module {
     val io = IO(new ALUIO)
     val io.data2 = Mux(io.ALUSrc.asBool, data2_I, data2_R)
     when (io.op_code ===  ALU_op.op_add ){
-        io.result := io.data1 + io.data2
+        io.result := io.data1 + data2
     }.elsewhen(io.op_code === ALU_op.op_sub ){
-        io.result := io.data1 - io.data2
+        io.result := io.data1 - data2
     }.elsewhen(io.op_code === ALU_op.op_slt ){
-        io.result := io.data1 - io.data2
+        io.result := io.data1 - data2
     }.elsewhen(io.op_code === ALU_op.op_sltu ){
         io.result := io.data1
     }.elsewhen(io.op_code === ALU_op.op_and){
-        io.result := io.data1 & io.data2
+        io.result := io.data1 & data2
     }.elsewhen(io.op_code === ALU_op.op_or){
-        io.result := io.data1 | io.data2
+        io.result := io.data1 | data2
     }.elsewhen(io.op_code === ALU_op.op_nor){
-        io.result := ~(io.data1 | io.data2)
+        io.result := ~(io.data1 | data2)
     }.elsewhen(io.op_code === ALU_op.op_xor){
-        io.result :=    io.data1^io.data2 
+        io.result :=    io.data1^data2 
     }.elsewhen(io.op_code === ALU_op.op_sll){
         io.result := io.data1 
     }.elsewhen(io.op_code === ALU_op.op_srl){
