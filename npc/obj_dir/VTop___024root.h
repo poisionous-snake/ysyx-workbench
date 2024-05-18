@@ -16,7 +16,6 @@ class VTop___024root final : public VerilatedModule {
     VL_IN8(clock,0,0);
     VL_IN8(reset,0,0);
     CData/*0:0*/ __VactContinue;
-    VL_IN(io_Inst,31,0);
     VL_IN(io_WriteData,31,0);
     IData/*31:0*/ __VactIterCount;
     VlTriggerVec<0> __VactTriggered;

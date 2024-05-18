@@ -61,6 +61,5 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     // Body
     vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
-    vlSelf->io_Inst = VL_RAND_RESET_I(32);
     vlSelf->io_WriteData = VL_RAND_RESET_I(32);
 }

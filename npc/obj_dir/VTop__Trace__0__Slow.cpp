@@ -13,13 +13,11 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     // Body
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
-    tracep->declBus(c+3,"io_Inst", false,-1, 31,0);
-    tracep->declBus(c+4,"io_WriteData", false,-1, 31,0);
+    tracep->declBus(c+3,"io_WriteData", false,-1, 31,0);
     tracep->pushNamePrefix("Top ");
     tracep->declBit(c+1,"clock", false,-1);
     tracep->declBit(c+2,"reset", false,-1);
-    tracep->declBus(c+3,"io_Inst", false,-1, 31,0);
-    tracep->declBus(c+4,"io_WriteData", false,-1, 31,0);
+    tracep->declBus(c+3,"io_WriteData", false,-1, 31,0);
     tracep->popNamePrefix(1);
 }
 
@@ -65,6 +63,5 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     // Body
     bufp->fullBit(oldp+1,(vlSelf->clock));
     bufp->fullBit(oldp+2,(vlSelf->reset));
-    bufp->fullIData(oldp+3,(vlSelf->io_Inst),32);
-    bufp->fullIData(oldp+4,(vlSelf->io_WriteData),32);
+    bufp->fullIData(oldp+3,(vlSelf->io_WriteData),32);
 }

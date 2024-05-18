@@ -25,8 +25,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
     // Body
     bufp->chgBit(oldp+0,(vlSelf->clock));
     bufp->chgBit(oldp+1,(vlSelf->reset));
-    bufp->chgIData(oldp+2,(vlSelf->io_Inst),32);
-    bufp->chgIData(oldp+3,(vlSelf->io_WriteData),32);
+    bufp->chgIData(oldp+2,(vlSelf->io_WriteData),32);
 }
 
 void VTop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
