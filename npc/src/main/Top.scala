@@ -8,6 +8,7 @@ import ALU._
 import RegFile._
 import Extend._
 import Decoder._
+import PCTarget._
 class Top extends Module{ 
     val io = IO(new Bundle{
         //val Inst = Input(UInt(32.W))
@@ -20,6 +21,7 @@ class Top extends Module{
     val RegFile = Module(new RegFile())
     val PC = Module(new PC())
     val ALU = Module(new ALU())
+    val PCTarget = Module(new PCTarget())
     val InstMem = Module(new InstMem())
     InstMem.io.Inst <> Decoder.io.Inst
     Decoder.io.op <> CtrlUnit.io.op
