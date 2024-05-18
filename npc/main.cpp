@@ -31,7 +31,6 @@ void step() {
     dut->eval(); 
     dut->clock = 1; 
     dut->eval(); 
-    sim_time++;
 }
 
 void reset(int n) { 
@@ -58,6 +57,7 @@ int main(int argc, char** argv, char** env){
 
     while( sim_time < MAX_SIM_TIME ){
         step();
+        sim_time++; 
     }
 
     m_trace->close();
