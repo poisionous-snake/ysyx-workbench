@@ -31,7 +31,7 @@ class ALUIO extends Bundle{
 
 class ALU extends Module {
     val io = IO(new ALUIO)
-    val io.data2 = Mux(io.ALUSrc.asBool, data2_I, data2_R)
+    val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
     when (io.op_code ===  ALU_op.op_add ){
         io.result := io.data1 + data2
     }.elsewhen(io.op_code === ALU_op.op_sub ){
