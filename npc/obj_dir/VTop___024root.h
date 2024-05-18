@@ -15,11 +15,20 @@ class VTop___024root final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clock,0,0);
     VL_IN8(reset,0,0);
+    CData/*0:0*/ __Vtrigrprev__TOP__clock;
     CData/*0:0*/ __VactContinue;
     VL_IN(io_WriteData,31,0);
+    VL_OUT(io_Out,31,0);
+    IData/*31:0*/ Top__DOT___PCTarget_io_dnpc;
+    IData/*31:0*/ Top__DOT___Extend_io_ImmExt;
+    IData/*31:0*/ Top__DOT__PC__DOT__pcReg;
+    IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VactIterCount;
-    VlTriggerVec<0> __VactTriggered;
-    VlTriggerVec<0> __VnbaTriggered;
+    VlUnpacked<IData/*31:0*/, 256> Top__DOT__InstMem_ext__DOT__Memory;
+    VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
+    VlTriggerVec<1> __VstlTriggered;
+    VlTriggerVec<1> __VactTriggered;
+    VlTriggerVec<1> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     VTop__Syms* const vlSymsp;

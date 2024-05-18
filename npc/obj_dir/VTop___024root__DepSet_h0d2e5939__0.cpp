@@ -12,10 +12,127 @@ void VTop___024root___eval_act(VTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_act\n"); );
 }
 
+VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___nba_sequent__TOP__0\n"); );
+    // Body
+    vlSelf->Top__DOT__PC__DOT__pcReg = ((IData)(vlSelf->reset)
+                                         ? 0x80000000U
+                                         : (((~ ((0x33U 
+                                                  == 
+                                                  (0x7fU 
+                                                   & vlSelf->io_Out)) 
+                                                 | (0x6fU 
+                                                    == 
+                                                    (0x7fU 
+                                                     & vlSelf->io_Out)))) 
+                                             & (0x63U 
+                                                == 
+                                                (0x7fU 
+                                                 & vlSelf->io_Out)))
+                                             ? ((IData)(4U) 
+                                                + vlSelf->Top__DOT__PC__DOT__pcReg)
+                                             : vlSelf->Top__DOT___PCTarget_io_dnpc));
+    vlSelf->io_Out = vlSelf->Top__DOT__InstMem_ext__DOT__Memory
+        [(0xffU & (vlSelf->Top__DOT__PC__DOT__pcReg 
+                   >> 2U))];
+    vlSelf->Top__DOT___Extend_io_ImmExt = (((((- (IData)(
+                                                         (vlSelf->io_Out 
+                                                          >> 0x1fU))) 
+                                              << 0xcU) 
+                                             | ((0xfe0U 
+                                                 & (vlSelf->io_Out 
+                                                    >> 0x14U)) 
+                                                | (0x1fU 
+                                                   & (vlSelf->io_Out 
+                                                      >> 7U)))) 
+                                            & (- (IData)(
+                                                         ((0x33U 
+                                                           != 
+                                                           (0x7fU 
+                                                            & vlSelf->io_Out)) 
+                                                          & (0x6fU 
+                                                             == 
+                                                             (0x7fU 
+                                                              & vlSelf->io_Out)))))) 
+                                           | (((((- (IData)(
+                                                            (vlSelf->io_Out 
+                                                             >> 0x1fU))) 
+                                                 << 0xfU) 
+                                                | ((0x4000U 
+                                                    & (vlSelf->io_Out 
+                                                       << 7U)) 
+                                                   | ((0x3f80U 
+                                                       & (vlSelf->io_Out 
+                                                          >> 0x12U)) 
+                                                      | (0x7eU 
+                                                         & (vlSelf->io_Out 
+                                                            >> 0x18U))))) 
+                                               & (- (IData)(
+                                                            ((0x33U 
+                                                              != 
+                                                              (0x7fU 
+                                                               & vlSelf->io_Out)) 
+                                                             & ((0x6fU 
+                                                                 != 
+                                                                 (0x7fU 
+                                                                  & vlSelf->io_Out)) 
+                                                                & (0x63U 
+                                                                   == 
+                                                                   (0x7fU 
+                                                                    & vlSelf->io_Out))))))) 
+                                              | ((((- (IData)(
+                                                              (vlSelf->io_Out 
+                                                               >> 0x1fU))) 
+                                                   << 0x14U) 
+                                                  | ((0xff000U 
+                                                      & vlSelf->io_Out) 
+                                                     | ((0x800U 
+                                                         & (vlSelf->io_Out 
+                                                            >> 9U)) 
+                                                        | (0x7feU 
+                                                           & (vlSelf->io_Out 
+                                                              >> 0x14U))))) 
+                                                 & (- (IData)(
+                                                              ((0x33U 
+                                                                != 
+                                                                (0x7fU 
+                                                                 & vlSelf->io_Out)) 
+                                                               & ((0x6fU 
+                                                                   != 
+                                                                   (0x7fU 
+                                                                    & vlSelf->io_Out)) 
+                                                                  & ((0x63U 
+                                                                      != 
+                                                                      (0x7fU 
+                                                                       & vlSelf->io_Out)) 
+                                                                     & ((~ 
+                                                                         ((0x13U 
+                                                                           == 
+                                                                           (0x7fU 
+                                                                            & vlSelf->io_Out)) 
+                                                                          | (3U 
+                                                                             == 
+                                                                             (0x7fU 
+                                                                              & vlSelf->io_Out)))) 
+                                                                        & (0x23U 
+                                                                           == 
+                                                                           (0x7fU 
+                                                                            & vlSelf->io_Out)))))))))));
+    vlSelf->Top__DOT___PCTarget_io_dnpc = (vlSelf->Top__DOT___Extend_io_ImmExt 
+                                           + vlSelf->Top__DOT__PC__DOT__pcReg);
+}
+
 void VTop___024root___eval_nba(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_nba\n"); );
+    // Body
+    if (vlSelf->__VnbaTriggered.at(0U)) {
+        VTop___024root___nba_sequent__TOP__0(vlSelf);
+        vlSelf->__Vm_traceActivity[1U] = 1U;
+    }
 }
 
 void VTop___024root___eval_triggers__act(VTop___024root* vlSelf);
@@ -31,7 +148,7 @@ void VTop___024root___eval(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval\n"); );
     // Init
-    VlTriggerVec<0> __VpreTriggered;
+    VlTriggerVec<1> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body
@@ -51,7 +168,7 @@ void VTop___024root___eval(VTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VTop___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/Top.sv", 2, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/Top.sv", 174, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -66,7 +183,7 @@ void VTop___024root___eval(VTop___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VTop___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/Top.sv", 2, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/npc/build/Top.sv", 174, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VTop___024root___eval_nba(vlSelf);
