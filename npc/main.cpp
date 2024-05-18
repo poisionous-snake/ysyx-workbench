@@ -29,6 +29,7 @@ void load_prog(const char * bin){
 void dump(void){
     m_trace -> dump(sim_time);
     sim_time++;
+    printf("%d\n",sim_time);
 }
 
 void step() { 
