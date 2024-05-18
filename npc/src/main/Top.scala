@@ -25,7 +25,7 @@ class Top extends Module{
     //val InstMem = Module(new InstMem())
     //InstMem.io.Inst <> Decoder.io.Inst
     val M = Mem(1024/4, UInt(32.W))
-    Decoder.io.Inst = M(PC(30,2))
+    Decoder.io.Inst := M(PC(30,2))
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
     Decoder.io.funct7 <> CtrlUnit.io.funct7
