@@ -26,20 +26,19 @@ void load_prog(const char * bin){
     fclose(fp);
 }
 
-void cpu_init(){
-    /*
-    top -> clock = 0;
-    top -> rst = 0;
-    top -> eval();
-    m_trace -> dump(main_time);
-    sim_time ++;
-    top -> rst = 1;
-    top -> clk = 0;
-    top -> eval();
-    m_trace -> dump(sim_time);
-    sim_time ++;
-    top -> rst_n = 1;
-    */
+void step() { 
+    dut->clock = 0; 
+    dut->eval(); 
+    dut->clock = 1; 
+    dut->eval(); 
+}
+
+void reset(int n) { 
+    dut->reset = 1; 
+    while (n --) { 
+        step(); 
+    } 
+    dut->reset = 0; 
 }
 
 int main(int argc, char** argv, char** env){
@@ -53,27 +52,11 @@ int main(int argc, char** argv, char** env){
     m_trace -> open("waveform.vcd");
     
     /*cpu_init*/
-    dut -> clock = 0;
-    dut -> reset = 1;
-    dut -> eval();
-    m_trace -> dump(sim_time);
-    sim_time ++;
-    dut -> reset = 1;
-    dut -> clock = 1;
-    dut -> eval();
-    m_trace -> dump(sim_time);
-    sim_time ++;
-    dut -> reset = 0;
+    reset(10);
     
 
-    while( sim_time < MAX_SIM_TIME && sim_time >= 1){
-        dut->clock ^= 1;
-        if(dut -> clock == 1 ){
-         //   dut -> io_PC += 1;
-        }
-        dut->eval();
-        m_trace->dump(sim_time);
-        sim_time++;
+    while( sim_time < MAX_SIM_TIME ){
+        step();
     }
 
     m_trace->close();
