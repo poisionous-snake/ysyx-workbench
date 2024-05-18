@@ -24,6 +24,7 @@ void load_prog(const char * bin){
     fread(&dut->rootp->InstMem__DOT__M_ext__DOT__Memory, 1, 1024, fp);
     fclose(fp);
 }
+
 void cpu_init(){
     /*
     top -> clock = 0;
@@ -43,7 +44,7 @@ void cpu_init(){
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
-    dut = new Top;
+    dut = new VTop;
     load_prog(argv[1]);
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
@@ -62,18 +63,12 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
-    //dut -> io_Inst = 0b00000000000000001000000110110011;
-    /*mem init*/
-    //addr_t img_size = 0 ;
-
-    /*cpu_exec*/
     
 
     while( sim_time < MAX_SIM_TIME && sim_time >= 1){
-        //dut-> io_PC += 4 ;
         dut->clock ^= 1;
         if(dut -> clock == 1 ){
-            dut -> io_PC += 1;
+         //   dut -> io_PC += 1;
         }
         dut->eval();
         m_trace->dump(sim_time);
