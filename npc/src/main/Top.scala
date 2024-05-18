@@ -1,6 +1,7 @@
 package Top
 import chisel3._
 import chisel3.util._
+import chisel3.util.experimental.loadMemoryFromFileInline
 import InstMem._
 import PC._
 import CtrlUnit._ 
