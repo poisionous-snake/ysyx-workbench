@@ -8,8 +8,6 @@
 #include <verilated_vcd_c.h>
 #include <VTop.h>
 #include <VTop___024root.h>
-#include <VInstMem.h>
-#include <VInstMem___024root.h>
 
 #include <readline/readline.h>
 #include <readline/history.h>
