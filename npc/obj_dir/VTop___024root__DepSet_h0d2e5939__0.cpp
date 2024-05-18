@@ -31,9 +31,9 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                                 == 
                                                 (0x7fU 
                                                  & vlSelf->io_Out)))
-                                             ? ((IData)(4U) 
-                                                + vlSelf->Top__DOT__PC__DOT__pcReg)
-                                             : vlSelf->Top__DOT___PCTarget_io_dnpc));
+                                             ? vlSelf->Top__DOT___PCTarget_io_dnpc
+                                             : ((IData)(4U) 
+                                                + vlSelf->Top__DOT__PC__DOT__pcReg)));
     vlSelf->io_Out = vlSelf->Top__DOT__InstMem_ext__DOT__Memory
         [(0xffU & (vlSelf->Top__DOT__PC__DOT__pcReg 
                    >> 2U))];
