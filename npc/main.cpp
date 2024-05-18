@@ -6,7 +6,7 @@
 #include <verilated.h>
 #include <verilated_dpi.h>
 #include <verilated_vcd_c.h>
-#include <Vtop.h>
+#include <VTop.h>
 #include <VInstMem.h>
 #include <VInstMem___024root.h>
 
