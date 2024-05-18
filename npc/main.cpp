@@ -22,7 +22,7 @@ static VTop * dut = NULL;
 
 void load_prog(const char * bin){
     FILE * fp = fopen(bin, "r");
-    fread(&dut->rootp->Top__DOT__M_ext__DOT__Memory, 1, 1024, fp);
+    fread(&dut->rootp->Top__DOT__InstMem_ext__DOT__Memory, 1, 1024, fp);
     fclose(fp);
 }
 
