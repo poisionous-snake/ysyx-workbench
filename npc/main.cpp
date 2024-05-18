@@ -57,7 +57,9 @@ int main(int argc, char** argv, char** env){
 
     while( sim_time < MAX_SIM_TIME ){
         step();
+        m_trace -> dump(sim_time);
         sim_time++; 
+        
     }
 
     m_trace->close();
