@@ -46,6 +46,7 @@ class Top extends Module{
     ALU.io.Zero <> CtrlUnit.io.Zero
     ALU.io.op_code <> CtrlUnit.io.ALUCtrl
     io.WriteData <> RegFile.io.WriteData
+    PC.io.pc <> PCTarget.io.pc
     PC.io.dnpc <> PCTarget.io.dnpc      
 }
 
