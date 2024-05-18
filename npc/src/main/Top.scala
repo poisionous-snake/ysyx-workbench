@@ -14,6 +14,7 @@ class Top extends Module{
     val io = IO(new Bundle{
         //val Inst = Input(UInt(32.W))
         val WriteData = Input(UInt(32.W))
+        val Out = Output(UInt(32.W))
         }
     )
     val Decoder = Module(new Decoder())
@@ -28,6 +29,7 @@ class Top extends Module{
     val InstMem = Mem(1024/4, UInt(32.W))
     loadMemoryFromFileInline(InstMem, "prog.hex")
     val Inst = InstMem(PC.io.pc(30,2))
+    io.Out := Inst
     Decoder.io.Inst := Inst
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
