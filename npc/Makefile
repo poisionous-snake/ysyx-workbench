@@ -41,8 +41,8 @@ build: $(BIN)
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
-	make -C obj_dir -f V$(TOPNAME).mk V$(TOPNAME)
-	./obj_dir/V$(TOPNAME)  
+	make -C obj_dir -f VTop.mk VTop
+	./obj_dir/VTop  /home/yzy/ysyx-workbench/npc/src/main/dummy-riscv32-nemu.bin
 
 wave: sim 
 	@echo "### WAVE ###"
