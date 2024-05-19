@@ -55,6 +55,9 @@ class Top extends Module{
     }.otherwise{
         RegFile.io.WriteData := PCTarget.io.dnpc
     }
+    DataMem.io.addr <> ALU.io.result
+    DataMem.io.WD <> RegFile.io.OutData2
+    DataMem.io.MemWrite <> CtrlUnit.io.MemWrite
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
     PC.io.dnpc <> PCTarget.io.dnpc 
