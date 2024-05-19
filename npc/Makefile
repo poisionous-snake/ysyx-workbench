@@ -25,7 +25,7 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
-TOPNAME := $(value TOPNAME)
+ALL := $(value ALL)
 CSRCS = ./main.cpp 
 VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).sv)
 BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
@@ -42,7 +42,10 @@ sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f VTop.mk VTop
-	./obj_dir/VTop  /home/yzy/ysyx-workbench/npc/src/main/dummy-riscv32-nemu.bin
+	./obj_dir/VTop 
+
+run: ./obj_dir/VTop
+	./obj_dir/VTop /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
 
 wave: sim 
 	@echo "### WAVE ###"
