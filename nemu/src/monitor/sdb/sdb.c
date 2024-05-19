@@ -138,12 +138,12 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-	{ "si","",cmd_si},
-	{ "info","",cmd_info},
-	{ "x","",cmd_x},
-  { "p","Experssion",cmd_p},
-  { "d","Delete watchpoint",cmd_d},
-  { "w","Create watchpoint",cmd_w},
+	{ "si", "     ",cmd_si},
+	{ "info", "    ",cmd_info},
+	{ "x", "       ",cmd_x},
+  { "p", "Experssion",cmd_p},
+  { "d", "Delete watchpoint",cmd_d},
+  { "w", "Create watchpoint",cmd_w},
   /* TODO: Add more commands */
 
 };

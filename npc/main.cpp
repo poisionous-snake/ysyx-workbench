@@ -31,23 +31,6 @@ void dump(void){
     m_trace -> dump(sim_time);
 }
 
-void step() { 
-    dut->clock = 0; 
-    dut->eval(); 
-    dump();
-    dut->clock = 1; 
-    dut->eval(); 
-    dump();
-}
-
-void reset(int n) { 
-    dut->reset = 1; 
-    while (n --) { 
-        step(); 
-    } 
-    dut->reset = 0; 
-}
-
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
@@ -61,13 +44,13 @@ int main(int argc, char** argv, char** env){
     /*cpu_init*/
     dut->clock = 0 ;
     dut->reset = 1 ;
-    dut->eval ();
+    dut->eval();
     m_trace -> dump(sim_time);
     sim_time ++;
 
     dut -> clock = 1;
     dut -> reset = 1;
-    dut -> eval ();
+    dut -> eval();
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
