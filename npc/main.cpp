@@ -73,7 +73,7 @@ int main(int argc, char** argv, char** env){
     dut -> reset = 0;
     
 
-    while( !dut -> io_halt || sim_time > MAX_SIM_TIME){
+    while( !dut -> io_halt && sim_time > MAX_SIM_TIME){
         
         dut->clock ^= 1;
         dut -> eval();
