@@ -15,10 +15,11 @@ class VTop___024root final : public VerilatedModule {
     // DESIGN SPECIFIC STATE
     VL_IN8(clock,0,0);
     VL_IN8(reset,0,0);
+    VL_OUT8(io_halt,0,0);
     CData/*0:0*/ __Vtrigrprev__TOP__clock;
     CData/*0:0*/ __VactContinue;
     VL_IN(io_WriteData,31,0);
-    VL_OUT(io_Out,31,0);
+    IData/*31:0*/ Top__DOT___InstMem_ext_R0_data;
     IData/*31:0*/ Top__DOT___PCTarget_io_dnpc;
     IData/*31:0*/ Top__DOT___Extend_io_ImmExt;
     IData/*31:0*/ Top__DOT__PC__DOT__pcReg;

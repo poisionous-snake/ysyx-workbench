@@ -22,104 +22,105 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                          : (((~ ((0x33U 
                                                   == 
                                                   (0x7fU 
-                                                   & vlSelf->io_Out)) 
+                                                   & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                  | (0x6fU 
                                                     == 
                                                     (0x7fU 
-                                                     & vlSelf->io_Out)))) 
+                                                     & vlSelf->Top__DOT___InstMem_ext_R0_data)))) 
                                              & (0x63U 
                                                 == 
                                                 (0x7fU 
-                                                 & vlSelf->io_Out)))
+                                                 & vlSelf->Top__DOT___InstMem_ext_R0_data)))
                                              ? vlSelf->Top__DOT___PCTarget_io_dnpc
                                              : ((IData)(4U) 
                                                 + vlSelf->Top__DOT__PC__DOT__pcReg)));
-    vlSelf->io_Out = vlSelf->Top__DOT__InstMem_ext__DOT__Memory
+    vlSelf->Top__DOT___InstMem_ext_R0_data = vlSelf->Top__DOT__InstMem_ext__DOT__Memory
         [(0xffU & (vlSelf->Top__DOT__PC__DOT__pcReg 
                    >> 2U))];
+    vlSelf->io_halt = (0x100073U == vlSelf->Top__DOT___InstMem_ext_R0_data);
     vlSelf->Top__DOT___Extend_io_ImmExt = (((((- (IData)(
-                                                         (vlSelf->io_Out 
+                                                         (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                           >> 0x1fU))) 
                                               << 0xcU) 
                                              | ((0xfe0U 
-                                                 & (vlSelf->io_Out 
+                                                 & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                     >> 0x14U)) 
                                                 | (0x1fU 
-                                                   & (vlSelf->io_Out 
+                                                   & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                       >> 7U)))) 
                                             & (- (IData)(
                                                          ((0x33U 
                                                            != 
                                                            (0x7fU 
-                                                            & vlSelf->io_Out)) 
+                                                            & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                           & (0x6fU 
                                                              == 
                                                              (0x7fU 
-                                                              & vlSelf->io_Out)))))) 
+                                                              & vlSelf->Top__DOT___InstMem_ext_R0_data)))))) 
                                            | (((((- (IData)(
-                                                            (vlSelf->io_Out 
+                                                            (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                              >> 0x1fU))) 
                                                  << 0xfU) 
                                                 | ((0x4000U 
-                                                    & (vlSelf->io_Out 
+                                                    & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                        << 7U)) 
                                                    | ((0x3f80U 
-                                                       & (vlSelf->io_Out 
+                                                       & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                           >> 0x12U)) 
                                                       | (0x7eU 
-                                                         & (vlSelf->io_Out 
+                                                         & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                             >> 0x18U))))) 
                                                & (- (IData)(
                                                             ((0x33U 
                                                               != 
                                                               (0x7fU 
-                                                               & vlSelf->io_Out)) 
+                                                               & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                              & ((0x6fU 
                                                                  != 
                                                                  (0x7fU 
-                                                                  & vlSelf->io_Out)) 
+                                                                  & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                                 & (0x63U 
                                                                    == 
                                                                    (0x7fU 
-                                                                    & vlSelf->io_Out))))))) 
+                                                                    & vlSelf->Top__DOT___InstMem_ext_R0_data))))))) 
                                               | ((((- (IData)(
-                                                              (vlSelf->io_Out 
+                                                              (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                                >> 0x1fU))) 
                                                    << 0x14U) 
                                                   | ((0xff000U 
-                                                      & vlSelf->io_Out) 
+                                                      & vlSelf->Top__DOT___InstMem_ext_R0_data) 
                                                      | ((0x800U 
-                                                         & (vlSelf->io_Out 
+                                                         & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                             >> 9U)) 
                                                         | (0x7feU 
-                                                           & (vlSelf->io_Out 
+                                                           & (vlSelf->Top__DOT___InstMem_ext_R0_data 
                                                               >> 0x14U))))) 
                                                  & (- (IData)(
                                                               ((0x33U 
                                                                 != 
                                                                 (0x7fU 
-                                                                 & vlSelf->io_Out)) 
+                                                                 & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                                & ((0x6fU 
                                                                    != 
                                                                    (0x7fU 
-                                                                    & vlSelf->io_Out)) 
+                                                                    & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                                   & ((0x63U 
                                                                       != 
                                                                       (0x7fU 
-                                                                       & vlSelf->io_Out)) 
+                                                                       & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                                      & ((~ 
                                                                          ((0x13U 
                                                                            == 
                                                                            (0x7fU 
-                                                                            & vlSelf->io_Out)) 
+                                                                            & vlSelf->Top__DOT___InstMem_ext_R0_data)) 
                                                                           | (3U 
                                                                              == 
                                                                              (0x7fU 
-                                                                              & vlSelf->io_Out)))) 
+                                                                              & vlSelf->Top__DOT___InstMem_ext_R0_data)))) 
                                                                         & (0x23U 
                                                                            == 
                                                                            (0x7fU 
-                                                                            & vlSelf->io_Out)))))))))));
+                                                                            & vlSelf->Top__DOT___InstMem_ext_R0_data)))))))))));
     vlSelf->Top__DOT___PCTarget_io_dnpc = (vlSelf->Top__DOT___Extend_io_ImmExt 
                                            + vlSelf->Top__DOT__PC__DOT__pcReg);
 }

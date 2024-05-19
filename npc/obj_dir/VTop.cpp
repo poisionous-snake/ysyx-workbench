@@ -13,8 +13,8 @@ VTop::VTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , vlSymsp{new VTop__Syms(contextp(), _vcname__, this)}
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
+    , io_halt{vlSymsp->TOP.io_halt}
     , io_WriteData{vlSymsp->TOP.io_WriteData}
-    , io_Out{vlSymsp->TOP.io_Out}
     , rootp{&(vlSymsp->TOP)}
 {
     // Register model with the context
