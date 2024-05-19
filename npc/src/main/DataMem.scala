@@ -12,10 +12,10 @@ class DataMem extends Module {
 
 	val M = Mem(1024/4, UInt(32.W))
 
-	when(io.MemWrite){
-		M(addr(30,2)) := io.WD
+	when(io.MemWrite.asBool){
+		M(io.addr(30,2)) := io.WD
 	}
 
-	io.ReadData := M(addr(30,0))
+	io.ReadData := M(io.addr(30,0))
 
 }

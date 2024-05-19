@@ -53,7 +53,7 @@ class Top extends Module{
     }.elsewhen(CtrlUnit.io.ResultSrc === "b01".U){
         RegFile.io.WriteData := DataMem.io.ReadData
     }.otherwise{
-        RegFile.io.Write := PCTarget.io.dnpc
+        RegFile.io.WriteData := PCTarget.io.dnpc
     }
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
