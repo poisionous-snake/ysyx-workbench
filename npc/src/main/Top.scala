@@ -26,13 +26,16 @@ class Top extends Module{
     val InstMem = Mem(1024/4, UInt(32.W))
     loadMemoryFromFileInline(InstMem, "prog.hex")
     val Inst = InstMem(PC.io.pc(30,2))
+    //Ebreak
     val isEbreak = Inst.asUInt === "x00100073".U
+    RegFile.io.rs1 = Mux(isEbreak, 10.U(5.W), Decoder.io.rs1)
+    RegFile.io.rs2 = Mux(isEbreak, 11.U(5.W), Decoder.io.rs2)
     Decoder.io.Inst := Inst
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
     Decoder.io.funct7 <> CtrlUnit.io.funct7
-    Decoder.io.rs1  <> RegFile.io.rs1
-    Decoder.io.rs2  <> RegFile.io.rs2
+    //Decoder.io.rs1  <> RegFile.io.rs1
+    //Decoder.io.rs2  <> RegFile.io.rs2
     Decoder.io.rd   <> RegFile.io.rd 
     Decoder.io.imm  <> Extend.io.Imm
     CtrlUnit.io.ImmSrc <> Extend.io.ImmSrc
@@ -49,7 +52,7 @@ class Top extends Module{
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
     PC.io.dnpc <> PCTarget.io.dnpc 
-    io.halt := isEbreak      
+    io.halt := isEbreak && (RegFile.io.data1 === 1.U)     
 }
 
 
