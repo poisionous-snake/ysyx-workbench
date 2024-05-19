@@ -20,6 +20,52 @@ static char* rl_gets() {
   return line_read;
 }
 
+static int cmd_info(char * args){
+  char *arg = strtok(NULL, " ");
+  char *arg2 = strock(NULL, " ");  //find more argument
+  if(arg2!=NULL){
+    printf("Too much args \n");
+  }
+  else if(*arg=='r'){
+
+    //isa_reg_display();
+  }
+  else if(*arg=='w'){
+
+	//sdb_watchpoint_display();
+  }
+  return 0;
+}
+
+static int cmd_x(char *){
+    char * N = strtok(args, " ");
+    char * start = strtok(NULL, " ");
+    int len = 0;
+    sscanf(N, "%d", &len);
+    sscnf(start, "%x", &addr);
+    for(int i = 0; i < len; i++){
+        printf("0x%08x\n", paddr_read );
+    }
+
+
+}
+
+static int cmd_si(char *args){
+    int N = 1;
+    char *arg = strtok(NULL, " ");
+    char *arg2 = strtok(NULL, " ");
+    if(arg2 != NULL){
+        printf("Too much args\n");
+    }else if(arg == NULL){
+        
+    }else{
+        sscanf(arg, %d, &N);
+        if(N < 0 || N > 9){
+            printf("Please enter number from 1~9. Default:1 \n");
+        }
+    }
+}
+
 static struct {
   const char *name;
   const char *description;
@@ -37,28 +83,6 @@ static struct {
   /* TODO: Add more commands */
 
 }
-
-static int cmd_info(char * args){
-  char *arg = strtok(NULL, " ");
-  char *arg2 = strock(NULL, " ");  //find more argument
-  if(arg2!=NULL){
-    printf("Too much args \n");
-  }
-  else if(*arg=='r'){
-    isa_reg_display();
-  }
-  else if(*arg=='w'){
-	sdb_watchpoint_display();
-  }
-  return 0;
-}
-
-static int cmd_x(char *){
-
-
-}
-
-static int 
 void sdb_mainloop() {
   /*Check batchmode*/
   if (is_batch_mode) {

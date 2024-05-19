@@ -2,7 +2,7 @@ package Top
 import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFileInline
-import InstMem._
+import DataMem._
 import PC._
 import CtrlUnit._ 
 import ALU._
@@ -12,7 +12,6 @@ import Decoder._
 import PCTarget._
 class Top extends Module{ 
     val io = IO(new Bundle{
-        val WriteData = Input(UInt(32.W))
         val halt = Output(Bool())
         }
     )
@@ -23,6 +22,7 @@ class Top extends Module{
     val PC = Module(new PC())
     val ALU = Module(new ALU())
     val PCTarget = Module(new PCTarget())
+    val DataMem = Module(new DataMem())
     val InstMem = Mem(1024/4, UInt(32.W))
     loadMemoryFromFileInline(InstMem, "prog.hex")
     val Inst = InstMem(PC.io.pc(30,2))
@@ -48,7 +48,13 @@ class Top extends Module{
     Extend.io.ImmExt <> ALU.io.data2_I
     ALU.io.Zero <> CtrlUnit.io.Zero
     ALU.io.op_code <> CtrlUnit.io.ALUCtrl
-    io.WriteData <> RegFile.io.WriteData
+    when(CtrlUnit.io.ResultSrc === "b00".U){
+        RegFile.io.WriteData := ALU.io.result 
+    }.elsewhen(CtrlUnit.io.ResultSrc === "b01".U){
+        RegFile.io.WriteData := DataMem.io.ReadData
+    }.otherwise{
+        RegFile.io.Write := PCTarget.io.dnpc
+    }
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
     PC.io.dnpc <> PCTarget.io.dnpc 

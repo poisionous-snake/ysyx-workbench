@@ -10,5 +10,5 @@ class InstMem extends Module{
     })
     val M = Mem(1024/4,UInt(32.W))
     loadMemoryFromFileInline(M, "prog.hex")
-    io.Inst := M(io.PC(31,1))//discard 8 from 0x8??????? To mention our pc add by 4 but M only need to add 1 
+    io.Inst := M(io.PC(30,2))//discard 8 from 0x8??????? To mention our pc add by 4 but M only need to add 1 
 }
