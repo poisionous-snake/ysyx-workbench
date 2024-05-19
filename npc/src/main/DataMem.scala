@@ -6,13 +6,13 @@ class DataMem extends Module {
 	val io = IO(new Bundle{
 		val addr = Input(UInt(32.W))
 		val WD = Input(UInt(32.W))
-		val MemWrite = Input(UInt(32.W))
+		val MemWrite = Input(Bool())
 		val ReadData = Output(UInt(32.W))
 	})
 
 	val M = Mem(1024/4, UInt(32.W))
 
-	when(io.MemWrite.asBool){
+	when(io.MemWrite){
 		M(io.addr(30,2)) := io.WD
 	}
 
