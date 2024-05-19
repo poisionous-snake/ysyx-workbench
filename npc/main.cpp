@@ -59,13 +59,12 @@ int main(int argc, char** argv, char** env){
     m_trace -> open("waveform.vcd");
     
     /*cpu_init*/
-    //reset(10);
     dut->clock = 0 ;
     dut->reset = 1 ;
     dut->eval ();
     m_trace -> dump(sim_time);
     sim_time ++;
-    //m_trace -> dump();
+
     dut -> clock = 1;
     dut -> reset = 1;
     dut -> eval ();
@@ -74,13 +73,13 @@ int main(int argc, char** argv, char** env){
     dut -> reset = 0;
     
 
-    while( sim_time < MAX_SIM_TIME ){
+    while( !dut -> io_halt){
         
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
         sim_time ++;
-        //step();
+
     }
 
     m_trace->close();

@@ -12,9 +12,8 @@ import Decoder._
 import PCTarget._
 class Top extends Module{ 
     val io = IO(new Bundle{
-        //val Inst = Input(UInt(32.W))
         val WriteData = Input(UInt(32.W))
-        val Out = Output(UInt(32.W))
+        val halt = Output(Bool())
         }
     )
     val Decoder = Module(new Decoder())
@@ -24,12 +23,10 @@ class Top extends Module{
     val PC = Module(new PC())
     val ALU = Module(new ALU())
     val PCTarget = Module(new PCTarget())
-    //val InstMem = Module(new InstMem())
-    //InstMem.io.Inst <> Decoder.io.Inst
     val InstMem = Mem(1024/4, UInt(32.W))
     loadMemoryFromFileInline(InstMem, "prog.hex")
     val Inst = InstMem(PC.io.pc(30,2))
-    io.Out := Inst
+    val isEbreak = Inst.asUInt === "x00100073".U
     Decoder.io.Inst := Inst
     Decoder.io.op <> CtrlUnit.io.op
     Decoder.io.funct3   <> CtrlUnit.io.funct3
@@ -51,7 +48,8 @@ class Top extends Module{
     io.WriteData <> RegFile.io.WriteData
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
-    PC.io.dnpc <> PCTarget.io.dnpc      
+    PC.io.dnpc <> PCTarget.io.dnpc 
+    io.halt := isEbreak      
 }
 
 
