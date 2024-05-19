@@ -17,14 +17,16 @@ class VTop___024root final : public VerilatedModule {
     VL_IN8(reset,0,0);
     VL_OUT8(io_halt,0,0);
     CData/*0:0*/ Top__DOT___CtrlUnit_io_RegWrite;
+    CData/*4:0*/ Top__DOT____Vcellinp__RegFile__io_rs2;
     CData/*4:0*/ Top__DOT____Vcellinp__RegFile__io_rs1;
     CData/*0:0*/ Top__DOT__CtrlUnit__DOT___GEN;
     CData/*0:0*/ Top__DOT__CtrlUnit__DOT____VdfgTmp_h959ec4cc__0;
     CData/*0:0*/ __Vtrigrprev__TOP__clock;
     CData/*0:0*/ __VactContinue;
-    VL_IN(io_WriteData,31,0);
     IData/*31:0*/ Top__DOT___InstMem_ext_R0_data;
     IData/*31:0*/ Top__DOT___PCTarget_io_dnpc;
+    IData/*31:0*/ Top__DOT___ALU_io_result;
+    IData/*31:0*/ Top__DOT___RegFile_io_OutData1;
     IData/*31:0*/ Top__DOT___Extend_io_ImmExt;
     IData/*31:0*/ Top__DOT__RegFile__DOT__regOfVec_0;
     IData/*31:0*/ Top__DOT__RegFile__DOT__regOfVec_1;
@@ -59,6 +61,7 @@ class VTop___024root final : public VerilatedModule {
     IData/*31:0*/ Top__DOT__RegFile__DOT__regOfVec_30;
     IData/*31:0*/ Top__DOT__RegFile__DOT__regOfVec_31;
     IData/*31:0*/ Top__DOT__RegFile__DOT__casez_tmp;
+    IData/*31:0*/ Top__DOT__RegFile__DOT__casez_tmp_0;
     IData/*31:0*/ Top__DOT__PC__DOT__pcReg;
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VactIterCount;
