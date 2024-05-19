@@ -27,8 +27,8 @@ clean:
 
 ALL := $(value ALL)
 CSRCS = ./main.cpp 
-VSRCS = $(abspath $(BUILD_DIR)/$(TOPNAME).sv)
-BIN = $(abspath $(BUILD_DIR)/$(TOPNAME))
+VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
+BIN = $(abspath $(BUILD_DIR)/VTop)
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
