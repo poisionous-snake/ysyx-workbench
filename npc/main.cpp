@@ -29,7 +29,7 @@ void step(int n){
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
-        sim_time ++;
+        sim_time ++; 
 
         dut->clock ^= 1;
         dut -> eval();
