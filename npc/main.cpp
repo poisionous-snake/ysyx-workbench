@@ -16,7 +16,7 @@
 vluint64_t sim_time = 0;
 
 static VTop * dut = NULL;
-VerilatedVcdC *m_trace = new VerilatedVcdC;
+static VerilatedVcdC *m_trace = NULL;
 
 void load_prog(const char * bin){
     FILE * fp = fopen(bin, "r");
@@ -42,6 +42,7 @@ int main(int argc, char** argv, char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
     dut = new VTop;
+    m_trace = new VerilatedVcdC;
     load_prog(argv[1]);
     Verilated::traceEverOn(true);
     VerilatedVcdC *m_trace = new VerilatedVcdC;
