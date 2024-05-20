@@ -24,11 +24,18 @@ void load_prog(const char * bin){
     fclose(fp);
 }
 
-void dump(void){
-   // m_trace -> dump(sim_time);
-    ++sim_time;
-    printf("%d\n",sim_time);
-    m_trace -> dump(sim_time);
+void step(int n){
+    for(;n>0;--n){
+        dut->clock ^= 1;
+        dut -> eval();
+        m_trace -> dump(sim_time);
+        sim_time ++;
+
+        dut->clock ^= 1;
+        dut -> eval();
+        m_trace -> dump(sim_time);
+        sim_time ++;
+    }
 }
 
 int main(int argc, char** argv, char** env){
@@ -57,12 +64,13 @@ int main(int argc, char** argv, char** env){
     
 
     while( !dut -> io_halt && sim_time < MAX_SIM_TIME){
-        
+        /*
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
         sim_time ++;
-
+        */
+       step(1);
     }
 
     m_trace->close();
