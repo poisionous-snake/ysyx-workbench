@@ -24,6 +24,7 @@ void load_prog(const char * bin){
     fclose(fp);
 }
 
+/*
 void step(int n){
     for(;n>0;--n){
         dut->clock ^= 1;
@@ -37,6 +38,7 @@ void step(int n){
         sim_time ++;
     }
 }
+*/
 
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
@@ -64,13 +66,10 @@ int main(int argc, char** argv, char** env){
     dut -> reset = 0;
 
     while( !dut -> io_halt && sim_time < MAX_SIM_TIME ){
-        /*
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
         sim_time ++;
-        */
-       step(1);
     }
 
     m_trace->close();
