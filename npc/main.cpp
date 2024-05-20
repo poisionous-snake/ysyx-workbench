@@ -27,13 +27,13 @@ void load_prog(const char * bin){
 void step(int n){
     for(;n>0;--n){
         dut->clock ^= 1;
-        dut -> eval();
-        m_trace -> dump(sim_time);
+        dut->eval();
+        m_trace->dump(sim_time);
         sim_time ++; //printf("+\n");
 
         dut->clock ^= 1;
-        dut -> eval();
-        m_trace -> dump(sim_time);
+        dut->eval();
+        m_trace->dump(sim_time);
         sim_time ++;
     }
 }
