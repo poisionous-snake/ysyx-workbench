@@ -16,7 +16,7 @@
 vluint64_t sim_time = 0;
 
 static VTop * dut = NULL;
-static VerilatedVcdC *m_trace = NULL;
+static VerilatedVcdC * m_trace = NULL;
 
 void load_prog(const char * bin){
     FILE * fp = fopen(bin, "r");
@@ -29,7 +29,7 @@ void step(int n){
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
-        sim_time ++; printf("+\n");
+        sim_time ++; //printf("+\n");
 
         dut->clock ^= 1;
         dut -> eval();
@@ -63,7 +63,7 @@ int main(int argc, char** argv, char** env){
     sim_time ++;
     dut -> reset = 0;
 
-    while( !dut -> io_halt && sim_time <= MAX_SIM_TIME){
+    while( !dut -> io_halt ){
         /*
         dut->clock ^= 1;
         dut -> eval();
