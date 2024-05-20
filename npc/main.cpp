@@ -29,7 +29,7 @@ void step(int n){
         dut->clock ^= 1;
         dut -> eval();
         m_trace -> dump(sim_time);
-        sim_time ++; 
+        sim_time ++; printf("+\n");
 
         dut->clock ^= 1;
         dut -> eval();
@@ -62,7 +62,6 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
-    
 
     while( !dut -> io_halt && sim_time <= MAX_SIM_TIME){
         /*
