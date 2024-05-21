@@ -123,11 +123,11 @@ class CtrlUnit extends Module{
     }.elsewhen(ALUOp === "b10".U){
         when(io.funct3 === "b000".U ){
             io.ALUCtrl :=  ALU_op.op_sub
-            Neg = 0.U(1.W)
+            Neg := "b0".U(1.W)
             //beq 
         }.elsewhen(io.funct3 === "b001".U){
             io.ALUCtrl :=  ALU_op.op_sub
-            Neg := 1.U(1.W)
+            Neg := "b1".U(1.W)
             //bne
         }.elsewhen(io.funct3 === "b100".U){
             io.ALUCtrl :=  ALU_op.op_slt
