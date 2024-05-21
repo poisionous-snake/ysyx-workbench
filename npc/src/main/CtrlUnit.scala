@@ -5,13 +5,16 @@ import ALU._
 
 object SlimInst{
     def TYPE_S      = BitPat("b0100011")
+    def LUI         = BitPat("b0110111")
+    def AUIPC       = BitPat("b0010111") 
+    def TYPE_I_JALR = BitPat("b1100111")
     def TYPE_R      = BitPat("b0110011")
     def TYPE_B      = BitPat("b1100011")
     def TYPE_J      = BitPat("b1101111")
     def TYPE_I_ALU  = BitPat("b0010011")
     def TYPE_I_LOAD = BitPat("b0000011")
-    def TYPE_I_E    = BitPat("b1110011")
 }
+
 class CtrlUnitIO extends Bundle{
     val Zero = Input(UInt(1.W))
     val op = Input(UInt(7.W))
@@ -29,7 +32,8 @@ class CtrlUnitIO extends Bundle{
 class CtrlUnit extends Module{
     val io = IO(new CtrlUnitIO)
     //Internal signals
-    val ALUOp = Wire(UInt(2.W)) // for ALU Decoder 
+    //val ALUOp = Wire(UInt(2.W)) // for ALU Decoder 
+    val Neg = Wire(UInt(1.W)) // Branch 
     val Branch = Wire(UInt(1.W))
     val Jump = Wire(UInt(1.W))
     //Main Decoder
@@ -40,10 +44,12 @@ class CtrlUnit extends Module{
         List(
             0.U(5.W),  // ImmSrc
             0.U(1.W),  // RegWrite
-            0.U(1.W),   // MemWrite
-            0.U(1.W),      //ALUSrc  0 -> no Imm , 1 -> Imm 
-            0.U(1.W),          //Jump 
-            0.U(1.W)           //Branch
+            0.U(1.W),  // MemWrite
+            0.U(1.W),  //ALUSrc  0 -> no Imm , 1 -> Imm 
+            0.U(1.W),  //Jump 
+            0.U(1.W)   //Branch
+            "b00".U(2.W) //ALUOp
+            "b00".U(2.W)//ResultSrc 
         ),
         Array(
             SlimInst.TYPE_R->List (
@@ -53,6 +59,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,         //Jump 
                 "b0".U           //Branch
+                "b10".U(2.W)
+                "b00".U
             ),
             SlimInst.TYPE_J->List(
                 "b00010".U,
@@ -61,6 +69,8 @@ class CtrlUnit extends Module{
                 "b1".U,
                 "b0".U,          //Jump 
                 "b0".U(1.W)           //Branch
+                "b00".U(2.W)
+                "b10".U
             ),
             SlimInst.TYPE_B->List(
                 "b00100".U,
@@ -69,7 +79,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,          //Jump 
                 "b1".U          //Branch
-
+                "b00".U(2.W)
+                "b00".U
             ),
             SlimInst.TYPE_I_ALU->List(
                 "b10000".U,
@@ -78,6 +89,8 @@ class CtrlUnit extends Module{
                 "b1".U,
                 0.U,          //Jump 
                 0.U        //Branch
+                "b10".U(2.W)
+                "b00".U
             ),
             SlimInst.TYPE_I_LOAD->List(
                 "b10000".U,
@@ -86,6 +99,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 0.U,          //Jump 
                 0.U           //Branch
+                "b00".U(2.W)      //
+                "b01".U
             ),
             SlimInst.TYPE_S-> List(
                 "b01000".U,
@@ -94,18 +109,83 @@ class CtrlUnit extends Module{
                 "b1".U,
                 0.U,          //Jump 
                 0.U           //Branch
+                "b00".U(2.W)
+                "b00".U
             )
         )
     )
-    val immSrc::regWrite::memWrite::aluSrc::jump::branch::Nil = decodersignals
-    ALUOp := 0.U
+    val immSrc::regWrite::memWrite::aluSrc::jump::branch::alu_op::reslutSrc::Nil = decodersignals
+    //ALUOp := 0.U
     //ALU Decoder
+    val ALUOp = alu_op 
+    when(ALUOp === "b00".U){
+        io.ALUCtrl := ALU_op.op_add//Add
+    }.elsewhen(ALUOp === "b10".U){
+        when(io.funct3 === "b000".U ){
+            io.ALUCtr :=  ALU_op.op_sub
+            Neg := 0.U
+            //beq 
+        }.elsewhen(io.funct3 === "b001".U){
+            io.ALUCtr :=  ALU_op.op_sub
+            Neg := 1.U
+            //bne
+        }.elsewhen(io.funct3 ==== "b100".U){
+            io.ALUCtr :=  ALU_op.op_slt
+            Neg := 0.U
+            //blt 
+        }.elsewhen(io.funct3 === "b101".U){
+            io.ALUCtr :=  ALU_op.op_slt
+            Neg := 1.U
+            //bge
+        }.elsewhen(io.funct3 === "110".U){
+            io.ALUCtr :=  ALU_op.op_sltu
+            Neg := 0.U
+            //bltu
+        }.otherwise(io.funct3 === "b111".U){
+            io.ALUCtr :=  ALU_op.op_sltu
+            Neg := 1.U
+            //bgeu
+        }
+    }.otherwise{
+        when(io.funct3 === "b000".U && Cat(funct7(5), io.op(5)) == "b11".U ){
+            io.ALUCtrl := ALU_op.op_sub
+            //sub 
+        }.elsewhen(io.funct3 === "b000".U ){
+            io.ALUCtrl := ALU_op.op_add
+            //add
+        }.elsewhen(io.funct3 === "b001".U){
+            io.ALUCtrl := ALU_op.op_sll
+            //sll
+        }.elsewhen(io.funct3 === "b010".U){
+            io.ALUCtrl := ALU_op.op_slt
+            //slt
+        }.elsewhen(io.funct3 === "b011".U){
+            io.ALUCtrl := ALU_op.op_sltu
+            //sltu
+        }.elsewhen(io.funct3 === "b100".U){
+            io.ALUCtrl := ALU_op.op_xor
+            //xor
+        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5)=== "b0"){
+            io.ALUCtrl := ALU_op.op_srl
+            //srl
+        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5) === "b1".U){
+            io.ALUCtrl := ALU_op.op_sra
+            //sra
+        }.elsewhen(io.funct3 ==="b110".U ){
+            io.ALUCtrl := ALU_op.op_or
+            //or
+        }otherwise{
+            io.ALUCtrl := ALU_op.op_and
+            //and 
+        }
+    }
+    //beq bne blt bge bltu bgeu 
+    //Branch Decoder 
 
     Jump := jump 
     Branch := branch
-    io.PCSrc := (io.Zero & Branch) | Jump 
-    io.ResultSrc := 0.U
-    io.ALUCtrl := 0.U
+    io.PCSrc := (( io.Zero ^ Neg ) & Branch) | Jump 
+    io.ResultSrc := resultSrc
     io.ALUSrc := aluSrc
     io.ImmSrc := immSrc
     io.MemWrite := memWrite

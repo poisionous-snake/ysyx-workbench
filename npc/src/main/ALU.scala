@@ -10,13 +10,12 @@ object ALU_op extends ChiselEnum{
     val op_slt   = Value(0x2.U(4.W))
     val op_sltu  = Value(0x3.U(4.W))
     val op_and   = Value(0x4.U(4.W)) 
-    val op_nor   = Value(0x5.U(4.W))
-    val op_or    = Value(0x6.U(4.W))
-    val op_xor   = Value(0x7.U(4.W))
-    val op_sll   = Value(0x8.U(4.W))
-    val op_srl   = Value(0x9.U(4.W))
-    val op_sra   = Value(0xa.U(4.W))
-    val op_lui   = Value(0xb.U(4.W))
+    val op_or    = Value(0x5.U(4.W))
+    val op_xor   = Value(0x6.U(4.W))
+    val op_sll   = Value(0x7.U(4.W))
+    val op_srl   = Value(0x8.U(4.W))
+    val op_sra   = Value(0x9.U(4.W))
+    val op_lui   = Value(0xa.U(4.W))
 }
 
 class ALUIO extends Bundle{
@@ -26,7 +25,7 @@ class ALUIO extends Bundle{
     val data2_I =  Input(UInt(32.W))
     val op_code =  Input(ALU_op())
     val result  =  Output(UInt(32.W))
-    val Zero = Output(UInt(1.W))
+    val Zero = Output(UInt(1.W)) // branch
 }
 
 class ALU extends Module {
@@ -37,27 +36,35 @@ class ALU extends Module {
     }.elsewhen(io.op_code === ALU_op.op_sub ){
         io.result := io.data1 - data2
     }.elsewhen(io.op_code === ALU_op.op_slt ){
-        io.result := io.data1 - data2
+        when(io.dada1.asSInt < io.data2.asSInt){
+            io.result := 1.U
+        }.otherwise{
+            io.result := 0.U
+        }
     }.elsewhen(io.op_code === ALU_op.op_sltu ){
-        io.result := io.data1
+        when(io.dada1.asUInt < io.data2.asUInt){
+            io.result := 1.U
+        }.otherwise{
+            io.result := 0.U
+        }
     }.elsewhen(io.op_code === ALU_op.op_and){
         io.result := io.data1 & data2
     }.elsewhen(io.op_code === ALU_op.op_or){
         io.result := io.data1 | data2
-    }.elsewhen(io.op_code === ALU_op.op_nor){
-        io.result := ~(io.data1 | data2)
-    }.elsewhen(io.op_code === ALU_op.op_xor){
-        io.result :=    io.data1^data2 
+    }elsewhen(io.op_code === ALU_op.op_xor){
+        io.result := io.data1 ^ data2 
     }.elsewhen(io.op_code === ALU_op.op_sll){
-        io.result := io.data1 
+        io.result := io.data1 << data2 
     }.elsewhen(io.op_code === ALU_op.op_srl){
-        io.result := io.data1 
+        io.result := io.data1 >> data2
     }.elsewhen(io.op_code === ALU_op.op_sra){
-        io.result := io.data1
-    }.elsewhen(io.op_code === ALU_op.op_lui){
-        io.result := io.data1
+        io.result := io.data1.asSInt >> data2
     }.otherwise{
-        io.result := io.data1
+        io.result := 0.U
     }
-    io.Zero := 1.U
+    when(io.result === 0.U(32.W)){
+        io.Zero := 1.U
+    }.otherwise{
+        io.Zero := 0.U
+    }
 }
