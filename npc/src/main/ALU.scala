@@ -58,7 +58,7 @@ class ALU extends Module {
     }.elsewhen(io.op_code === ALU_op.op_srl){
         io.result := io.data1 >> data2
     }.elsewhen(io.op_code === ALU_op.op_sra){
-        io.result := io.data1.asSInt >> data2
+        io.result := (io.data1.asSInt >> data2).asUInt
     }.otherwise{
         io.result := 0.U
     }
