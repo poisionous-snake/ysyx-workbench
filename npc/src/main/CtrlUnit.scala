@@ -122,27 +122,27 @@ class CtrlUnit extends Module{
         io.ALUCtrl := ALU_op.op_add//Add
     }.elsewhen(ALUOp === "b10".U){
         when(io.funct3 === "b000".U ){
-            io.ALUCtr :=  ALU_op.op_sub
+            io.ALUCtrl :=  ALU_op.op_sub
             Neg := 0.U
             //beq 
         }.elsewhen(io.funct3 === "b001".U){
-            io.ALUCtr :=  ALU_op.op_sub
+            io.ALUCtrl :=  ALU_op.op_sub
             Neg := 1.U
             //bne
-        }.elsewhen(io.funct3 ==== "b100".U){
-            io.ALUCtr :=  ALU_op.op_slt
+        }.elsewhen(io.funct3 === "b100".U){
+            io.ALUCtrl :=  ALU_op.op_slt
             Neg := 0.U
             //blt 
         }.elsewhen(io.funct3 === "b101".U){
-            io.ALUCtr :=  ALU_op.op_slt
+            io.ALUCtrl :=  ALU_op.op_slt
             Neg := 1.U
             //bge
         }.elsewhen(io.funct3 === "110".U){
-            io.ALUCtr :=  ALU_op.op_sltu
+            io.ALUCtrl :=  ALU_op.op_sltu
             Neg := 0.U
             //bltu
         }.otherwise(io.funct3 === "b111".U){
-            io.ALUCtr :=  ALU_op.op_sltu
+            io.ALUCtrl :=  ALU_op.op_sltu
             Neg := 1.U
             //bgeu
         }

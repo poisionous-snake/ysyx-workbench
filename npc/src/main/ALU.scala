@@ -36,13 +36,13 @@ class ALU extends Module {
     }.elsewhen(io.op_code === ALU_op.op_sub ){
         io.result := io.data1 - data2
     }.elsewhen(io.op_code === ALU_op.op_slt ){
-        when(io.dada1.asSInt < io.data2.asSInt){
+        when(io.dada1.asSInt < data2.asSInt){
             io.result := 1.U
         }.otherwise{
             io.result := 0.U
         }
     }.elsewhen(io.op_code === ALU_op.op_sltu ){
-        when(io.dada1.asUInt < io.data2.asUInt){
+        when(io.dada1.asUInt < data2.asUInt){
             io.result := 1.U
         }.otherwise{
             io.result := 0.U
@@ -51,7 +51,7 @@ class ALU extends Module {
         io.result := io.data1 & data2
     }.elsewhen(io.op_code === ALU_op.op_or){
         io.result := io.data1 | data2
-    }elsewhen(io.op_code === ALU_op.op_xor){
+    }.elsewhen(io.op_code === ALU_op.op_xor){
         io.result := io.data1 ^ data2 
     }.elsewhen(io.op_code === ALU_op.op_sll){
         io.result := io.data1 << data2 
