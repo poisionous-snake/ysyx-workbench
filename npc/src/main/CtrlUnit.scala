@@ -147,7 +147,7 @@ class CtrlUnit extends Module{
             //bgeu
         }
     }.otherwise{
-        when(io.funct3 === "b000".U && Cat(io.funct7(5), io.op(5)) === "b11".U ){
+        when(io.funct3 === "b000".U && Cat(io.funct7, io.op(5)) === "b11".U ){
             io.ALUCtrl := ALU_op.op_sub
             //sub 
         }.elsewhen(io.funct3 === "b000".U ){
@@ -165,10 +165,10 @@ class CtrlUnit extends Module{
         }.elsewhen(io.funct3 === "b100".U){
             io.ALUCtrl := ALU_op.op_xor
             //xor
-        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5)=== "b0".U){
+        }.elsewhen(io.funct3 ==="b101".U&& io.funct7 === "b0".U){
             io.ALUCtrl := ALU_op.op_srl
             //srl
-        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5) === "b1".U){
+        }.elsewhen(io.funct3 ==="b101".U&& io.funct7 === "b1".U){
             io.ALUCtrl := ALU_op.op_sra
             //sra
         }.elsewhen(io.funct3 ==="b110".U ){
