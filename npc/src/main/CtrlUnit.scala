@@ -114,7 +114,7 @@ class CtrlUnit extends Module{
             )
         )
     )
-    val immSrc::regWrite::memWrite::aluSrc::jump::branch::alu_op::reslutSrc::Nil = decodersignals
+    val immSrc::regWrite::memWrite::aluSrc::jump::branch::alu_op::resultSrc::Nil = decodersignals
     //ALUOp := 0.U
     //ALU Decoder
     val ALUOp = alu_op 
@@ -123,31 +123,31 @@ class CtrlUnit extends Module{
     }.elsewhen(ALUOp === "b10".U){
         when(io.funct3 === "b000".U ){
             io.ALUCtrl :=  ALU_op.op_sub
-            Neg := 0.U
+            Neg := 0.U(1.W)
             //beq 
         }.elsewhen(io.funct3 === "b001".U){
             io.ALUCtrl :=  ALU_op.op_sub
-            Neg := 1.U
+            Neg := 1.U(1.W)
             //bne
         }.elsewhen(io.funct3 === "b100".U){
             io.ALUCtrl :=  ALU_op.op_slt
-            Neg := 0.U
+            Neg := 0.U(1.W)
             //blt 
         }.elsewhen(io.funct3 === "b101".U){
             io.ALUCtrl :=  ALU_op.op_slt
-            Neg := 1.U
+            Neg := 1.U(1.W)
             //bge
         }.elsewhen(io.funct3 === "110".U){
             io.ALUCtrl :=  ALU_op.op_sltu
-            Neg := 0.U
+            Neg := 0.U(1.W)
             //bltu
         }.otherwise(io.funct3 === "b111".U){
             io.ALUCtrl :=  ALU_op.op_sltu
-            Neg := 1.U
+            Neg := 1.U(1.W)
             //bgeu
         }
     }.otherwise{
-        when(io.funct3 === "b000".U && Cat(funct7(5), io.op(5)) == "b11".U ){
+        when(io.funct3 === "b000".U && Cat(io.funct7(5), io.op(5)) == "b11".U ){
             io.ALUCtrl := ALU_op.op_sub
             //sub 
         }.elsewhen(io.funct3 === "b000".U ){
@@ -165,7 +165,7 @@ class CtrlUnit extends Module{
         }.elsewhen(io.funct3 === "b100".U){
             io.ALUCtrl := ALU_op.op_xor
             //xor
-        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5)=== "b0"){
+        }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5)=== "b0".U){
             io.ALUCtrl := ALU_op.op_srl
             //srl
         }.elsewhen(io.funct3 ==="b101".U&& io.funct7(5) === "b1".U){
