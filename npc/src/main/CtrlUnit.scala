@@ -23,7 +23,7 @@ class CtrlUnitIO extends Bundle{
     val PCSrc = Output(UInt(1.W))     // 
     val ResultSrc = Output(UInt(1.W)) // RedFile WriteData Mux signal 
     val MemWrite = Output(UInt(1.W))
-    val ALUCtrl = Output(UInt(4.W))
+    val ALUCtrl = Output(ALU_op())
     val ALUSrc = Output(UInt(1.W))
     val ImmSrc = Output(UInt(5.W))
     val RegWrite = Output(UInt(1.W))
