@@ -131,19 +131,19 @@ class CtrlUnit extends Module{
             //bne
         }.elsewhen(io.funct3 === "b100".U){
             io.ALUCtrl :=  ALU_op.op_slt
-            Neg := 0.U(1.W)
+            Neg := "b0".U(1.W)
             //blt 
         }.elsewhen(io.funct3 === "b101".U){
             io.ALUCtrl :=  ALU_op.op_slt
-            Neg := 1.U(1.W)
+            Neg := "b1".U(1.W)
             //bge
         }.elsewhen(io.funct3 === "110".U){
             io.ALUCtrl :=  ALU_op.op_sltu
-            Neg := 0.U(1.W)
+            Neg := "b0".U(1.W)
             //bltu
         }.otherwise(io.funct3 === "b111".U){
             io.ALUCtrl :=  ALU_op.op_sltu
-            Neg := 1.U(1.W)
+            Neg := "b1".U(1.W)
             //bgeu
         }
     }.otherwise{
