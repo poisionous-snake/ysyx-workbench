@@ -146,7 +146,7 @@ class CtrlUnit extends Module{
             Neg := "b1".U(1.W)
             //bgeu
         }.otherwise{
-            io.ALUCtrl := 0.U
+            io.ALUCtrl := ALU_op.op_add
             Neg := "b1".U
         }
     }.otherwise{
