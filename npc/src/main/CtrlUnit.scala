@@ -58,8 +58,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,
                 "b0".U,         //Jump 
-                "b0".U           //Branch
-                "b10".U(2.W)
+                "b0".U ,          //Branch
+                "b10".U(2.W),
                 "b00".U
             ),
             SlimInst.TYPE_J->List(
@@ -68,8 +68,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b1".U,
                 "b0".U,          //Jump 
-                "b0".U(1.W)           //Branch
-                "b00".U(2.W)
+                "b0".U(1.W)   ,        //Branch
+                "b00".U(2.W),
                 "b10".U
             ),
             SlimInst.TYPE_B->List(
@@ -78,8 +78,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,
                 "b0".U,          //Jump 
-                "b1".U          //Branch
-                "b00".U(2.W)
+                "b1".U       ,   //Branch
+                "b00".U(2.W),
                 "b00".U
             ),
             SlimInst.TYPE_I_ALU->List(
@@ -88,8 +88,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b1".U,
                 0.U,          //Jump 
-                0.U        //Branch
-                "b10".U(2.W)
+                0.U      ,  //Branch
+                "b10".U(2.W),
                 "b00".U
             ),
             SlimInst.TYPE_I_LOAD->List(
@@ -98,8 +98,8 @@ class CtrlUnit extends Module{
                 "b0".U,
                 "b0".U,
                 0.U,          //Jump 
-                0.U           //Branch
-                "b00".U(2.W)      //
+                0.U    ,       //Branch
+                "b00".U(2.W)  ,    //
                 "b01".U
             ),
             SlimInst.TYPE_S-> List(
@@ -108,8 +108,8 @@ class CtrlUnit extends Module{
                 "b1".U,
                 "b1".U,
                 0.U,          //Jump 
-                0.U           //Branch
-                "b00".U(2.W)
+                0.U    ,       //Branch
+                "b00".U(2.W),
                 "b00".U
             )
         )
