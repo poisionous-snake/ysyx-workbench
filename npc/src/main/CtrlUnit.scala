@@ -141,7 +141,7 @@ class CtrlUnit extends Module{
             io.ALUCtrl :=  ALU_op.op_sltu
             Neg := "b0".U(1.W)
             //bltu
-        }.otherwise(io.funct3 === "b111".U){
+        }.elsewhen(io.funct3 === "b111".U){
             io.ALUCtrl :=  ALU_op.op_sltu
             Neg := "b1".U(1.W)
             //bgeu
