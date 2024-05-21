@@ -47,8 +47,8 @@ class CtrlUnit extends Module{
             0.U(1.W),  // MemWrite
             0.U(1.W),  //ALUSrc  0 -> no Imm , 1 -> Imm 
             0.U(1.W),  //Jump 
-            0.U(1.W)   //Branch
-            "b00".U(2.W) //ALUOp
+            0.U(1.W) ,  //Branch
+            "b00".U(2.W) ,//ALUOp
             "b00".U(2.W)//ResultSrc 
         ),
         Array(
