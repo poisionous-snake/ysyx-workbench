@@ -115,7 +115,7 @@ class CtrlUnit extends Module{
         )
     )
     val immSrc::regWrite::memWrite::aluSrc::jump::branch::alu_op::resultSrc::Nil = decodersignals
-    //ALUOp := 0.U
+
     //ALU Decoder
     val ALUOp = alu_op 
     when(ALUOp === "b00".U){
@@ -137,7 +137,7 @@ class CtrlUnit extends Module{
             io.ALUCtrl :=  ALU_op.op_slt
             Neg := "b1".U(1.W)
             //bge
-        }.elsewhen(io.funct3 === "110".U){
+        }.elsewhen(io.funct3 === "b110".U){
             io.ALUCtrl :=  ALU_op.op_sltu
             Neg := "b0".U(1.W)
             //bltu
