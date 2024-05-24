@@ -9,9 +9,9 @@
 #include <VTop.h>
 #include <VTop___024root.h>
 
-#include <readline/readline.h>
-#include <readline/history.h>
+#include "csrc/monitor/sdb.h"
 
+#define DEBUG
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
@@ -25,6 +25,7 @@ void load_prog(const char * bin){
     fclose(fp);
 }
 
+/*
 void step(int n){
     for( ;n>0;n--){
         dut->clock ^= 1;
@@ -38,6 +39,7 @@ void step(int n){
         sim_time ++;
     }
 }
+*/
 
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
@@ -46,7 +48,6 @@ int main(int argc, char** argv, char** env){
     m_trace = new VerilatedVcdC;
     load_prog(argv[1]);
     Verilated::traceEverOn(true);
-    m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
     
@@ -64,9 +65,18 @@ int main(int argc, char** argv, char** env){
     sim_time ++;
     dut -> reset = 0;
 
+#ifdef DEBUG
+    sdb_mainloop();  // this mainloop include cpu_exec(), trace and difftest
+#else
+    while(sim_time < MAX_SIM_TIME && !dut -> io_halt){
+        step(1);
+    }
+#endif
+    /*
     while( !dut -> io_halt && sim_time < MAX_SIM_TIME ){
         step(1);
     }
+    */
 
     m_trace->close();
     delete dut;

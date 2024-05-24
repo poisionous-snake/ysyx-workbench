@@ -1,0 +1,20 @@
+#include "step.c"
+extern vluint64_t sim_time;
+extern VTop * dut;
+extern VerilatedVcdC * m_trace;
+
+void step(int n){
+    for( ;n>0;n--){
+        dut->clock ^= 1;
+        dut->eval();
+        m_trace->dump(sim_time);
+        sim_time ++; 
+
+        dut->clock ^= 1;
+        dut->eval();
+        m_trace->dump(sim_time);
+        sim_time ++;
+
+        trace_and_difftest();
+    }
+}
