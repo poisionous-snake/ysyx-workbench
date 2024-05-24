@@ -26,15 +26,17 @@ clean:
 .PHONY: test verilog help reformat checkformat clean
 
 ALL := $(value ALL)
-CSRCS = ./main.cpp 
+CSRCS = ./main.cpp  
+CSRCS += $(shell find $(abspath ./csrc ./csrc/trace ./csrc/monitor) -name "*.c" -or -name "*.cc" -or -name "*.cpp")
 VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
+LDFLAGS += -lreadline 
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/Top.sv
 	verilator  --trace  \
-	-cc $(VSRCS) --exe $(CSRCS)
+	-cc $(VSRCS) --exe $(CSRCS)  
     
 build: $(BIN)
 
