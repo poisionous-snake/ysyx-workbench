@@ -46,7 +46,7 @@ int main(int argc, char** argv, char** env){
     m_trace = new VerilatedVcdC;
     load_prog(argv[1]);
     Verilated::traceEverOn(true);
-    VerilatedVcdC *m_trace = new VerilatedVcdC;
+    m_trace = new VerilatedVcdC;
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
     
@@ -64,7 +64,7 @@ int main(int argc, char** argv, char** env){
     sim_time ++;
     dut -> reset = 0;
 
-    while( !dut -> io_halt || sim_time < MAX_SIM_TIME ){
+    while( !dut -> io_halt && sim_time < MAX_SIM_TIME ){
         step(1);
     }
 
