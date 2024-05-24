@@ -21,6 +21,7 @@ VerilatedVcdC * m_trace = NULL;
 void load_prog(const char * bin){
     FILE * fp = fopen(bin, "r");
     fread(&(dut->rootp->Top__DOT__InstMem_ext__DOT__Memory), 1, 1024, fp);
+    assert(fp);
     fclose(fp);
 }
 
@@ -63,7 +64,7 @@ int main(int argc, char** argv, char** env){
     sim_time ++;
     dut -> reset = 0;
 
-    while( !dut -> io_halt && sim_time < MAX_SIM_TIME ){
+    while( !dut -> io_halt || sim_time < MAX_SIM_TIME ){
         step(1);
     }
 
