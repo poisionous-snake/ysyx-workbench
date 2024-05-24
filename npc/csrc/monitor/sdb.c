@@ -1,6 +1,6 @@
 #include <readline/readline.h>
 #include <readline/history.h>
-#include <trace.h>
+//#include <trace.h"
 #include "sdb.h"
 
 typedef word_t uint32_t;
