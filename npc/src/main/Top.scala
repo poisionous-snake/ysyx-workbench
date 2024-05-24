@@ -61,7 +61,8 @@ class Top extends Module{
     PCTarget.io.ImmExt <> Extend.io.ImmExt
     PC.io.pc <> PCTarget.io.pc
     PC.io.dnpc <> PCTarget.io.dnpc 
-    io.halt := isEbreak && (RegFile.io.OutData1 === 1.U)     
+    //io.halt := isEbreak && (RegFile.io.OutData1 === 1.U)   
+    io.halt := isEbreak
 }
 
 
