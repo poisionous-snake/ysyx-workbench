@@ -36,7 +36,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 	@echo "### VERILATING ###"
 	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/Top.sv
 	verilator  --trace  \
-	-cc $(VSRCS) --exe $(CSRCS)  
+	-cc $(VSRCS) --exe -lreadline $(CSRCS)  
     
 build: $(BIN)
 
