@@ -11,7 +11,7 @@
 #include "sdb.h"
 #include "../step.h"
 
-extern VTop * dut = NULL;
+extern VTop * dut ;
 
 typedef  uint32_t word_t;
 typedef uint32_t paddr_t;
