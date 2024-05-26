@@ -4,7 +4,7 @@
 #include <verilated_vcd_c.h>
 #include <VTop.h>
 #include <VTop___024root.h>
-#include <trace/trace.h>
+#include "trace/trace.h"
 
 extern vluint64_t sim_time;
 extern VTop * dut;
