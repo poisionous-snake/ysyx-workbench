@@ -11,6 +11,8 @@
 #include "sdb.h"
 #include "../step.h"
 
+extern VTop * dut = NULL;
+
 typedef  uint32_t word_t;
 typedef uint32_t paddr_t;
 
@@ -68,38 +70,38 @@ static int cmd_info(char *args){
     if(arg2!=NULL){
         printf("Too much args \n");
     }
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_0);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_1);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_2);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_3);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_4);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_5);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_6);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_7);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_8);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_9);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_10);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_11);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_12);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_13);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_14);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_15);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_16);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_17);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_18);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_19);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_20);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_21);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_22);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_23);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_24);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_25);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_26);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_27);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_28);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_29);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_30);
-    printf("  :%8x", Top__DOT__RegFile__DOT__regOfVec_31);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_0);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_1);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_2);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_3);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_4);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_5);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_6);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_7);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_8);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_9);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_10);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_11);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_12);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_13);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_14);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_15);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_16);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_17);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_18);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_19);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_20);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_21);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_22);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_23);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_24);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_25);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_26);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_27);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_28);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_29);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_30);
+    printf("  :%8x", &dut->Top__DOT__RegFile__DOT__regOfVec_31);
     //reg_display();
     return 0;
 }
