@@ -1,8 +1,10 @@
 #include <readline/readline.h>
 #include <readline/history.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
 #include "sdb.h"
+#include "../step.h"
 
 typedef  uint32_t word_t;
 typedef uint32_t paddr_t;
@@ -18,20 +20,20 @@ static char* rl_gets() {
 
   line_read = readline("(npc) ");
 
-  if (line_read && *line_read) {
-    add_history(line_read);
-  }
+  //if (line_read && *line_read) {
+    //add_history(line_read);
+ // }
 
   return line_read;
 }
 
 static int cmd_help(char *args);
 
-static int cmd_c(char )
+static int cmd_c(char * )
 {
     //step()
     printf("Not implemented!");
-
+    return 0;
 }
 
 static int cmd_si(char *args)
@@ -61,7 +63,7 @@ static int cmd_info(char *args){
     if(arg2!=NULL){
         printf("Too much args \n");
     }
-    reg_display();
+    //reg_display();
     return 0;
 }
 
@@ -72,10 +74,10 @@ static int cmd_x(char *args){
 	paddr_t addr = 0;
 	sscanf(N,"%d",&len);
 	sscanf(start,"%x",&addr);
-	for(int i = 0;i < len;i++){
-		printf("0x%08x\n",paddr_read(addr,4));
-		addr += 4;
-	}
+	//for(int i = 0;i < len;i++){
+		//printf("0x%08x\n",paddr_read(addr,4));
+		//addr += 4;
+	//}
 	return 0;
 }
 

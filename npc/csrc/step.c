@@ -1,4 +1,4 @@
-#include "step.c"
+#include "step.h"
 extern vluint64_t sim_time;
 extern VTop * dut;
 extern VerilatedVcdC * m_trace;
