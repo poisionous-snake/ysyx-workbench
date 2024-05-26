@@ -35,8 +35,8 @@ LDFLAGS += -lreadline
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/Top.sv
-	verilator  --trace  -LDFLAGS -lreadline\
-	-cc $(VSRCS) --exe $(CSRCS)  
+	verilator  --trace  -cc -LDFLAGS -lreadline\
+	 $(VSRCS) --exe $(CSRCS)  
     
 build: $(BIN)
 
