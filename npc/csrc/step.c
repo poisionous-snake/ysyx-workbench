@@ -1,4 +1,11 @@
 #include "step.h"
+#include <verilated.h>
+#include <verilated_dpi.h>
+#include <verilated_vcd_c.h>
+#include <VTop.h>
+#include <VTop___024root.h>
+
+
 extern vluint64_t sim_time;
 extern VTop * dut;
 extern VerilatedVcdC * m_trace;
