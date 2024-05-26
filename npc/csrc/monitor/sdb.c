@@ -1,9 +1,11 @@
 #include <readline/readline.h>
 #include <readline/history.h>
-//#include <trace.h"
+#include <string.h>
+#include <stdint.h>
 #include "sdb.h"
 
-typedef word_t uint32_t;
+typedef  uint32_t word_t;
+typedef uint32_t paddr_t;
 
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
@@ -14,7 +16,7 @@ static char* rl_gets() {
     line_read = NULL;
   }
 
-  line_read = readline("(nemu) ");
+  line_read = readline("(npc) ");
 
   if (line_read && *line_read) {
     add_history(line_read);
@@ -93,7 +95,7 @@ static struct {
     //{ "w", "Create watchpoint",cmd_w},
     /* TODO: Add more commands */
 };
-
+#define ARRLEN(A) sizeof(A)/sizeof(A[0])
 #define NR_CMD ARRLEN(cmd_table)
 
 static int cmd_help(char *args) {
