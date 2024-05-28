@@ -42,18 +42,13 @@ VM_USER_LDLIBS = \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
-	main \
-	monitor \
-	sdb \
 	step \
-	trace \
+	main \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
 	. \
-	/home/yzy/ysyx-workbench/npc/csrc \
-	/home/yzy/ysyx-workbench/npc/csrc/monitor \
-	/home/yzy/ysyx-workbench/npc/csrc/utlis \
+	./csrc \
 
 
 ### Default rules...
@@ -65,15 +60,9 @@ include $(VERILATOR_ROOT)/include/verilated.mk
 ### Executable rules... (from --exe)
 VPATH += $(VM_USER_DIR)
 
+step.o: ./csrc/step.c
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 main.o: ./main.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-monitor.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/monitor.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-step.o: /home/yzy/ysyx-workbench/npc/csrc/step.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 
 ### Link rules... (from --exe)
