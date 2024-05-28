@@ -9,7 +9,7 @@
 #include <VTop.h>
 #include <VTop___024root.h>
 
-#include "csrc/monitor/sdb.h"
+//#include "csrc/monitor/sdb.h"
 #include "csrc/step.h"
 
 #define MAX_SIM_TIME 300
