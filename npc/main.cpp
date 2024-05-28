@@ -10,8 +10,8 @@
 #include <VTop___024root.h>
 
 #include "csrc/monitor/sdb.h"
+#include "csrc/step.h"
 
-//c#define DEBUG
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
