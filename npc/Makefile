@@ -27,7 +27,7 @@ clean:
 
 ALL := $(value ALL)
 CSRCS = ./main.cpp  
-CSRCS += $(shell find $(abspath ./csrc ./csrc/utlis ./csrc/monitor) -name "*.c" -or -name "*.cc" -or -name "*.h")
+CSRCS += $(shell find $(abspath ./csrc ./csrc/utlis ./csrc/monitor) -name "*.c" -or -name "*.cc" -or -name "*.cpp")
 #CSRCS += $(shell find $(abspath ./csrc/utlis) -name ".c" -)
 VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
