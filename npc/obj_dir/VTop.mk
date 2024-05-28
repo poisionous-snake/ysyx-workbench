@@ -46,7 +46,6 @@ VM_USER_CLASSES = \
 	monitor \
 	sdb \
 	step \
-	diasm \
 	trace \
 
 # User .cpp directories (from .cpp's on Verilator command line)
@@ -73,8 +72,6 @@ monitor.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/monitor.c
 sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 step.o: /home/yzy/ysyx-workbench/npc/csrc/step.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-diasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/diasm.cc
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
