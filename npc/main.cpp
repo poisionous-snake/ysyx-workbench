@@ -11,7 +11,7 @@
 
 #include "csrc/monitor/sdb.h"
 
-#define DEBUG
+//c#define DEBUG
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
@@ -24,22 +24,6 @@ void load_prog(const char * bin){
     assert(fp);
     fclose(fp);
 }
-
-/*
-void step(int n){
-    for( ;n>0;n--){
-        dut->clock ^= 1;
-        dut->eval();
-        m_trace->dump(sim_time);
-        sim_time ++; 
-
-        dut->clock ^= 1;
-        dut->eval();
-        m_trace->dump(sim_time);
-        sim_time ++;
-    }
-}
-*/
 
 int main(int argc, char** argv, char** env){
     srand(time(NULL));
@@ -72,13 +56,9 @@ int main(int argc, char** argv, char** env){
         step(1);
     }
 #endif
-    /*
-    while( !dut -> io_halt && sim_time < MAX_SIM_TIME ){
-        step(1);
-    }
-    */
 
     m_trace->close();
     delete dut;
+    delete m_trace;
     return 0;
 }
