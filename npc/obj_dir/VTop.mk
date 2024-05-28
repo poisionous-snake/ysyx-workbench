@@ -46,6 +46,7 @@ VM_USER_CLASSES = \
 	monitor \
 	sdb \
 	step \
+	diasm \
 	trace \
 
 # User .cpp directories (from .cpp's on Verilator command line)
@@ -53,7 +54,7 @@ VM_USER_DIR = \
 	. \
 	/home/yzy/ysyx-workbench/npc/csrc \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor \
-	/home/yzy/ysyx-workbench/npc/csrc/trace \
+	/home/yzy/ysyx-workbench/npc/csrc/utlis \
 
 
 ### Default rules...
@@ -73,7 +74,9 @@ sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 step.o: /home/yzy/ysyx-workbench/npc/csrc/step.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-trace.o: /home/yzy/ysyx-workbench/npc/csrc/trace/trace.c
+diasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/diasm.cc
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 
 ### Link rules... (from --exe)
