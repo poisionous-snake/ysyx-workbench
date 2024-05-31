@@ -48,14 +48,14 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
-
-#ifdef DEBUG
-    sdb_mainloop();  // this mainloop include cpu_exec(), trace and difftest
-#else
+//#define DEBUG
+//#ifdef DEBUG
+  //  sdb_mainloop();  // this mainloop include cpu_exec(), trace and difftest
+//#else
     while(sim_time < MAX_SIM_TIME && !dut -> io_halt){
         step(1);
     }
-#endif
+//#endif
 
     m_trace->close();
     delete dut;
