@@ -23,7 +23,7 @@
 struct diff_context{
   word_t gpr[32];
   word_t pc;
-}
+};
 
 __EXPORT void difftest_memcpy(paddr_t addr, void *buf, size_t n, bool direction) {
   if (direction == DIFFTEST_TO_REF) {
@@ -36,13 +36,14 @@ __EXPORT void difftest_memcpy(paddr_t addr, void *buf, size_t n, bool direction)
 }
 
 __EXPORT void difftest_regcpy(void *dut, bool direction) {
+  struct diff_context* ctx = (struct diff_context*)dut;
   if(direction == DIFFTEST_TO_REF){
     for(int i = 0; i<NGPR;i++){
-      cpu.gpr[i] = 
+      cpu.gpr[i] = ctx -> gpr[i];
     }
   }else{
     for(int i = 0; i < NGPR; i++){
-
+      ctx -> gpr[i] = cpu.gpr[i];
     }
   }
 }
