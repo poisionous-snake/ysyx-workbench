@@ -48,7 +48,12 @@ static vaddr_t *csr_register(word_t imm) {
   }
 }
 
-#define ECALL(dnpc) { bool success; dnpc = (isa_raise_intr(isa_reg_str2val("a7", &success), s->pc)); }
+//#define ECALL(dnpc) { bool success; dnpc = (isa_raise_intr(isa_reg_str2val("a7", &success), s->pc)); }
+#define ECALL { \
+  word_t no = 0xb;\
+  IFDEF(CONFIG_ETRACE, );\
+  s->dnpc = (isa_raise_intr(no, s->pc));\
+} 
 #define CSR(i) *csr_register(i)
 
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
@@ -137,15 +142,15 @@ static int decode_exec(Decode *s) {
   INSTPAT("0000000 ????? ????? 110 ????? 01100 11", or     , R, R(rd) = src1 | src2);
   INSTPAT("0000000 00001 00000 000 00000 11100 11", ebreak , N, NEMUTRAP(s->pc, R(10))); // R(10) is $a0
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc)); 
-  INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw  , I, //R(rd) = CSR(imm); CSR(imm) = src1;
-                                                                CSR(imm) = src1; R(rd) = CSR(imm));   //control state register (CSR) 
-  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs  , I, //R(rd) = CSR(imm); CSR(imm) |= src1 
-                                                                CSR(imm) |= src1; R(rd) = src1);   //                             
+  INSTPAT("??????? ????? ????? 001 ????? 11100 11", csrrw  , I, R(rd) = CSR(imm); CSR(imm) = src1);
+                                                                //CSR(imm) = src1; R(rd) = CSR(imm));   //control state register (CSR) 
+  INSTPAT("??????? ????? ????? 010 ????? 11100 11", csrrs  , I, R(rd) = CSR(imm); CSR(imm) |= src1); 
+                                                                //CSR(imm) |= src1; R(rd) = src1);   //                             
   INSTPAT("??????? ????? ????? 011 ????? 11100 11", csrrc  , I, );   //                          
   INSTPAT("??????? ????? ????? 101 ????? 11100 11", csrrwi , I, );     
   INSTPAT("??????? ????? ????? 110 ????? 11100 11", csrrsi , I, );     
   INSTPAT("??????? ????? ????? 111 ????? 11100 11", csrci  , I, );     
-  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , I, ECALL(s->dnpc));
+  INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , I, ECALL);
   INSTPAT_END();
 
   R(0) = 0; // reset $zero to 0
