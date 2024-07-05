@@ -26,10 +26,10 @@ typedef struct {
     EVENT_NULL = 0,
     EVENT_YIELD, EVENT_SYSCALL, EVENT_PAGEFAULT, EVENT_ERROR,
     EVENT_IRQ_TIMER, EVENT_IRQ_IODEV,
-  } event;
-  uintptr_t cause, ref;
+  } event; //事件编号
+  uintptr_t cause, ref; // uintptr_t(in <stdint.h>) store a pointer or address, large enough to hold the pointer for any object
   const char *msg;
-} Event;
+} Event;  //1.执行流切换的原因 2.程序的上下文
 
 // A protected address space with user memory @area
 // and arch-dependent @ptr
