@@ -48,6 +48,10 @@ static vaddr_t *csr_register(word_t imm) {
   }
 }
 
+void trace_exception(word_t NO, vaddr_t epc){
+  log_write("etrace: trigger exception [" FMT_WORD " ] at " FMT_WORD "\n", NO, epc);
+}
+
 //#define ECALL(dnpc) { bool success; dnpc = (isa_raise_intr(isa_reg_str2val("a7", &success), s->pc)); }
 #define ECALL { \
   word_t no = 0xb;\
