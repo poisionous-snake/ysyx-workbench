@@ -56,6 +56,14 @@ static vaddr_t *csr_register(word_t imm) {
 } 
 #define CSR(i) *csr_register(i)
 
+#define MRET { \
+  s->dnpc = cpu.csr.mepc; \
+  cpu.csr.mstatus &= ~(1<<3); \
+  cpu.csr.mstatus |= ((cpu.csr.mstatus&(1<<7))>>4); \
+  cpu.csr.mstatus |= (1<<7); \
+  cpu.csr.mstatus &= ~((1<<11)+(1<<12)); \
+}
+
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst.val;
   int rs1 = BITS(i, 19, 15);
@@ -150,6 +158,7 @@ static int decode_exec(Decode *s) {
   INSTPAT("??????? ????? ????? 110 ????? 11100 11", csrrsi , I, );     
   INSTPAT("??????? ????? ????? 111 ????? 11100 11", csrci  , I, );     
   INSTPAT("0000000 00000 00000 000 00000 11100 11", ecall  , I, ECALL);
+  INSTPAT("0011000 00010 00000 000 00000 11100 11", mret   , I, MRET);
   INSTPAT("??????? ????? ????? ??? ????? ????? ??", inv    , N, INV(s->pc)); 
   INSTPAT_END();
 
