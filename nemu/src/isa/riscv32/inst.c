@@ -65,8 +65,9 @@ void trace_exception(word_t NO, vaddr_t epc){
   cpu.csr.mstatus &= ~(1<<3);\
   cpu.csr.mstatus |= (cpu.csr.mstatus & (1<<7)) >> 4;  /* MPIE->MIE */ \
   cpu.csr.mstatus |= (1<<7); /* MPIE->1 */\
-  cpu.csr.mstatus &= ~((1<<11)|(1<<12)); /* MPP->0 */\
 }
+  //cpu.csr.mstatus &= ~((1<<11)|(1<<12)); /* MPP->0 */
+
 
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
   uint32_t i = s->isa.inst.val;
