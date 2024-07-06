@@ -62,10 +62,10 @@ void trace_exception(word_t NO, vaddr_t epc){
 
 #define MRET { \
   s->dnpc = cpu.csr.mepc; \
-  cpu.csr.mstatus &= ~(1<<3); \
-  cpu.csr.mstatus |= ((cpu.csr.mstatus&(1<<7))>>4); \
-  cpu.csr.mstatus |= (1<<7); \
-  cpu.csr.mstatus &= ~((1<<11)+(1<<12)); \
+  cpu.csr.mstatus = (cpu.csr.mstatus & ~((1<<3)|(1<<7)|(1<<11)|(1<<12)))\
+                  | ((cpu.csr.mstatus & (1<<7)) >> 4)\
+                  |((1<<7) | (1<<3));\
+  cpu.csr.mstatus &= ~(1<<11); \
 }
 
 static void decode_operand(Decode *s, int *rd, word_t *src1, word_t *src2, word_t *imm, int type) {
