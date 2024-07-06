@@ -24,6 +24,11 @@ word_t isa_raise_intr(word_t NO, vaddr_t epc) {
   }
   cpu.csr.mcause = NO;
   cpu.csr.mepc = epc;
+  cpu.csr.mstatus &= ~(1<<7);
+  cpu.csr.mstatus |= (cpu.csr.mstatus & (1<<3)) >> 4;  /* MPIE->MIE */ 
+  cpu.csr.mstatus &= ~(1<<3); /* MPIE->1 */
+  cpu.csr.mstatus |= ((1<<11)|(1<<12)); /* MPP->0 */
+
   return cpu.csr.mtvec;
 }
 
