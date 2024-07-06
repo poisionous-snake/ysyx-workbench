@@ -55,16 +55,16 @@ void trace_exception(word_t NO, vaddr_t epc){
 //#define ECALL(dnpc) { bool success; dnpc = (isa_raise_intr(isa_reg_str2val("a7", &success), s->pc)); }
 #define ECALL { \
   word_t no = 0xb;\
-  IFDEF(CONFIG_ETRACE, );\
+  IFDEF(CONFIG_ETRACE, trace_exception(no, s->pc));\
   s->dnpc = (isa_raise_intr(no, s->pc));\
 } 
 #define CSR(i) *csr_register(i)
 
-#define MRET { \
-  s->dnpc = cpu.csr.mepc; \
-  cpu.csr.mstatus = (cpu.csr.mstatus & ~(1<<3))\
-                  | ((cpu.csr.mstatus & (1<<7)) >> 4)  /* MPIE->MIE */\
-                  |((1<<7));\
+#define MRET {\
+  s->dnpc = cpu.csr.mepc;\
+  cpu.csr.mstatus &= ~(1<<3);\
+  cpu.csr.mstatus |= (cpu.csr.mstatus & (1<<7)) >> 4;  /* MPIE->MIE */ \
+  cpu.csr.mstatus |= (1<<7); /* MPIE->1 */\
   cpu.csr.mstatus &= ~((1<<11)|(1<<12)); /* MPP->0 */\
 }
 
