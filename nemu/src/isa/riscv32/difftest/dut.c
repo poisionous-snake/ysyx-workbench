@@ -17,6 +17,11 @@
 #include <cpu/difftest.h>
 #include "../local-include/reg.h"
 
+#define CHECKDIFF(p) if(ref_r->csr.p != cpu.csr.p){\
+  printf("difftest fail at " #p ", except %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
+  return false;\
+}
+
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   int reg_num = ARRLEN(cpu.gpr);
   for (int i = 0; i < reg_num; i++) {
@@ -25,6 +30,11 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
       return false;
     }
   }
+  //CHECKDIFF(pc);
+  CHECKDIFF(mstatus);
+  CHECKDIFF(mcause);
+  CHECKDIFF(mepc);
+  CHECKDIFF(mtvec);
   return true;
 }
 
