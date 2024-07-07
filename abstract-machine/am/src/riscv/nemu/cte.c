@@ -13,15 +13,7 @@ Context* __am_irq_handle(Context *c) {
       case 0: ev.event = EVENT_SYSCALL; break;
       default: ev.event = EVENT_ERROR; break;
     }
-    
-    if(c->GPR1 == -1){
-      ev.event = EVENT_YIELD;
-    }else if(c-> GPR1 >= 0 && c -> GPR1 <= 19){
-      ev.event = EVENT_SYSCALL;
-    }else{
-      ev.event = EVENT_ERROR;
-    }
-    
+
     c = user_handler(ev, c);
     assert(c != NULL);
   }
@@ -44,8 +36,8 @@ bool cte_init(Context*(*handler)(Event, Context*)) {
 Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   Context * ct = (Context *)(kstack.end - sizeof(Context));
   ct->mepc = (uintptr_t)entry;
-  ct->gpr[10] = (uintptr_t)arg;
-  ct->mstatus = 0x1800;
+  ct->gpr[0] = (uintptr_t)arg;
+  ct->mstatus = 0x00001800;
   return ct;
 }
 
