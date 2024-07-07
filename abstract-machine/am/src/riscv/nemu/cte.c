@@ -10,9 +10,6 @@ Context* __am_irq_handle(Context *c) {
     
     switch (c->mcause) {
       case 11: ev.event = EVENT_YIELD; break;
-      case 0x80000003:
-      case 0x80000005:
-      case 0x80000007: ev.event = EVENT_IRQ_TIMER; break;
       case 0: ev.event = EVENT_SYSCALL; break;
       default: ev.event = EVENT_ERROR; break;
     }
