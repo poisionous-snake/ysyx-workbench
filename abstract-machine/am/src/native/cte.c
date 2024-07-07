@@ -176,7 +176,7 @@ Context* kcontext(Area kstack, void (*entry)(void *), void *arg) {
   c->vm_head = NULL;
 
   c->GPR1 = (uintptr_t)arg;
-  c->gpr[10]= (uintptr_t)entry;
+  c->GPR2= (uintptr_t)entry;
   return c;
 }
 
