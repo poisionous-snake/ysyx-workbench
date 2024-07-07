@@ -13,7 +13,7 @@ Context* __am_irq_handle(Context *c) {
       case 11: ev.event = EVENT_SYSCALL; break;
       default: ev.event = EVENT_ERROR; break;
     }
-    /*
+    
     if(c->GPR1 == -1){
       ev.event = EVENT_YIELD;
     }else if(c-> GPR1 >= 0 && c -> GPR1 <= 19){
@@ -21,7 +21,7 @@ Context* __am_irq_handle(Context *c) {
     }else{
       ev.event = EVENT_ERROR;
     }
-    */
+    
     c = user_handler(ev, c);
     assert(c != NULL);
   }
