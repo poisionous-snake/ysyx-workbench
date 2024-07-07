@@ -41,7 +41,7 @@ bool cte_init(Context*(*handler)(Event, Context*)) {
 
 Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   Context * ct = (Context *)(kstack.end - sizeof(Context));
-  ct->mepc = (uintptr_t)entry;
+  ct->mepc = (uintptr_t)entry - 4;
   ct->GPR2 = (uintptr_t)arg;
   return ct;
 }
