@@ -36,7 +36,7 @@ bool cte_init(Context*(*handler)(Event, Context*)) {
 Context *kcontext(Area kstack, void (*entry)(void *), void *arg) {
   Context * ct = (Context *)(kstack.end - sizeof(Context));
   ct->mepc = (uintptr_t)entry;
-  ct->gpr[0] = (uintptr_t)arg;
+  ct->GPR2 = (uintptr_t)arg;
   ct->mstatus = 0x00001800;
   return ct;
 }
