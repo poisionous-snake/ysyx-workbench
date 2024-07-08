@@ -10,7 +10,6 @@ Context* __am_irq_handle(Context *c) {
     
     switch (c->mcause) {
       case 0: ev.event = EVENT_SYSCALL; break;
-      //case 0x800000005: ev.event = EVENT_IRQ_TIMER; break; //M-Mode 
       case 11: ev.event = EVENT_YIELD; break;
       default: ev.event = EVENT_ERROR; break;
     }
@@ -22,7 +21,7 @@ Context* __am_irq_handle(Context *c) {
         case EVENT_PAGEFAULT:
         case EVENT_ERROR:
           break;
-        default: c->mepc += 4;
+        default: c->mepc += 4; break;
     }
 
     assert(c != NULL);
