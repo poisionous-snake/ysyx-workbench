@@ -17,12 +17,12 @@ Context* __am_irq_handle(Context *c) {
     c = user_handler(ev, c);
 
     //add pc when approiate 
-    switch(ev.event){
-        case EVENT_PAGEFAULT:
-        case EVENT_ERROR:
-          break;
-        default: c->mepc += 4; break;
-    }
+    // switch(ev.event){
+    //     case EVENT_PAGEFAULT:
+    //     case EVENT_ERROR:
+    //       break;
+    //     default: c->mepc += 4; break;
+    // }
 
     assert(c != NULL);
   }
