@@ -2,7 +2,9 @@ package IFU
 import chisel3._
 
 
-class 
+class IFU extends  Module{
+
+} 
 
 
 
