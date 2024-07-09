@@ -48,7 +48,7 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
-#define DEBUG
+//#define DEBUG
 #ifdef DEBUG
     init_monitor(argc, argv);  // this mainloop include cpu_exec(), trace and difftest
 #else
