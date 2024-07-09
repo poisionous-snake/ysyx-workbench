@@ -67,12 +67,12 @@ void step(int n){
 }
 
 
-void cpu_exec(int n){
-    for( ;n>0; n--){
-        step(1);
-        difftest_step(1);
+// void cpu_exec(int n){
+//     for( ;n>0; n--){
+//         step(1);
+//         difftest_step(1);
 
-        difftest_checkregs();
-    }
-    return ;
-}
+//         difftest_checkregs();
+//     }
+//     return ;
+// }
