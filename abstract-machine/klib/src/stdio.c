@@ -7,6 +7,13 @@
 
 static char num2str[] = "0123456789ABCDEF";
 
+struct cookie {
+    char *s;
+    size_t n;
+};
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
 int printf(const char *fmt, ...) {
     va_list args;
     va_start(args, fmt);
@@ -72,7 +79,7 @@ int vsprintf(char *str, const char *format, va_list args) {
                     break;
                 }
                 case 'c': {
-                    //char value = va_arg(args, int);
+                    char value = va_arg(args, int);
                     
                     break;
                 }
