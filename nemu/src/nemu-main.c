@@ -19,6 +19,7 @@ void init_monitor(int, char *[]);
 void am_init_monitor();
 void engine_start();
 int is_exit_status_bad();
+void display_iring();
 
 int main(int argc, char *argv[]) {
   /* Initialize the monitor. */
@@ -29,9 +30,8 @@ int main(int argc, char *argv[]) {
 #endif
   /* Start engine. */
   engine_start();
-#ifdef CONFIG_ITRACE
-  void display_iring();
-  display_iring();
-#endif
+
+  IFDEF(CONFIG_ITRACE,display_iring());
+
   return is_exit_status_bad();
 }
