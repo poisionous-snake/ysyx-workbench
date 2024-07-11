@@ -10,7 +10,7 @@ verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
 	mill -i $(PRJ).runMain Elaborate -td $(BUILD_DIR)
-	mv ./Top.sv ./build
+	#mv ./Top.sv ./build
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
