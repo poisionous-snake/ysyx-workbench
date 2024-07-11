@@ -41,7 +41,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 	verilator  -sv $(VSRCS) --trace  -cc -LDFLAGS -lreadline\
 	 --exe $(CSRCS)  
     
-build: $(BIN)
+build: $(BIN) 
 
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
