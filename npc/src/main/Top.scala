@@ -4,6 +4,11 @@ import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFileInline
 import DataMem._
 import PC._
+import ysyx_23060217_MEM._
+import ysyx_23060217_EXU._
+import ysyx_23060217_WBU._
+import ysyx_23060217_IDU._
+import ysyx_23060217_IFU._
 import CtrlUnit._ 
 import ALU._
 import RegFile._
