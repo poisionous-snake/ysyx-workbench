@@ -9,7 +9,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i $(PRJ).runMain Elaborate 
+	mill -i $(PRJ).runMain Elaborate -td $(BUILD_DIR)
 	mv ./Top.sv ./build
 
 help:
@@ -36,14 +36,15 @@ VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
 LDFLAGS += -lreadline 
 
+include 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	sed -i -e '/define ENABLE_INITIAL_MEM_/d' $(BUILD_DIR)/Top.sv
 	verilator -sv $(VSRCS) --trace -cc -LDFLAGS -lreadline \
 	--exe $(CSRCS)  
     
 build: $(BIN) 
 
+ARGS = --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
