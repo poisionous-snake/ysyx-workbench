@@ -9,7 +9,8 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i $(PRJ).runMain Elaborate --color 1 --target-dir $(BUILD_DIR)
+	mill -i $(PRJ).runMain Elaborate 
+	mv ./Top.sv ./build
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
