@@ -15,22 +15,6 @@ vluint64_t sim_time = 0;
 VTop * dut = NULL;
 VerilatedVcdC * m_trace = NULL;
 
-/*加载指令*/
-void load_Inst(const char * bin){
-    FILE * fp = fopen(bin, "r");
-    fread(&(dut->rootp->Top__DOT__InstMem_ext__DOT__Memory), 1, 1024, fp);
-    assert(fp);
-    fclose(fp);
-}
-
-/*加载数据*/
-void load_Data(const char * bin){
-    FILE * fp = fopen(bin, "r");
-    //fread(&(dut->rootp->Top__DOT__InstMem_ext__DOT__Memory), 1, 1024, fp);
-    assert(fp);
-    fclose(fp);
-}
-
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));

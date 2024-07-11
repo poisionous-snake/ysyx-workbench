@@ -2,7 +2,7 @@ package Top
 import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFileInline
-import DataMem._
+
 import PC._
 import ysyx_23060217_MEM._
 import ysyx_23060217_EXU._

@@ -28,7 +28,7 @@ clean:
 .PHONY: test verilog help reformat checkformat clean
 
 ALL := $(value ALL)
-CSRCS = ./main.cpp  
+CSRCS = ./npc-main.cpp  
 #CSRCS += $(shell find $(abspath ./csrc ./csrc/utlis ./csrc/monitor) -name "*.c" -or -name "*.cc" -or -name "*.cpp")
 #CSRCS += $(shell find $(abspath ./csrc) -name "*.c" )
 #CSRCS += ./csrc/step.c

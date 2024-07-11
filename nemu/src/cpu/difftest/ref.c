@@ -18,6 +18,8 @@
 #include <difftest-def.h>
 #include <memory/paddr.h>
 
+void init_mem();
+
 #define NGPR 32
 
 struct diff_context{
@@ -55,11 +57,10 @@ __EXPORT void difftest_exec(uint64_t n) {
 }
 
 __EXPORT void difftest_raise_intr(word_t NO) {
-  //assert(0);
+  assert(0);
 }
 
-__EXPORT void difftest_init(int port) {
-  void init_mem();
+__EXPORT void difftest_init(int port) { //__EXPORT用于在编译时将某个符号导出到共享对象(SO)中
   init_mem();
   /* Perform ISA dependent initialization. */
   init_isa();
