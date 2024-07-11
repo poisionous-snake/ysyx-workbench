@@ -38,15 +38,15 @@ LDFLAGS += -lreadline
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	sed -i -e '/define ENABLE_INITIAL_MEM_/d' $(BUILD_DIR)/Top.sv
-	verilator  -sv $(VSRCS) --trace  -cc -LDFLAGS -lreadline\
-	 --exe $(CSRCS)  
+	verilator -sv $(VSRCS) --trace -cc -LDFLAGS -lreadline \
+	--exe $(CSRCS)  
     
 build: $(BIN) 
 
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
-	make -C obj_dir -f VTop.mk  VTop
+	make -C obj_dir -f VTop.mk VTop
 	./obj_dir/VTop /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin 
 
 run: ./obj_dir/VTop
