@@ -10,7 +10,18 @@ void init_difftest(char *ref_so_file, long img_size, int port);
 void init_device();
 void init_sdb();
 void init_disasm(const char *triple);
-#ifndef CONFIG_TARGET_AM
+
+static void welcome() {
+  Log("Trace: %s", MUXDEF(CONFIG_TRACE, ANSI_FMT("ON", ANSI_FG_GREEN), ANSI_FMT("OFF", ANSI_FG_RED)));
+  IFDEF(CONFIG_TRACE, Log("If trace is enabled, a log file will be generated "
+        "to record the trace. This may lead to a large log file. "
+        "If it is not necessary, you can disable it in menuconfig"));
+  Log("Build time: %s, %s", __TIME__, __DATE__);
+  printf("Welcome to %s-NEMU!\n", ANSI_FMT(str(__GUEST_ISA__), ANSI_FG_YELLOW ANSI_BG_RED));
+  printf("For help, type \"help\"\n");
+}
+
+
 #include <getopt.h>
 
 void sdb_set_batch_mode();
@@ -75,7 +86,16 @@ void init_monitor(int argc, char *argv[]){
     /* Initialize devices. *//*暂时不用*/
     IFDEF(CONFIG_DEVICE, init_device());
 
-    /**/
+    /* Perform ISA dependent initialization. */
+    init_isa();
 
+    /* Initalize differential testing. */
+    init_difftest(diff_so_file, img_file, diff_so_file);
 
+    /* Initialize the simple debugger. */
+    init_sdb();
+
+    init_disasm("riscv32""-pc-linux-gnu");
+
+    welcome();
 }

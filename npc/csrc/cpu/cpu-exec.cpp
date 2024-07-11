@@ -1,180 +1,119 @@
 #include <cpu/cpu.h>
+#include <cpu/decode.h>
 #include <cpu/difftest.h>
-#include <mem/paddr.h>
-#include <module.h>
-#include <tracer/inst_tracer.h>
-#include <tracer/wave_tracer.h>
-#include <mem/mem.h>
-
+#include <locale.h>
+#include <common.h>
+#include <watchpoint.h>
+/* The assembly code of instructions executed is only output to the screen
+ * when the number of instructions executed is less than this value.
+ * This is useful when you use the `si' command.
+ * You can modify this value as you want.
+ */
 #define MAX_INST_TO_PRINT 10
 
-void device_update();
-int wp_difftest();
-
-CPU_state cpu;
+CPU_state cpu = {};
+uint64_t g_nr_guest_inst = 0;
+static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
-static uint64_t cycle_cnt = 0;
-static uint64_t inst_cnt = 0;
-static uint64_t commit_cnt = 0;
-int device_access_st = 0;
 
-mem_t mem;
-mem_t mem2;
+void device_update();
 
-void dpic_ebreak(paddr_t pc, uint32_t code) {
-  npc_state.state = NPC_END;
-  npc_state.halt_pc = pc;
-  npc_state.halt_code = code;
-}
-
-#ifdef CONFIG_FTRACE
-void trace_func_call(paddr_t pc, paddr_t target, bool is_tail);
-void trace_func_ret(paddr_t pc);
-
-void dpic_ftrace(paddr_t pc, paddr_t dnpc, uint8_t dest, word_t imm, uint8_t is_ret) {
-  if (is_ret) {
-    trace_func_ret(pc);
-  } else if (dest == 0) {
-    trace_func_call(pc, dnpc, true);
-  } else if (dest == 1) {
-    trace_func_call(pc, dnpc, false);
-  }
-}
+static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
+#ifdef CONFIG_ITRACE_COND
+  if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
 #endif
-
-// sync CPU_state
-static void set_cpu() { 
-  #include "set_cpu.h"
+  if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
+  IFDEF(CONFIG_DIFFTEST, difftest_step(_this->pc, dnpc));
+  IFDEF(CONFIG_WATCHPOINT, wp_difftest()); // this line
 }
 
-static void single_cycle() {
-  ++cycle_cnt;
-  dut.clock = 0;
-  dut.eval();
-  IFDEF(CONFIG_WTRACE, wavetracer.dump_single());
-  dut.clock = 1;
-  dut.eval();
-
-  // imem
-  dut.io_icacheAXI_ar_ready = true;
-  dut.io_icacheAXI_r_valid = mem.r_valid();
-  dut.io_icacheAXI_r_bits_data = mem.r_data();
-  dut.io_icacheAXI_r_bits_last = mem.r_last();
-
-  mem_input_t in;
-  in.reset = dut.reset;
-  in.ar_valid = dut.io_icacheAXI_ar_valid;
-  in.ar_addr = dut.io_icacheAXI_ar_bits_addr;
-  in.ar_len = dut.io_icacheAXI_ar_bits_len;
-  in.ar_size = dut.io_icacheAXI_ar_bits_size;
-  in.r_ready = dut.io_icacheAXI_r_ready;
-  in.aw_valid = false;
-  in.w_valid = false;
-
-  mem.tick(in, "icache");
-
-  // dmem
-  dut.io_dcacheAXI_ar_ready = mem2.ar_ready();
-  dut.io_dcacheAXI_r_valid = mem2.r_valid();
-  // printf("r_fire = %d, ar_fire = %d, dcache_has_r_data = %d, rdata = " FMT_WORD "\n", mem2.r_valid() && dut.io_dcacheAXI_r_ready, mem2.ar_ready() && dut.io_dcacheAXI_ar_valid, mem2.has_r_data(), mem2.r_data());
-  dut.io_dcacheAXI_r_bits_data = mem2.r_data();
-  dut.io_dcacheAXI_r_bits_last = mem2.r_last();
-  dut.io_dcacheAXI_aw_ready = mem2.aw_ready();
-  dut.io_dcacheAXI_w_ready = mem2.w_ready();
-  dut.io_dcacheAXI_b_valid = mem2.b_valid();
-
-  mem_input_t in2;
-  in2.reset = dut.reset;
-  in2.ar_valid = dut.io_dcacheAXI_ar_valid;
-  in2.ar_addr = dut.io_dcacheAXI_ar_bits_addr;
-  in2.ar_len = dut.io_dcacheAXI_ar_bits_len;
-  in2.ar_size = dut.io_dcacheAXI_ar_bits_size;
-  in2.r_ready = dut.io_dcacheAXI_r_ready;
-  in2.aw_valid = dut.io_dcacheAXI_aw_valid;
-  in2.aw_len = dut.io_dcacheAXI_aw_bits_len;
-  in2.aw_size = dut.io_dcacheAXI_aw_bits_size;
-  in2.aw_addr = dut.io_dcacheAXI_aw_bits_addr;
-  in2.w_valid = dut.io_dcacheAXI_w_valid;
-  in2.w_strb = dut.io_dcacheAXI_w_bits_strb;
-  in2.w_data = dut.io_dcacheAXI_w_bits_data;
-  in2.w_last = dut.io_dcacheAXI_w_bits_last;
-  in2.b_ready = dut.io_dcacheAXI_b_ready;
-
-  mem2.tick(in2, "dcache");
-
-  dut.eval();
-  IFDEF(CONFIG_WTRACE, wavetracer.dump_single());
-}
-
-void cpu_reset(int n) {
-  dut.reset = 1;
-  while (n-- > 0) single_cycle();
-  cpu.pc = 0x80000000;
-  cpu.mstatus = 0xa00001800;
-}
-
-void dpic_commit(unsigned long long pc, unsigned int inst, unsigned long long npc, char dm_access) {
-  // printf("commit %08x at " FMT_PADDR " npc=" FMT_PADDR "\n", inst, pc, npc);
-  commit_cnt--;
-  inst_cnt++;
-  set_cpu();
-  cpu.pc = npc;
-
-  if (device_access_st && dm_access) {
-    device_access_st--;
-    difftest_skip_ref();
+static void exec_once(Decode *s, vaddr_t pc) {
+  s->pc = pc;
+  s->snpc = pc;//static next PC
+  isa_exec_once(s);
+  cpu.pc = s->dnpc;//dynamic next PC
+#ifdef CONFIG_ITRACE
+  char *p = s->logbuf;
+  p += snprintf(p, sizeof(s->logbuf), FMT_WORD ":", s->pc);
+  int ilen = s->snpc - s->pc;
+  int i;
+  uint8_t *inst = (uint8_t *)&s->isa.inst.val;
+  for (i = ilen - 1; i >= 0; i --) {
+    p += snprintf(p, 4, " %02x", inst[i]);
   }
+  int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
+  int space_len = ilen_max - ilen;
+  if (space_len < 0) space_len = 0;
+  space_len = space_len * 3 + 1;
+  memset(p, ' ', space_len);
+  p += space_len;
 
-  IFDEF(CONFIG_ITRACE, itracer.trace(pc, inst, g_print_step));
-  IFDEF(CONFIG_WATCHPOINT, if (wp_difftest()) npc_state.state = NPC_STOP);
-  device_update();
-  IFDEF(CONFIG_DIFFTEST, difftest_step(pc));
+#ifndef CONFIG_ISA_loongarch32r
+  void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
+  disassemble(p, s->logbuf + sizeof(s->logbuf) - p,
+      MUXDEF(CONFIG_ISA_x86, s->snpc, s->pc), (uint8_t *)&s->isa.inst.val, ilen);
+#else
+  p[0] = '\0'; // the upstream llvm does not support loongarch32r
+#endif
+#endif
 }
 
-static void exec(uint64_t n) {
-  commit_cnt = n;
-
-  if (dut.reset == 1) {
-    dut.reset = 0;
-    dut.eval();
-    set_cpu();
-  }
-
-  while (commit_cnt > 0) {
-    single_cycle();
-    if (npc_state.state != NPC_RUNNING) break;
+static void execute(uint64_t n) {
+  Decode s;
+  for (;n > 0; n --) {
+    exec_once(&s, cpu.pc);
+    g_nr_guest_inst ++;
+    trace_and_difftest(&s, cpu.pc);
+    if (nemu_state.state != NEMU_RUNNING) break;
+    IFDEF(CONFIG_DEVICE, device_update());
   }
 }
 
+static void statistic() {
+  IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
+#define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
+  Log("host time spent = " NUMBERIC_FMT " us", g_timer);
+  Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
+  if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
+  else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
+}
+
+void assert_fail_msg() {
+#ifdef CONFIG_ITRACE
+  void display_iring(void);//declaration
+  display_iring();/*MODIFIED*/
+#endif
+  isa_reg_display();
+  statistic();
+}
+
+/* Simulate how the CPU works. */
 void cpu_exec(uint64_t n) {
-  g_print_step = (n <= MAX_INST_TO_PRINT);
-
-  switch (npc_state.state) {
-    case NPC_END:
-    case NPC_ABORT:
-      printf(
-          "Program execution has ended. To restart the program, exit NPC and "
-          "run again.\n");
+  g_print_step = (n < MAX_INST_TO_PRINT);
+  switch (nemu_state.state) {
+    case NEMU_END: case NEMU_ABORT:
+      printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
       return;
-    default:
-      npc_state.state = NPC_RUNNING;
+    default: nemu_state.state = NEMU_RUNNING;
   }
 
-  exec(n);
+  uint64_t timer_start = get_time();
 
-  switch (npc_state.state) {
-    case NPC_RUNNING:
-      npc_state.state = NPC_STOP;
-      break;
-    case NPC_END:
-    case NPC_ABORT:
-    if (npc_state.halt_code != 0) itracer.dump();
-      // IFDEF(CONFIG_ITRACE, );
-      Log("npc: %s \n\thalt_code=%d\n\thalt_pc=" FMT_PADDR "\n\t%lu instructions executed\n\tIPC=%0.6f",
-          npc_state.state == NPC_ABORT ? ANSI_FMT("ABORT", ANSI_FG_RED) : 
-          (npc_state.halt_code == 0 ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN) :
-          ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED)),
-          npc_state.halt_code, npc_state.halt_pc, inst_cnt, (double)inst_cnt/cycle_cnt);
-      // fallthrough
+  execute(n);
+
+  uint64_t timer_end = get_time();
+  g_timer += timer_end - timer_start;
+
+  switch (nemu_state.state) {
+    case NEMU_RUNNING: nemu_state.state = NEMU_STOP; break;
+
+    case NEMU_END: case NEMU_ABORT:
+      Log("nemu: %s at pc = " FMT_WORD,
+          (nemu_state.state == NEMU_ABORT ? ANSI_FMT("ABORT", ANSI_FG_RED) :
+           (nemu_state.halt_ret == 0 ? ANSI_FMT("HIT GOOD TRAP", ANSI_FG_GREEN) :
+            ANSI_FMT("HIT BAD TRAP", ANSI_FG_RED))),
+          nemu_state.halt_pc);
+      // fall through
+    case NEMU_QUIT: statistic();
   }
 }

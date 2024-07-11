@@ -1,33 +1,120 @@
+#include <isa.h>
+#include <cpu/cpu.h>
 #include <readline/readline.h>
 #include <readline/history.h>
-#include <utils.h>
-#include <cpu/cpu.h>
-#include <mem/paddr.h>
-
-#define NR_CMD ARRLEN(cmd_table)
-
-// expr
-void init_regex();
-word_t expr(char *e, bool *success);
-// watchpoint
-void init_wp_pool();
-void wp_iterate();
-void wp_watch(char*, word_t);
-void wp_remove(int);
-
-
-static int cmd_help(char*);
-static int cmd_c(char*);
-static int cmd_q(char*);
-static int cmd_si(char*);
-static int cmd_info(char*);
-static int cmd_x(char*);
-static int cmd_p(char*);
-static int cmd_w(char*);
-// static int cmd_d(char*);
+#include <trace.h>
+#include "sdb.h"
 
 static int is_batch_mode = false;
 
+void init_regex();
+void init_wp_pool();
+/* We use the `readline' library to provide more flexibility to read from stdin. */
+static char* rl_gets() {
+  static char *line_read = NULL;
+
+  if (line_read) {
+    free(line_read);
+    line_read = NULL;
+  }
+
+  line_read = readline("(nemu) ");
+
+  if (line_read && *line_read) {
+    add_history(line_read);
+  }
+
+  return line_read;
+}
+
+static int cmd_c(char *args) {
+  cpu_exec(-1);
+  return 0;
+}
+
+
+static int cmd_q(char *args) {
+  nemu_state.state = NEMU_QUIT;
+  return -1;
+}
+
+static int cmd_help(char *args);
+
+static int cmd_si(char *args)
+{
+  int N = 1;
+  /* extract the first argument */
+  char *arg = strtok(NULL, " ");
+  char *arg2 = strtok(NULL," ");    //find more argument
+  if(arg2!=NULL){
+		printf("Too much args \n");  
+  }
+  else if(arg==NULL){
+    cpu_exec(N);
+  }
+  else{
+    sscanf(arg,"%d",&N);
+    if(N<0||N>9){
+      printf("please enter number from 1~9. default:1\n");
+      return 0;
+    }
+    cpu_exec(N);
+  }
+  return 0;
+}
+
+static int cmd_info(char *args){
+  char *arg = strtok(NULL, " ");
+  char *arg2 = strtok(NULL," ");    //find more argument
+  if(arg2!=NULL){
+    printf("Too much args \n");
+  }
+  else if(*arg=='r'){
+    isa_reg_display();
+  }
+  else if(*arg=='w'){
+		sdb_watchpoint_display();
+  }
+  return 0;
+}
+
+static int cmd_x(char *args){
+	char * N = strtok(args," ");
+  char * start = strtok(NULL," ");
+	int len = 0;
+	paddr_t addr = 0;
+	sscanf(N,"%d",&len);
+	sscanf(start,"%x",&addr);
+	for(int i = 0;i < len;i++){
+		printf("0x%08x\n",paddr_read(addr,4));
+		addr += 4;
+	}
+	return 0;
+}
+
+static int cmd_p(char *args){
+	if(args == NULL){
+    printf("No args\n");
+    return 0;
+  }
+  bool flag;
+  expr(args, &flag);
+	return 0;
+}
+
+static int cmd_d(char * args){
+  if(args == NULL){
+    printf("No args.\n");
+  }else{
+    delete_watchpoint(atoi(args));
+  }
+  return 0;
+}
+
+static int cmd_w(char * args){
+  create_watchpoint(args);
+  return 0;
+}
 static struct {
   const char *name;
   const char *description;
@@ -35,21 +122,25 @@ static struct {
 } cmd_table [] = {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
-  { "q", "Exit NEMU", cmd_q },
-  { "si", "Usage: si [N]. Continue the execution in N steps, default 1", cmd_si },
-  { "info", "Usage: info (r [reg] | w). Display the info of registers & watchpoints", cmd_info },
-  { "x", "Usage: x N ADDR. Scan the memory in ADDR by N 4bytes", cmd_x },
-  { "p", "Usage: p EXPR. Calculate the expression, e.g. p $eax + 1", cmd_p },
-  { "w", "Usage: w EXPR. Watch for the variation of the result of EXPR, pause at variation point", cmd_w },
-  // { "d", "Usage: d N. Delete watchpoint of wp.NO=N", cmd_d },
+  { "q", "Exit NPC", cmd_q },
+	{ "si", "     ",cmd_si},
+	{ "info", "    ",cmd_info},
+	{ "x", "       ",cmd_x},
+  { "p", "Experssion",cmd_p},
+  { "d", "Delete watchpoint",cmd_d},
+  { "w", "Create watchpoint",cmd_w},
+  /* TODO: Add more commands */
+
 };
 
-static int cmd_help(char* args) {
+#define NR_CMD ARRLEN(cmd_table)
+
+static int cmd_help(char *args) {
   /* extract the first argument */
-  char *arg = strtok(nullptr, " ");
+  char *arg = strtok(NULL, " ");
   int i;
 
-  if (arg == nullptr) {
+  if (arg == NULL) {
     /* no argument given */
     for (i = 0; i < NR_CMD; i ++) {
       printf("%s - %s\n", cmd_table[i].name, cmd_table[i].description);
@@ -67,171 +158,41 @@ static int cmd_help(char* args) {
   return 0;
 }
 
-static int cmd_si(char* args) {
-  char *arg = strtok(nullptr, " ");
-  int n;
-
-  if (arg == nullptr) {
-    n = 1;
-  } else {
-    n = strtol(arg, nullptr, 10);
-  }
-  cpu_exec(n);
-  return 0;
-}
-
-static int cmd_c(char* args) {
-  if (args == nullptr) {
-    cpu_exec(-1);
-    return 0;
-  }
-  char *arg = strtok(nullptr, " ");
-  int n;
-
-  if (arg == nullptr) {
-    n = 1;
-  } else {
-    n = strtol(arg, nullptr, 10);
-  }
-  while (n-- > 0) {
-    cpu_exec(-1);
-  }
-  
-  return 0;
-}
-
-static int cmd_q(char* args) {
-  return -1;
-}
-
-static int cmd_info(char*) {
-  char *arg = strtok(nullptr, " ");
-  if (arg == nullptr) {
-    printf("Usage: info r (registers) or info w (watchpoints)\n");
-  } else {
-    if (strcmp(arg, "r") == 0) {
-      dump_gpr();
-    } else if (strcmp(arg, "w") == 0) {
-      // wp_iterate();
-    } else {
-      printf("Usage: info r (registers) or info w (watchpoints)\n");
-    }
-  }
-  
-  return 0;
-}
-
-static int cmd_x(char*) {
-  char *arg1 = strtok(nullptr, " ");
-  if (arg1 == nullptr) {
-    printf("Usage: x N ADDR\n");
-    return 0;
-  }
-  char *arg2 = strtok(nullptr, " ");
-  if (arg1 == nullptr) {
-    printf("Usage: x N ADDR\n");
-    return 0;
-  }
-
-  int n = strtol(arg1, nullptr, 10);
-  paddr_t addr = strtol(arg2, nullptr, 16);
-
-  int i, j;
-  for (i = 0; i < n;) {
-    printf(ANSI_FMT(FMT_PADDR ": ", ANSI_FG_CYAN), addr);
-    
-    for (j = 0; i < n && j < 4; i++, j++) {
-      word_t w = paddr_read(addr, 4);
-      addr += 4;
-      printf(FMT_WORD " ", w);
-    }
-    puts("");
-  }
-  
-  return 0;
-}
-
-static int cmd_p(char* args) {
-  bool success;
-  word_t res = expr(args, &success);
-  if (!success) {
-    puts("invalid expression");
-  } else {
-    printf("dec=%llu hex="  FMT_WORD "\n", res, res);
-  }
-  return 0;
-}
-
-static int cmd_w(char* args) {
-  if (!args) {
-    printf("Usage: w EXPR\n");
-    return 0;
-  }
-  bool success;
-  word_t res = expr(args, &success);
-  if (!success) {
-    puts("invalid expression");
-  } else {
-    wp_watch(args, res);
-  }
-  return 0;
-}
-
-static char* rl_gets() {
-  static char *line_read = nullptr;
-
-  if (line_read) {
-    free(line_read);
-    line_read = nullptr;
-  }
-
-  line_read = readline("(npc) ");
-
-  if (line_read && *line_read) {
-    add_history(line_read);
-  }
-
-  return line_read;
-}
-
 void sdb_set_batch_mode() {
   is_batch_mode = true;
 }
 
 void sdb_mainloop() {
-  // reset cpu pc
-  cpu_reset(2);
-
+  /*Check batchmode*/
   if (is_batch_mode) {
-    cmd_c(nullptr);
+    cmd_c(NULL);
     return;
   }
 
-  for (char *str; (str = rl_gets()) != nullptr; ) {
+  for (char *str; (str = rl_gets()) != NULL; ) {
     char *str_end = str + strlen(str);
 
     /* extract the first token as the command */
     char *cmd = strtok(str, " ");
-    if (cmd == nullptr) { continue; }
+    if (cmd == NULL) { continue; }
 
     /* treat the remaining string as the arguments,
      * which may need further parsing
      */
     char *args = cmd + strlen(cmd) + 1;
     if (args >= str_end) {
-      args = nullptr;
+      args = NULL;
     }
+
+#ifdef CONFIG_DEVICE
+    extern void sdl_clear_event_queue();
+    sdl_clear_event_queue();
+#endif
 
     int i;
     for (i = 0; i < NR_CMD; i ++) {
       if (strcmp(cmd, cmd_table[i].name) == 0) {
-        int ret = cmd_table[i].handler(args) < 0;
-        if (ret != 0) {
-          if (strcmp(cmd, "q") == 0) {
-            npc_state.state = NPC_QUIT;
-          }
-          return;
-        }
+        if (cmd_table[i].handler(args) < 0) { return; }
         break;
       }
     }
@@ -241,7 +202,12 @@ void sdb_mainloop() {
 }
 
 void init_sdb() {
+  /* Compile the regular expressions. */
   init_regex();
 
+  /* Initialize the watchpoint pool. */
   init_wp_pool();
+
+  /* Initialize the itrace pool. */
+  init_ibuf();
 }
