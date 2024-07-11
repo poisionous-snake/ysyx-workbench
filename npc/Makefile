@@ -9,7 +9,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i --target-dir=$(BUILD_DIR) $(PRJ).runMain Elaborate 
+	mill -i --target-dir $(BUILD_DIR) $(PRJ).runMain Elaborate 
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
