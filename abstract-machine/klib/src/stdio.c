@@ -79,7 +79,7 @@ int vsprintf(char *str, const char *format, va_list args) {
                     break;
                 }
                 case 'c': {
-                    char value = va_arg(args, int);
+                   // char value = va_arg(args, int);
                     
                     break;
                 }

@@ -9,28 +9,35 @@
 #include <VTop.h>
 #include <VTop___024root.h>
 
-//#include "csrc/monitor/sdb.h"
-#include "csrc/step.h"
-
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
 VTop * dut = NULL;
 VerilatedVcdC * m_trace = NULL;
 
-void load_prog(const char * bin){
+/*加载指令*/
+void load_Inst(const char * bin){
     FILE * fp = fopen(bin, "r");
     fread(&(dut->rootp->Top__DOT__InstMem_ext__DOT__Memory), 1, 1024, fp);
     assert(fp);
     fclose(fp);
 }
 
-int main(int argc, char** argv, char** env){
+/*加载数据*/
+void load_Data(const char * bin){
+    FILE * fp = fopen(bin, "r");
+    //fread(&(dut->rootp->Top__DOT__InstMem_ext__DOT__Memory), 1, 1024, fp);
+    assert(fp);
+    fclose(fp);
+}
+
+
+int main(int argc, char* argv[], char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
     dut = new VTop;
     m_trace = new VerilatedVcdC;
-    load_prog(argv[1]);
+    load_Inst(argv[1]);
     Verilated::traceEverOn(true);
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
@@ -48,14 +55,10 @@ int main(int argc, char** argv, char** env){
     m_trace -> dump(sim_time);
     sim_time ++;
     dut -> reset = 0;
-// //#define DEBUG
-// #ifdef DEBUG
-//    // init_monitor(argc, argv);  // this mainloop include cpu_exec(), trace and difftest
-// #else
+ 
     while(sim_time < MAX_SIM_TIME && !dut -> io_halt){
         step(1);
     }
-// #endif
 
     m_trace->close();
     delete dut;
