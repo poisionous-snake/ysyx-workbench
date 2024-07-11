@@ -14,7 +14,7 @@ verilog:
 help:
 	mill -i $(PRJ).runMain Elaborate --help
 
-reformat:
+reformat: #使用Scala风格推荐的代码格式
 	mill -i __.reformat
 
 checkformat:
@@ -37,7 +37,7 @@ LDFLAGS += -lreadline
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	sed -i -e '/define ENABLE_INITIAL_MEM_/d' /home/yzy/ysyx-workbench/npc/build/Top.sv
+	sed -i -e '/define ENABLE_INITIAL_MEM_/d' ($BUILD_DIR)/Top.sv
 	verilator  -sv $(VSRCS) --trace  -cc -LDFLAGS -lreadline\
 	 --exe $(CSRCS)  
     
