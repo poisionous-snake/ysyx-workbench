@@ -9,7 +9,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i $(PRJ).runMain Elaborate --target-dir = $(BUILD_DIR)
+	mill -i $(PRJ).runMain Elaborate --target-dir=$(BUILD_DIR)
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
@@ -37,7 +37,7 @@ LDFLAGS += -lreadline
 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	sed -i -e '/define ENABLE_INITIAL_MEM_/d' ($BUILD_DIR)/Top.sv
+	sed -i -e '/define ENABLE_INITIAL_MEM_/d' $(BUILD_DIR)/Top.sv
 	verilator  -sv $(VSRCS) --trace  -cc -LDFLAGS -lreadline\
 	 --exe $(CSRCS)  
     
