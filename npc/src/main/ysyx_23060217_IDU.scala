@@ -1,3 +1,3 @@
-class ysyx_23060217_IDU exyends Module{
+class ysyx_23060217_IDU extends Module{
     
 }

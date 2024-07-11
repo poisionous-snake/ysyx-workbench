@@ -1,0 +1,3 @@
+class MEM extends Module{
+    
+}
