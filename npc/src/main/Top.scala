@@ -75,9 +75,9 @@ class Top extends Module{
     val mem = Module(new ysyx_23060217_MEM)
     val wbu = Module(new ysyx_23060217_WBU)
 
-  StageConnect(ifu.io.out, idu.io.in)
-  StageConnect(idu.io.out, exu.io.in)
-  StageConnect(exu.io.out, wbu.io.in)
+  // StageConnect(ifu.io.out, idu.io.in)
+  // StageConnect(idu.io.out, exu.io.in)
+  // StageConnect(exu.io.out, wbu.io.in)
 
 }
 object StageConnect {
