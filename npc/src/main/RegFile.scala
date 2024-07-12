@@ -14,14 +14,9 @@ class RegFileIO extends Bundle {
 
 class RegFile extends Module {
   val io = IO(new RegFileIO)
-  val regOfVec = Reg(Vec(32, UInt(32.W))) // 32 Register of 32-bit UInts
+  val regOfVec = Reg(Vec(16, UInt(32.W))) // E extention 16 Register of 32-bit UInts
 
-  // Reg of Vec of 32-bit UInts initialized to zero
-  // Note that Seq.fill constructs 4 32-bit UInt literals with the value 0
-  // VecInit(...) then constructs a Wire of these literals
-  // The Reg is then initialized to the value of the Wire (which gives it the same type)
-
-  val initRegOfVec = RegInit(VecInit(Seq.fill(32)(0.U(32.W))))
+  val initRegOfVec = RegInit(VecInit(Seq.fill(16)(0.U(32.W))))
 
   when(io.rdwen){
     regOfVec(io.rd) := io.WriteData

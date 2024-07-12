@@ -10,6 +10,7 @@ verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
 	mill -i $(PRJ).runMain Elaborate 
+#使用 -td $(BUILD_DIR) 和 --target-dir $(BUILD_DIR) 都无法将.sv文件生成到指定目录中  
 	mv ./Top.sv ./build
 
 help:
@@ -22,7 +23,7 @@ checkformat:
 	mill -i __.checkFormat
 
 clean:
-	-rm -rf $(BUILD_DIR)
+	-rm -rf $(BUILD_DIR) 
 	-rm -rf obj_dir
 
 .PHONY: test verilog help reformat checkformat clean
@@ -39,12 +40,13 @@ LDFLAGS += -lreadline
 include 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator -sv $(VSRCS) --trace -cc -LDFLAGS -lreadline \
-	--exe $(CSRCS)  
+	verilator -sv $(VSRCS) --trace -cc $(addprefix -CFLAGS , $(CFLAGS)) \
+    $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 
 
-ARGS = --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
+ARGS ?= --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
+
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"

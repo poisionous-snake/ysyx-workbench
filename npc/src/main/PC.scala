@@ -4,7 +4,7 @@ import chisel3.util._
 class PCIO extends Bundle{
    val dnpc = Input(UInt(32.W))
    val pc = Output(UInt(32.W))
-   val PCSrc = Input(UInt(1.W))
+   val PCSrc = Input(Bool())
 }
 
 class PC extends Module{
@@ -12,7 +12,7 @@ class PC extends Module{
    val pcReg = RegInit(0x80000000L.U(32.W))
    val snpc = pcReg + 4.U
    pcReg := pcReg + 4.U
-   // 0-> snpc, 1->dnpc 
-   pcReg := Mux(io.PCSrc.asBool,io.dnpc , snpc)
+   // 0->snpc, 1->dnpc 
+   pcReg := Mux(io.PCSrc, io.dnpc, snpc)
    io.pc := pcReg
 }

@@ -4,11 +4,11 @@ import chisel3.util._
 import chisel3.util.experimental.loadMemoryFromFileInline
 
 import PC._
-import ysyx_23060217_MEM._
-import ysyx_23060217_EXU._
-import ysyx_23060217_WBU._
-import ysyx_23060217_IDU._
-import ysyx_23060217_IFU._
+
+import EXU._
+import WBU._
+import IDU._
+import IFU._
 import CtrlUnit._ 
 import ALU._
 import RegFile._
@@ -69,11 +69,10 @@ class Top extends Module{
     // PC.io.dnpc <> PCTarget.io.dnpc 
     // //io.halt := isEbreak && (RegFile.io.OutData1 === 1.U)   
     // io.halt := isEbreak
-    val ifu = Module(new ysyx_23060217_IFU)
-    val idu = Module(new ysyx_23060217_IDU)
-    val exu = Module(new ysyx_23060217_EXU)
-    val mem = Module(new ysyx_23060217_MEM)
-    val wbu = Module(new ysyx_23060217_WBU)
+    val ifu = Module(new IFU)
+    val idu = Module(new IDU)
+    val exu = Module(new EXU)
+    val wbu = Module(new WBU)
 
   // StageConnect(ifu.io.out, idu.io.in)
   // StageConnect(idu.io.out, exu.io.in)
