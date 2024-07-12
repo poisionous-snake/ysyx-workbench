@@ -3,16 +3,16 @@ import chisel3._
 import chisel3.util._
 
 object ALU_op {
-    val add   = 0x0.U(4.W)  // 0 0 0 0  
-    val sub   = 0x1.U(4.W)  // 0 0 0 1  
-    val slt   = 0x2.U(4.W)  // 0 0 1 0  
-    val sltu  = 0x3.U(4.W)  // 0 0 1 1
-    val and   = 0x4.U(4.W)  // 0 1 0 0 
-    val or    = 0x5.U(4.W)  // 0 1 0 1
-    val xor   = 0x6.U(4.W)  // 0 1 1 0 
-    val sll   = 0x7.U(4.W)  // 0 1 1 1
-    val srl   = 0x8.U(4.W)  // 1 0 0 0
-    val sra   = 0x9.U(4.W)  // 1 0 0 1
+    def add   = BitPat("b0000")
+    def sub   = BitPat("b0001")  
+    def slt   = BitPat("b0010")  
+    def sltu  = BitPat("b0011")
+    def and   = BitPat("b0100") 
+    def or    = BitPat("b0101")
+    def xor   = BitPat("b0110") 
+    def sll   = BitPat("b0111")
+    def srl   = BitPat("b1000")
+    def sra   = BitPat("b1001")
 }
 
 class ALUIO extends Bundle{
@@ -50,21 +50,22 @@ class ALU extends Module {
     sltu_result := ~adder_cout
 
     val newValue = Array(
-        ALU_op.add   -> (   adder_result  ) ,                 
-        ALU_op.sub   -> (   adder_result  ) ,                   
-        ALU_op.slt   -> (   slt_result  ) ,                   
-        ALU_op.sltu  -> (   sltu_result   ) ,                 
+        ALU_op.add   -> (   adder_result  )  ,                 
+        ALU_op.sub   -> (   adder_result  )  ,                   
+        ALU_op.slt   -> (   slt_result  )  ,                   
+        ALU_op.sltu  -> (   sltu_result   )  ,                 
         ALU_op.and   -> (   io.data1 & io.data2   )  ,            
         ALU_op.or    -> (   io.data1 | io.data2   )  ,            
         ALU_op.xor   -> (   io.data1 ^ io.data2   )  ,                  
-        ALU_op.sll   -> (   io.data1 << io.data2(4,0)  ) ,                
-        ALU_op.srl   -> (   io.data1 >> io.data2(4,0)   ) ,                   
-        ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt   )         
+        ALU_op.sll   -> (   io.data1 << io.data2(4,0)  )  ,                
+        ALU_op.srl   -> (   io.data1 >> io.data2(4,0)  )  ,                   
+        ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt  )         
     )
 
     io.result := MuxLookup(io.alu_op, 0.U(32.W), newValue)
     io.Zero := false.B
 }
+
 //     // val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
 //     // when (io.op_code ===  ALU_op.op_add ){
 //     //     io.result := io.data1 + data2
