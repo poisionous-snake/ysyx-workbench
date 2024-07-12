@@ -1,8 +1,6 @@
 package ALU
 import chisel3._
 import chisel3.util._
-import _root_.ALU.ALU_op.{ALU_sub => ALU_sub}
-import dataclass.data
 
 object ALU_op extends ChiselEnum{
     val add   = Value(0x0.U(4.W))  // 0 0 0 0  
@@ -46,7 +44,7 @@ class ALU extends Module {
 
     slt_result(31,1) := 0.U(31.W)
     slt_result(0) := (io.data1(31) & ~(io.data2(31))) |
-                      (~(data1(31) ^ data2(31)) & data2(31)) 
+                      (~(io.data1(31) ^ io.data2(31)) & io.data2(31)) 
     
     sltu_result(31,1) := 0.U(31.W)
     sltu_result := ~adder_cout
@@ -61,7 +59,7 @@ class ALU extends Module {
         ALU_op.xor   -> (   io.data1 ^ io.data2   )  ,                  
         ALU_op.sll   -> (   io.data1 << io.data2(4,0)  ) ,                
         ALU_op.srl   -> (   io.data1 >> io.data2(4,0)   ) ,                   
-        ALU_op.sra   -> (   (io.data1.asSInt >> data2(4,0)).asUInt   )         
+        ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt   )         
     ))
 }
 //     // val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
