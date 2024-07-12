@@ -2,23 +2,23 @@ package ALU
 import chisel3._
 import chisel3.util._
 
-object ALU_op extends ChiselEnum{
-    val add   = Value(0x0.U(4.W))  // 0 0 0 0  
-    val sub   = Value(0x1.U(4.W))  // 0 0 0 1  
-    val slt   = Value(0x2.U(4.W))  // 0 0 1 0  
-    val sltu  = Value(0x3.U(4.W))  // 0 0 1 1
-    val and   = Value(0x4.U(4.W))  // 0 1 0 0 
-    val or    = Value(0x5.U(4.W))  // 0 1 0 1
-    val xor   = Value(0x6.U(4.W))  // 0 1 1 0 
-    val sll   = Value(0x7.U(4.W))  // 0 1 1 1
-    val srl   = Value(0x8.U(4.W))  // 1 0 0 0
-    val sra   = Value(0x9.U(4.W))  // 1 0 0 1
+object ALU_op {
+    val add   = 0x0.U(4.W)  // 0 0 0 0  
+    val sub   = 0x1.U(4.W)  // 0 0 0 1  
+    val slt   = 0x2.U(4.W)  // 0 0 1 0  
+    val sltu  = 0x3.U(4.W)  // 0 0 1 1
+    val and   = 0x4.U(4.W)  // 0 1 0 0 
+    val or    = 0x5.U(4.W)  // 0 1 0 1
+    val xor   = 0x6.U(4.W)  // 0 1 1 0 
+    val sll   = 0x7.U(4.W)  // 0 1 1 1
+    val srl   = 0x8.U(4.W)  // 1 0 0 0
+    val sra   = 0x9.U(4.W)  // 1 0 0 1
 }
 
 class ALUIO extends Bundle{
     val data1   = Input(UInt(32.W))
     val data2   = Input(UInt(32.W))
-    val alu_op  = Input(ALU_op())   // 同样用于跳转指令的判断
+    val alu_op  = Input(UInt(4.W))   // 同样用于跳转指令的判断
     val result  = Output(UInt(32.W))
     val Zero    = Output(Bool())    // branch
 }
