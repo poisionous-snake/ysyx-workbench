@@ -49,7 +49,7 @@ class ALU extends Module {
     sltu_result(31,1) := 0.U(31.W)
     sltu_result := ~adder_cout
 
-    io.result := MuxLookup(io.alu_op, 0.U, Array(
+    io.result := MuxLookup(io.alu_op, 0.U(32.W), Array(
         ALU_op.add   -> (   adder_result  ) ,                 
         ALU_op.sub   -> (   adder_result   ) ,                   
         ALU_op.slt   -> (   slt_result  ) ,                   
@@ -59,7 +59,7 @@ class ALU extends Module {
         ALU_op.xor   -> (   io.data1 ^ io.data2   )  ,                  
         ALU_op.sll   -> (   io.data1 << io.data2(4,0)  ) ,                
         ALU_op.srl   -> (   io.data1 >> io.data2(4,0)   ) ,                   
-        ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt   )         
+        ALU_op.sra   -> (   io.data1.asSInt >> io.data2(4,0)   )         
     ))
 }
 //     // val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
