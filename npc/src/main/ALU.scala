@@ -61,7 +61,7 @@ class ALU extends Module {
         ALU_op.srl   -> (   io.data1 >> io.data2(4,0)   ) ,                   
         ALU_op.sra   -> (   io.data1.asSInt >> io.data2(4,0)   )         
     ))
-    Zero := 0.U
+    io.Zero := false.B
 }
 //     // val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
 //     // when (io.op_code ===  ALU_op.op_add ){
