@@ -1,4 +1,4 @@
-package dpic
+package DPIC
 import chisel3._
 import chisel3.util.HasBlackBoxResource
 
