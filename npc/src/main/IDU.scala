@@ -9,15 +9,23 @@ import Inst._
 import RegFile._
 import Extend._
 
-class WB_ID_Message extends Bundle{
-    val WriteData =  Output(UInt(32.W))
+class ID_EX_Message extends Bundle{
+    val isEbreak = Bool()
+    val ALUSrc1 = Bool()
+    val ALUSrc2 = Bool()
+    val Ld_type = UInt(3.W)
+    val St_type = UInt(2.W)
+    val br_type = UInt(3.W)
+    val RegWrite = Bool()
+    val ALUCtrl= UInt(4.W) 
 }
+
 
 class IDU extends Module {
     val io = IO(new Bundle{
-        val in   = Flipped(Decoupled(new Message))
-        val in2  = Flipped(Decoupled (new WB_ID_Message))
-        // val out  = Decoupled(new ID_EX_Message)
+        val i_inst   = Input(UInt(32.W))
+        val i_WriteData = Input(UInt(32.W))
+        val out =  Output(new ID_EX_Message)
     })
     /*
     br_type -> ltu 000
@@ -89,20 +97,38 @@ class IDU extends Module {
     //val必须要在class内声明 ALUSrc1      //####PCSrc ####-> Step2 decoder       ALUCTrl      RegWrite 1->write 0 -> Don't Write                 UJBSI
             //                       |                                                      |          |
             //               isEBREAK| ALUSrc2 Ld_type St_type br_type WB-ResultSrc MemWrite|   ImmSrc | isillagal
-    val isEbreak = Bool()
-    val ALUSrc1 = Bool()
-    val ALUSrc2 = Bool()
-    val Ld_type = UInt(3.W)
-    val St_type = UInt(2.W)
-    val br_type = UInt(3.W)
-    val RegWrite = Bool()
-    val ALUCtrl= UInt(4.W)
+    // val isEbreak = Bool()
+    // val ALUSrc1 = Bool()
+    // val ALUSrc2 = Bool()
+    // val Ld_type = UInt(3.W)
+    // val St_type = UInt(2.W)
+    // val br_type = UInt(3.W)
+    // val RegWrite = Bool()
+    // val ALUCtrl= UInt(4.W)
     val regs = Module(new RegFile)
     val extend = Module(new Extend)
-    regs.io.rs1 := io.in.bits.inst(19,15)
-    regs.io.rs2 := io.in.bits.inst(24,20)
-    regs.io.rd  := io.in.bits.inst(11, 7)
-    // io.output := decoder(io.in.bits.inst, table) 
+    regs.io.rs1 := io.i_inst(19,15)
+    regs.io.rs2 := io.i_inst(24,20)
+    regs.io.rd  := io.i_inst(11, 7)
+    val output = UInt(32.W)
+    output := decoder(io.i_inst, table) 
+    io.out.isEbreak  = output(  ,  )
+    io.out.ALUSrc1   = output(  ,  )  //一些需要asBool掉
+    io.out.ALUSrc2   = output(  ,  ) 
+    io.out.Ld_type   = output(  ,  ) 
+    io.out.St_type   = output(  ,  )
+    io.out.br_type   = output(  ,  )
+    io.out.RegWrite  = output(  ,  )
+    io.out.ALUCtrl   = output(  ,  ) 
+    
+    //PCSrc 
+ 
+
+  
+ 
+ 
+ 
+   
     // regs.io.WriteData := io.in2.WriteData
     
 }

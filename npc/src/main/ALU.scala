@@ -10,8 +10,10 @@ object ALU_op {
 class ALUIO extends Bundle{
     val data1   = Input(UInt(32.W))
     val data2   = Input(UInt(32.W))
+    val br_type = Input (UInt(3.W))
     //val alu_op  = Input(ALU_op())   // 同样用于跳转指令的判断
     val alu_op = Input(UInt(4.W))
+    val Branch = Input(Bool())  // PCSrc 
     val result  = Output(UInt(32.W))
 }
 
@@ -58,4 +60,12 @@ class ALU extends Module {
     )
 
     io.result := MuxLookup(io.alu_op, 0.U(32.W))(newValue)
+
+    io.Branch := 
+        Mux(io.br_type === BitPat("b010"), ~(adder_result === 0.U),
+        Mux(io.br_type ===BitPat("b101"), (adder_result === 0.U),
+        Mux(io.br_type ===BitPat("b001"),  slt_result(0),
+        Mux(io.br_type ===BitPat("b100"), ~slt_result(0),
+        Mux(io.br_type ===BitPat("b000"), sltu_result(0),
+        Mux(io.br_type ===BitPat("b011"),~sltu_result(0), 0.U)))))).asBool
 }

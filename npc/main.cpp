@@ -15,6 +15,11 @@ vluint64_t sim_time = 0;
 VTop * dut = NULL;
 VerilatedVcdC * m_trace = NULL;
 
+void load_prog(const char *bin) {
+  FILE *fp = fopen(bin, "r");
+  fread(&top->rootp->YPC__DOT__M_ext__DOT__Memory, 1, 1024, fp);
+  fclose(fp);
+}
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));
@@ -42,7 +47,9 @@ int main(int argc, char* argv[], char** env){
  
     while(sim_time < MAX_SIM_TIME && !dut -> io_halt){
         top-> inst = 0x  ;
+        dut -> clock ^= 1 ;
         dut->eval(); 
+        sim_time ++;
     }
 
     m_trace->close();

@@ -11,10 +11,10 @@ import IDU._
 import IFU._
 
 class Top extends Module{ 
-    // val io = IO(new Bundle{
-    //     val halt = Output(Bool())
-    //     }
-    // )
+    val io = IO(new Bundle{
+       val halt = Output(Bool())
+         }
+    )
     // val Decoder = Module(new Decoder())
     // val Extend = Module(new Extend()) 
     // val CtrlUnit = Module(new CtrlUnit())
