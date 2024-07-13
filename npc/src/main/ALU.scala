@@ -63,7 +63,7 @@ class ALU extends Module {
     adder_cout := temp(32)
     adder_result := temp(31, 0)
 
-    slt_result(31,1) := 0.U(31.W)
+    //slt_result(31,1) := 0.U(31.W)
     slt_result(0) := (io.data1(31) & ~(io.data2(31))) |
                       (~(io.data1(31) ^ io.data2(31)) & io.data2(31)) 
     
