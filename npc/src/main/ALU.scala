@@ -41,8 +41,8 @@ class ALUIO extends Bundle{
 class ALU extends Module {
     val io = IO(new ALUIO)
     val add_sub_result = Wire(UInt(32.W))
-    val slt_result     = Wire(UInt(32.W))
-    val sltu_result    = Wire(UInt(32.W))
+    // val slt_result     = Wire(UInt(32.W))
+    // val sltu_result    = Wire(UInt(32.W))
     val sll_result     = Wire(UInt(32.W))
     val srl_result     = Wire(UInt(32.W))
     val sra_result     = Wire(UInt(32.W))
@@ -63,12 +63,9 @@ class ALU extends Module {
     adder_cout := temp(32)
     adder_result := temp(31, 0)
 
-    slt_result(31,1) := 0.U(31.W)
-    slt_result(0) := (io.data1(31) & ~(io.data2(31))) |
-                      (~(io.data1(31) ^ io.data2(31)) & io.data2(31)) 
-    
-    sltu_result(31,1) := 0.U(31.W)
-    sltu_result := ~adder_cout
+    val slt_result = Cat(Fill(31, 0.U),( (io.data1(31) & ~io.data2(31)) |
+                      (~(io.data1(31) ^ io.data2(31)) & io.data2(31)) ))
+    val sltu_result = Cat(Fill(31, 0.U), ~adder_cout)
 
     val newValue = Seq(
         ALU_op.add   -> (   adder_result  )  ,                 

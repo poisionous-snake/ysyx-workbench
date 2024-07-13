@@ -41,7 +41,7 @@ int main(int argc, char* argv[], char** env){
     dut -> reset = 0;
  
     while(sim_time < MAX_SIM_TIME && !dut -> io_halt){
-        step(1);
+        top-> inst = 0x ;
     }
 
     m_trace->close();
