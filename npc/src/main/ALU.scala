@@ -40,18 +40,18 @@ class ALUIO extends Bundle{
 
 class ALU extends Module {
     val io = IO(new ALUIO)
-    val add_sub_result = IO(UInt(32.W))
-    val slt_result     = IO(UInt(32.W))
-    val sltu_result    = IO(UInt(32.W))
-    val sll_result     = IO(UInt(32.W))
-    val srl_result     = IO(UInt(32.W))
-    val sra_result     = IO(UInt(32.W))
-    
-    val adder1       = IO(UInt(32.W))
-    val adder2       = IO(UInt(32.W))
-    val adder_cin    = IO(UInt( 1.W))
-    val adder_result = IO(UInt(32.W))
-    val adder_cout   = IO(UInt( 1.W))
+    val add_sub_result =Wire(UInt(32.W))
+    val slt_result     =Wire(UInt(32.W))
+    val sltu_result    =Wire(UInt(32.W))
+    val sll_result     =Wire(UInt(32.W))
+    val srl_result     =Wire(UInt(32.W))
+    val sra_result     =Wire(UInt(32.W))
+
+    val adder1       = Wire(UInt(32.W))
+    val adder2       = Wire(UInt(32.W))
+    val adder_cin    = Wire(UInt( 1.W))
+    val adder_result = Wire(UInt(32.W))
+    val adder_cout   = Wire(UInt( 1.W))
 
     adder1    := io.data1 
     adder2    := Mux(((io.alu_op === ALU_op.sub)|(io.alu_op === ALU_op.slt)|(io.alu_op === ALU_op.sltu )), ~io.data2, io.data2) 
