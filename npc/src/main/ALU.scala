@@ -40,12 +40,12 @@ class ALUIO extends Bundle{
 
 class ALU extends Module {
     val io = IO(new ALUIO)
-    val add_sub_result = Wire(UInt(32.W))
+    // val add_sub_result = Wire(UInt(32.W))
     // val slt_result     = Wire(UInt(32.W))
     // val sltu_result    = Wire(UInt(32.W))
-    val sll_result     = Wire(UInt(32.W))
-    val srl_result     = Wire(UInt(32.W))
-    val sra_result     = Wire(UInt(32.W))
+    // val sll_result     = Wire(UInt(32.W))
+    // val srl_result     = Wire(UInt(32.W))
+    // val sra_result     = Wire(UInt(32.W))
 
     val adder1       = Wire(UInt(32.W))
     val adder2       = Wire(UInt(32.W))
