@@ -19,7 +19,7 @@ class RegFile extends Module {
   val initRegOfVec = RegInit(VecInit(Seq.fill(16)(0.U(32.W))))
 
   when(io.rdwen){
-    regOfVec(io.rd) := io.WriteData
+    regOfVec(io.rd(3,0)) := io.WriteData
   }
   
   val isX0 = io.rs1 === 0.U
