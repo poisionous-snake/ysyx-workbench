@@ -9,12 +9,7 @@ import EXU._
 import WBU._
 import IDU._
 import IFU._
-import CtrlUnit._ 
-import ALU._
-import RegFile._
-import Extend._
-import Decoder._
-import PCTarget._
+
 class Top extends Module{ 
     // val io = IO(new Bundle{
     //     val halt = Output(Bool())
