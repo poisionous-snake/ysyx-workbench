@@ -56,9 +56,12 @@ class ALU extends Module {
     adder1    := io.data1 
     adder2    := Mux(((io.alu_op === ALU_op.sub)|(io.alu_op === ALU_op.slt)|(io.alu_op === ALU_op.sltu )), ~io.data2, io.data2) 
     adder_cin := Mux(((io.alu_op === ALU_op.sub)|(io.alu_op === ALU_op.slt)|(io.alu_op === ALU_op.sltu )),    "b1".U,   "b0".U)
-    val temp = Cat(adder_cout, adder_result)
+    // val temp = Cat(adder_cout, adder_result)
+    // temp := adder1 + adder2 + adder_cin
+    val temp = Wire(UInt(33.W))
     temp := adder1 + adder2 + adder_cin
-
+    adder_cout := temp(32)
+    adder_result := temp(31, 0)
     slt_result(31,1) := 0.U(31.W)
     slt_result(0) := (io.data1(31) & ~(io.data2(31))) |
                       (~(io.data1(31) ^ io.data2(31)) & io.data2(31)) 
