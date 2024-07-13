@@ -1,159 +1,108 @@
 package IDU 
 import chisel3._
 import chisel3.util._
+import chisel3.util.BitPat
+import chisel3.util.experimental.decode._
 import IFU.Message
-import EXU.ID_EX_Message
+// import EXU.ID_EX_Message
 import Inst._
 import RegFile._
-
-object Ctrl {
-    val Y = true.B
-    val N = false.B 
-
-    // data1 
-    val A_PC = 0.U(1.W)
-    val A_RS1 = 1.U(1.W)
-    val A_XXX = 1.U(1.W)
-
-    //data2 
-    val B_IMM = 0.U(1.W)
-    val B_RS2 = 1.U(1.W)
-    val B_X   = 1.U(1.W)
-
-    //imm_sel 
-    val IMM_I  = 1.U(3.W)
-    val IMM_S  = 2.U(3.W)
-    val IMM_B  = 3.U(3.W)
-    val IMM_U  = 4.U(3.W)
-    val IMM_4  = 5.U(3.W)
-
-    // br_type
-    val BR_XXX = 0.U(3.W)
-    val BR_LTU = 1.U(3.W)
-    val BR_LT  = 2.U(3.W)
-    val BR_EQ  = 3.U(3.W)
-    val BR_GEU = 4.U(3.W)
-    val BR_GE  = 5.U(3.W)
-    val BR_NE  = 6.U(3.W)
-
-    // ld_type
-    val LD_XXX = 0.U(3.W)
-    val LD_LW  = 1.U(3.W)
-    val LD_LH  = 2.U(3.W)
-    val LD_LB  = 3.U(3.W)
-    val LD_LHU = 4.U(3.W)
-    val LD_LBU = 5.U(3.W)
-
-    // st_type
-    val ST_XXX = 0.U(2.W)
-    val ST_SW  = 1.U(2.W)
-    val ST_SH  = 2.U(2.W)
-    val ST_SB  = 3.U(2.W)
-
-    // wb_sel
-    val WB_ALU = 0.U(2.W)
-    val WB_MEM = 1.U(2.W)
-    val WB_PC4 = 2.U(2.W)
-    val WB_CSR = 3.U(2.W) 
-
-
-    //                  need_rd      jalr
-    //              need_rs2 |    jal |  fencei ebreak wfi                                                                     illegal?
-    //           need_rs1 |  |  br |  |fence|ecall| mret| A_sel   B_sel  imm_sel   alu_op   br_type ld ld_type st st_type csr csr_cmd |
-    //                 |  |  |  |  |  |  |  |  |  |  |  |   |       |     |          |          |    |  |       |    |     |   |     |
-    val default = List(N, N, N, N, N, N, N, N, N, N, N, N, A_XXX,  B_XXX, IMM_X, ALU_XXX   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, Y) /* addi x0, x0, 0 */
-    val map = Array(
-    LUI   -> List(N, N, Y, N, N, N, N, N, N, N, N, N, A_XXX,  B_IMM, IMM_U, ALU_COPY_B, BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    AUIPC -> List(N, N, Y, N, N, N, N, N, N, N, N, N, A_PC ,  B_IMM, IMM_U, ALU_ADD   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    JAL   -> List(N, N, Y, N, Y, N, N, N, N, N, N, N, A_PC ,  B_IMM, IMM_4, ALU_ADD   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    JALR  -> List(Y, N, Y, N, N, Y, N, N, N, N, N, N, A_PC ,  B_IMM, IMM_4, ALU_ADD   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BEQ   -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SUB   , BR_EQ , N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BNE   -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SUB   , BR_NE , N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BLT   -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SLT   , BR_LT , N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BGE   -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SLT   , BR_GE , N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BLTU  -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SLTU  , BR_LTU, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    BGEU  -> List(Y, Y, N, Y, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_B, ALU_SLTU  , BR_GEU, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    LB    -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, Y, LD_LB , N, ST_XXX, N, CSR.N, N),
-    LH    -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, Y, LD_LH , N, ST_XXX, N, CSR.N, N),
-    LW    -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, Y, LD_LW , N, ST_XXX, N, CSR.N, N),
-    LBU   -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, Y, LD_LBU, N, ST_XXX, N, CSR.N, N),
-    LHU   -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, Y, LD_LHU, N, ST_XXX, N, CSR.N, N),
-    SB    -> List(Y, Y, N, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_S, ALU_ADD   , BR_XXX, N, LD_XXX, Y, ST_SB , N, CSR.N, N),
-    SH    -> List(Y, Y, N, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_S, ALU_ADD   , BR_XXX, N, LD_XXX, Y, ST_SH , N, CSR.N, N),
-    SW    -> List(Y, Y, N, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_S, ALU_ADD   , BR_XXX, N, LD_XXX, Y, ST_SW , N, CSR.N, N),
-    ADDI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_ADD   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLTI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_SLT   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLTIU -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_SLTU  , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    XORI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_XOR   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    ORI   -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_OR    , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    ANDI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_AND   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLLI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_SLL   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SRLI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_SRL   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SRAI  -> List(Y, N, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_IMM, IMM_I, ALU_SRA   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    ADD   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_ADD   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SUB   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SUB   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLL   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SLL   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLT   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SLT   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SLTU  -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SLTU  , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    XOR   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_XOR   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SRL   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SRL   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    SRA   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_SRA   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    OR    -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_OR    , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    AND   -> List(Y, Y, Y, N, N, N, N, N, N, N, N, N, A_RS1,  B_RS2, IMM_X, ALU_AND   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N),
-    EBREAK-> List(N, N, N, N, N, N, N, N, N, Y, N, N, A_XXX,  B_XXX, IMM_X, ALU_XXX   , BR_XXX, N, LD_XXX, N, ST_XXX, N, CSR.N, N))
-}
-
-class ID_EX_Message extends Bundle {
-    val need_rs1 = Output(Bool())
-    val need_rs2 = Output(Bool())
-    val need_rd  = Output(Bool())
-    val br       = Output(Bool())
-    val jal      = Output(Bool())
-    val jalr     = Output(Bool())
-    val fence    = Output(Bool())
-    val fencei   = Output(Bool())
-    val ecall    = Output(Bool())
-    val ebreak   = Output(Bool())
-    val mret     = Output(Bool())
-    val wfi      = Output(Bool())
-    val A_sel    = Output(UInt(1.W))
-    val B_sel    = Output(UInt(1.W))
-    val imm_sel  = Output(UInt(3.W))
-    val alu_op   = Output(UInt(4.W))
-    val br_type  = Output(UInt(3.W))
-    val ld       = Output(Bool())
-    val ld_type  = Output(UInt(3.W))
-    val st       = Output(Bool())
-    val st_type  = Output(UInt(2.W))
-    val csr      = Output(Bool())
-    val csr_cmd  = Output(UInt(2.W))
-    val illegal  = Output(Bool())
-}
+import Extend._
 
 class WB_ID_Message extends Bundle{
     val WriteData =  Output(UInt(32.W))
 }
 
-val table = TruthTable(    
-    Map(
-        BitPat("b1")     -> BitPat("b1"),
-        BitPat("b0")   -> BitPat("b1")
-    ),
-    BitPat("b1")
-)
-
-
 class IDU extends Module {
     val io = IO(new Bundle{
         val in   = Flipped(Decoupled(new Message))
         val in2  = Flipped(Decoupled (new WB_ID_Message))
-        val out  = Decoupled(new ID_EX_Message)
+        // val out  = Decoupled(new ID_EX_Message)
     })
-    val CtrlSignals = ListLookup(io.in.inst, Ctrl.default, Ctrl.map) 
+    /*
+    br_type -> ltu 000
+               lt 001 
+               eq 010 
+               geu 011
+               ge 100
+               ne 101
+     */
+    /* 
+    ld_type -> Word  000//无需扩展,但需要标记
+                Half   001
+                Byte   010 
+                Half Unsigned 011
+                Byte Unsigned  100
+     */
+    /* 
+    st_type -> Word  00
+                Half  01
+                Byte  10
+     */
+    val table = TruthTable(//PC -> 1 , RS1 -> 0| IMM-> 0 RS2 -> 1 
+        Map(//val必须要在class内声明 ALUSrc1      //####PCSrc ####-> Step2 decoder       ALUCTrl      RegWrite 1->write 0 -> Don't Write                 UJBSI
+            //                       |                                                      |          |
+            //               isEBREAK| ALUSrc2 Ld_type St_type br_type WB-ResultSrc MemWrite|   ImmSrc | isillagal
+            Inst.LUI   -> BitPat("b0 ? 0   ???  ??              ???                    0000   10000  0 1     "),
+            Inst.AUIPC -> BitPat("b0 1 0   ???  ??              ???                    0000   10000  0 1     "),
+            Inst.JAL   -> BitPat("b0 1 0   ???  ??              ???                    0000   01000  0 1     "),
+            Inst.JALR  -> BitPat("b0 1 0   ???  ??              ???                    0000   00001  0 1     "),
+            Inst.BEQ   -> BitPat("b0 0 1   ???  ??              010                    0001   00100  0 1     "),
+            Inst.BNE   -> BitPat("b0 0 1   ???  ??              101                    0001   00100  0 1     "),
+            Inst.BLT   -> BitPat("b0 0 1   ???  ??              001                    0010   00100  0 1     "),
+            Inst.BGE   -> BitPat("b0 0 1   ???  ??              100                    0010   00100  0 1     "),
+            Inst.BLTU  -> BitPat("b0 0 1   ???  ??              000                    0011   00100  0 1     "),
+            Inst.BGEU  -> BitPat("b0 0 1   ???  ??              011                    0011   00100  0 1     "),
+            Inst.LB    -> BitPat("b0 0 0   010  ??              ???                    0000   00001  1 1     "),
+            Inst.LH    -> BitPat("b0 0 0   001  ??              ???                    0000   00001  1 1     "),
+            Inst.LW    -> BitPat("b0 0 0   000  ??              ???                    0000   00001  1 1     "),
+            Inst.LBU   -> BitPat("b0 0 0   100  ??              ???                    0000   00001  1 1     "),
+            Inst.LHU   -> BitPat("b0 0 0   011  ??              ???                    0000   00001  1 1     "),
+            Inst.SB    -> BitPat("b0 0 0   ???  10              ???                    0000   00010  0 1     "),
+            Inst.SH    -> BitPat("b0 0 0   ???  01              ???                    0000   00010  0 1     "),
+            Inst.SW    -> BitPat("b0 0 0   ???  00              ???                    0000   00010  0 1     "),
+            Inst.ADDI  -> BitPat("b0 0 0   ???  ??              ???                    0000   00001  0 1     "),
+            Inst.SLTI  -> BitPat("b0 0 0   ???  ??              ???                    0010   00001  0 1     "),
+            Inst.SLTIU -> BitPat("b0 0 0   ???  ??              ???                    0011   00001  0 1     "),
+            Inst.XORI  -> BitPat("b0 0 0   ???  ??              ???                    0110   00001  0 1     "),
+            Inst.ORI   -> BitPat("b0 0 0   ???  ??              ???                    0101   00001  0 1     "),
+            Inst.ANDI  -> BitPat("b0 0 0   ???  ??              ???                    0100   00001  0 1     "),
+            Inst.SLLI  -> BitPat("b0 0 0   ???  ??              ???                    0111   00001  0 1     "),
+            Inst.SRLI  -> BitPat("b0 0 0   ???  ??              ???                    1000   00001  0 1     "),
+            Inst.SRAI  -> BitPat("b0 0 0   ???  ??              ???                    1001   00001  0 1     "),
+            Inst.ADD   -> BitPat("b0 0 1   ???  ??              ???                    0000   ?????  0 1     "),
+            Inst.SUB   -> BitPat("b0 0 1   ???  ??              ???                    0001   ?????  0 1     "),
+            Inst.SLL   -> BitPat("b0 0 1   ???  ??              ???                    0111   ?????  0 1     "),
+            Inst.SLT   -> BitPat("b0 0 1   ???  ??              ???                    0010   ?????  0 1     "),
+            Inst.SLTU  -> BitPat("b0 0 1   ???  ??              ???                    0011   ?????  0 1     "),
+            Inst.XOR   -> BitPat("b0 0 1   ???  ??              ???                    0110   ?????  0 1     "),
+            Inst.SRL   -> BitPat("b0 0 1   ???  ??              ???                    1000   ?????  0 1     "),
+            Inst.SRA   -> BitPat("b0 0 1   ???  ??              ???                    1001   ?????  0 1     "),
+            Inst.OR    -> BitPat("b0 0 1   ???  ??              ???                    0101   ?????  0 1     "),
+            Inst.AND   -> BitPat("b0 0 1   ???  ??              ???                    0100   ?????  0 1     "),
+            Inst.EBREAK-> BitPat("b1 ? ?   ???  ??              ???                    ????   ?????  0 1     ")
+        ),
+        BitPat("b0 ? ?   ???  ??              ???                    ????   ?????  0 1     ")
+    )
 
+    // 直接编码 按位 分发即可
+    //val必须要在class内声明 ALUSrc1      //####PCSrc ####-> Step2 decoder       ALUCTrl      RegWrite 1->write 0 -> Don't Write                 UJBSI
+            //                       |                                                      |          |
+            //               isEBREAK| ALUSrc2 Ld_type St_type br_type WB-ResultSrc MemWrite|   ImmSrc | isillagal
+    val isEbreak = Bool()
+    val ALUSrc1 = Bool()
+    val ALUSrc2 = Bool()
+    val Ld_type = UInt(3.W)
+    val St_type = UInt(2.W)
+    val br_type = UInt(3.W)
+    val RegWrite = Bool()
+    val ALUCtrl= UInt(4.W)
     val regs = Module(new RegFile)
-    regs.io.rs1 := io.in.inst(15,19)
-    regs.io.rs2 := io.in.inst(20,24)
-    regs.io.rd  := io.in.inst( 7,11) 
-    regs.io.WriteData := io.in2.WriteData
+    val extend = Module(new Extend)
+    regs.io.rs1 := io.in.bits.inst(19,15)
+    regs.io.rs2 := io.in.bits.inst(24,20)
+    regs.io.rd  := io.in.bits.inst(11, 7)
+    // io.output := decoder(io.in.bits.inst, table) 
+    // regs.io.WriteData := io.in2.WriteData
+    
 }

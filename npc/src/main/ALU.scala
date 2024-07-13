@@ -1,26 +1,41 @@
 package ALU
 import chisel3._
 import chisel3.util._
-
+import chisel3.experimental._
+// object ALU_op {
+//     def add   = BitPat("b0000")
+//     def sub   = BitPat("b0001")  
+//     def slt   = BitPat("b0010")  
+//     def sltu  = BitPat("b0011")
+//     def and   = BitPat("b0100") 
+//     def or    = BitPat("b0101")
+//     def xor   = BitPat("b0110") 
+//     def sll   = BitPat("b0111")
+//     def srl   = BitPat("b1000")
+//     def sra   = BitPat("b1001")
+// }
+// object ALU_op extends ChiselEnum {
+//     val add   = Value("b0000".U(4.W))
+//     val sub   = Value("b0001".U(4.W))  
+//     val slt   = Value("b0010".U(4.W))  
+//     val sltu  = Value("b0011".U(4.W))
+//     val and   = Value("b0100".U(4.W)) 
+//     val or    = Value("b0101".U(4.W))
+//     val xor   = Value("b0110".U(4.W)) 
+//     val sll   = Value("b0111".U(4.W))
+//     val srl   = Value("b1000".U(4.W))
+//     val sra   = Value("b1001".U(4.W))
+// }
 object ALU_op {
-    def add   = BitPat("b0000")
-    def sub   = BitPat("b0001")  
-    def slt   = BitPat("b0010")  
-    def sltu  = BitPat("b0011")
-    def and   = BitPat("b0100") 
-    def or    = BitPat("b0101")
-    def xor   = BitPat("b0110") 
-    def sll   = BitPat("b0111")
-    def srl   = BitPat("b1000")
-    def sra   = BitPat("b1001")
+    val add :: sub :: slt :: sltu :: and :: or :: xor :: sll :: srl :: sra :: Nil = Enum(10) 
 }
 
 class ALUIO extends Bundle{
     val data1   = Input(UInt(32.W))
     val data2   = Input(UInt(32.W))
-    val alu_op  = Input(UInt(4.W))   // 同样用于跳转指令的判断
+    //val alu_op  = Input(ALU_op())   // 同样用于跳转指令的判断
+    val alu_op = Input(UInt(4.W))
     val result  = Output(UInt(32.W))
-    val Zero    = Output(Bool())    // branch
 }
 
 class ALU extends Module {
@@ -49,7 +64,7 @@ class ALU extends Module {
     sltu_result(31,1) := 0.U(31.W)
     sltu_result := ~adder_cout
 
-    val newValue = Array(
+    val newValue = Seq(
         ALU_op.add   -> (   adder_result  )  ,                 
         ALU_op.sub   -> (   adder_result  )  ,                   
         ALU_op.slt   -> (   slt_result  )  ,                   
@@ -62,9 +77,10 @@ class ALU extends Module {
         ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt  )         
     )
 
-    io.result := MuxLookup(io.alu_op, 0.U(32.W), newValue)
-    io.Zero := false.B
+    io.result := MuxLookup(io.alu_op, 0.U(32.W))(newValue)
 }
+
+
 
 //     // val data2 = Mux(io.ALUSrc.asBool, io.data2_I, io.data2_R)
 //     // when (io.op_code ===  ALU_op.op_add ){
