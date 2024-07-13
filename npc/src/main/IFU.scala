@@ -10,6 +10,7 @@ class IFU extends  Module{
         val dnpc = Input(UInt(32.W))
         val out  = Decoupled(new Message)   
     })
+    //out.bits.inst := paddr_read ;
 } 
 
 
