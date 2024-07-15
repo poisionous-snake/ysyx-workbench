@@ -43,9 +43,9 @@ class Top extends Module{
     idu.io.RD2 <> mem.io.i_data 
 
     exu.io.o_alu_result <> wbu.io.WB_ALU
-    idu.io.WB_Src <> wbu.io.WB_Src
+    idu.io.out.WB_Src <> wbu.io.WB_Src
     // <> wbu.io.ReadData 
-    idu.io.out <> wbu.io.snpc  
+    idu.io.out <> wbu.io.WB_snpc  
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)
