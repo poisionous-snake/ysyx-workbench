@@ -9,5 +9,6 @@ class WBU extends Module {
         val WB_ReadData =Input(UInt(32.W))
         val WB_o_Result = Output(UInt(32.W))
     })
+    io.WB_o_Result := 0.U /**/
      
 }
