@@ -74,6 +74,7 @@ class Top extends Module{
   // StageConnect(exu.io.out, wbu.io.in)
 
 }
+
 object StageConnect {
   def apply[T <: Data](left: DecoupledIO[T], right: DecoupledIO[T]) = {
     val arch = "single"
