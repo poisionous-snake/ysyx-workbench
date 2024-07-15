@@ -37,6 +37,11 @@ class Top extends Module{
     idu.io.out.Ld_T <> mem.io.LD_t
     idu.io.out.St_T <> mem.io.St_T
 
+    idu.io.RD1 <> exu.io.i_rd1
+    idu.io.RD2 <> exu.io.i_rd2
+
+    idu.io.RD2 <> mem.io.i_data 
+
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)

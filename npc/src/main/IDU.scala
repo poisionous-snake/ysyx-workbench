@@ -30,6 +30,8 @@ class IDU extends Module {
         val i_WriteData = Input(UInt(32.W))
         val out =  Output(new ID_EX_Message)
         val o_ImmExt = Output(UInt(32.W))
+        val RD1 = Output(UInt(32.W))
+        val RD2 = Output(UInt(32.W))
     })
     /*
     br_type -> ltu 000
@@ -126,6 +128,8 @@ class IDU extends Module {
 
     io.o_ImmExt := extend.io.ImmExt
 
+    io.RD1 := regs.io.OutData1
+    io.RD2 := regs.io.OutData2
   
  
  
