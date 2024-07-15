@@ -45,7 +45,7 @@ class Top extends Module{
     exu.io.o_alu_result <> wbu.io.WB_ALU
     idu.io.out.WB_Src <> wbu.io.WB_Src
     // <> wbu.io.ReadData 
-    idu.io.out <> wbu.io.WB_snpc  
+    ifu.io.out  <> wbu.io.WB_snpc  
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)
