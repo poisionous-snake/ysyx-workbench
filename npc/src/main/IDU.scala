@@ -29,6 +29,7 @@ class IDU extends Module {
         val i_inst   = Input(UInt(32.W))
         val i_WriteData = Input(UInt(32.W))
         val out =  Output(new ID_EX_Message)
+        val o_ImmExt = Output(UInt(32.W))
     })
     /*
     br_type -> ltu 000
@@ -122,6 +123,8 @@ class IDU extends Module {
     regs.io.WriteData := 0x0.U(32.W)  /*TEMP*///Expexted from WBU
     extend.io.ImmSrc := output(6,2)
     extend.io.Imm := io.i_inst(31,7)
+
+    io.o_ImmExt := extend.io.ImmExt
 
   
  
