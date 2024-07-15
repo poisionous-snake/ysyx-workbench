@@ -102,7 +102,7 @@ class IDU extends Module {
     regs.io.rs1 := io.i_inst(19,15)
     regs.io.rs2 := io.i_inst(24,20)
     regs.io.rd  := io.i_inst(11, 7)
-    val output = UInt(25.W)
+    val output = Wire(UInt(25.W))
     output := decoder(io.i_inst, table) 
     io.out.isEbreak  := output( 24 ).asBool  //1  -> top
     io.out.ALUSrc1   := output( 23 ) .asBool //1 一些需要asBool掉 -> EXU
