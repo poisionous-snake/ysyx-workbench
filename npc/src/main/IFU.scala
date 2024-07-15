@@ -19,7 +19,6 @@ class IFU extends  Module{
     val io = IO(new Bundle{
         val PCSrc = Input(Bool())
         val dnpc = Input(UInt(32.W))
-        val snpc = Output(UInt(32.W))
         val out  = Output(UInt(32.W))   
     })
     /* 
