@@ -4,9 +4,7 @@ import chisel3.util._
 import DPIC._
 import PC._
 import ALU.ALU_op.add
-class Message extends Bundle{
-    val inst = Output(UInt(32.W))
-}
+
 
 // class MEM_Read extends BlackBox with HasBlackBoxResource{
 //     val io = IO(new Bundle{

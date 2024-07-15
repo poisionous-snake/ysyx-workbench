@@ -15,18 +15,14 @@ vluint64_t sim_time = 0;
 VTop * dut = NULL;
 VerilatedVcdC * m_trace = NULL;
 
-void load_prog(const char *bin) {
-  FILE *fp = fopen(bin, "r");
-  fread(&top->rootp->YPC__DOT__M_ext__DOT__Memory, 1, 1024, fp);
-  fclose(fp);
-}
+uint32_t mem[1024*9];
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
     dut = new VTop;
     m_trace = new VerilatedVcdC;
-    load_Inst(argv[1]);
+    //load_Inst(argv[1]);
     Verilated::traceEverOn(true);
     dut -> trace(m_trace, 5);
     m_trace -> open("waveform.vcd");
