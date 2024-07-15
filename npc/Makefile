@@ -1,4 +1,3 @@
-
 BUILD_DIR = ./build
 
 PRJ = playground
@@ -28,11 +27,10 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
+include ./csrc/scripts/sim.mk
+
 ALL := $(value ALL)
-CSRCS = ./npc-main.cpp  
-#CSRCS += $(shell find $(abspath ./csrc ./csrc/utlis ./csrc/monitor) -name "*.c" -or -name "*.cc" -or -name "*.cpp")
-#CSRCS += $(shell find $(abspath ./csrc) -name "*.c" )
-#CSRCS += ./csrc/step.c
+CSRCS += ./npc-main.cpp  
 VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
 LDFLAGS += -lreadline 
@@ -51,10 +49,7 @@ sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f VTop.mk VTop
-	./obj_dir/VTop /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin 
-
-run: ./obj_dir/VTop
-	./obj_dir/VTop /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	./obj_dir/VTop /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin $(ARGS) 
 
 wave: sim 
 	@echo "### WAVE ###"
