@@ -3,8 +3,7 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.BitPat
 import chisel3.util.experimental.decode._
-import IFU.Message
-// import EXU.ID_EX_Message
+
 import Inst._
 import RegFile._
 import Extend._
