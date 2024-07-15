@@ -9,7 +9,7 @@ class EXU extends Module{
         val Src1 = Input(Bool())
         val Src2 = Input(Bool())
         val i_rd1 = Input(UInt(32.W)) //--+
-        val i_pc = UInt(32.W)        //---+----data1 
+        val i_pc = Input(UInt(32.W))        //---+----data1 
         val i_rd2 = Input(UInt(32.W)) //------+
         val i_ImmExt = Input(UInt(32.W)) //---+----data2 
         val i_alu_op = Input(UInt(4.W)) 
