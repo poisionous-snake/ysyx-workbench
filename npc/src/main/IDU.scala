@@ -16,11 +16,11 @@ class ID_EX_Message extends Bundle{
     val Ld_T = UInt(3.W)
     val St_T = UInt(2.W)
     val br_type = UInt(3.W)
-    val RegWrite = Bool()
+    //val RegWrite = Bool()
     val MemW = Bool()
     val WB_Src = UInt(2.W)
     val isIllegal = Bool()
-    val ImmSrc = UInt(5.W)
+    //val ImmSrc = UInt(5.W)
     val ALUCtrl= UInt(4.W) 
 }
 
@@ -113,14 +113,15 @@ class IDU extends Module {
     io.out.WB_Src    := output( 13 , 12 )    // 2  -> WB Unit DPI-C    +--- 
     io.out.MemW      := output( 11 ) .asBool // 1  -> -----------------+ 
     io.out.ALUCtrl   := output( 10 ,  7 )    // 4  -> EXU.alu
-    io.out.ImmSrc    := output(  6 ,  2 )    // 5  -> EXU.immExt  -> in IDU 
-    io.out.RegWrite  := output(  1 ).asBool  // 1  -> IDU.RegW 
+    //io.out.ImmSrc    := output(  6 ,  2 )    // 5  -> EXU.immExt  -> in IDU 
+    //io.out.RegWrite  := output(  1 ).asBool  // 1  -> IDU.RegW 
     io.out.isIllegal := output(  0 ).asBool  // 1  -> Top
     
     //PCSrc -> inALU  
     /* 调用DPI-C 机制 */  //将isEbrak和isIllegal直接接到顶层模块
     regs.io.rdwen := output(1)
     regs.io.WriteData := 0x0.U(32.W)
+    extend.io.ImmSrc := output(6,2)
     extend.io.Imm := io.i_inst(31,7)
 
   
