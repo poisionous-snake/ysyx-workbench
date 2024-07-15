@@ -7,6 +7,7 @@ class WBU extends Module {
         val WB_ALU   =Input(UInt(32.W))
         val WB_snpc  =Input(UInt(32.W))
         val WB_ReadData =Input(UInt(32.W))
+        val WB_o_Result = Output(UInt(32.W))
     })
      
 }
