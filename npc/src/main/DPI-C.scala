@@ -1,4 +1,4 @@
-package DPIC
+package DpicStub
 import chisel3._
 import chisel3.util.HasBlackBoxResource
 

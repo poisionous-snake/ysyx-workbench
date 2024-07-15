@@ -120,7 +120,7 @@ class IDU extends Module {
     //PCSrc -> inALU  
     /* 调用DPI-C 机制 */  //将isEbrak和isIllegal直接接到顶层模块
     regs.io.rdwen := output(1)
-    regs.io.WriteData := 0x0.U(32.W)
+    regs.io.WriteData := 0x0.U(32.W)  /*TEMP*///Expexted from WBU
     extend.io.ImmSrc := output(6,2)
     extend.io.Imm := io.i_inst(31,7)
 
