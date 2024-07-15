@@ -1,7 +1,7 @@
 package IFU
 import chisel3._
 import chisel3.util._
-import DPIC._
+import DpicStub._
 import PC._
 import ALU.ALU_op.add
 
