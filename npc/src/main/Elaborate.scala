@@ -6,5 +6,5 @@ object Elaborate extends App {
     "disallowPackedArrays",
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
-  circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args=Array("--throw-on-first-error"), firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new IDU.IDU(), args=Array("--throw-on-first-error"), firtoolOptions)
 }
