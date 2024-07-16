@@ -4,5 +4,5 @@ import chisel3.util.HasBlackBoxResource
 
 class DpicStub extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{})
-  addResource("dpic.v")
+  addResource("/dpic.v")
 }

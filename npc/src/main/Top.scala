@@ -5,7 +5,7 @@ import chisel3.util._
 import EXU._
 import WBU._
 import IDU._
-import MEM._
+import LSU._
 import IFU._
 
 class Top extends Module{ 
@@ -16,7 +16,7 @@ class Top extends Module{
     val ifu = Module(new IFU)
     val idu = Module(new IDU)
     val exu = Module(new EXU)
-    val mem = Module(new MEM)
+    val lsu = Module(new LSU)
     val wbu = Module(new WBU)
 
     ifu.io.PCSrc <> exu.io.o_Branch
@@ -34,20 +34,22 @@ class Top extends Module{
     idu.io.out.ALUCtrl <> exu.io.i_alu_op
     idu.io.o_ImmExt <> exu.io.i_ImmExt
 
-    idu.io.out.Ld_T <> mem.io.LD_t
-    idu.io.out.St_T <> mem.io.St_T
+    idu.io.out.Ld_T <> lsu.io.LD_t
+    idu.io.out.St_T <> lsu.io.St_T
 
     idu.io.RD1 <> exu.io.i_rd1
     idu.io.RD2 <> exu.io.i_rd2
     idu.io.i_inst := 0.U(32.W)
     idu.io.i_WriteData <> wbu.io.WB_o_Result 
-    idu.io.RD2 <> mem.io.i_data 
+    idu.io.RD2 <> lsu.io.i_data 
     exu.io.i_pc <> ifu.io.out
     exu.io.o_alu_result <> wbu.io.WB_ALU
     idu.io.out.WB_Src <> wbu.io.WB_Src
-    wbu.io.WB_ReadData := 0x0.U(32.W)/*TEMP*/
+    lsu.io.o_rdata <> wbu.io.WB_ReadData 
     ifu.io.out  <> wbu.io.WB_snpc //need to be added by 4  
     ifu.io.dnpc <> exu.io.o_alu_result
+    
+    idu.io.out.MemW <> lsu.io.i_MemW
     
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)

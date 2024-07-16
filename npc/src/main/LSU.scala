@@ -1,0 +1,30 @@
+package LSU  
+import chisel3._
+import chisel3.util._
+//访存 store 模块
+
+class V_LSU extends BlackBox with HasBlackBoxResource {
+    val io = IO (new Bundle {
+        val addr = Input(UInt(32.W))
+        val wdata = Input(UInt(2.W))
+        val wmask = Input(UInt(2.W))
+        val rdata = Output(UInt(32.W))
+        val wen = Input(Bool())
+    })//0x3u  0x0011
+    addResource("/lsu-dpic.sv")
+}
+class LSU extends Module {
+    val io = IO (new Bundle {
+        val LD_t = Input(UInt(3.W)) //用来给读出的数据作立即数扩展
+        val St_T = Input(UInt(2.W))  //wmask
+        val addr = Input(UInt(32.W)) //读/写地址
+        val i_data = Input(UInt(32.W))  //写数据
+        val i_MemW = Input(Bool())   //写使能
+        val o_rdata = Output(UInt(32.W))
+    })
+    val dpic = Module(new V_LSU)
+    dpic.io.addr := io.addr
+    dpic.io.wdata := io.i_data
+    dpic.io.wen := io.i_MemW
+    io.o_rdata := dpic.io.rdata
+}
