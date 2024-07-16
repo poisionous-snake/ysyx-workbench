@@ -27,7 +27,7 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
-include ./csrc/scripts/sim.mk
+include ./scripts/sim.mk
 
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
