@@ -11,7 +11,7 @@ class Fetch extends BlackBox with HasBlackBoxPath{
         val pc = Input(UInt(32.W))
         val inst = Output(UInt(32.W))
     })
-    addPath("./src/main/resources/ifu-dpic.sv")
+    addPath("./src/main/resources/Break.sv")
 }
 
 class IFU extends  Module{
