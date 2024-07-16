@@ -8,8 +8,15 @@ import Inst._
 import RegFile._
 import Extend._
 
+class IsEbreak extends BlackBox with HasBlackBoxPath{
+    val io = IO(new Bundle{
+        val isEbreak = Input(Bool())
+    })
+    addPath("./main/src/resources/idu-dpic.sv")
+}
+
 class ID_EX_Message extends Bundle{
-    val isEbreak = Bool()
+    //val isEbreak = Bool()
     val ALUSrc1 = Bool()
     val ALUSrc2 = Bool()
     val Ld_T = UInt(3.W)
@@ -22,7 +29,6 @@ class ID_EX_Message extends Bundle{
     //val ImmSrc = UInt(5.W)
     val ALUCtrl= UInt(4.W) 
 }
-
 
 class IDU extends Module {
     val io = IO(new Bundle{
@@ -106,7 +112,7 @@ class IDU extends Module {
     regs.io.rd  := io.i_inst(11, 7)
     val output = Wire(UInt(25.W))
     output := decoder(io.i_inst, table) 
-    io.out.isEbreak  := output( 24 ).asBool  //1  -> top
+    //io.out.isEbreak  := output( 24 ).asBool  //1  -> top
     io.out.ALUSrc1   := output( 23 ) .asBool //1 一些需要asBool掉 -> EXU
     io.out.ALUSrc2   := output( 22 ) .asBool // 1 -> EXU
     io.out.Ld_T      := output( 21 , 19 )    // 3 -> EXU 访存
@@ -122,7 +128,7 @@ class IDU extends Module {
     //PCSrc -> inALU  
     /* 调用DPI-C 机制 */  //将isEbrak和isIllegal直接接到顶层模块
     regs.io.rdwen := output(1)
-    regs.io.WriteData := 0x0.U(32.W)  /*TEMP*///Expexted from WBU
+    regs.io.WriteData := io.i_WriteData  /*TEMP*///Expexted from WBU
     extend.io.ImmSrc := output(6,2)
     extend.io.Imm := io.i_inst(31,7)
 
@@ -131,7 +137,8 @@ class IDU extends Module {
     io.RD1 := regs.io.OutData1
     io.RD2 := regs.io.OutData2
   
- 
+    val isbreak = Module(new IsEbreak)
+    isbreak.io.isEbreak := output(24).asBool
  
  
     
