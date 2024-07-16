@@ -37,6 +37,9 @@ LDFLAGS += -lreadline
 
 include 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
+	sed -i '/idu-dpic.sv/d'
+	sed -i '/ifu-dpic.sv/d'
+	sed -i '/lsu-dpic.sv/d'
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace -cc $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
