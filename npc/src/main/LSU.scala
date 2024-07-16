@@ -7,7 +7,7 @@ import chisel3.util._
 class V_LSU extends BlackBox with HasBlackBoxPath{
     val io = IO (new Bundle {
         val addr = Input(UInt(32.W))
-        val wdata = Input(UInt(2.W))
+        val wdata = Input(UInt(32.W))
         val wmask = Input(UInt(2.W))
         val r_data = Output(UInt(32.W))
         val wen = Input(Bool())
