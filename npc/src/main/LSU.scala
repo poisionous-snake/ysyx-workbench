@@ -26,6 +26,7 @@ class LSU extends Module {
     val dpic = Module(new V_LSU)
     dpic.io.addr := io.addr
     dpic.io.wdata := io.i_data
+    dpic.io.wmask := io.St_T
     dpic.io.wen := io.i_MemW
     io.o_rdata := dpic.io.rdata
 }
