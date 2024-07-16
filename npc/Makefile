@@ -40,6 +40,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 	sed -i '/idu-dpic.sv/d' ./build/Top.sv
 	sed -i '/ifu-dpic.sv/d' ./build/Top.sv
 	sed -i '/lsu-dpic.sv/d' ./build/Top.sv
+	sed -i '/Break.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace -cc --top-module Top $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
