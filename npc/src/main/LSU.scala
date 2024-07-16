@@ -9,7 +9,7 @@ class V_LSU extends BlackBox with HasBlackBoxPath{
         val addr = Input(UInt(32.W))
         val wdata = Input(UInt(2.W))
         val wmask = Input(UInt(2.W))
-        val rdata = Output(UInt(32.W))
+        val r_data = Output(UInt(32.W))
         val wen = Input(Bool())
     })//0x3u  0x0011
     addPath("./src/main/resources/lsu-dpic.sv")
