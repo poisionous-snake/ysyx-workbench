@@ -12,7 +12,7 @@ class V_LSU extends BlackBox with HasBlackBoxPath{
         val rdata = Output(UInt(32.W))
         val wen = Input(Bool())
     })//0x3u  0x0011
-    addResource("./src/main/resources/lsu-dpic.sv")
+    addPath("./src/main/resources/lsu-dpic.sv")
 }
 class LSU extends Module {
     val io = IO (new Bundle {
