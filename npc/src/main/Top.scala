@@ -45,6 +45,7 @@ class Top extends Module{
     exu.io.i_pc <> ifu.io.out
     exu.io.o_alu_result <> wbu.io.WB_ALU
     idu.io.out.WB_Src <> wbu.io.WB_Src
+    lsu.io.addr <> exu.io.o_alu_result
     lsu.io.o_rdata <> wbu.io.WB_ReadData 
     ifu.io.out  <> wbu.io.WB_snpc //need to be added by 4  
     ifu.io.dnpc <> exu.io.o_alu_result
