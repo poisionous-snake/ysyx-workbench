@@ -8,7 +8,7 @@ import Inst._
 import RegFile._
 import Extend._
 
-class IsEbreak extends BlackBox with HasBlackBoxPath{
+class Break extends BlackBox with HasBlackBoxPath{
     val io = IO(new Bundle{
         val isEbreak = Input(Bool())
     })
@@ -137,8 +137,8 @@ class IDU extends Module {
     io.RD1 := regs.io.OutData1
     io.RD2 := regs.io.OutData2
   
-    val isbreak = Module(new IsEbreak)
-    isbreak.io.isEbreak := output(24).asBool
+    val break = Module(new Break)
+    break.io.isEbreak := output(24).asBool
  
  
     
