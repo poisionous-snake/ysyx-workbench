@@ -3,7 +3,8 @@ import chisel3._
 import chisel3.util._
 //访存 store 模块
 
-class V_LSU extends BlackBox with HasBlackBoxResource {
+//class V_LSU extends BlackBox with HasBlackBoxResource {
+class V_LSU extends BlackBox with HasBlackBoxPath{
     val io = IO (new Bundle {
         val addr = Input(UInt(32.W))
         val wdata = Input(UInt(2.W))
@@ -11,7 +12,7 @@ class V_LSU extends BlackBox with HasBlackBoxResource {
         val rdata = Output(UInt(32.W))
         val wen = Input(Bool())
     })//0x3u  0x0011
-    addResource("/lsu-dpic.sv")
+    addResource("./src/main/resources/lsu-dpic.sv")
 }
 class LSU extends Module {
     val io = IO (new Bundle {
