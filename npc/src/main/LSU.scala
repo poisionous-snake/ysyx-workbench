@@ -28,5 +28,5 @@ class LSU extends Module {
     dpic.io.wdata := io.i_data
     dpic.io.wmask := io.St_T
     dpic.io.wen := io.i_MemW
-    io.o_rdata := dpic.io.rdata
+    io.o_rdata := dpic.io.r_data
 }
