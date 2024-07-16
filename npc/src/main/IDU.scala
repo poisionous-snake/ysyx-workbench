@@ -12,7 +12,7 @@ class Break extends BlackBox with HasBlackBoxPath{
     val io = IO(new Bundle{
         val isEbreak = Input(Bool())
     })
-    addPath("./src/main/resources/idu-dpic.sv")
+    addPath("./src/main/resources/Break.sv")
 }
 
 class ID_EX_Message extends Bundle{
