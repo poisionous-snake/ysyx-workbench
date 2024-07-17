@@ -36,6 +36,7 @@ VM_MODPREFIX = VTop
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
 	-I/home/yzy/ysyx-workbench/npc/csrc/include \
+	-I/home/yzy/ysyx-workbench/npc/csrc/riscv32/include \
 	-I/usr/lib/llvm-14/include \
 	-std=c++14 \
 	-fno-exceptions \
