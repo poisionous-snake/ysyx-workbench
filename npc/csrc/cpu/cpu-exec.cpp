@@ -1,5 +1,4 @@
 #include <cpu/cpu.h>
-#include <cpu/decode.h>
 #include <cpu/difftest.h>
 #include <locale.h>
 #include <common.h>
