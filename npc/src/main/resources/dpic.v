@@ -8,7 +8,7 @@ import "DPI-C" function void paddr_write(
   input byte unsigned mask
 );
 
-import "DPI-C" function void dpic_ebreak( void );
+import "DPI-C" function void dpic_ebreak( );
 
 module DpicStub();
 
