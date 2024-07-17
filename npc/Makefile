@@ -37,7 +37,7 @@ LDFLAGS += -lreadline
 
 include 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
-	sed -i '/idu-dpic.sv/d' ./build/Top.sv
+	sed -i '/dpic.sv/d' ./build/Top.sv
 	sed -i '/ifu-dpic.sv/d' ./build/Top.sv
 	sed -i '/lsu-dpic.sv/d' ./build/Top.sv
 	sed -i '/Ebreak.sv/d' ./build/Top.sv
