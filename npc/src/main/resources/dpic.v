@@ -1,9 +1,5 @@
-import "DPI-C" function void paddr_read(
-  input  longint unsigned addr,
-output longint unsigned data
-
-
-);
+import "DPI-C" function longint paddr_read(
+  input  longint unsigned addr);
 
 import "DPI-C" function void paddr_write(
   input longint unsigned addr,
