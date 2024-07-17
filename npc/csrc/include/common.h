@@ -11,12 +11,12 @@
 #include <stdlib.h>
 
 /* verilator */
-#include <verilated.h>
-#include <verilated_vcd_c.h>
-#include <verilated_dpi.h>
-#include <VTop.h>
-#include <VTop___024root.h>
-#include <VTop__Dpi.h>
+// #include <verilated.h>
+// #include <verilated_vcd_c.h>
+// #include <verilated_dpi.h>
+// #include <VTop.h>
+// #include <VTop___024root.h>
+// #include <VTop__Dpi.h>
 
 #if CONFIG_MBASE + CONFIG_MSIZE > 0x100000000ul
 #define PMEM64 1
