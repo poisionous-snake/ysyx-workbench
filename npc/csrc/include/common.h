@@ -6,12 +6,17 @@
 #include <conf.h>
 #include <macro.h>
 
-#ifdef CONFIG_TARGET_AM
-#include <klib.h>
-#else
+
 #include <assert.h>
 #include <stdlib.h>
-#endif
+
+/* verilator */
+#include <verilated.h>
+#include <verilated_vcd_c.h>
+#include <verilated_dpi.h>
+#include <VTop.h>
+#include <VTop___024root.h>
+#include <VTop__Dpi.h>
 
 #if CONFIG_MBASE + CONFIG_MSIZE > 0x100000000ul
 #define PMEM64 1
