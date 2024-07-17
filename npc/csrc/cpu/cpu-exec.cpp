@@ -56,6 +56,7 @@ void device_update();
 // #endif
 // #endif
 // }
+extern VTop dut;
 static uint32_t cycle_cnt  = 0 ;
 static void exec_once(void){
   cycle_cnt++;
@@ -90,7 +91,7 @@ void assert_fail_msg() {
   void display_iring(void);//declaration
   display_iring();/*MODIFIED*/
 #endif
-  isa_reg_display();
+
   statistic();
 }
 
