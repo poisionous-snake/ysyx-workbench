@@ -27,7 +27,7 @@ void VTop___024root___eval_triggers__act(VTop___024root* vlSelf) {
 #endif
 }
 
-void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(QData/*63:0*/ addr, QData/*63:0*/ &paddr_read__Vfuncrtn);
+void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ &paddr_read__Vfuncrtn);
 
 VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
@@ -37,6 +37,6 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg = ((IData)(vlSelf->reset)
                                                    ? 0x80000000U
                                                    : 0U);
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit((QData)((IData)(vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)), vlSelf->__Vfunc_paddr_read__0__Vfuncout);
-    vlSelf->Top__DOT__ifu__DOT__fetch__DOT__inst = (IData)(vlSelf->__Vfunc_paddr_read__0__Vfuncout);
+    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg, vlSelf->__Vfunc_paddr_read__0__Vfuncout);
+    vlSelf->Top__DOT__ifu__DOT__fetch__DOT__inst = vlSelf->__Vfunc_paddr_read__0__Vfuncout;
 }

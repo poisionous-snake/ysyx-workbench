@@ -18,10 +18,10 @@ extern "C" {
     // DPI IMPORTS
     // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:153:30
     extern void dpic_ebreak();
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:144:33
-    extern long long paddr_read(unsigned long long addr);
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:144:29
+    extern int paddr_read(unsigned int addr);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:147:30
-    extern void paddr_write(unsigned long long addr, unsigned long long data, unsigned char mask);
+    extern void paddr_write(unsigned int addr, unsigned int data, unsigned char mask);
 
 #ifdef __cplusplus
 }

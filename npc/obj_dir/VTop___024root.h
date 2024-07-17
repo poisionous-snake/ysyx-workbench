@@ -24,9 +24,9 @@ class VTop___024root final : public VerilatedModule {
     IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
     IData/*31:0*/ Top__DOT__ifu__DOT__fetch__DOT__inst;
     IData/*31:0*/ Top__DOT__lsu__DOT__dpic__DOT__rdata;
+    IData/*31:0*/ __Vfunc_paddr_read__0__Vfuncout;
     IData/*31:0*/ __VstlIterCount;
     IData/*31:0*/ __VactIterCount;
-    QData/*63:0*/ __Vfunc_paddr_read__0__Vfuncout;
     VlUnpacked<CData/*0:0*/, 1> __Vm_traceActivity;
     VlTriggerVec<1> __VstlTriggered;
     VlTriggerVec<1> __VactTriggered;
