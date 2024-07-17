@@ -16,12 +16,12 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:153:30
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:154:30
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:144:29
     extern int paddr_read(unsigned int addr);
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:147:30
-    extern void paddr_write(unsigned int addr, unsigned int data, unsigned char mask);
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/Top.sv:148:30
+    extern void paddr_write(unsigned int addr, unsigned int data, const svBitVecVal* mask);
 
 #ifdef __cplusplus
 }
