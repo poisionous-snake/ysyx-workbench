@@ -56,16 +56,21 @@ void device_update();
 // #endif
 // #endif
 // }
-static cpu_exec(void){
-  
+static uint32_t cycle_cnt  = 0 ;
+static void exec_once(void){
+  cycle_cnt++;
+  dut.clk ^= 1;
+  dut.eval();
+  dut.clk ^= 1;
+  dut.eval();
 }
 
 static void execute(uint64_t n) {
   Decode s;
   for (;n > 0; n --) {
-    exec_once(&s, cpu.pc);
+    exec_once();
     g_nr_guest_inst ++;
-    trace_and_difftest(&s, cpu.pc);
+    //trace_and_difftest(&s, cpu.pc);
     if (npc_state.state != NPC_RUNNING) break;
     IFDEF(CONFIG_DEVICE, device_update());
   }
