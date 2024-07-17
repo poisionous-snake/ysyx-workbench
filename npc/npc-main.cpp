@@ -12,7 +12,7 @@ void init_monitor(int, char *[]);
 void enginee_start();
 int is_exit_status_bad();
 
-Vtop dut;
+VTop dut;
 int main(int argc, char *argv[]){
     /* Initialize the monitor. */
     init_monitor(argc, argv);
