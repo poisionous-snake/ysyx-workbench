@@ -66,7 +66,7 @@ static void exec_once(void){
 }
 
 static void execute(uint64_t n) {
-  Decode s;
+  // Decode s;
   for (;n > 0; n --) {
     exec_once();
     g_nr_guest_inst ++;
