@@ -7,13 +7,7 @@ import chisel3.util.experimental.decode._
 import Inst._
 import RegFile._
 import Extend._
-
-class Break extends BlackBox with HasBlackBoxPath{
-    val io = IO(new Bundle{
-        val isEbreak = Input(Bool())
-    })
-    addPath("./src/main/resources/Break.sv")
-}
+import Ebreak._
 
 class ID_EX_Message extends Bundle{
     //val isEbreak = Bool()
@@ -105,8 +99,9 @@ class IDU extends Module {
         BitPat("b0 ? ?   ???  ??   ???     ??     ?    ????   ?????  0 0")
     )
 
-    val regs = Module(new RegFile)
+    val regs   = Module(new RegFile)
     val extend = Module(new Extend)
+    val ebreak = Module(new Ebreak)
     regs.io.rs1 := io.i_inst(19,15)
     regs.io.rs2 := io.i_inst(24,20)
     regs.io.rd  := io.i_inst(11, 7)
@@ -136,8 +131,8 @@ class IDU extends Module {
 
     io.RD1 := regs.io.OutData1
     io.RD2 := regs.io.OutData2
-  
-    val break = Module(new Break)
-    break.io.isEbreak := output(24).asBool
- 
+
+    /* DPI-C Ebreak */
+    ebreak.io.isEbreak := output(24).asBool
+
 }
