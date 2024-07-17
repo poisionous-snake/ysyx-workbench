@@ -87,14 +87,18 @@ void assert_fail_msg() {
   statistic();
 }
 
+void dpic_ebreak(void){
+  npc_state.state = NPC_END;
+} 
+
 /* Simulate how the CPU works. */
 void cpu_exec(uint64_t n) {
   g_print_step = (n < MAX_INST_TO_PRINT);
-  switch (nemu_state.state) {
-    case NEMU_END: case NEMU_ABORT:
+  switch (npc_state.state) {
+    case NPC_END: case NPC_ABORT:
       printf("Program execution has ended. To restart the program, exit NEMU and run again.\n");
       return;
-    default: nemu_state.state = NEMU_RUNNING;
+    default: npc_state.state = NPC_RUNNING;
   }
 
   uint64_t timer_start = get_time();
@@ -105,7 +109,7 @@ void cpu_exec(uint64_t n) {
   g_timer += timer_end - timer_start;
 
   switch (nemu_state.state) {
-    case NEMU_RUNNING: nemu_state.state = NPC_STOP; break;
+    case NPC_RUNNING: nemu_state.state = NPC_STOP; break;
 
     case NPC_END: case NPC_ABORT:
       Log("npc: %s at pc = " FMT_WORD,
