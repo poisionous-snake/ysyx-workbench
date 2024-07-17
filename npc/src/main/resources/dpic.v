@@ -6,7 +6,7 @@ import "DPI-C" function void paddr_write(
   input int unsigned addr,
   input int unsigned data,
   //input byte unsigned mask
-  input const svLogicVecVal * mask
+  input svLogicVecVal * mask
 );
 
 import "DPI-C" function void dpic_ebreak( );
