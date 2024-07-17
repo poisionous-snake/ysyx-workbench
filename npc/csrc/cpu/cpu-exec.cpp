@@ -88,7 +88,7 @@ void assert_fail_msg() {
 
 void dpic_ebreak(void){
   npc_state.state = NPC_END;
-  npc_state.halt_code = pc
+  npc_state.halt_pc = cpu.pc;
 } 
 
 /* Simulate how the CPU works. */
