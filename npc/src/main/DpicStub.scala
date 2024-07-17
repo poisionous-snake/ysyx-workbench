@@ -1,8 +1,8 @@
 package DpicStub
 import chisel3._
-import chisel3.util.HasBlackBoxResource
+import chisel3.util.HasBlackBoxPath
 
-class DpicStub extends BlackBox with HasBlackBoxResource {
+class DpicStub extends BlackBox with HasBlackBoxPath {
   val io = IO(new Bundle{})
-  addResource("/dpic.v")
+  addPath("./src/main/resources/dpic.v")
 }
