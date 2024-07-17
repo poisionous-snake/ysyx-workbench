@@ -2,6 +2,7 @@ package Top
 import chisel3._
 import chisel3.util._
 
+import DpicStub._
 import EXU._
 import WBU._
 import IDU._
