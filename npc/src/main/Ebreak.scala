@@ -5,5 +5,5 @@ class Ebreak extends BlackBox with HasBlackBoxResource{
     val io = IO(new Bundle{
         val isEbreak = Input(Bool())
     })
-    addResource("Ebreak.sv")
+    addResource("/Ebreak.sv")
 }
