@@ -1,6 +1,6 @@
 #include <regex.h>
 #include <common.h>
-#include <mem/paddr.h>
+#include <memory/paddr.h>
 #include <cpu/cpu.h>
 
 enum {
