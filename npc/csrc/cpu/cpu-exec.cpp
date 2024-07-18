@@ -95,7 +95,7 @@ void assert_fail_msg() {
   statistic();
 }
 
-void dpic_ebreak(void){
+extern "C" void dpic_ebreak(void){
   npc_state.state = NPC_END;
   npc_state.halt_pc = cpu.pc;
 } 
