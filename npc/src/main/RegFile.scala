@@ -16,7 +16,7 @@ class RegFile extends Module {
   val io = IO(new RegFileIO)
   val regOfVec = Reg(Vec(16, UInt(32.W))) // E extention 16 Register of 32-bit UInts
 
-  val initRegOfVec = RegInit(VecInit(Seq.fill(16)(0x11.U(32.W))))
+  // val initRegOfVec = RegInit(VecInit(Seq.fill(16)(0x11.U(32.W))))
 
   when(io.rdwen){
     regOfVec(io.rd(3,0)) := io.WriteData
