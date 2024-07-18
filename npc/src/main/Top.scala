@@ -23,11 +23,9 @@ class Top extends Module{
     ifu.io.PCSrc <> exu.io.o_Branch
     ifu.io.dnpc <> exu.io.o_alu_result
 
-    // idu.io.out.isEbreak <> exu.io.//直接拉到顶层使用dpic
     idu.io.out.ALUSrc1 <> exu.io.Src1
     idu.io.out.ALUSrc2 <> exu.io.Src2
-    // idu.io.out.Ld_T <> exu.io.i_Ld_T        //dpic  +---脚跟交给EXU处理 
-    // idu.io.out.St_T <> exu.io.i_St_T        //dpic  +
+ 
     idu.io.out.br_type <> exu.io.i_br_type  
     //  idu.io.out.MemW <> exu.io.    // Mem -> 还没想好
     idu.io.out.WB_Src <> wbu.io.WB_Src
