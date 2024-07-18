@@ -66,6 +66,7 @@ VM_USER_CLASSES = \
 	expr \
 	sdb \
 	watchpoint \
+	dut \
 	init \
 	reg \
 	diasm \
@@ -86,6 +87,7 @@ VM_USER_DIR = \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor/sdb \
 	/home/yzy/ysyx-workbench/npc/csrc/riscv32 \
+	/home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest \
 	/home/yzy/ysyx-workbench/npc/csrc/utlis \
 
 
@@ -119,6 +121,8 @@ expr.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/expr.cpp
 sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 watchpoint.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/watchpoint.cpp
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+dut.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest/dut.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 init.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
