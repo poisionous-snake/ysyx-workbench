@@ -60,8 +60,8 @@ extern "C" void paddr_write(paddr_t addr, word_t data, uint8_t mask) {
     case 0x0f: len = 4; break;
     case 0xff: len = 8; break;
     case 0x00: return;
-    default: Panic("paddr_write wrong mask: %02x", mask);
+    default: panic("paddr_write wrong mask: %02x", mask);
   }
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-  device_write(addr, len, data);
+  // device_write(addr, len, data);
 }
