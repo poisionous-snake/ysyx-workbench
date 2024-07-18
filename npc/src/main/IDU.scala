@@ -118,7 +118,7 @@ class IDU extends Module {
     io.out.ALUCtrl   := output( 10 ,  7 )    // 4  -> EXU.alu
     //io.out.ImmSrc    := output(  6 ,  2 )    // 5  -> EXU.immExt  -> in IDU 
     //io.out.RegWrite  := output(  1 ).asBool  // 1  -> IDU.RegW 
-    io.out.isIllegal := output(  0 ).asBool  // 1  -> Top
+    io.out.isIllegal := output(  0 ) .asBool  // 1  -> Top
     
     //PCSrc -> inALU  
     /* 调用DPI-C 机制 */  //将isEbrak和isIllegal直接接到顶层模块

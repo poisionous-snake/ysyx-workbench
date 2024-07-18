@@ -29,15 +29,10 @@ include ./scripts/sim.mk
 
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
-CSRCS += /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
 VSRCS = $(shell find $(abspath ./src) -name "*.sv")
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
 $(BIN):verilog $(VSRCS) $(CSRCS) 
-# sed -i '/dpic.v/d' ./build/Top.sv
-# sed -i '/ifu-dpic.sv/d' ./build/Top.sv
-# sed -i '/lsu-dpic.sv/d' ./build/Top.sv
-# sed -i '/Ebreak.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace -cc -O3 --top-module Top $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
