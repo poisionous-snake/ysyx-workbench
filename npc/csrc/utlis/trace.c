@@ -135,7 +135,6 @@ static void init_tail_rec_list() {
 	tail_rec_head->next = NULL;
 }
 
-/* ELF64 as default */
 void parse_elf(const char *elf_file) {
   	if (elf_file == NULL) {Log("Wrong");return;}
   
