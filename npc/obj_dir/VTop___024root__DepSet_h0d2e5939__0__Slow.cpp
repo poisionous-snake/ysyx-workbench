@@ -126,13 +126,13 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___ctor_var_reset\n"); );
     // Body
-    vlSelf->clock = VL_RAND_RESET_I(1);
-    vlSelf->reset = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__ifu__DOT__fetch__DOT__inst = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->clock = 0;
+    vlSelf->reset = 0;
+    vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg = 0;
+    vlSelf->Top__DOT__ifu__DOT__fetch__DOT__inst = 0;
+    vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata = 0;
     vlSelf->__Vfunc_paddr_read__0__Vfuncout = 0;
-    vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
+    vlSelf->__Vtrigrprev__TOP__clock = 0;
     for (int __Vi0 = 0; __Vi0 < 1; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }
