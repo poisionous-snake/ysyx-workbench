@@ -4,7 +4,7 @@
 # Execute this makefile from the object directory:
 #    make -f VTop.mk
 
-default: VTop
+default: VTop__ALL.a
 
 ### Constants...
 # Perl executable (from $PERL)
@@ -51,7 +51,6 @@ VM_USER_LDLIBS = \
 	-lLLVM-14 \
 	-lSDL2 \
 	-ldl \
-	-lreadline \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
@@ -94,10 +93,6 @@ VM_USER_DIR = \
 include VTop_classes.mk
 # Include global rules
 include $(VERILATOR_ROOT)/include/verilated.mk
-
-### Executable rules... (from --exe)
-VPATH += $(VM_USER_DIR)
-
 npc-main.o: ./npc-main.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 cpu-exec.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/cpu-exec.cpp
@@ -136,10 +131,5 @@ timer.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/timer.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-
-### Link rules... (from --exe)
-VTop: $(VK_USER_OBJS) $(VK_GLOBAL_OBJS) $(VM_PREFIX)__ALL.a $(VM_HIER_LIBS)
-	$(LINK) $(LDFLAGS) $^ $(LOADLIBES) $(LDLIBS) $(LIBS) $(SC_LIBS) -o $@
-
 
 # Verilated -*- Makefile -*-
