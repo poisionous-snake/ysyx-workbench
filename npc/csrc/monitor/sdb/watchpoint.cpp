@@ -9,13 +9,13 @@ void wp_difftest() {
   while (h) {
     bool _;
     if(h->flag){
-      word_t new = expr(h->expr, &_);
-      if (h->old_value != new) {
+      word_t _new = expr(h->expr, &_);
+      if (h->old_value != _new) {
         printf("Watchpoint %d: %s\n"
           "Old value = %u\n"
           "New value = %u\n"
-          , h->NO, h->expr, h->old_value, new);
-        h->old_value = new;
+          , h->NO, h->expr, h->old_value, _new);
+        h->old_value = _new;
         npc_state.state = NPC_STOP;
       }
     }
