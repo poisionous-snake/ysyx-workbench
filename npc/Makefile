@@ -32,18 +32,17 @@ include ./scripts/sim.mk
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
 VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
-BIN = $(abspath $(BUILD_DIR)/VTop) 
-
+BIN = $(abspath $(BUILD_DIR)/VTop)
+ 
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	sed -i '/dpic.v/d' ./build/Top.sv
 	sed -i '/ifu-dpic.sv/d' ./build/Top.sv
 	sed -i '/lsu-dpic.sv/d' ./build/Top.sv
 	sed -i '/Ebreak.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
-	verilator -sv --trace -cc -O3\
-	--top-module Top $(VSRCS) $(addprefix -CFLAGS , $(CFLAGS)) \
+	verilator -sv $(VSRCS) --trace -cc -O3 --top-module Top $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
-
+    
 build: $(BIN) 
 
 ARGS ?= --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
