@@ -10,6 +10,7 @@
 
 void init_monitor(int, char *[]);
 // void engine_start();
+void sdb_mainloop();
 int is_exit_status_bad();
 void display_iring();
 
