@@ -60,12 +60,14 @@ VM_USER_CLASSES = \
 	hostcall \
 	init \
 	paddr \
+	vaddr \
 	monitor \
 	expr \
 	sdb \
 	watchpoint \
 	init \
 	diasm \
+	log \
 	state \
 	timer \
 	trace \
@@ -106,6 +108,8 @@ init.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 paddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/paddr.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+vaddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/vaddr.c
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 monitor.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/monitor.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 expr.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/expr.cpp
@@ -117,6 +121,8 @@ watchpoint.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/watchpoint.cpp
 init.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 diasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/diasm.cc
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+log.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/log.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 state.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/state.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
