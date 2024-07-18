@@ -69,7 +69,7 @@ VM_USER_CLASSES = \
 	dut \
 	init \
 	reg \
-	diasm \
+	disasm \
 	log \
 	state \
 	timer \
@@ -126,7 +126,7 @@ init.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 reg.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/reg.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-diasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/diasm.cc
+disasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/disasm.cc
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 log.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/log.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
