@@ -1,5 +1,5 @@
 CSRCS += $(shell find $(abspath ./csrc) -name "*.c" -or -name "*.cc" -or -name "*.cpp")
-CSRCS += $(abspath ./npc-main.cpp)
+
 #include path
 INC_PATH = $(abspath ./csrc/include)
 INC_PATH += $(abspath ./csrc/riscv32/include)
