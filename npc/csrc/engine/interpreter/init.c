@@ -2,7 +2,7 @@
 
 void sdb_mainloop();
 
-void enginee_start() {
+void engine_start() {
 
   /* Receive commands from user. */
   sdb_mainloop();
