@@ -61,9 +61,9 @@ extern VTop dut;
 static uint32_t cycle_cnt  = 0 ;
 static void exec_once(void){
   cycle_cnt++;
-  dut.clk ^= 1;
+  dut.clock ^= 1;
   dut.eval();
-  dut.clk ^= 1;
+  dut.clock ^= 1;
   dut.eval();
 }
 
