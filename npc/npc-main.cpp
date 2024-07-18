@@ -9,7 +9,7 @@
 #include <common.h>
 
 void init_monitor(int, char *[]);
-void engine_start();
+// void engine_start();
 int is_exit_status_bad();
 void display_iring();
 
@@ -19,7 +19,7 @@ int main(int argc, char *argv[]){
     init_monitor(argc, argv);
 
     /* Start engine. */
-    engine_start();
+    sdb_mainloop();
 
     IFDEF(CONFIG_ITARCE, display_iring());
 
