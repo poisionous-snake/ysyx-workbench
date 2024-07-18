@@ -6,10 +6,16 @@
 #include <utils.h>
 #include <difftest-def.h>
 
-void (*ref_difftest_memcpy)(paddr_t addr, void *buf, size_t n, bool direction) = NULL;
-void (*ref_difftest_regcpy)(void *dut, bool direction) = NULL;
-void (*ref_difftest_exec)(uint64_t n) = NULL;
-void (*ref_difftest_raise_intr)(uint64_t NO) = NULL;
+typedef void (*ref_difftest_memcpy_t)(paddr_t addr, void *buf, size_t n, bool direction);
+typedef void (*ref_difftest_regcpy_t)(void *dut, bool direction);
+typedef void (*ref_difftest_exec_t)(uint64_t n);
+typedef void (*ref_difftest_raise_intr_t)(uint64_t NO);
+typedef void (*ref_difftest_init_t)(int);
+
+ref_difftest_memcpy_t ref_difftest_memcpy = nullptr;
+ref_difftest_regcpy_t ref_difftest_regcpy = nullptr;
+ref_difftest_exec_t ref_difftest_exec = nullptr;
+ref_difftest_raise_intr_t ref_difftest_raise_intr = nullptr;
 
 #ifdef CONFIG_DIFFTEST
 
@@ -51,16 +57,16 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   handle = dlopen(ref_so_file, RTLD_LAZY);  // man 3 dlopen
   assert(handle);
 
-  ref_difftest_memcpy = (ref_difftest_memcpy)dlsym(handle, "difftest_memcpy");
+  ref_difftest_memcpy = (ref_difftest_memcpy_t)dlsym(handle, "difftest_memcpy");
   assert(ref_difftest_memcpy);
 
-  ref_difftest_regcpy = dlsym(handle, "difftest_regcpy");
+  ref_difftest_regcpy = (ref_difftest_regcpy_t)(handle, "difftest_regcpy");
   assert(ref_difftest_regcpy);
 
-  ref_difftest_exec = dlsym(handle, "difftest_exec");
+  ref_difftest_exec = (ref_difftest_exec_t)(handle, "difftest_exec");
   assert(ref_difftest_exec);
 
-  ref_difftest_raise_intr = dlsym(handle, "difftest_raise_intr");
+  ref_difftest_raise_intr = (ref_difftest_raise_intr_t)(handle, "difftest_raise_intr");
   assert(ref_difftest_raise_intr);
 
   void (*ref_difftest_init)(int) = dlsym(handle, "difftest_init");
