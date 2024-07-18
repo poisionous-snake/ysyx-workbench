@@ -46,7 +46,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
     
 build: $(BIN) 
 
-ARGS ?= --diff $(NEMU_HOME)/build/riscv32-nemu-interpreter-so
+ARGS = --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
 
 sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
