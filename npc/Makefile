@@ -8,9 +8,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i $(PRJ).runMain Elaborate -td $(BUILD_DIR) --split-verilog 
-#使用 -td $(BUILD_DIR) 和 --target-dir $(BUILD_DIR) 都无法将.sv文件生成到指定目录中  
-#mv ./Top.sv ./build
+	mill -i $(PRJ).runMain Elaborate 
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
@@ -32,7 +30,7 @@ include ./scripts/sim.mk
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
 CSRCS += /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
-VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
+VSRCS = $(shell find $(abspath ./src) -name "*.sv")
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
 $(BIN):verilog $(VSRCS) $(CSRCS) 
