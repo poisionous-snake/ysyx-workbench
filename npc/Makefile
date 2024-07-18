@@ -41,7 +41,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 	sed -i '/Ebreak.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
 	verilator -MMD -sv --trace -cc -O3 --x-assign fast --x-initial fast \
-	--top-module Top $^ $(addprefix -CFLAGS , $(CFLAGS)) \
+	--top-module Top $(VSRCS) $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
 
 build: $(BIN) 
