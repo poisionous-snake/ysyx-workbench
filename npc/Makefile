@@ -31,6 +31,7 @@ include ./scripts/sim.mk
 
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
+CSRCS += /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
 VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
