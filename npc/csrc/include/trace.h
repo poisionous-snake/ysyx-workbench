@@ -1,7 +1,7 @@
 #ifndef TRACE_H
 #define TRACE_H
 #include <common.h>
-#include <device/map.h>
+// #include <device/map.h>
 #define MAX_IRINGBUF 32
 
 typedef struct ItrceNode{
