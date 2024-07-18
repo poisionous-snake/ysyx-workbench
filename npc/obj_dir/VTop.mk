@@ -50,6 +50,7 @@ VM_USER_LDLIBS = \
 	-lreadline \
 	-lLLVM-14 \
 	-lSDL2 \
+	-ldl \
 	-lreadline \
 
 # User .cpp files (from .cpp's on Verilator command line)
