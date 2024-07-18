@@ -1,5 +1,6 @@
 #include <cpu/cpu.h>
 #include <cpu/difftest.h>
+#include <isa-def.h>
 #include <locale.h>
 #include <common.h>
 #include <watchpoint.h>
@@ -100,7 +101,10 @@ void dpic_ebreak(void){
   npc_state.halt_pc = cpu.pc;
 } 
 
-void cpu_reset(void){
+void cpu_reset(int n){
+  dut.reset = 1;
+  while(n--) single_cycle();
+  cpu.pc = 0x8000000
 
 }
 /* Simulate how the CPU works. */
