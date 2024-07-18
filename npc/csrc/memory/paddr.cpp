@@ -55,8 +55,9 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 extern "C" paddr_t paddr_read(paddr_t addr) {
   // IFDEF(CONFIG_MTRACE, trace_mread(addr));
   if (likely(in_pmem(addr))) {
-    *data = host_read(guest_to_host(addr), 8);
-    return;
+    return  host_read(guest_to_host(addr), 8);
+  }else{
+    return 0;
   }
   // *data = device_read(addr, 8); // WARN: no len specified in DPI-C interface
 }
