@@ -40,7 +40,7 @@ class Top extends Module{
 
     idu.io.RD1 <> exu.io.i_rd1
     idu.io.RD2 <> exu.io.i_rd2
-    idu.io.i_inst := 0.U(32.W)
+    idu.io.i_inst <> ifu.io.o_inst
     idu.io.i_WriteData <> wbu.io.WB_o_Result 
     idu.io.RD2 <> lsu.io.i_data 
     exu.io.i_pc <> ifu.io.out
