@@ -100,6 +100,9 @@ void dpic_ebreak(void){
   npc_state.halt_pc = cpu.pc;
 } 
 
+void cpu_reset(void){
+
+}
 /* Simulate how the CPU works. */
 void cpu_exec(uint64_t n) {
   g_print_step = (n < MAX_INST_TO_PRINT);
