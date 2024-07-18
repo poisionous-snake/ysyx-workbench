@@ -1,58 +1,62 @@
+#include <isa.h>
+
+word_t vaddr_read(vaddr_t addr, int len);
+
+/* We use the POSIX regex functions to process regular expressions.
+ * Type 'man regex' for more information about POSIX regex functions.
+ */
 #include <regex.h>
-#include <common.h>
-#include <memory/paddr.h>
-#include <cpu/cpu.h>
+
+uint32_t eval(int p, int q);
+bool check_parentheses(int p, int q);
 
 enum {
   TK_NOTYPE = 256,
-  
-  TK_POS, TK_NEG, TK_DEREF,
-  TK_EQ, TK_NEQ, TK_GT, TK_LT, TK_GE, TK_LE,
-  TK_AND,
-  TK_OR,
-
-  TK_NUM, // 10 & 16
-  TK_REG,
-  // TK_VAR,
-  // TK_DEREF, // dereference
-  // TK_NEG, // negative
+	NUM = 1,
+	REGISTER,
+  HEX,
+  AND,
+  OR,
+  TK_EQ,
+  NOT_EQ,
+  DEREF,
+  TK_NEG,
+  /* TODO: Add more token types */
 };
 
 static struct rule {
   const char *regex;
   int token_type;
 } rules[] = {
+
+  /* TODO: Add more rules.
+   * Pay attention to the precedence level of different rules.
+   */
+
   {" +", TK_NOTYPE},    // spaces
+  {"\\+", '+'},        	// plus
+	{"\\-", '-'},       	// sub
+  {"\\*", '*'},         // mul
+	{"\\/", '/'},         // div
 
-  {"\\(", '('}, {"\\)", ')'},
-  {"\\*", '*'}, {"/", '/'},
-  {"\\+", '+'}, {"-", '-'},
-  {"<", TK_LT}, {">", TK_GT}, {"<=", TK_LE}, {">=", TK_GE},
-  {"==", TK_EQ}, {"!=", TK_NEQ},
-  {"&&", TK_AND},
-  {"\\|\\|", TK_OR},
+	{"\\(",'('},          // left
+	{"\\)",')'},          // right
 
-  {"(0x)?[0-9a-f]+", TK_NUM},
-  {"\\$\\w+", TK_REG},
-  // {"[A-Za-z_]\\w*", TK_VAR},
+  {"\\!\\=",NOT_EQ},
+  {"\\&\\&",AND},   
+  {"\\|\\|",OR}, 
+  {"\\=\\=", TK_EQ},    // equal	
+	
+  {"\\$[a-zA-Z]*[0-9]*",REGISTER},
+  {"0[xX][0-9a-fA-F]+",HEX},	
+	{"[0-9]*",NUM},       //WARNING:the order is important
+
 };
 
 #define NR_REGEX ARRLEN(rules)
+//ARRLEN() 数组长度
 
 static regex_t re[NR_REGEX] = {};
-
-#define OFTYPES(type, types) oftypes(type, types, ARRLEN(types))
-
-static int bound_types[] = {')',TK_NUM,TK_REG};
-static int nop_types[] = {'(',')',TK_NUM,TK_REG};
-static int op1_types[] = {TK_NEG, TK_POS, TK_DEREF};
-
-static bool oftypes(int type, int types[], int size) {
-  for (int i = 0; i < size; i++) {
-    if (type == types[i]) return true;
-  }
-  return false;
-}
 
 /* Rules are used for many times.
  * Therefore we compile them only once before any usage.
@@ -76,8 +80,9 @@ typedef struct token {
   char str[32];
 } Token;
 
-static Token tokens[65536] __attribute__((used)) = {}; // todo: appropriate arr size
+static Token tokens[64] __attribute__((used)) = {};/*RECTIFIED*/
 static int nr_token __attribute__((used))  = 0;
+//__attribute__ 添加特定的声明来指示编译器执行某些操作
 
 static bool make_token(char *e) {
   int position = 0;
@@ -85,43 +90,85 @@ static bool make_token(char *e) {
   regmatch_t pmatch;
 
   nr_token = 0;
+
   while (e[position] != '\0') {
     /* Try all rules one by one. */
     for (i = 0; i < NR_REGEX; i ++) {
-      int reg_res = regexec(&re[i], e + position, 1, &pmatch, 0);
-      if (reg_res == 0 && pmatch.rm_so == 0) {
+      if (regexec(&re[i], e + position, 1, &pmatch, 0) == 0 && pmatch.rm_so == 0) {
+      //regexec(regex_t *compiled,char *string, size_t nmatch, regmatch_t matchptr [], int eflags)
         char *substr_start = e + position;
         int substr_len = pmatch.rm_eo;
 
-        // Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
-        //     i, rules[i].regex, position, substr_len, substr_len, substr_start);
-        
+        Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
+            i, rules[i].regex, position, substr_len, substr_len, substr_start);
         position += substr_len;
-        
-        if (rules[i].token_type == TK_NOTYPE) break;
 
-        tokens[nr_token].type = rules[i].token_type;
+        /* TODO: Now a new token is recognized with rules[i]. Add codes
+         * to record the token in the array `tokens'. For certain types
+         * of tokens, some extra actions should be performed.
+         */
+
         switch (rules[i].token_type) {
-        case TK_NUM:
-        case TK_REG:
-          // todo: handle overflow (token exceeding size of 32B)
-          strncpy(tokens[nr_token].str, substr_start, substr_len);
-          tokens[nr_token].str[substr_len] = '\0';
-          break;
-        case '*': case '-': case '+':
-          if (nr_token==0 || !OFTYPES(tokens[nr_token-1].type, bound_types)) {
-            switch (rules[i].token_type)
-            {
-            case '-': tokens[nr_token].type = TK_NEG; break;
-            case '+': tokens[nr_token].type = TK_POS; break;
-            case '*': tokens[nr_token].type = TK_DEREF; break;
-            }
-          }
-          break;
+					case '+':
+						tokens[nr_token ++].type = '+';
+						break;
+					case '-':
+						tokens[nr_token ++].type = '-';
+						break;
+          case '*':
+						tokens[nr_token ++].type = '*';
+						break;
+				  case '/':
+						tokens[nr_token ++].type = '/';
+						break;
+          case '(':
+              tokens[nr_token ++].type = '(';
+              break;
+          case ')':
+              tokens[nr_token ++].type = ')';
+              break;
+          case NUM:
+              tokens[nr_token].type = NUM;
+              for(int i = 0;i<32;i++){
+                tokens[nr_token].str[i] = 0;
+              }
+              //clean the area
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case HEX:
+              tokens[nr_token].type = HEX;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case REGISTER:
+              tokens[nr_token].type = REGISTER;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case NOT_EQ:
+              tokens[nr_token].type = NOT_EQ;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case OR:
+              tokens[nr_token].type = OR;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case AND:
+              tokens[nr_token].type =AND;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          case TK_EQ:
+              tokens[nr_token].type = TK_EQ;
+              strncpy(tokens[nr_token].str,&e[position - substr_len], substr_len);
+              nr_token ++;
+              break;
+          default: 
+              printf("No rule matches.\n");
         }
-
-        nr_token++;
-
         break;
       }
     }
@@ -135,151 +182,163 @@ static bool make_token(char *e) {
   return true;
 }
 
-static int find_major(int p, int q) {
-  int ret = -1, par = 0, op_pre = 0;
-  for (int i = p; i <= q; i++) {
-    if (tokens[i].type == '(') {
-      par++;
-    } else if (tokens[i].type == ')') {
-      if (par == 0) {
-        return -1;
-      }
-      par--;
-    } else if (OFTYPES(tokens[i].type, nop_types)) {
-      continue;
-    } else if (par > 0) {
-      continue;
-    } else {
-      int tmp_pre = 0;
-      switch (tokens[i].type) {
-      case TK_OR: tmp_pre++;
-      case TK_AND: tmp_pre++;
-      case TK_EQ: case TK_NEQ: tmp_pre++;
-      case TK_LT: case TK_GT: case TK_GE: case TK_LE: tmp_pre++;
-      case '+': case '-': tmp_pre++;
-      case '*': case '/': tmp_pre++;
-      case TK_NEG: case TK_DEREF: case TK_POS: tmp_pre++; break;
-      default: return -1;
-      }
-      if (tmp_pre > op_pre || (tmp_pre == op_pre && !OFTYPES(tokens[i].type, op1_types))) {
-        op_pre = tmp_pre;
-        ret = i;
-      }
-    }
-  }
-  if (par != 0) return -1;
-  return ret;
-}
-
-static bool check_parentheses(int p, int q) {
-  if (tokens[p].type=='(' && tokens[q].type==')') {
-    int par = 0;
-    for (int i = p; i <= q; i++) {
-      if (tokens[i].type=='(') par++;
-      else if (tokens[i].type==')') par--;
-
-      if (par == 0) return i==q; // the leftest parenthese is matched
-    }
-  }
-  return false;
-}
-
-static word_t calc2(word_t val1, int op, word_t val2, bool *ok) {
-  switch(op) {
-  case '+': return val1 + val2;
-  case '-': return val1 - val2;
-  case '*': return val1 * val2;
-  case '/': if (val2 == 0) {
-    *ok = false;
-    return 0;
-  } 
-  return (sword_t)val1 / (sword_t)val2; // e.g. -1/2, may not pass the expr test
-  case TK_AND: return val1 && val2;
-  case TK_OR: return val1 || val2;
-  case TK_EQ: return val1 == val2;
-  case TK_NEQ: return val1 != val2;
-  case TK_GT: return val1 > val2;
-  case TK_LT: return val1 < val2;
-  case TK_GE: return val1 >= val2;
-  case TK_LE: return val1 <= val2;
-  default: *ok = false; return 0;
-  }
-}
-
-static word_t calc1(int op, word_t val, bool *ok) {
-  switch (op)
-  {
-  case TK_NEG: return -val;
-  case TK_POS: return val;
-  case TK_DEREF: return paddr_read(val, 8);
-  default: *ok = false;
-  }
-  return 0;
-}
-
-static word_t eval_operand(int i, bool *ok) {
-  switch (tokens[i].type) {
-  case TK_NUM:
-    if (strncmp("0x", tokens[i].str, 2) == 0) return strtol(tokens[i].str, NULL, 16); 
-    else return strtol(tokens[i].str, NULL, 10);
-  case TK_REG:
-    return reg_str2val(tokens[i].str, ok);
-  default:
-    *ok = false;
-    return 0;
-  }
-}
-
-static word_t eval(int p, int q, bool *ok) {
-  *ok = true;
-  if (p > q) {
-    *ok = false;
-    return 0;
-  } else if (p == q) {
-    return eval_operand(p, ok);
-  } else if (check_parentheses(p, q)) {
-    return eval(p+1, q-1, ok);
-  } else {    
-    int major = find_major(p, q);
-    if (major < 0) {
-      *ok = false;
-      return 0;
-    }
-
-    // printf("major=%d\n", major);
-
-    bool ok1, ok2;
-    word_t val1 = eval(p, major-1, &ok1);
-    word_t val2 = eval(major+1, q, &ok2);
-
-    // printf("ok1=%d, ok2=%d\n", ok1, ok2);
-
-    if (!ok2) {
-      *ok = false;
-      return 0;
-    }
-    if (ok1) {
-      word_t ret = calc2(val1, tokens[major].type, val2, ok);
-      return ret;
-    } else {
-      word_t ret =  calc1(tokens[major].type, val2, ok);
-      return ret;
-    }
-  }
-}
-
-word_t expr(char *e, bool *success) {
-  // init_regex();
+word_t expr(char *e, bool *success){
   if (!make_token(e)) {
     *success = false;
     return 0;
+  }else{
+    *success = true;
   }
+  for (int i = 0; i < nr_token; i ++) {
+    if (tokens[i].type == '*' && tokens[i + 1].type == HEX ) {
+      tokens[i].type = DEREF;
+      printf("Deref sign found.\n");
+    }else if (tokens[i].type == '-' && (i == 0 || (tokens[i - 1].type != NUM && tokens[i - 1].type != ')'))) {
+      tokens[i].type = TK_NEG;
+      printf("Negetive sign found.\n");
+    }
+  }
+  /* TODO: Insert codes to evaluate the expression. */
+  printf("Total %d tokens.\n",nr_token);
+  //if(nr_token==0) return 0;
+  printf("The result is %u(unsigned) OR %d(signed).\n",eval(0,nr_token-1),eval(0,nr_token-1));
+  return eval(0,nr_token-1);
+}
 
-  // int i;
-  // for (i = 0; i < nr_token; i++) {
-  //   printf("type=%d, str=%s\n", tokens[i].type, tokens[i].str);
-  // }
-  // puts("");
+bool check_parentheses(const int p,const int q){
+  if(tokens[p].type == '(' && tokens[q].type == ')'){
+    int top = 0;
+    for(int i = p; i < q ; i++){
+      if(tokens[i].type == '('){
+        top++;
+      }else if(tokens[i].type == ')'){
+        top--;
+      }
+      if(top == 0){
+        return false;
+      }
+    }
+    if(top == 1){
+      return true;
+    }else{
+      return false;
+    }
+  }else{
+    return false;
+  }
+}  
 
-  return eval(0, nr_token-1, success);
+word_t paddr_read(paddr_t addr, int len);
+uint32_t eval(const int p,const int q){
+  if (p > q) {
+    printf("p>q:p = %d, q = %d\n",p,q);
+    assert(0);
+    /* Bad expression */
+  }else if (p == q) {
+    if(tokens[p].type==NUM){
+      //char *ptr;
+      return (unsigned int)atoi(tokens[q].str);
+    }else if(tokens[p].type==HEX){
+      char *ptr;
+      return strtoul(tokens[p].str,&ptr,16);
+    }else if(tokens[p].type == REGISTER){
+      const char *regs[] = {
+        "$0", "ra", "sp", "gp", "tp", "t0", "t1", "t2",
+        "s0", "s1", "a0", "a1", "a2", "a3", "a4", "a5",
+        "a6", "a7", "s2", "s3", "s4", "s5", "s6", "s7",
+        "s8", "s9", "s10", "s11", "t3", "t4", "t5", "t6"
+      };
+      int i;
+      for(i = 0;i<32;i++){
+        if(strcmp(tokens[p].str+1,regs[i])==0){
+          break;
+        }
+      }
+      printf("Register %s\n",regs[i]);
+      return cpu.gpr[i];
+    }else{
+      assert(0);
+    }
+  }else if (check_parentheses(p, q)) {
+    /* The expression is surrounded by a matched pair of parentheses.
+     * If that is the case, just throw away the parentheses.
+     */
+    //printf("parentheses:p = %d,q =  %d\n",p,q);
+    return eval(p + 1, q - 1);
+  }else {
+    int op = -1;
+    int level = 0;//precedence level
+    for(int i = p;i <= q;i++){
+      
+      if(tokens[i].type == '('){
+        int par = 0;
+        par++;
+        while(par != 0){
+           i++;
+           if(tokens[i].type == ')'){
+            par--;
+           }else if(tokens[i].type == '('){
+            par++;
+           }
+        }
+        
+      }//rule out those in ()
+      //LOW precedence to HIGH precedence
+      if(tokens[i].type == AND || tokens[i].type == OR){
+        level = 5;
+        //printf("op = %d\n",i);
+        op = i;
+      }
+      if(level<5 && (tokens[i].type == TK_EQ || tokens[i].type == NOT_EQ)){
+        level = 4;
+        //printf("op = %d\n",i);
+        op = i;
+      }
+      if(level<4 && (tokens[i].type == '+'||tokens[i].type == '-')){
+        level = 3;
+        //printf("op = %d\n",i);
+        op = i;
+      }
+      if(level<3 && (tokens[i].type == '*'||tokens[i].type == '/')){
+        level = 2;
+        //printf("op = %d\n",i);
+        op = i;
+      }
+      if(level<2 && (tokens[i].type == TK_NEG||tokens[i].type == DEREF||tokens[i].type == REGISTER)){
+        op = i;
+        //printf("op = %d\n",i);
+      }
+    }
+
+    if(tokens[op].type == TK_NEG ){
+      return eval(op+1,q)*(-1);
+    }
+
+    if(tokens[op].type == DEREF){
+      vaddr_t addr;
+      addr=eval(p+1,q);
+      return vaddr_read(addr,4);
+    }
+
+    word_t val1 , val2;
+    val1 = eval(p, op - 1);
+    val2 = eval(op + 1, q);
+    //printf("p=%d,q=%d,op=%d\n",p,q,op);
+    switch (tokens[op].type) {
+      case '+': return val1 + val2; 
+      case '-': return val1 - val2;
+      case '*': return val1 * val2;
+      case '/': if(!val2){
+                  printf("Division can't be zero.\n");
+                  return 0;
+                }else{
+                  return val1 / val2;
+                }
+      case OR: return val1 || val2;
+      case AND: return val1 && val2;
+      case TK_EQ: return val1 == val2; 
+      case NOT_EQ: return val1 != val2;
+      default: assert(0);
+    }
+  }
 }
