@@ -40,7 +40,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 	sed -i '/lsu-dpic.sv/d' ./build/Top.sv
 	sed -i '/Ebreak.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
-	verilator -MMD -sv --trace -cc -O3 --x-assign fast --x-initial fast \
+	verilator -MMD -sv --trace -cc -O3 \
 	--top-module Top $(VSRCS) $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
 
