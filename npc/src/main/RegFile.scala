@@ -23,7 +23,9 @@ class RegFile extends Module {
   }
   
   val isX0 = io.rs1 === 0.U
-  io.OutData1 := Mux(isX0, 0.U(32.W), regOfVec(io.rs1(3,0)))
-  io.OutData2 := Mux(isX0, 0.U(32.W), regOfVec(io.rs2(3,0)))
+  // io.OutData1 := Mux(isX0, 0.U(32.W), regOfVec(io.rs1(3,0)))
+  // io.OutData2 := Mux(isX0, 0.U(32.W), regOfVec(io.rs2(3,0)))
 
+  io.OutData1 := regOfVec(io.rs1(3,0))
+  io.OutData2 := regOfVec(io.rs2(3,0))
 }

@@ -7,9 +7,9 @@ object Elaborate extends App {
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
   circt.stage.ChiselStage.emitSystemVerilogFile(new Top.Top(), args=Array("--throw-on-first-error", "--split-verilog", "--target-dir=./build"), firtoolOptions)
-  circt.stage.ChiselStage.emitSystemVerilogFile(new LSU.LSU(), args=Array("--throw-on-first-error"), firtoolOptions)
-  circt.stage.ChiselStage.emitSystemVerilogFile(new IFU.IFU(), args=Array("--throw-on-first-error"), firtoolOptions)
-  circt.stage.ChiselStage.emitSystemVerilogFile(new IDU.IDU(), args=Array("--throw-on-first-error"), firtoolOptions) 
-  circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args=Array("--throw-on-first-error"), firtoolOptions) 
+  // circt.stage.ChiselStage.emitSystemVerilogFile(new LSU.LSU(), args=Array("--throw-on-first-error"), firtoolOptions)
+  // circt.stage.ChiselStage.emitSystemVerilogFile(new IFU.IFU(), args=Array("--throw-on-first-error"), firtoolOptions)
+  // circt.stage.ChiselStage.emitSystemVerilogFile(new IDU.IDU(), args=Array("--throw-on-first-error"), firtoolOptions) 
+  // circt.stage.ChiselStage.emitSystemVerilogFile(new ALU.ALU(), args=Array("--throw-on-first-error"), firtoolOptions) 
 }
 
