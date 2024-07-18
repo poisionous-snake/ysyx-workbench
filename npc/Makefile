@@ -8,7 +8,7 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	mill -i $(PRJ).runMain Elaborate -td $(BUILD_DIR) 
+	mill -i $(PRJ).runMain Elaborate -td $(BUILD_DIR) --split-verilog 
 #使用 -td $(BUILD_DIR) 和 --target-dir $(BUILD_DIR) 都无法将.sv文件生成到指定目录中  
 	mv ./Top.sv ./build
 
@@ -36,10 +36,10 @@ VSRCS = $(abspath $(BUILD_DIR)/Top.sv)
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
 $(BIN):verilog $(VSRCS) $(CSRCS) 
-	sed -i '/dpic.v/d' ./build/Top.sv
-	sed -i '/ifu-dpic.sv/d' ./build/Top.sv
-	sed -i '/lsu-dpic.sv/d' ./build/Top.sv
-	sed -i '/Ebreak.sv/d' ./build/Top.sv
+# sed -i '/dpic.v/d' ./build/Top.sv
+# sed -i '/ifu-dpic.sv/d' ./build/Top.sv
+# sed -i '/lsu-dpic.sv/d' ./build/Top.sv
+# sed -i '/Ebreak.sv/d' ./build/Top.sv
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace -cc -O3 --top-module Top $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
