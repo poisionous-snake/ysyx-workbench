@@ -10,3 +10,4 @@ CFLAGS := $(filter-out -D__STDC_FORMAT_MACROS, $(CFLAGS)) # lib verilator has de
 LDFLAGS += -lreadline $(shell llvm-config --libs) # llvm
 LDFLAGS += -lSDL2 # sdl
 LDFLAGS += -ldl
+LDFLAGS += -pie
