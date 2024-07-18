@@ -88,7 +88,7 @@ void init_monitor(int argc, char *argv[]){
     init_isa();
 
     /* Initalize differential testing. */
-    init_difftest(diff_so_file, img_file, diff_so_file);
+    init_difftest(diff_so_file, img_size, difftest_port);
 
     /* Initialize the simple debugger. */
     init_sdb();
