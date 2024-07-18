@@ -68,7 +68,6 @@ static void exec_once(void){
 }
 
 static void execute(uint64_t n) {
-  // Decode s;
   for (;n > 0; n --) {
     exec_once();
     g_nr_guest_inst ++;
@@ -103,10 +102,9 @@ void dpic_ebreak(void){
 
 void cpu_reset(int n){
   dut.reset = 1;
-  while(n--) single_cycle();
-  cpu.pc = 0x8000000
-
+  while(n--) exec_once();
 }
+
 /* Simulate how the CPU works. */
 void cpu_exec(uint64_t n) {
   g_print_step = (n < MAX_INST_TO_PRINT);
