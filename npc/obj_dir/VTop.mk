@@ -74,12 +74,10 @@ VM_USER_CLASSES = \
 	state \
 	timer \
 	trace \
-	npc-main \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
 	. \
-	/home/yzy/ysyx-workbench/npc \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu/difftest \
 	/home/yzy/ysyx-workbench/npc/csrc/engine/interpreter \
@@ -137,8 +135,6 @@ state.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/state.c
 timer.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/timer.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-npc-main.o: /home/yzy/ysyx-workbench/npc/npc-main.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 
 ### Link rules... (from --exe)
