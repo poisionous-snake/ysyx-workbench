@@ -66,7 +66,7 @@ VM_USER_CLASSES = \
 	expr \
 	sdb \
 	watchpoint \
-	dut \
+	_dut \
 	init \
 	reg \
 	disasm \
@@ -120,7 +120,7 @@ sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 watchpoint.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/watchpoint.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-dut.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest/dut.cpp
+_dut.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest/_dut.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 init.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/init.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
