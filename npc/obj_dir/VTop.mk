@@ -51,6 +51,7 @@ VM_USER_LDLIBS = \
 	-lLLVM-14 \
 	-lSDL2 \
 	-ldl \
+	-pie \
 
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
@@ -107,9 +108,9 @@ hostcall.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/hostcall.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 init.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-paddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/paddr.c
+paddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/paddr.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-vaddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/vaddr.c
+vaddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/vaddr.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 monitor.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/monitor.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
