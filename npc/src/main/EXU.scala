@@ -21,8 +21,8 @@ class EXU extends Module{
     })
 
     val alu = Module(new ALU)
-    alu.io.data1 := Mux (io.Src1, io.i_pc, io.i_rd1) 
-    alu.io.data2 := Mux (io.Src2, io.i_rd2,io.i_ImmExt) // 把选择数据放在ALU外部来做，EXU内部来做 Decoupled
+    alu.io.data1 := Mux (io.Src1, io.i_pc , io.i_rd1) 
+    alu.io.data2 := Mux (io.Src2, io.i_rd2, io.i_ImmExt) // 把选择数据放在ALU外部来做，EXU内部来做 Decoupled
     alu.io.alu_op := io.i_alu_op  
     alu.io.br_type := io.i_br_type
     io.o_Branch := alu.io.Branch  // diliver to  IFU as PC sel  
