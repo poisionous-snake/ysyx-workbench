@@ -29,7 +29,7 @@ include ./scripts/sim.mk
 
 ALL := $(value ALL)
 CSRCS += ./npc-main.cpp  
-VSRCS = $(shell find $(abspath ./src) -name "*.sv")
+VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
 $(BIN):verilog $(VSRCS) $(CSRCS) 
