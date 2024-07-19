@@ -9,6 +9,7 @@ const char *regs[] = {
 };
 
 #define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_##i
+#define _pc        dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg
 void isa_reg_display() {
 	int length =  sizeof(regs) / sizeof(regs[0]);
 	// for(int i = 0  ; i < length ; i ++){
@@ -31,7 +32,8 @@ void isa_reg_display() {
   printf("%3s:%8x\n",regs[15],_gpr(15) );
   // printf("%3s:%8x\n",regs[i],_gpr(1) );
   // }
-  printf(" PC:%X\n",cpu.pc);
+//   printf(" PC:%X\n",cpu.pc);
+printf("PC :%08x",_pc);
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
