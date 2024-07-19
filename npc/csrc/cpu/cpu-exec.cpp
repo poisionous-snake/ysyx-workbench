@@ -13,7 +13,7 @@
 
 VerilatedVcdC * m_trace = new VerilatedVcdC;
 CPU_state cpu = {};
-cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+// cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
@@ -67,6 +67,7 @@ static void exec_once(void){
   cycle_cnt++;
   dut.clock ^= 1;
   dut.eval();
+  cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
   m_trace -> dump(cycle_cnt);
   cycle_cnt++;
   dut.clock ^= 1;
