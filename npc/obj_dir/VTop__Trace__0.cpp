@@ -250,16 +250,9 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                              ? 3U : 
                                             ((2U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
                                               ? 1U : 0U)))),8);
-        bufp->chgCData(oldp+44,(((0U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                  ? 3U : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                           ? 3U : (
-                                                   (2U 
-                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                                    ? 1U
-                                                    : 0U)))),2);
     }
-    bufp->chgBit(oldp+45,(vlSelf->clock));
-    bufp->chgBit(oldp+46,(vlSelf->reset));
+    bufp->chgBit(oldp+44,(vlSelf->clock));
+    bufp->chgBit(oldp+45,(vlSelf->reset));
 }
 
 void VTop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {

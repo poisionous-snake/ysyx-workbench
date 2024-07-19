@@ -11,11 +11,11 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBit(c+46,"clock", false,-1);
-    tracep->declBit(c+47,"reset", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
+    tracep->declBit(c+46,"reset", false,-1);
     tracep->pushNamePrefix("Top ");
-    tracep->declBit(c+46,"clock", false,-1);
-    tracep->declBit(c+47,"reset", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
+    tracep->declBit(c+46,"reset", false,-1);
     tracep->pushNamePrefix("exu ");
     tracep->declBit(c+1,"io_Src1", false,-1);
     tracep->declBit(c+2,"io_Src2", false,-1);
@@ -38,15 +38,15 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declQuad(c+13,"newValue_7_2", false,-1, 62,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("idu ");
-    tracep->declBit(c+46,"clock", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
     tracep->declBus(c+15,"io_i_inst", false,-1, 31,0);
     tracep->declBus(c+10,"io_i_WriteData", false,-1, 31,0);
     tracep->declBit(c+1,"io_out_ALUSrc1", false,-1);
     tracep->declBit(c+2,"io_out_ALUSrc2", false,-1);
     tracep->declBus(c+16,"io_out_St_T", false,-1, 1,0);
     tracep->declBus(c+8,"io_out_br_type", false,-1, 2,0);
-    tracep->declBit(c+48,"io_out_MemW", false,-1);
-    tracep->declBus(c+49,"io_out_WB_Src", false,-1, 1,0);
+    tracep->declBit(c+47,"io_out_MemW", false,-1);
+    tracep->declBus(c+48,"io_out_WB_Src", false,-1, 1,0);
     tracep->declBus(c+7,"io_out_ALUCtrl", false,-1, 3,0);
     tracep->declBus(c+6,"io_o_ImmExt", false,-1, 31,0);
     tracep->declBus(c+3,"io_RD1", false,-1, 31,0);
@@ -61,7 +61,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+6,"io_ImmExt", false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("regs ");
-    tracep->declBit(c+46,"clock", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
     tracep->declBus(c+21,"io_rs1", false,-1, 4,0);
     tracep->declBus(c+22,"io_rs2", false,-1, 4,0);
     tracep->declBus(c+23,"io_rd", false,-1, 4,0);
@@ -89,8 +89,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+42,"casez_tmp_0", false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("ifu ");
-    tracep->declBit(c+46,"clock", false,-1);
-    tracep->declBit(c+47,"reset", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
+    tracep->declBit(c+46,"reset", false,-1);
     tracep->declBit(c+9,"io_PCSrc", false,-1);
     tracep->declBus(c+10,"io_dnpc", false,-1, 31,0);
     tracep->declBus(c+4,"io_out", false,-1, 31,0);
@@ -100,8 +100,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+15,"inst", false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pc ");
-    tracep->declBit(c+46,"clock", false,-1);
-    tracep->declBit(c+47,"reset", false,-1);
+    tracep->declBit(c+45,"clock", false,-1);
+    tracep->declBit(c+46,"reset", false,-1);
     tracep->declBus(c+10,"io_dnpc", false,-1, 31,0);
     tracep->declBus(c+4,"io_pc", false,-1, 31,0);
     tracep->declBit(c+9,"io_PCSrc", false,-1);
@@ -111,19 +111,19 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+16,"io_St_T", false,-1, 1,0);
     tracep->declBus(c+10,"io_addr", false,-1, 31,0);
     tracep->declBus(c+5,"io_i_data", false,-1, 31,0);
-    tracep->declBit(c+48,"io_i_MemW", false,-1);
+    tracep->declBit(c+47,"io_i_MemW", false,-1);
     tracep->declBus(c+43,"io_o_rdata", false,-1, 31,0);
     tracep->declBus(c+44,"casez_tmp", false,-1, 7,0);
     tracep->pushNamePrefix("dpic ");
     tracep->declBus(c+10,"addr", false,-1, 31,0);
     tracep->declBus(c+5,"wdata", false,-1, 31,0);
-    tracep->declBus(c+45,"wmask", false,-1, 1,0);
+    tracep->declBus(c+44,"wmask", false,-1, 7,0);
     tracep->declBus(c+43,"r_data", false,-1, 31,0);
-    tracep->declBit(c+48,"wen", false,-1);
+    tracep->declBit(c+47,"wen", false,-1);
     tracep->declBus(c+43,"rdata", false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("wbu ");
-    tracep->declBus(c+49,"io_WB_Src", false,-1, 1,0);
+    tracep->declBus(c+48,"io_WB_Src", false,-1, 1,0);
     tracep->declBus(c+10,"io_WB_ALU", false,-1, 31,0);
     tracep->declBus(c+4,"io_WB_snpc", false,-1, 31,0);
     tracep->declBus(c+43,"io_WB_ReadData", false,-1, 31,0);
@@ -386,14 +386,8 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
                                                    ? 1U
                                                    : 0U)))),8);
-    bufp->fullCData(oldp+45,(((0U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                               ? 3U : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                        ? 3U : ((2U 
-                                                 == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                                 ? 1U
-                                                 : 0U)))),2);
-    bufp->fullBit(oldp+46,(vlSelf->clock));
-    bufp->fullBit(oldp+47,(vlSelf->reset));
-    bufp->fullBit(oldp+48,(0U));
-    bufp->fullCData(oldp+49,(0U),2);
+    bufp->fullBit(oldp+45,(vlSelf->clock));
+    bufp->fullBit(oldp+46,(vlSelf->reset));
+    bufp->fullBit(oldp+47,(0U));
+    bufp->fullCData(oldp+48,(0U),2);
 }
