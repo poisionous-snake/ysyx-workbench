@@ -27,6 +27,8 @@ int main(int argc, char *argv[]){
     sdb_mainloop();
 
     IFDEF(CONFIG_ITARCE, display_iring());
-
+    
+    /**/
+    m_trace->close();
     return is_exit_status_bad();
 }
