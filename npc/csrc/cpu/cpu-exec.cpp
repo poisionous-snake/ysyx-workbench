@@ -66,11 +66,11 @@ static void exec_once(void){
   cycle_cnt++;
   dut.clock ^= 1;
   dut.eval();
-  m_trace -> dump();
+  m_trace -> dump(cycle_cnt);
   cycle_cnt++;
   dut.clock ^= 1;
   dut.eval();
-  m_trace -> dump();
+  m_trace -> dump(cycle_cnt);
 }
 
 static void execute(uint64_t n) {
