@@ -15,7 +15,7 @@ static void restart() {
   /* Set the initial program counter. */
   cpu.pc = RESET_VECTOR;
   
-  cpu.csr.mstatus = 0x00001800;
+  // cpu.csr.mstatus = 0x00001800;
   /* The zero register is always 0. */
   cpu.gpr[0] = 0;
 }
