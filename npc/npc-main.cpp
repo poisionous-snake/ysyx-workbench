@@ -16,6 +16,10 @@ void display_iring();
 
 VTop dut;
 int main(int argc, char *argv[]){
+    /* Initialize verilator. */
+    Verilated::commandArgs(argc, argv);
+    Verilated::traceEverOn(true);
+
     /* Initialize the monitor. */
     init_monitor(argc, argv);
 
