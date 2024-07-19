@@ -22,6 +22,7 @@
 #include <VTop___024root.h>
 #include <VTop__Dpi.h>
 
+extern VTop dut;
 // #define cpu.gpr[(i)]  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_ ## i
 // #define cpu.pc        dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcRegop__DOT__ifu__DOT__pc__DOT__pcReg
 
