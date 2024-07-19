@@ -8,7 +8,7 @@ const char *regs[] = {
   // "s8", "s9", "s10", "s11", "t3", "t4", "t5", "t6"
 };
 
-#define _gpr(i)  concat(dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_,#i)
+#define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_##i
 void isa_reg_display() {
 	int length =  sizeof(regs) / sizeof(regs[0]);
 	for(int i = 0  ; i < length ; i ++)
