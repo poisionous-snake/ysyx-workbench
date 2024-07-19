@@ -14,7 +14,7 @@ enum { DIFFTEST_TO_DUT, DIFFTEST_TO_REF };
 # define DIFFTEST_REG_SIZE (sizeof(uint32_t) * 38) // GPRs + status + lo + hi + badvaddr + cause + pc
 #elif defined(CONFIG_ISA_riscv)
 #define RISCV_GPR_TYPE uint32_t
-#define RISCV_GPR_NUM  16
+#define RISCV_GPR_NUM  16   //RV32E only 
 #define DIFFTEST_REG_SIZE (sizeof(RISCV_GPR_TYPE) * (RISCV_GPR_NUM + 1)) // GPRs + pc
 #elif defined(CONFIG_ISA_loongarch32r)
 # define DIFFTEST_REG_SIZE (sizeof(uint32_t) * 33) // GPRs + pc
