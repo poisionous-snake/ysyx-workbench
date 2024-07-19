@@ -15,7 +15,6 @@ vluint64_t sim_time = 0;
 VTop * dut = NULL;
 VerilatedVcdC * m_trace = NULL;
 
-uint32_t mem[1024*9];
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));
