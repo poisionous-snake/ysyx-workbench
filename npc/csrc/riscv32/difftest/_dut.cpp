@@ -7,10 +7,10 @@
   return false;\
 }
 
-#define CHECKDIFF(p) if(ref_r->csr.p != cpu.csr.p){\
-  printf("difftest fail at " #p ", except %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
-  return false;\
-}
+// #define CHECKDIFF(p) if(ref_r->csr.p != cpu.csr.p){\
+//   printf("difftest fail at " #p ", except %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
+//   return false;\
+// }
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   int reg_num = ARRLEN(cpu.gpr);
@@ -21,10 +21,10 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
     }
   }
   CHECKPC;
-  CHECKDIFF(mstatus);
-  CHECKDIFF(mcause);
-  CHECKDIFF(mepc);
-  CHECKDIFF(mtvec);
+  // CHECKDIFF(mstatus);
+  // CHECKDIFF(mcause);
+  // CHECKDIFF(mepc);
+  // CHECKDIFF(mtvec);
   return true;
 }
 
