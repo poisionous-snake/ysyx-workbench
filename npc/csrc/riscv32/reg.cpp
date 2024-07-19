@@ -13,22 +13,22 @@ void isa_reg_display() {
 	int length =  sizeof(regs) / sizeof(regs[0]);
 	// for(int i = 0  ; i < length ; i ++){
 	// // printf("%3s:%X\n",regs[i], cpu.gpr[i]);
-  printf("%3s:%8x\n",regs[i],_gpr(0) );
-  printf("%3s:%8x\n",regs[i],_gpr(1) );
-  printf("%3s:%8x\n",regs[i],_gpr(2) );
-  printf("%3s:%8x\n",regs[i],_gpr(3) );
-  printf("%3s:%8x\n",regs[i],_gpr(4) );
-  printf("%3s:%8x\n",regs[i],_gpr(5) );
-  printf("%3s:%8x\n",regs[i],_gpr(6) );
-  printf("%3s:%8x\n",regs[i],_gpr(7) );
-  printf("%3s:%8x\n",regs[i],_gpr(8) );
-  printf("%3s:%8x\n",regs[i],_gpr(9) );
-  printf("%3s:%8x\n",regs[i],_gpr(10) );
-  printf("%3s:%8x\n",regs[i],_gpr(11) );
-  printf("%3s:%8x\n",regs[i],_gpr(12) );
-  printf("%3s:%8x\n",regs[i],_gpr(13) );
-  printf("%3s:%8x\n",regs[i],_gpr(14) );
-  printf("%3s:%8x\n",regs[i],_gpr(15) );
+  printf("%3s:%8x\n",regs[0],_gpr(0) );
+  printf("%3s:%8x\n",regs[1],_gpr(1) );
+  printf("%3s:%8x\n",regs[2],_gpr(2) );
+  printf("%3s:%8x\n",regs[3],_gpr(3) );
+  printf("%3s:%8x\n",regs[4],_gpr(4) );
+  printf("%3s:%8x\n",regs[5],_gpr(5) );
+  printf("%3s:%8x\n",regs[6],_gpr(6) );
+  printf("%3s:%8x\n",regs[7],_gpr(7) );
+  printf("%3s:%8x\n",regs[7],_gpr(8) );
+  printf("%3s:%8x\n",regs[9],_gpr(9) );
+  printf("%3s:%8x\n",regs[10],_gpr(10) );
+  printf("%3s:%8x\n",regs[11],_gpr(11) );
+  printf("%3s:%8x\n",regs[12],_gpr(12) );
+  printf("%3s:%8x\n",regs[13],_gpr(13) );
+  printf("%3s:%8x\n",regs[14],_gpr(14) );
+  printf("%3s:%8x\n",regs[15],_gpr(15) );
   // printf("%3s:%8x\n",regs[i],_gpr(1) );
   // }
   printf(" PC:%X\n",cpu.pc);
