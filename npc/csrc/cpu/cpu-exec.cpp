@@ -11,6 +11,7 @@
  */
 #define MAX_INST_TO_PRINT 10
 
+VerilatedVcdC * m_trace = new VerilatedVcdC;
 CPU_state cpu = {};
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
@@ -65,8 +66,11 @@ static void exec_once(void){
   cycle_cnt++;
   dut.clock ^= 1;
   dut.eval();
+  m_trace -> dump();
+  cycle_cnt++;
   dut.clock ^= 1;
   dut.eval();
+  m_trace -> dump();
 }
 
 static void execute(uint64_t n) {
@@ -103,6 +107,8 @@ extern "C" void dpic_ebreak(void){
 } 
 
 void cpu_reset(int n){
+  dut.trace(m_trace,5);
+  m_trace -> open("waveform.vcd");
   dut.reset = 1;
   while(n--) exec_once();
 }
