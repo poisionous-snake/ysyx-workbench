@@ -27,7 +27,7 @@ void VTop___024root___eval_triggers__act(VTop___024root* vlSelf) {
 #endif
 }
 
-void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ &paddr_read__Vfuncrtn);
+void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(IData/*31:0*/ raddr, IData/*31:0*/ &paddr_read__Vfuncrtn);
 void VTop___024unit____Vdpiimwrap_dpic_ebreak_TOP____024unit();
 
 VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) {

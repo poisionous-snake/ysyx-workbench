@@ -19,9 +19,9 @@ extern "C" {
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:12:30
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:2:29
-    extern int paddr_read(unsigned int addr);
+    extern int paddr_read(int raddr);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:6:30
-    extern void paddr_write(unsigned int addr, unsigned int data, const svBitVecVal* mask);
+    extern void paddr_write(int waddr, int wdata, char wmask);
 
 #ifdef __cplusplus
 }

@@ -24,9 +24,15 @@ class LSU extends Module {
         val o_rdata = Output(UInt(32.W))
     })
     val dpic = Module(new V_LSU)
+    val wmask = Wire(UInt(8.W))
+    wmask := MuxLookup(io.St_T, 0.U)(Seq(
+        0.U-> 0x0f.U(8.W) ,
+        1.U-> 0x03.U(8.W) ,
+        2.U-> 0x01.U(8.W)
+    ))
     dpic.io.addr := io.addr
     dpic.io.wdata := io.i_data
-    dpic.io.wmask := io.St_T
+    dpic.io.wmask := wmask
     dpic.io.wen := io.i_MemW
     io.o_rdata := dpic.io.r_data
 }
