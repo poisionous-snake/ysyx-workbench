@@ -13,12 +13,12 @@
 
 VerilatedVcdC * m_trace = new VerilatedVcdC;
 CPU_state cpu = {};
-// cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+// define  = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
 
-// #define cpu.gpr[(i)]  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_ ## i
+#define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_ ## i
 // #define cpu.pc        dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg
 // void device_update();
 
