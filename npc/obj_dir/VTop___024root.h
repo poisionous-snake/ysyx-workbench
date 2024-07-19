@@ -50,6 +50,7 @@ class VTop___024root final : public VerilatedModule {
     CData/*0:0*/ __VactContinue;
     SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_18;
     IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
+    IData/*31:0*/ Top__DOT___idu_io_RD2;
     IData/*31:0*/ Top__DOT___ifu_io_o_inst;
     IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
     IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_0;
@@ -68,7 +69,6 @@ class VTop___024root final : public VerilatedModule {
     IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
     IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
     IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
-    IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__casez_tmp_0;
     IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data2;
     IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data1;
     IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT___temp_T_2;
