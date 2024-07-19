@@ -11,9 +11,26 @@ const char *regs[] = {
 #define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_##i
 void isa_reg_display() {
 	int length =  sizeof(regs) / sizeof(regs[0]);
-	for(int i = 0  ; i < length ; i ++)
-	// printf("%3s:%X\n",regs[i], cpu.gpr[i]);
-  printf("%3s:%8x\n",regs[i],_gpr(i) );
+	// for(int i = 0  ; i < length ; i ++){
+	// // printf("%3s:%X\n",regs[i], cpu.gpr[i]);
+  printf("%3s:%8x\n",regs[i],_gpr(0) );
+  printf("%3s:%8x\n",regs[i],_gpr(1) );
+  printf("%3s:%8x\n",regs[i],_gpr(2) );
+  printf("%3s:%8x\n",regs[i],_gpr(3) );
+  printf("%3s:%8x\n",regs[i],_gpr(4) );
+  printf("%3s:%8x\n",regs[i],_gpr(5) );
+  printf("%3s:%8x\n",regs[i],_gpr(6) );
+  printf("%3s:%8x\n",regs[i],_gpr(7) );
+  printf("%3s:%8x\n",regs[i],_gpr(8) );
+  printf("%3s:%8x\n",regs[i],_gpr(9) );
+  printf("%3s:%8x\n",regs[i],_gpr(10) );
+  printf("%3s:%8x\n",regs[i],_gpr(11) );
+  printf("%3s:%8x\n",regs[i],_gpr(12) );
+  printf("%3s:%8x\n",regs[i],_gpr(13) );
+  printf("%3s:%8x\n",regs[i],_gpr(14) );
+  printf("%3s:%8x\n",regs[i],_gpr(15) );
+  // printf("%3s:%8x\n",regs[i],_gpr(1) );
+  // }
   printf(" PC:%X\n",cpu.pc);
 }
 
