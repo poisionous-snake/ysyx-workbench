@@ -52,22 +52,22 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   out_of_bound(addr);
 }
 
-extern "C" paddr_t paddr_read(uint32_t addr) {
+extern "C" paddr_t paddr_read(int raddr) {
   // IFDEF(CONFIG_MTRACE, trace_mread(addr));
-  if (likely(in_pmem(addr))) {
-    return  host_read(guest_to_host(addr), 4);
+  if (likely(in_pmem(raddr))) {
+    return  host_read(guest_to_host(raddr), 4);
   }else{
     return 0;
   }
   // *data = device_read(addr, 8); // WARN: no len specified in DPI-C interface
 }
-extern "C" void paddr_write(paddr_t addr, word_t data, uint8_t mask) {
+
+extern "C" void paddr_write(int addr, int data, char mask) {
   int len;
   switch (mask) {
     case 0x01: len = 1; break;
     case 0x03: len = 2; break;
     case 0x0f: len = 4; break;
-    //case 0xff: len = 8; break;
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
   }
