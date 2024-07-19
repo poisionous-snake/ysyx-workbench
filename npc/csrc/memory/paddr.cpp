@@ -52,7 +52,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   out_of_bound(addr);
 }
 
-extern "C" paddr_t paddr_read(paddr_t addr) {
+extern "C" paddr_t paddr_read(uint32_t addr) {
   // IFDEF(CONFIG_MTRACE, trace_mread(addr));
   if (likely(in_pmem(addr))) {
     return  host_read(guest_to_host(addr), 4);
