@@ -68,6 +68,7 @@ static void exec_once(void){
   dut.clock ^= 1;
   dut.eval();
   cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+  cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
   m_trace -> dump(cycle_cnt);
   cycle_cnt++;
   dut.clock ^= 1;
