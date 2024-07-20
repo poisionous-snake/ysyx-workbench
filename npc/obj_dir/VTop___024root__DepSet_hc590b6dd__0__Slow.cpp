@@ -885,7 +885,9 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                               ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
                                               : ((1U 
                                                   == (IData)(vlSelf->Top__DOT___idu_io_out_WB_Src))
-                                                  ? vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg
+                                                  ? 
+                                                 ((IData)(4U) 
+                                                  + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
                                                   : 
                                                  ((2U 
                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_WB_Src))
