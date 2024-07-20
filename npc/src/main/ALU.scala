@@ -33,8 +33,8 @@ class ALU extends Module {
     adder_cout := temp(32)
     adder_result := temp(31, 0)
 
-    val slt_result = Cat(Fill(31, 0.U),
-    ( (io.data2(31) & ~io.data1(31)) | (~(io.data2(31) ^ io.data1(31)) & adder_result(31)) ))
+    val slt_result = Cat(Fill(31, 0.U), Mux(io.data1.asSInt < io.data2.asSInt, 1.U , 0.U))
+    //( (io.data2(31) & ~io.data1(31)) | (~(io.data2(31) ^ io.data1(31)) & adder_result(31)) ))
     val sltu_result = Cat(Fill(31, 0.U), ~adder_cout)
 
     val newValue = Seq(
