@@ -59,11 +59,11 @@ class IDU extends Module {
     val table = TruthTable(//PC -> 1 , RS1 -> 0| IMM-> 0 RS2 -> 1 
         Map(/*val必须要在class内声明    ALUSrc1*//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
             //                isEbreak+ | +-ALUSrc2                                       |
-            //                  Jalr/B| | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+            //                      J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
             Inst.LUI   -> BitPat("b 0 0 ? 0   ???  ??   111     ??     ?    0000   10000  1 1 "),//25
             Inst.AUIPC -> BitPat("b 0 0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
-            Inst.JAL   -> BitPat("b 1 0 1 0   ???  ??   000     01     ?    0000   01000  1 1 "),
-            Inst.JALR  -> BitPat("b 1 0 0 0   ???  ??   000     01     ?    0000   00001  1 1 "),
+            Inst.JAL   -> BitPat("b 1 0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
+            Inst.JALR  -> BitPat("b 1 0 0 0   ???  ??   111     01     ?    0000   00001  1 1 "),
             Inst.BEQ   -> BitPat("b 1 1 0 0   ???  ??   010     ??     ?    0001   00100  0 1 "),
             Inst.BNE   -> BitPat("b 1 1 0 0   ???  ??   101     ??     ?    0001   00100  0 1 "),
             Inst.BLT   -> BitPat("b 1 1 0 0   ???  ??   001     ??     ?    0010   00100  0 1 "),
