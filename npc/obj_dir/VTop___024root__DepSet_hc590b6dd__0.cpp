@@ -1006,14 +1006,14 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                ^ vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2) 
               + (IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0)));
     vlSelf->Top__DOT__exu__DOT__alu__DOT___slt_result_T_11 
-        = (1U & (((~ (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2 
-                      >> 0x1fU)) & (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 
+        = (1U & (((~ (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 
+                      >> 0x1fU)) & (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2 
                                     >> 0x1fU)) | ((
                                                    (~ 
-                                                    (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2 
+                                                    (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 
                                                      >> 0x1fU)) 
                                                    ^ 
-                                                   (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 
+                                                   (vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2 
                                                     >> 0x1fU)) 
                                                   & (vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2 
                                                      >> 0x1fU))));
