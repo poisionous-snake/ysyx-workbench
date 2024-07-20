@@ -16,8 +16,10 @@ class Fetch extends BlackBox with HasBlackBoxPath{
 
 class IFU extends  Module{
     val io = IO(new Bundle{
-        val PCSrc = Input(Bool())
-        val dnpc = Input(UInt(32.W))
+        val PCSrc_B = Input(Bool())
+        val PCSrc_J = Input(Bool())
+        val dnpc_B = Input(UInt(32.W))
+        val dnpc_J = Input(UInt(32.W))
         val out  = Output(UInt(32.W))   
         val o_inst = Output(UInt(32.W))
     })
@@ -25,8 +27,12 @@ class IFU extends  Module{
     借助DPI-C 实现  将out都拉到顶层模块
      */
     val pc = Module (new PC)
-    pc.io.PCSrc := io.PCSrc
-    pc.io.dnpc  := io.dnpc
+    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J),0.U)(Seq(
+        "b11".U->io.PCSrc_B,
+        "b01".U->io.PCSrc_J
+    )) 
+    pc.io.PCSrc := io.PCSrc_J
+    pc.io.dnpc  := dnpc
     io.out := pc.io.pc
     val fetch = Module(new Fetch)
     fetch.io.pc := pc.io.pc

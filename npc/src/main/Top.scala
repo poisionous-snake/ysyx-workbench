@@ -20,8 +20,10 @@ class Top extends Module{
     val lsu = Module(new LSU)
     val wbu = Module(new WBU)
 
-    ifu.io.PCSrc <> exu.io.o_Branch
-    ifu.io.dnpc <> exu.io.o_alu_result
+    ifu.io.PCSrc_B <> exu.io.o_Branch
+    ifu.io.PCSrc_J <> idu.io.out.pc_sel
+    ifu.io.dnpc_B <> exu.io.o_pc_taregt
+    ifu.io.dnpc_J <> exu.io.o_alu_result
 
     idu.io.out.ALUSrc1 <> exu.io.Src1
     idu.io.out.ALUSrc2 <> exu.io.Src2
@@ -45,7 +47,6 @@ class Top extends Module{
     lsu.io.addr <> exu.io.o_alu_result
     lsu.io.o_rdata <> wbu.io.WB_ReadData 
     ifu.io.out  <> wbu.io.WB_snpc //need to be added by 4  
-    ifu.io.dnpc <> exu.io.o_alu_result
     
     idu.io.out.MemW <> lsu.io.i_MemW
     

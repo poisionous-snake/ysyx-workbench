@@ -3,6 +3,7 @@ import chisel3._
 import chisel3.util._
 
 import ALU._
+import  PCTarget._
 
 class EXU extends Module{
     val io = IO(new Bundle {
@@ -16,13 +17,18 @@ class EXU extends Module{
         val i_br_type = Input(UInt(3.W))
         val o_Branch = Output(Bool())
         val o_alu_result = Output(UInt(32.W))
+        val o_pc_taregt = Output(UInt(32.W))
     })
 
     val alu = Module(new ALU)
+    val pctarget = Module(new PCTarget)
     alu.io.data1 := Mux (io.Src1, io.i_pc , io.i_rd1) 
     alu.io.data2 := Mux (io.Src2, io.i_rd2, io.i_ImmExt) // 把选择数据放在ALU外部来做，EXU内部来做 Decoupled
     alu.io.alu_op := io.i_alu_op  
     alu.io.br_type := io.i_br_type
     io.o_Branch := alu.io.Branch  // diliver to  IFU as PC sel  
     io.o_alu_result := alu.io.result
+    pctarget.io.i_pc := io.i_pc
+    pctarget.io.i_ImmExt := io.i_ImmExt
+    io.o_pc_taregt := pctarget.io.o_PCtarget
 }
