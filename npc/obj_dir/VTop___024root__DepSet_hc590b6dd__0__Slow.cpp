@@ -766,11 +766,11 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                              | (((((- (IData)(
                                                               (vlSelf->Top__DOT___ifu_io_o_inst 
                                                                >> 0x1fU))) 
-                                                   << 0xdU) 
-                                                  | ((0x1000U 
+                                                   << 0xcU) 
+                                                  | ((0x800U 
                                                       & (vlSelf->Top__DOT___ifu_io_o_inst 
-                                                         << 5U)) 
-                                                     | ((0xfe0U 
+                                                         << 4U)) 
+                                                     | ((0x7e0U 
                                                          & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                             >> 0x14U)) 
                                                         | (0x1eU 
