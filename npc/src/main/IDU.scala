@@ -60,7 +60,7 @@ class IDU extends Module {
      */
     val table = TruthTable(//PC -> 1 , RS1 -> 0| IMM-> 0 RS2 -> 1 
         Map(/*val必须要在class内声明 ALUSrc1*//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
-            //                       | +-ALUSrc                                        |
+            //                       | +-ALUSrc2                                       |
             //               isEBREAK| |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
             Inst.LUI   -> BitPat("b0 ? 0   ???  ??   111     ??     ?    0000   10000  1 1 "),//25
             Inst.AUIPC -> BitPat("b0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
