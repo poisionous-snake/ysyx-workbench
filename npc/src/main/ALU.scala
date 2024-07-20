@@ -54,7 +54,7 @@ class ALU extends Module {
 
     io.Branch := 
         Mux(io.br_type === BitPat("b010"),  (io.data1 === io.data2),
-        Mux(io.br_type === BitPat("b101"), ~(io.data1 === io.data2),
+        Mux(io.br_type === BitPat("b101"),  (io.data1 =/= io.data2),
         Mux(io.br_type === BitPat("b001"),  slt_result(0),
         Mux(io.br_type === BitPat("b100"), ~slt_result(0),
         Mux(io.br_type === BitPat("b000"),  sltu_result(0),
