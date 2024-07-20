@@ -24,8 +24,10 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 1);
     // Body
     if (VL_UNLIKELY(vlSelf->__Vm_traceActivity[1U])) {
-        bufp->chgBit(oldp+0,(((IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h2baf6233__0) 
-                              | (0x17U == (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst)))));
+        bufp->chgBit(oldp+0,((1U & ((IData)((0x17U 
+                                             == (0x7fU 
+                                                 & vlSelf->Top__DOT___ifu_io_o_inst))) 
+                                    | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19))))));
         bufp->chgBit(oldp+1,(vlSelf->Top__DOT___idu_io_out_ALUSrc2));
         bufp->chgIData(oldp+2,(((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                 >> 0xfU)))

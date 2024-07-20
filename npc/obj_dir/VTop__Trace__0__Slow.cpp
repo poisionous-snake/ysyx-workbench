@@ -172,8 +172,9 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     // Init
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode);
     // Body
-    bufp->fullBit(oldp+1,(((IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h2baf6233__0) 
-                           | (0x17U == (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst)))));
+    bufp->fullBit(oldp+1,((1U & ((IData)((0x17U == 
+                                          (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst))) 
+                                 | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19))))));
     bufp->fullBit(oldp+2,(vlSelf->Top__DOT___idu_io_out_ALUSrc2));
     bufp->fullIData(oldp+3,(((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                              >> 0xfU)))
