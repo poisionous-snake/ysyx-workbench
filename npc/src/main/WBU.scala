@@ -13,6 +13,10 @@ class WBU extends Module {
         0.U -> io.WB_ALU, 
         1.U -> io.WB_snpc,
         3.U -> io.WB_ReadData
-    )) /**/
+    )) /*
+    00 -> alu,
+    01 -> snpc 
+    11 -> readdata
+    */
      
 }

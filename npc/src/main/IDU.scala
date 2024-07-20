@@ -53,6 +53,11 @@ class IDU extends Module {
                 Half  01
                 Byte  10
      */
+    /* 
+    WB_src -> alu   00
+              snpc   01
+              readdata -> 11 
+     */
     val table = TruthTable(//PC -> 1 , RS1 -> 0| IMM-> 0 RS2 -> 1 
         Map(/*val必须要在class内声明 ALUSrc1*//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
             //                       | +-ALUSrc                                        |
@@ -67,23 +72,23 @@ class IDU extends Module {
             Inst.BGE   -> BitPat("b0 0 1   ???  ??   100     ??     ?    0010   00100  0 1 "),
             Inst.BLTU  -> BitPat("b0 0 1   ???  ??   000     ??     ?    0011   00100  0 1 "),
             Inst.BGEU  -> BitPat("b0 0 1   ???  ??   011     ??     ?    0011   00100  0 1 "),
-            Inst.LB    -> BitPat("b0 0 0   010  ??   111     ??     ?    0000   00001  1 1 "),
-            Inst.LH    -> BitPat("b0 0 0   001  ??   111     ??     ?    0000   00001  1 1 "),
-            Inst.LW    -> BitPat("b0 0 0   000  ??   111     ??     ?    0000   00001  1 1 "),
-            Inst.LBU   -> BitPat("b0 0 0   100  ??   111     ??     ?    0000   00001  1 1 "),
-            Inst.LHU   -> BitPat("b0 0 0   011  ??   111     ??     ?    0000   00001  1 1 "),
+            Inst.LB    -> BitPat("b0 0 0   010  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LH    -> BitPat("b0 0 0   001  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LW    -> BitPat("b0 0 0   000  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LBU   -> BitPat("b0 0 0   100  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LHU   -> BitPat("b0 0 0   011  ??   111     11     ?    0000   00001  1 1 "),
             Inst.SB    -> BitPat("b0 0 0   ???  10   111     ??     ?    0000   00010  0 1 "),
             Inst.SH    -> BitPat("b0 0 0   ???  01   111     ??     ?    0000   00010  0 1 "),
             Inst.SW    -> BitPat("b0 0 0   ???  00   111     ??     ?    0000   00010  0 1 "),
-            Inst.ADDI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0000   00001  1 1 "),
-            Inst.SLTI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0010   00001  0 1 "),
-            Inst.SLTIU -> BitPat("b0 0 0   ???  ??   111     ??     ?    0011   00001  0 1 "),
-            Inst.XORI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0110   00001  0 1 "),
-            Inst.ORI   -> BitPat("b0 0 0   ???  ??   111     ??     ?    0101   00001  0 1 "),
-            Inst.ANDI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0100   00001  0 1 "),
-            Inst.SLLI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0111   00001  0 1 "),
-            Inst.SRLI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    1000   00001  0 1 "),
-            Inst.SRAI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    1001   00001  0 1 "),
+            Inst.ADDI  -> BitPat("b0 0 0   ???  ??   111     00     ?    0000   00001  1 1 "),
+            Inst.SLTI  -> BitPat("b0 0 0   ???  ??   111     00     ?    0010   00001  0 1 "),
+            Inst.SLTIU -> BitPat("b0 0 0   ???  ??   111     00     ?    0011   00001  0 1 "),
+            Inst.XORI  -> BitPat("b0 0 0   ???  ??   111     00     ?    0110   00001  0 1 "),
+            Inst.ORI   -> BitPat("b0 0 0   ???  ??   111     00     ?    0101   00001  0 1 "),
+            Inst.ANDI  -> BitPat("b0 0 0   ???  ??   111     00     ?    0100   00001  0 1 "),
+            Inst.SLLI  -> BitPat("b0 0 0   ???  ??   111     00     ?    0111   00001  0 1 "),
+            Inst.SRLI  -> BitPat("b0 0 0   ???  ??   111     00     ?    1000   00001  0 1 "),
+            Inst.SRAI  -> BitPat("b0 0 0   ???  ??   111     00     ?    1001   00001  0 1 "),
             Inst.ADD   -> BitPat("b0 0 1   ???  ??   111     ??     ?    0000   ?????  0 1 "),
             Inst.SUB   -> BitPat("b0 0 1   ???  ??   111     ??     ?    0001   ?????  0 1 "),
             Inst.SLL   -> BitPat("b0 0 1   ???  ??   111     ??     ?    0111   ?????  0 1 "),
