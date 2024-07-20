@@ -764,16 +764,16 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                              | (((((- (IData)(
                                                               (vlSelf->Top__DOT___ifu_io_o_inst 
                                                                >> 0x1fU))) 
-                                                   << 0xfU) 
-                                                  | ((0x4000U 
+                                                   << 0xdU) 
+                                                  | ((0x1000U 
                                                       & (vlSelf->Top__DOT___ifu_io_o_inst 
-                                                         << 7U)) 
-                                                     | ((0x3f80U 
+                                                         << 5U)) 
+                                                     | ((0xfe0U 
                                                          & (vlSelf->Top__DOT___ifu_io_o_inst 
-                                                            >> 0x12U)) 
-                                                        | (0x7eU 
+                                                            >> 0x14U)) 
+                                                        | (0x1eU 
                                                            & (vlSelf->Top__DOT___ifu_io_o_inst 
-                                                              >> 0x18U))))) 
+                                                              >> 7U))))) 
                                                  & (- (IData)(
                                                               ((0xffU 
                                                                 == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
