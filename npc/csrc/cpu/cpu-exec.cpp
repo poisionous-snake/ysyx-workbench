@@ -76,6 +76,7 @@ void cpu_reset(int n){
   m_trace -> open("waveform.vcd");
   dut.reset = 1;
   while(n--) exec_once();
+  dut.reset = 0;
 }
 
 /* Simulate how the CPU works. */

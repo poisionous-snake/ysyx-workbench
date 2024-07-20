@@ -14,8 +14,6 @@ class EXU extends Module{
         val i_ImmExt = Input(UInt(32.W)) //---+----data2 
         val i_alu_op = Input(UInt(4.W)) 
         val i_br_type = Input(UInt(3.W))
-        //val i_Ld_T = Input(UInt(3.W))
-        //val i_St_T = Input(UInt(2.W)) 
         val o_Branch = Output(Bool())
         val o_alu_result = Output(UInt(32.W))
     })
