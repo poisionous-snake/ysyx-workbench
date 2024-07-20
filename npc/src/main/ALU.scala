@@ -53,8 +53,8 @@ class ALU extends Module {
     io.result := MuxLookup(io.alu_op, 0.U(32.W))(newValue)
 
     io.Branch := 
-        Mux(io.br_type === BitPat("b010"),  (adder_result === 0.U),
-        Mux(io.br_type === BitPat("b101"), ~(adder_result === 0.U),
+        Mux(io.br_type === BitPat("b010"),  (io.data1 === io.data2),
+        Mux(io.br_type === BitPat("b101"), ~(io.data1 === io.data2),
         Mux(io.br_type === BitPat("b001"),  slt_result(0),
         Mux(io.br_type === BitPat("b100"), ~slt_result(0),
         Mux(io.br_type === BitPat("b000"),  sltu_result(0),
