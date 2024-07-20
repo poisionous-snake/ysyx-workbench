@@ -1020,15 +1020,15 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     vlSelf->Top__DOT___exu_io_o_Branch = (1U & ((2U 
                                                  == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
                                                  ? 
-                                                (0U 
-                                                 != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)
+                                                (~ (IData)(
+                                                           (0U 
+                                                            != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)))
                                                  : 
                                                 ((5U 
                                                   == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
                                                   ? 
-                                                 (~ (IData)(
-                                                            (0U 
-                                                             != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)))
+                                                 (0U 
+                                                  != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)
                                                   : 
                                                  ((1U 
                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
