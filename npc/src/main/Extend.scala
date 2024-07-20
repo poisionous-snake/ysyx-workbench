@@ -15,7 +15,7 @@ class Extend extends Module{
     // offset 7 
     io.ImmExt := (Cat(Fill(20, io.Imm(24)), io.Imm(24,13)) & Fill(32, io.ImmSrc(0))) |
                  (Cat(Fill(20, io.Imm(24)), io.Imm(24,18), io.Imm(4,0)) & Fill(32, io.ImmSrc(1))) |
-                 (Cat(Fill(20, io.Imm(24)), io.Imm(0), io.Imm(24,18), io.Imm(23, 18), 0.U(1.W)) & Fill(32, io.ImmSrc(2))) |
+                 (Cat(Fill(20, io.Imm(24)), io.Imm(0), io.Imm(24,18), io.Imm(4, 1), 0.U(1.W)) & Fill(32, io.ImmSrc(2))) |
                  (Cat(Fill(12, io.Imm(24)), io.Imm(12, 5), io.Imm(13), io .Imm(23,14), 0.U(1.W)) & Fill(32, io.ImmSrc(3))) |
                  (Cat(io.Imm(24, 5), Fill(12, "b0".U)) & Fill(32, io.ImmSrc(4)))
 }
