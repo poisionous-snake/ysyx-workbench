@@ -240,19 +240,10 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullIData(oldp+6,(vlSelf->Top__DOT___idu_io_o_ImmExt),32);
     bufp->fullCData(oldp+7,(vlSelf->Top__DOT___idu_io_out_ALUCtrl),4);
     bufp->fullCData(oldp+8,(vlSelf->Top__DOT___idu_io_out_br_type),3);
-    bufp->fullBit(oldp+9,((1U & ((2U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                  ? (~ (IData)((0U 
-                                                != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)))
-                                  : ((5U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                      ? (0U != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)
-                                      : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                          ? (IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT___slt_result_T_11)
-                                          : ((4U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                              ? (~ (IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT___slt_result_T_11))
-                                              : (0U 
-                                                 == (IData)(vlSelf->Top__DOT___idu_io_out_br_type)))))))));
+    bufp->fullBit(oldp+9,(vlSelf->Top__DOT___exu_io_o_Branch));
     bufp->fullIData(oldp+10,(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp),32);
-    bufp->fullIData(oldp+11,(vlSelf->Top__DOT___exu_io_o_pc_taregt),32);
+    bufp->fullIData(oldp+11,((vlSelf->Top__DOT___idu_io_o_ImmExt 
+                              + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)),32);
     bufp->fullIData(oldp+12,(vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1),32);
     bufp->fullIData(oldp+13,(vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2),32);
     bufp->fullQData(oldp+14,((0x7fffffffffffffffULL 
@@ -431,10 +422,11 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullIData(oldp+48,(((1U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T))
                                ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
                                : ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T))
-                                   ? vlSelf->Top__DOT___exu_io_o_pc_taregt
+                                   ? (vlSelf->Top__DOT___idu_io_o_ImmExt 
+                                      + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
                                    : 0U))),32);
-    bufp->fullBit(oldp+49,((1U & ((IData)(vlSelf->Top__DOT___idu_io_out_pc_sel) 
-                                  | vlSelf->Top__DOT___exu_io_o_pc_taregt))));
+    bufp->fullBit(oldp+49,(((IData)(vlSelf->Top__DOT___exu_io_o_Branch) 
+                            | (IData)(vlSelf->Top__DOT___idu_io_out_pc_sel))));
     bufp->fullIData(oldp+50,(vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata),32);
     bufp->fullCData(oldp+51,(((0U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
                                ? 0xfU : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
