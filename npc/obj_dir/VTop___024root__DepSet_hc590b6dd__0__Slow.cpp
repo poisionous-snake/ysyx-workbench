@@ -596,11 +596,8 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
             << 1U) | (IData)(((0x23U == (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst)) 
                               & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_habe40415__0))));
     vlSelf->Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak 
-        = ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
-           | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_37)) 
-              | (IData)(((0x100073U == (0x1ffffffU 
-                                        & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                         & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0)))));
+        = (IData)(((0x100073U == (0x1ffffffU & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                   & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0)));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_he1647bae__0 
         = ((~ (vlSelf->Top__DOT___ifu_io_o_inst >> 0xeU)) 
            & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0));
