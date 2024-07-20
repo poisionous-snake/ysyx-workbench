@@ -89,11 +89,10 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgCData(oldp+6,(vlSelf->Top__DOT___idu_io_out_ALUCtrl),4);
         bufp->chgCData(oldp+7,(vlSelf->Top__DOT___idu_io_out_br_type),3);
         bufp->chgBit(oldp+8,((1U & ((2U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                     ? (0U != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)
+                                     ? (~ (IData)((0U 
+                                                   != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)))
                                      : ((5U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
-                                         ? (~ (IData)(
-                                                      (0U 
-                                                       != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)))
+                                         ? (0U != vlSelf->Top__DOT__exu__DOT__alu__DOT___temp_T_2)
                                          : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_br_type))
                                              ? (IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT___slt_result_T_11)
                                              : ((4U 
