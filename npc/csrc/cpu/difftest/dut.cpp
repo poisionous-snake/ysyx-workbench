@@ -100,7 +100,7 @@ void difftest_step(vaddr_t pc) {
     difftest_regcpy(&r2, FROM_REF);
     assert(r1 == r2);
   }
-  */
+   */
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
 
