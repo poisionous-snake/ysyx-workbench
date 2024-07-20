@@ -21,10 +21,13 @@ class VTop___024root final : public VerilatedModule {
     struct {
         VL_IN8(clock,0,0);
         VL_IN8(reset,0,0);
+        CData/*0:0*/ Top__DOT___exu_io_o_Branch;
         CData/*1:0*/ Top__DOT___idu_io_out_St_T;
         CData/*2:0*/ Top__DOT___idu_io_out_br_type;
         CData/*1:0*/ Top__DOT___idu_io_out_WB_Src;
         CData/*3:0*/ Top__DOT___idu_io_out_ALUCtrl;
+        CData/*0:0*/ Top__DOT___idu_io_out_pc_sel;
+        CData/*1:0*/ Top__DOT__ifu__DOT___dnpc_T;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_1;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_3;
@@ -59,6 +62,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ __VactContinue;
         SData/*15:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_12;
         SData/*13:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_13;
+        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_17;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_18;
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_39;
         SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
@@ -79,12 +83,12 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_11;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_12;
+    };
+    struct {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data2;
-    };
-    struct {
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data1;
         IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT___temp_T_2;
         IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp;
