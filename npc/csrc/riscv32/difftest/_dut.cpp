@@ -13,8 +13,8 @@
 // }
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-  int reg_num = ARRLEN(cpu.gpr);
-  for (int i = 0; i < reg_num; i++) {
+  // int reg_num = ARRLEN(cpu.gpr);
+  // for (int i = 0; i < reg_num; i++) {
     // if (ref_r->gpr[i] != cpu.gpr[i]) {
     //   Log("REF %0x, NPC %0x",ref_r->gpr[i],cpu.gpr[i]);
     //   return false;
@@ -35,7 +35,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
     if(ref_r->gpr[13] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_13) { Log("REF %0x, NPC %0x",ref_r->gpr[13],cpu.gpr[13]); return false;}
     if(ref_r->gpr[14] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_14) { Log("REF %0x, NPC %0x",ref_r->gpr[14],cpu.gpr[14]); return false;}
     if(ref_r->gpr[15] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_15) { Log("REF %0x, NPC %0x",ref_r->gpr[15],cpu.gpr[15]); return false;}
-  }
+  // }
   CHECKPC;
   // CHECKDIFF(mstatus);
   // CHECKDIFF(mcause);

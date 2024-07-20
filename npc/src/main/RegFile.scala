@@ -25,6 +25,4 @@ class RegFile extends Module {
   io.OutData1 := Mux(io.rs1(3,0) === 0.U, 0.U(32.W), regOfVec(io.rs1(3,0)))
   io.OutData2 := Mux(io.rs1(3,0) === 0.U, 0.U(32.W), regOfVec(io.rs2(3,0)))
 
-  // io.OutData1 := regOfVec(io.rs1(3,0))
-  // io.OutData2 := regOfVec(io.rs2(3,0))
 }
