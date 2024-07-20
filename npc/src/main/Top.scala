@@ -20,8 +20,8 @@ class Top extends Module{
     val lsu = Module(new LSU)
     val wbu = Module(new WBU)
 
-    ifu.io.PCSrc_B <> exu.io.o_Branch
-    ifu.io.PCSrc_J <> idu.io.out.pc_sel
+    ifu.io.PCSrc_B <> exu.io.o_Branch //Branch 有条件跳转
+    ifu.io.PCSrc_J <> idu.io.out.pc_sel //Jal Jalr 无条件跳转
     ifu.io.dnpc_B <> exu.io.o_pc_taregt
     ifu.io.dnpc_J <> exu.io.o_alu_result
 
