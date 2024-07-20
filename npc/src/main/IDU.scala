@@ -64,7 +64,7 @@ class IDU extends Module {
             //               isEBREAK| |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
             Inst.LUI   -> BitPat("b0 ? 0   ???  ??   111     ??     ?    0000   10000  1 1 "),//25
             Inst.AUIPC -> BitPat("b0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
-            Inst.JAL   -> BitPat("b0 1 0   ???  ??   111     ??     ?    0000   01000  0 1 "),
+            Inst.JAL   -> BitPat("b0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
             Inst.JALR  -> BitPat("b0 1 0   ???  ??   111     ??     ?    0000   00001  0 1 "),
             Inst.BEQ   -> BitPat("b0 0 1   ???  ??   010     ??     ?    0001   00100  0 1 "),
             Inst.BNE   -> BitPat("b0 0 1   ???  ??   101     ??     ?    0001   00100  0 1 "),
