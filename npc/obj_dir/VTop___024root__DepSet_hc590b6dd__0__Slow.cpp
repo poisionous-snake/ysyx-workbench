@@ -489,24 +489,32 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                           == 
                                                           (0x307fU 
                                                            & vlSelf->Top__DOT___ifu_io_o_inst))) 
-                                                 << 1U) 
-                                                | (0x1ffU 
-                                                   == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_48)))) 
+                                                 << 2U) 
+                                                | (((IData)(
+                                                            (0x7fU 
+                                                             == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))) 
+                                                    << 1U) 
+                                                   | (0x1ffU 
+                                                      == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_48))))) 
                                               << 2U) 
                                              | (((0U 
                                                   == 
                                                   (((IData)(
-                                                            (0x1063U 
-                                                             == 
-                                                             (0x307fU 
-                                                              & vlSelf->Top__DOT___ifu_io_o_inst))) 
-                                                    << 1U) 
-                                                   | (IData)(
-                                                             ((0x63U 
-                                                               == 
-                                                               (0x7fU 
-                                                                & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                                              & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h944b3323__0))))) 
+                                                            (0x7fU 
+                                                             == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))) 
+                                                    << 2U) 
+                                                   | (((IData)(
+                                                               (0x1063U 
+                                                                == 
+                                                                (0x307fU 
+                                                                 & vlSelf->Top__DOT___ifu_io_o_inst))) 
+                                                       << 1U) 
+                                                      | (IData)(
+                                                                ((0x63U 
+                                                                  == 
+                                                                  (0x7fU 
+                                                                   & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                                                                 & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h944b3323__0)))))) 
                                                  << 1U) 
                                                 | (0U 
                                                    == 
@@ -516,20 +524,24 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                                (0x7fU 
                                                                 & vlSelf->Top__DOT___ifu_io_o_inst)) 
                                                               & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0))) 
-                                                     << 2U) 
+                                                     << 3U) 
                                                     | (((IData)(
-                                                                ((0x1063U 
-                                                                  == 
-                                                                  (0x107fU 
-                                                                   & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                                                 & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0))) 
-                                                        << 1U) 
-                                                       | (IData)(
-                                                                 ((0x63U 
-                                                                   == 
-                                                                   (0x7fU 
-                                                                    & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0))))))));
+                                                                (0x7fU 
+                                                                 == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))) 
+                                                        << 2U) 
+                                                       | (((IData)(
+                                                                   ((0x1063U 
+                                                                     == 
+                                                                     (0x107fU 
+                                                                      & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                                                                    & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0))) 
+                                                           << 1U) 
+                                                          | (IData)(
+                                                                    ((0x63U 
+                                                                      == 
+                                                                      (0x7fU 
+                                                                       & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                                                                     & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0)))))))));
     vlSelf->Top__DOT___idu_io_out_St_T = (((IData)(
                                                    ((0x23U 
                                                      == 
