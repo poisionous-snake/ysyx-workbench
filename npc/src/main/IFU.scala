@@ -31,7 +31,7 @@ class IFU extends  Module{
         "b10".U->io.dnpc_B,
         "b01".U->io.dnpc_J
     )) 
-    pc.io.PCSrc := io.PCSrc_J | io.dnpc_B
+    pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
     val fetch = Module(new Fetch)
