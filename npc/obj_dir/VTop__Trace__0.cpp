@@ -106,14 +106,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgIData(oldp+15,(vlSelf->Top__DOT__wbu__DOT__casez_tmp),32);
         bufp->chgCData(oldp+16,(vlSelf->Top__DOT___idu_io_out_St_T),2);
         bufp->chgBit(oldp+17,((0U != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_19))));
-        bufp->chgCData(oldp+18,((3U & (- (IData)(((0xffU 
-                                                   == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T)) 
-                                                  | (IData)(
-                                                            ((3U 
-                                                              == 
-                                                              (0x3fU 
-                                                               & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                                             & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0)))))))),2);
+        bufp->chgCData(oldp+18,(vlSelf->Top__DOT___idu_io_out_WB_Src),2);
         bufp->chgIData(oldp+19,((0x3fffffffU & (~ (vlSelf->Top__DOT___ifu_io_o_inst 
                                                    >> 2U)))),30);
         bufp->chgBit(oldp+20,(vlSelf->Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak));
@@ -152,7 +145,8 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_1)) 
                                   | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_3)) 
                                      | ((0x3fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_6)) 
-                                        | (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_he0ad7419__0)))))));
+                                        | ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20)) 
+                                           | (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_he0ad7419__0))))))));
         bufp->chgIData(oldp+27,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0),32);
         bufp->chgIData(oldp+28,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1),32);
         bufp->chgIData(oldp+29,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_2),32);
