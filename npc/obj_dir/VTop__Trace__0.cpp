@@ -24,9 +24,11 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 1);
     // Body
     if (VL_UNLIKELY(vlSelf->__Vm_traceActivity[1U])) {
-        bufp->chgBit(oldp+0,(((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_7)) 
-                              | ((0x3ffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19)) 
-                                 | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))))));
+        bufp->chgBit(oldp+0,((1U & ((IData)((0x17U 
+                                             == (0x7fU 
+                                                 & vlSelf->Top__DOT___ifu_io_o_inst))) 
+                                    | ((0x3ffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19)) 
+                                       | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20)))))));
         bufp->chgBit(oldp+1,(vlSelf->Top__DOT___idu_io_out_ALUSrc2));
         bufp->chgIData(oldp+2,(((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                 >> 0xfU)))
@@ -115,8 +117,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgIData(oldp+19,((0x3fffffffU & (~ (vlSelf->Top__DOT___ifu_io_o_inst 
                                                    >> 2U)))),30);
         bufp->chgBit(oldp+20,(vlSelf->Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak));
-        bufp->chgCData(oldp+21,((((IData)((0x17U == 
-                                           (0x5fU & vlSelf->Top__DOT___ifu_io_o_inst))) 
+        bufp->chgCData(oldp+21,((((IData)((0x3fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_6))) 
                                   << 4U) | (((IData)(
                                                      (0x7fU 
                                                       == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))) 
@@ -150,7 +151,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
         bufp->chgBit(oldp+26,(((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T)) 
                                | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_1)) 
                                   | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_3)) 
-                                     | ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_7)) 
+                                     | ((0x3fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_6)) 
                                         | (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_he0ad7419__0)))))));
         bufp->chgIData(oldp+27,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0),32);
         bufp->chgIData(oldp+28,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1),32);

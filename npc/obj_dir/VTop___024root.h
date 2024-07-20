@@ -28,7 +28,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_1;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_3;
-        CData/*6:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_7;
+        CData/*5:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_6;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_14;
         CData/*6:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_20;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
