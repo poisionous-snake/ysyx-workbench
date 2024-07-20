@@ -55,7 +55,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0;
         CData/*0:0*/ Top__DOT__idu__DOT__regs__DOT___GEN;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___slt_result_T_11;
+        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___slt_result_T_4;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
