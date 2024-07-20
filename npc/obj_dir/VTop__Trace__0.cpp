@@ -30,10 +30,13 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                     | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))))));
         bufp->chgBit(oldp+1,(((0xffffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_12)) 
                               | ((0x3fffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_13)) 
-                                 | (IData)(((0x33U 
-                                             == (0x3fU 
-                                                 & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                            & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))));
+                                 | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
+                                    | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_37)) 
+                                       | (IData)(((0x33U 
+                                                   == 
+                                                   (0x3fU 
+                                                    & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))));
         bufp->chgIData(oldp+2,(((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                 >> 0xfU)))
                                  ? ((0x40000U & vlSelf->Top__DOT___ifu_io_o_inst)
@@ -108,15 +111,11 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                                      (0x7fU 
                                                       == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_20))) 
                                              << 3U) 
-                                            | ((4U 
-                                                & (((IData)(
-                                                            (0x63U 
-                                                             == 
-                                                             (0x207fU 
-                                                              & vlSelf->Top__DOT___ifu_io_o_inst))) 
-                                                    | (0xffU 
-                                                       == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_37))) 
-                                                   << 2U)) 
+                                            | ((((0xffU 
+                                                  == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
+                                                 | (0xffU 
+                                                    == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_37))) 
+                                                << 2U) 
                                                | (((IData)(
                                                            (0U 
                                                             != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_19))) 
