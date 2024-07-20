@@ -57,7 +57,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___slt_result_T_4;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___sltu_result_T_2;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp_0;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___io_Branch_T_5;
+        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___io_Branch_T_20;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
@@ -66,7 +66,6 @@ class VTop___024root final : public VerilatedModule {
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_19;
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_40;
         SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_48;
-        SData/*8:0*/ __Vtableidx1;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT___idu_io_RD2;
         IData/*31:0*/ Top__DOT___ifu_io_o_inst;
@@ -83,9 +82,9 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_8;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_9;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+        IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_11;
     };
     struct {
-        IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_11;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_12;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
