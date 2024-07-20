@@ -13,63 +13,23 @@
 
 VerilatedVcdC * m_trace = new VerilatedVcdC;
 CPU_state cpu = {};
-// define  = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
 uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
-// cpu.gpr =  &dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0
-// #define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_ ## i
-// #define cpu.pc        dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg
+
 // void device_update();
 
-static void trace_and_difftest(/*Decode *_this,*/ vaddr_t dnpc) {
-// #ifdef CONFIG_ITRACE_COND
-//   if (ITRACE_COND) { log_write("%s\n", _this->logbuf); }
-// #endif
-  //if (g_print_step) { IFDEF(CONFIG_ITRACE, puts(_this->logbuf)); }
-  IFDEF(CONFIG_DIFFTEST, difftest_step(/*_this->pc,*/ dnpc));
+static void trace_and_difftest(vaddr_t pc) {
+  IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
   IFDEF(CONFIG_WATCHPOINT, wp_difftest()); // this line
 }
 
-
-// static void exec_once(Decode *s, vaddr_t pc) {
-//   s->pc = pc;
-//   s->snpc = pc;//static next PC
-//   isa_exec_once(s);
-//   cpu.pc = s->dnpc;//dynamic next PC
-// #ifdef CONFIG_ITRACE
-//   char *p = s->logbuf;
-//   p += snprintf(p, sizeof(s->logbuf), FMT_WORD ":", s->pc);
-//   int ilen = s->snpc - s->pc;
-//   int i;
-//   uint8_t *inst = (uint8_t *)&s->isa.inst.val;
-//   for (i = ilen - 1; i >= 0; i --) {
-//     p += snprintf(p, 4, " %02x", inst[i]);
-//   }
-//   int ilen_max = MUXDEF(CONFIG_ISA_x86, 8, 4);
-//   int space_len = ilen_max - ilen;
-//   if (space_len < 0) space_len = 0;
-//   space_len = space_len * 3 + 1;
-//   memset(p, ' ', space_len);
-//   p += space_len;
-
-// #ifndef CONFIG_ISA_loongarch32r
-//   void disassemble(char *str, int size, uint64_t pc, uint8_t *code, int nbyte);
-//   disassemble(p, s->logbuf + sizeof(s->logbuf) - p,
-//       MUXDEF(CONFIG_ISA_x86, s->snpc, s->pc), (uint8_t *)&s->isa.inst.val, ilen);
-// #else
-//   p[0] = '\0'; // the upstream llvm does not support loongarch32r
-// #endif
-// #endif
-// }
 extern VTop dut;
 static uint32_t sim_time = 0 ;
 static void exec_once(void){
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
-  // cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
-  // cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
   m_trace -> dump(sim_time);
   sim_time++;
   dut.clock ^= 1;
@@ -81,7 +41,7 @@ static void execute(uint64_t n) {
   for (;n > 0; n --) {
     exec_once();
     g_nr_guest_inst ++;
-    trace_and_difftest( cpu.pc);
+    trace_and_difftest(cpu.pc);
     if (npc_state.state != NPC_RUNNING) break;
     // IFDEF(CONFIG_DEVICE, device_update());
   }
@@ -108,8 +68,9 @@ void assert_fail_msg() {
 extern "C" void dpic_ebreak(void){
   npc_state.state = NPC_END;
   npc_state.halt_pc = cpu.pc;
-} 
+}
 
+/* Reset npc. */
 void cpu_reset(int n){
   dut.trace(m_trace,5);
   m_trace -> open("waveform.vcd");
