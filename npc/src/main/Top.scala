@@ -27,9 +27,7 @@ class Top extends Module{
     idu.io.out.ALUSrc2 <> exu.io.Src2
  
     idu.io.out.br_type <> exu.io.i_br_type  
-    //  idu.io.out.MemW <> exu.io.    // Mem -> 还没想好
     idu.io.out.WB_Src <> wbu.io.WB_Src
-    //idu.io.out.isIllegal    //dpic 
     idu.io.out.ALUCtrl <> exu.io.i_alu_op
     idu.io.o_ImmExt <> exu.io.i_ImmExt
 
