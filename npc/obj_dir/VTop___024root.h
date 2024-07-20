@@ -31,14 +31,13 @@ class VTop___024root final : public VerilatedModule {
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_3;
         CData/*5:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_6;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_14;
-        CData/*6:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_20;
-        CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
+        CData/*6:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_19;
+        CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_36;
         CData/*1:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_19;
         CData/*0:0*/ Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h7586d58d__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h944b3323__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
@@ -50,6 +49,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he1647bae__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0;
         CData/*3:0*/ Top__DOT__idu__DOT____VdfgTmp_hb3475881__0;
+        CData/*6:0*/ Top__DOT__idu__DOT____VdfgTmp_h449ff310__0;
         CData/*6:0*/ Top__DOT__idu__DOT____VdfgTmp_h26780d8c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he0ad7419__0;
         CData/*0:0*/ Top__DOT__idu__DOT__regs__DOT___GEN;
@@ -57,8 +57,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
-        SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_19;
-        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_48;
+        SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_18;
+        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT___idu_io_RD2;
         IData/*31:0*/ Top__DOT___ifu_io_o_inst;
