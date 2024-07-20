@@ -75,7 +75,7 @@ class IDU extends Module {
             Inst.SB    -> BitPat("b0 0 0   ???  10   111     ??     ?    0000   00010  0 1 "),
             Inst.SH    -> BitPat("b0 0 0   ???  01   111     ??     ?    0000   00010  0 1 "),
             Inst.SW    -> BitPat("b0 0 0   ???  00   111     ??     ?    0000   00010  0 1 "),
-            Inst.ADDI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0000   00001  0 1 "),
+            Inst.ADDI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0000   00001  1 1 "),
             Inst.SLTI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0010   00001  0 1 "),
             Inst.SLTIU -> BitPat("b0 0 0   ???  ??   111     ??     ?    0011   00001  0 1 "),
             Inst.XORI  -> BitPat("b0 0 0   ???  ??   111     ??     ?    0110   00001  0 1 "),
