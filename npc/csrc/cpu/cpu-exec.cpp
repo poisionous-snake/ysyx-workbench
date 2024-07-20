@@ -63,18 +63,18 @@ static void trace_and_difftest(Decode *_this, vaddr_t dnpc) {
 // #endif
 // }
 extern VTop dut;
-static uint32_t cycle_cnt  = 0 ;
+static uint32_t sim_time = 0 ;
 static void exec_once(void){
-  cycle_cnt++;
+  sim_time++;
   dut.clock ^= 1;
   dut.eval();
-  cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
-  cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
-  m_trace -> dump(cycle_cnt);
-  cycle_cnt++;
+  // cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+  // cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
+  m_trace -> dump(sim_time);
+  sim_time++;
   dut.clock ^= 1;
   dut.eval();
-  m_trace -> dump(cycle_cnt);
+  m_trace -> dump(sim_time);
 }
 
 static void execute(uint64_t n) {

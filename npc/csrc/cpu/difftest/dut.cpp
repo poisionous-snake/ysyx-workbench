@@ -112,13 +112,15 @@ void difftest_step(vaddr_t pc/*, vaddr_t npc*/) {
     is_skip_ref = false;
     return;
   }
-/*while (1) {
-  cpu_exec(1);
-  difftest_exec(1);
-  cpu_getreg(&r1);
-  difftest_regcpy(&r2, FROM_REF);
-  assert(r1 == r2);
-}*/
+  /*
+  while (1) {
+    cpu_exec(1);//->outside this function 
+    difftest_exec(1);//
+    cpu_getreg(&r1);
+    difftest_regcpy(&r2, FROM_REF);
+    assert(r1 == r2);
+  }
+  */
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
 
