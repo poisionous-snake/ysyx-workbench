@@ -37,6 +37,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+10,"io_result", false,-1, 31,0);
     tracep->declBus(c+10,"casez_tmp", false,-1, 31,0);
     tracep->declQuad(c+14,"newValue_7_2", false,-1, 62,0);
+    tracep->declBit(c+9,"casez_tmp_0", false,-1);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pctarget ");
     tracep->declBus(c+4,"io_i_pc", false,-1, 31,0);
@@ -240,7 +241,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullIData(oldp+6,(vlSelf->Top__DOT___idu_io_o_ImmExt),32);
     bufp->fullCData(oldp+7,(vlSelf->Top__DOT___idu_io_out_ALUCtrl),4);
     bufp->fullCData(oldp+8,(vlSelf->Top__DOT___idu_io_out_br_type),3);
-    bufp->fullBit(oldp+9,(vlSelf->Top__DOT___exu_io_o_Branch));
+    bufp->fullBit(oldp+9,(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0));
     bufp->fullIData(oldp+10,(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp),32);
     bufp->fullIData(oldp+11,((vlSelf->Top__DOT___idu_io_o_ImmExt 
                               + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)),32);
@@ -425,7 +426,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                    ? (vlSelf->Top__DOT___idu_io_o_ImmExt 
                                       + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
                                    : 0U))),32);
-    bufp->fullBit(oldp+49,(((IData)(vlSelf->Top__DOT___exu_io_o_Branch) 
+    bufp->fullBit(oldp+49,(((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
                             | (IData)(vlSelf->Top__DOT___idu_io_out_pc_sel))));
     bufp->fullIData(oldp+50,(vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata),32);
     bufp->fullCData(oldp+51,(((0U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
