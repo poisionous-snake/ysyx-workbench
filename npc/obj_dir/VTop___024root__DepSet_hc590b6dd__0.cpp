@@ -634,7 +634,9 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                               & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_habe40415__0))));
     vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 
         = ((1U & ((IData)((0x17U == (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst))) 
-                  | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19))))
+                  | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
+                     | ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19)) 
+                        | (0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_36))))))
             ? vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg
             : ((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                >> 0xfU))) ? ((0x40000U 
@@ -920,10 +922,8 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2 
         = (((0xffffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_12)) 
             | ((0x3fffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_13)) 
-               | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
-                  | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_36)) 
-                     | (IData)(((0x33U == (0x3fU & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))
+               | (IData)(((0x33U == (0x3fU & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                          & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))
             ? vlSelf->Top__DOT___idu_io_RD2 : vlSelf->Top__DOT___idu_io_o_ImmExt);
     vlSelf->Top__DOT___idu_io_out_ALUCtrl = (((IData)(
                                                       (0x7fffU 

@@ -174,16 +174,14 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     // Body
     bufp->fullBit(oldp+1,((1U & ((IData)((0x17U == 
                                           (0x7fU & vlSelf->Top__DOT___ifu_io_o_inst))) 
-                                 | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19))))));
+                                 | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
+                                    | ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_19)) 
+                                       | (0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_36))))))));
     bufp->fullBit(oldp+2,(((0xffffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_12)) 
                            | ((0x3fffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_13)) 
-                              | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14)) 
-                                 | ((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_36)) 
-                                    | (IData)(((0x33U 
-                                                == 
-                                                (0x3fU 
-                                                 & vlSelf->Top__DOT___ifu_io_o_inst)) 
-                                               & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))));
+                              | (IData)(((0x33U == 
+                                          (0x3fU & vlSelf->Top__DOT___ifu_io_o_inst)) 
+                                         & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))));
     bufp->fullIData(oldp+3,(((0U != (0xfU & (vlSelf->Top__DOT___ifu_io_o_inst 
                                              >> 0xfU)))
                               ? ((0x40000U & vlSelf->Top__DOT___ifu_io_o_inst)
