@@ -33,6 +33,19 @@ class LSU extends Module {
     dpic.io.addr := io.addr
     dpic.io.wdata := io.i_data
     dpic.io.wmask := wmask
-    dpic.io.wen := io.i_MemW
-    io.o_rdata := dpic.io.r_data
+    dpic.io.wen := io.i_MemW 
+    /*   
+    ld_type ->  Word  000//无需扩展,但需要标记
+                Half   001
+                Byte   010 
+                Half Unsigned 011
+                Byte Unsigned  100
+     */
+    io.o_rdata := MuxLookup(io.LD_t, 0.U)(Seq(
+        "b000".U -> dpic.io.r_data,
+        "b001".U -> Cat(Fill(16,dpic.io.r_data(15)),dpic.io.r_data(15,0)),//读出的数据没做立即数扩展
+        "b010".U -> Cat(Fill(24,dpic.io.r_data(7)),dpic.io.r_data(7,0)),
+        "b011".U -> Cat(Fill(16,0.U),dpic.io.r_data(15,0)),
+        "b100".U -> Cat(Fill(24,0.U),dpic.io.r_data(7,0))
+    ))
 }
