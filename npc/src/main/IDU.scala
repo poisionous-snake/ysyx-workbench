@@ -126,7 +126,7 @@ class IDU extends Module {
     output := decoder(io.i_inst, table)  
 
     val isLUI = Wire(Bool())
-    io.CSR_rs := output(27)
+    io.out.CSR_op := output(27)
     isLUI := output(26).asBool
     io.out.pc_sel := output(25).asBool
     //io.out.isEbreak  := output( 24 ).asBool  //1  -> top
