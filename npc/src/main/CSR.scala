@@ -24,7 +24,7 @@ class CSR extends Module {
         "h305".U -> mtvec 
     ))
     io.o_RD := csr_choosen
-    val tmp = Wire(UInt(32.W))
+    val tmp = RegInit(0.U(32.W))
     tmp := csr_choosen | io.i_WriteData
     csr_choosen := Mux(io.CSR_op, io.i_WriteData, tmp)  
 }     
