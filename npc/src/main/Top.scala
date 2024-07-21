@@ -50,6 +50,9 @@ class Top extends Module{
     
     idu.io.out.MemW <> lsu.io.i_MemW
     
+    idu.io.CSR_rs <> wbu.io.i_CSR_src
+    idu.io.out.CSR_op <> wbu.io.i_CSR_op
+    wbu.io.i_CSR_WD <> idu.io.RD2
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)

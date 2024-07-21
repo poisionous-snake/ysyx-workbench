@@ -20,6 +20,7 @@ class ID_EX_Message extends Bundle{
     val isIllegal = Bool()
     val ALUCtrl= UInt(4.W) 
     val pc_sel = Bool() 
+    val CSR_op = Bool()
 }
 
 class IDU extends Module {
@@ -30,6 +31,7 @@ class IDU extends Module {
         val o_ImmExt = Output(UInt(32.W))
         val RD1 = Output(UInt(32.W))
         val RD2 = Output(UInt(32.W))
+        val CSR_rs = Output(UInt(12.W))
     })
     /*
     br_type -> ltu 000
@@ -54,63 +56,77 @@ class IDU extends Module {
     /* 
     WB_src -> alu   00
               snpc   01
+              CSR     10
               read_data -> 11 
      */
+    /* 
+    RS -> 0 -> |
+    RW -> 1 
+     */
     val table = TruthTable(//  PC->1 RS1->0| RS2->1 IMM->0 
-        Map(/*val必须要在class内声明    ALUSrc1*//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
-            //                  isEbreak+ | +-ALUSrc2                                       |
-            //                    LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
-            Inst.LUI   -> BitPat("b 1 0 0 ? 0   ???  ??   111     ??     ?    0000   10000  1 1 "),//27
-            Inst.AUIPC -> BitPat("b 0 0 0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
-            Inst.JAL   -> BitPat("b 0 1 0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
-            Inst.JALR  -> BitPat("b 0 1 0 0 0   ???  ??   111     01     ?    0000   00001  1 1 "),
-            Inst.BEQ   -> BitPat("b 0 0 0 0 1   ???  ??   010     ??     ?    0001   00100  0 1 "),
-            Inst.BNE   -> BitPat("b 0 0 0 0 1   ???  ??   101     ??     ?    0001   00100  0 1 "),
-            Inst.BLT   -> BitPat("b 0 0 0 0 1   ???  ??   001     ??     ?    0010   00100  0 1 "),
-            Inst.BGE   -> BitPat("b 0 0 0 0 1   ???  ??   100     ??     ?    0010   00100  0 1 "),
-            Inst.BLTU  -> BitPat("b 0 0 0 0 1   ???  ??   000     ??     ?    0011   00100  0 1 "),
-            Inst.BGEU  -> BitPat("b 0 0 0 0 1   ???  ??   011     ??     ?    0011   00100  0 1 "),
-            Inst.LB    -> BitPat("b 0 0 0 0 0   010  ??   111     11     ?    0000   00001  1 1 "),
-            Inst.LH    -> BitPat("b 0 0 0 0 0   001  ??   111     11     ?    0000   00001  1 1 "),
-            Inst.LW    -> BitPat("b 0 0 0 0 0   000  ??   111     11     ?    0000   00001  1 1 "),
-            Inst.LBU   -> BitPat("b 0 0 0 0 0   100  ??   111     11     ?    0000   00001  1 1 "),
-            Inst.LHU   -> BitPat("b 0 0 0 0 0   011  ??   111     11     ?    0000   00001  1 1 "),
-            Inst.SB    -> BitPat("b 0 0 0 0 0   ???  10   111     ??     1    0000   00010  0 1 "),
-            Inst.SH    -> BitPat("b 0 0 0 0 0   ???  01   111     ??     1    0000   00010  0 1 "),
-            Inst.SW    -> BitPat("b 0 0 0 0 0   ???  00   111     ??     1    0000   00010  0 1 "),
-            Inst.ADDI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0000   00001  1 1 "),
-            Inst.SLTI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0010   00001  1 1 "),
-            Inst.SLTIU -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0011   00001  1 1 "),
-            Inst.XORI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0110   00001  1 1 "),
-            Inst.ORI   -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0101   00001  1 1 "),
-            Inst.ANDI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0100   00001  1 1 "),
-            Inst.SLLI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    0111   00001  1 1 "),
-            Inst.SRLI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    1000   00001  1 1 "),
-            Inst.SRAI  -> BitPat("b 0 0 0 0 0   ???  ??   111     00     ?    1001   00001  1 1 "),
-            Inst.ADD   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0000   ?????  1 1 "),
-            Inst.SUB   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0001   ?????  1 1 "),
-            Inst.SLL   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0111   ?????  1 1 "),
-            Inst.SLT   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0010   ?????  1 1 "),
-            Inst.SLTU  -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0011   ?????  1 1 "),
-            Inst.XOR   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0110   ?????  1 1 "),
-            Inst.SRL   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    1000   ?????  1 1 "),
-            Inst.SRA   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    1001   ?????  1 1 "),
-            Inst.OR    -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0101   ?????  1 1 "),
-            Inst.AND   -> BitPat("b 0 0 0 0 1   ???  ??   111     00     ?    0100   ?????  1 1 "),
-            Inst.EBREAK-> BitPat("b 0 0 1 ? ?   ???  ??   111     ??     ?    ????   ?????  0 1 ")
+        Map(/*val必须要在class内声明     ALUSrc1*//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
+            //                   isEbreak+ | +-ALUSrc2                                       |
+            //                     LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+            Inst.LUI   -> BitPat("b? 1 0 0 ? 0   ???  ??   111     ??     ?    0000   10000  1 1 "),//27
+            Inst.AUIPC -> BitPat("b? 0 0 0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
+            Inst.JAL   -> BitPat("b? 0 1 0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
+            Inst.JALR  -> BitPat("b? 0 1 0 0 0   ???  ??   111     01     ?    0000   00001  1 1 "),
+            Inst.BEQ   -> BitPat("b? 0 0 0 0 1   ???  ??   010     ??     ?    0001   00100  0 1 "),
+            Inst.BNE   -> BitPat("b? 0 0 0 0 1   ???  ??   101     ??     ?    0001   00100  0 1 "),
+            Inst.BLT   -> BitPat("b? 0 0 0 0 1   ???  ??   001     ??     ?    0010   00100  0 1 "),
+            Inst.BGE   -> BitPat("b? 0 0 0 0 1   ???  ??   100     ??     ?    0010   00100  0 1 "),
+            Inst.BLTU  -> BitPat("b? 0 0 0 0 1   ???  ??   000     ??     ?    0011   00100  0 1 "),
+            Inst.BGEU  -> BitPat("b? 0 0 0 0 1   ???  ??   011     ??     ?    0011   00100  0 1 "),
+            Inst.LB    -> BitPat("b? 0 0 0 0 0   010  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LH    -> BitPat("b? 0 0 0 0 0   001  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LW    -> BitPat("b? 0 0 0 0 0   000  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LBU   -> BitPat("b? 0 0 0 0 0   100  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.LHU   -> BitPat("b? 0 0 0 0 0   011  ??   111     11     ?    0000   00001  1 1 "),
+            Inst.SB    -> BitPat("b? 0 0 0 0 0   ???  10   111     ??     1    0000   00010  0 1 "),
+            Inst.SH    -> BitPat("b? 0 0 0 0 0   ???  01   111     ??     1    0000   00010  0 1 "),
+            Inst.SW    -> BitPat("b? 0 0 0 0 0   ???  00   111     ??     1    0000   00010  0 1 "),
+            Inst.ADDI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0000   00001  1 1 "),
+            Inst.SLTI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0010   00001  1 1 "),
+            Inst.SLTIU -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0011   00001  1 1 "),
+            Inst.XORI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0110   00001  1 1 "),
+            Inst.ORI   -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0101   00001  1 1 "),
+            Inst.ANDI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0100   00001  1 1 "),
+            Inst.SLLI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    0111   00001  1 1 "),
+            Inst.SRLI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    1000   00001  1 1 "),
+            Inst.SRAI  -> BitPat("b? 0 0 0 0 0   ???  ??   111     00     ?    1001   00001  1 1 "),
+            Inst.ADD   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0000   ?????  1 1 "),
+            Inst.SUB   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0001   ?????  1 1 "),
+            Inst.SLL   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0111   ?????  1 1 "),
+            Inst.SLT   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0010   ?????  1 1 "),
+            Inst.SLTU  -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0011   ?????  1 1 "),
+            Inst.XOR   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0110   ?????  1 1 "),
+            Inst.SRL   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    1000   ?????  1 1 "),
+            Inst.SRA   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    1001   ?????  1 1 "),
+            Inst.OR    -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0101   ?????  1 1 "),
+            Inst.AND   -> BitPat("b? 0 0 0 0 1   ???  ??   111     00     ?    0100   ?????  1 1 "),
+            Inst.ECALL -> BitPat("b? ? ? ? ? ?   ???  ??   ???     ??     ?    ????   ?????  ? ? "),
+            Inst.MRET  -> BitPat("b? ? ? ? ? ?   ???  ??   ???     ??     ?    ????   ?????  ? ? "),
+            Inst.CSSRW -> BitPat("b1 ? ? ? ? ?   ???  ??   ???     10     ?    ????   ?????  1 ? "),
+            Inst.CSSRS -> BitPat("b0 ? ? ? ? ?   ???  ??   ???     10     ?    ????   ?????  1 ? "),
+            Inst.EBREAK-> BitPat("b? 0 0 1 ? ?   ???  ??   111     ??     ?    ????   ?????  0 1 ")
         ),
-        BitPat("b 0 0 0 ? ?   ???  ??   111     ??     ?    ????   ?????  0 0")
+        BitPat("b? 0 0 0 ? ?   ???  ??   111     ??     ?    ????   ?????  0 0")
     )
 
     val regs   = Module(new RegFile)
     val extend = Module(new Extend)
     val ebreak = Module(new Ebreak)
+    io.CSR_rs := io.i_inst(31,20)
     regs.io.rs1 := io.i_inst(19,15)
     regs.io.rs2 := io.i_inst(24,20)
     regs.io.rd  := io.i_inst(11, 7)
-    val output = Wire(UInt(27.W))
-    output := decoder(io.i_inst, table)    
+
+    val output = Wire(UInt(28.W))
+
+    output := decoder(io.i_inst, table)  
+
     val isLUI = Wire(Bool())
+    io.out.CSR_rs = output(27)
     isLUI := output(26).asBool
     io.out.pc_sel := output(25).asBool
     //io.out.isEbreak  := output( 24 ).asBool  //1  -> top
