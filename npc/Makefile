@@ -49,6 +49,7 @@ sim: build
 
 run:
 	./obj_dir/VTop $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	
 wave: sim 
 	@echo "### WAVE ###"
 	gtkwave waveform.vcd
