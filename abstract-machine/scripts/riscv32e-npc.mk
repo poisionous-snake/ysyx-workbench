@@ -14,4 +14,4 @@ AM_SRCS += riscv/npc/libgcc/div.S \
 
 run: image
 # @echo "Hello"
-	make -C $(NPC_HOME) AM_IMG=$(IMAGE).bin AM_ARGS="$(NPCFLAGS)" am_run
+	$(MAKE) -C $(NPC_HOME) AM_IMG=$(IMAGE).bin AM_ARGS="$(NPCFLAGS)" am_run
