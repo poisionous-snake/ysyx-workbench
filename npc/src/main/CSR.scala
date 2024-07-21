@@ -18,10 +18,10 @@ class CSR extends Module {
     
     val csr_choosen = Wire(UInt(32.W))
     csr_choosen := MuxLookup(io.CSR_rs, 0.U)(Seq(
-        "0x341".U -> mepc,
-        "0x342".U -> mcause,
-        "0x300".U -> mstatus,
-        "0x305".U -> mtvec 
+        "h341".U -> mepc,
+        "h342".U -> mcause,
+        "h300".U -> mstatus,
+        "h305".U -> mtvec 
     ))
     io.o_RD := csr_choosen
     csr_choosen := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)  
