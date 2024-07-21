@@ -11,7 +11,7 @@ class CSRIO extends Bundle{
 
 class CSR extends Module {
     val io = IO(new CSRIO)
-    val mstatus = RegInit("0x00001800".U) //
+    val mstatus = RegInit("h00001800".U) //
     val mcause  = RegInit(0.U)
     val mtvec   = RegInit(0.U)
     val mepc    = RegInit(0.U)
