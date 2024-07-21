@@ -36,7 +36,7 @@ ISA        = $(word 1,$(ARCH_SPLIT))
 PLATFORM   = $(word 2,$(ARCH_SPLIT))
 
 ### Check if there is something to build
-ifeq ($(flavor SRCS), undefined)
+ifeq ($(flavor SRCS), undefined)	#检查SRCS是否已被定义或返回其他值 检查调用结果是否等于字符串undefined
   $(error Nothing to build)
 endif
 
