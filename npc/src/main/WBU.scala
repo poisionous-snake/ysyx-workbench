@@ -11,11 +11,11 @@ class WBU extends Module {
         val i_CSR_WD = Input(UInt(32.W))
         val WB_Src   = Input(UInt( 2.W))
         val WB_ALU   = Input(UInt(32.W))
-        val WB_snpc  = Input(UInt(32.W))
+        val WB_snpc  = Input(UInt(32.W)) //
         val WB_ReadData = Input(UInt(32.W))
         val WB_o_Result = Output(UInt(32.W))
     })
-    val csr = Module(new CSR)
+    val csr = Module(new CSR) 
     csr.io.CSR_rs := io.i_CSR_src
     csr.io.i_WriteData := io.i_CSR_WD
     csr.io.CSR_op := io.i_CSR_op
