@@ -11,13 +11,15 @@ static const uint32_t img [] = {
   0xdeadbeef,  // some data
 };
 
+void cpu_reset(int);
 static void restart() {
-  /* Set the initial program counter. */
-  cpu.pc = RESET_VECTOR;
+  // /* Set the initial program counter. */
+  // cpu.pc = RESET_VECTOR;
   
-  // cpu.csr.mstatus = 0x00001800;
-  /* The zero register is always 0. */
-  cpu.gpr[0] = 0;
+  // // cpu.csr.mstatus = 0x00001800;
+  // /* The zero register is always 0. */
+  // cpu.gpr[0] = 0;
+  cpu_reset(2);
 }
 
 void init_isa() {
