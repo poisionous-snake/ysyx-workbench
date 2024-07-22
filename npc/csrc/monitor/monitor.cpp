@@ -103,11 +103,11 @@ void init_monitor(int argc, char *argv[]){
     /* Initialize memory. */
     init_mem();
 
-    /* Initialize devices. */
-    init_device();
-
     /* Perform ISA dependent initialization. */
     init_isa();
+
+    /* Initialize devices. */
+    init_device();
 
     long img_size = load_img();
 
