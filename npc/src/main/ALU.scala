@@ -50,7 +50,7 @@ class ALU extends Module {
         ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt  )         
     )
 
-    io.result := MuxLookup(io.alu_op, 0.U(32.W))(newValue)
+    io.result := MuxLookup(io.alu_op, 1.U(32.W))(newValue)
 
     io.Branch := 
         Mux(io.br_type === BitPat("b010"),  (io.data1 === io.data2),

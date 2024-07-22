@@ -21,7 +21,7 @@ class CSR extends Module {
     val mepc    = RegInit(0.U)
     
     val csr_choosen = Wire(UInt(32.W))
-    csr_choosen := MuxLookup(io.CSR_rs, 0.U)(Seq(
+    csr_choosen := MuxLookup(io.CSR_rs, "h2".U)(Seq(
         "h341".U -> mepc,
         "h342".U -> mcause,
         "h300".U -> mstatus,
