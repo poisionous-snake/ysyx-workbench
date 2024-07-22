@@ -101,13 +101,14 @@ void init_monitor(int argc, char *argv[]){
     IFDEF(CONFIG_TRACE, parse_elf(elf_file));
 
     /* Initialize memory. */
-    init_mem();printf("AAA\n");
+    init_mem();
+
     /* Initialize devices. */
     init_device();
-printf("AAA\n");
+
     /* Perform ISA dependent initialization. */
     init_isa();
-printf("AAA\n");
+
     long img_size = load_img();
 
     /* Initalize differential testing. */
