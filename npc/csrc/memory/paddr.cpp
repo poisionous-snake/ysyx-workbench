@@ -53,7 +53,8 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 }
 #define OFFSET 0x80000000
 extern "C" int paddr_read(int raddr) {
-  if(dut.reset != 1){
+  int i = 2;
+  if(i-- >= 0 ){
 printf("DUT %d",dut.reset);
   if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
   else return mmio_read(raddr, 4);}
