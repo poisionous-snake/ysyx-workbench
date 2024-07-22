@@ -54,7 +54,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 #define OFFSET 0x80000000
 extern "C" int paddr_read(int raddr) {
   if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-  return mmio_read(raddr, 4);
+  return mmio_read(raddr+0x80000000, 4);
 }
 
 extern "C" void paddr_write(int addr, int data, char mask) {
@@ -67,5 +67,5 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     default: panic("paddr_write wrong mask: %02x", mask);
   }
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-  mmio_write(addr, len, data); 
+  mmio_write(addr+0x80000000, len, data); 
 }
