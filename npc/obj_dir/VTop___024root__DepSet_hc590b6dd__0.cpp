@@ -1409,8 +1409,8 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp 
         = ((8U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
             ? ((4U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
-                ? 0U : ((2U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
-                         ? 0U : ((1U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
+                ? 1U : ((2U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
+                         ? 1U : ((1U & (IData)(vlSelf->Top__DOT___idu_io_out_ALUCtrl))
                                   ? ((0x1fU >= (0x1fU 
                                                 & vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data2))
                                       ? VL_SHIFTRS_III(32,32,32, vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1, 
