@@ -8,6 +8,7 @@ class WBU extends Module {
     val io = IO(new Bundle{
         val isECALL = Input(Bool())
         val isMRET  = Input(Bool())
+        // val i_csr_pc = Input(UInt(32.W))
         val i_CSR_src = Input(UInt(12.W))
         val i_CSR_op = Input(Bool())
         val i_CSR_WD = Input(UInt(32.W))
@@ -19,6 +20,7 @@ class WBU extends Module {
         val o_CSR_dnpc = Output(UInt(32.W))
     })
     val csr = Module(new CSR) 
+    csr.io.i_pc := io.WB_snpc
     csr.io.isECALL := io.isECALL
     csr.io.isMRET := io.isMRET
     csr.io.CSR_rs := io.i_CSR_src
