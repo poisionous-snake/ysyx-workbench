@@ -58,9 +58,7 @@ VM_USER_CLASSES = \
 	npc-main \
 	cpu-exec \
 	dut \
-	alarm \
 	device \
-	intr \
 	map \
 	mmio \
 	serial \
@@ -113,11 +111,7 @@ cpu-exec.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/cpu-exec.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 dut.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-alarm.o: /home/yzy/ysyx-workbench/npc/csrc/device/alarm.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 device.o: /home/yzy/ysyx-workbench/npc/csrc/device/device.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-intr.o: /home/yzy/ysyx-workbench/npc/csrc/device/intr.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 map.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/map.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
