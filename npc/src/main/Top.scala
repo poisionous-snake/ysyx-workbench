@@ -58,6 +58,7 @@ class Top extends Module{
     idu.io.out.CSR_mret  <> wbu.io.isMRET
     idu.io.out.CSR_ecall <> ifu.io.isECALL
     idu.io.out.CSR_mret  <> ifu.io.isMRET
+    idu.io.out.o_LSU_valid <> lsu.io.valid
     ifu.io.dnpc_CSR <> wbu.io.o_CSR_dnpc
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)

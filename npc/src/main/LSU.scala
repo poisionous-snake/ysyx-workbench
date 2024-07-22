@@ -6,6 +6,7 @@ import chisel3.util._
 //class V_LSU extends BlackBox with HasBlackBoxResource {
 class V_LSU extends BlackBox with HasBlackBoxPath{
     val io = IO (new Bundle {
+        val valid = Input(Bool())
         val addr = Input(UInt(32.W))
         val wdata = Input(UInt(32.W))
         val wmask = Input(UInt(8.W))
@@ -22,6 +23,7 @@ class LSU extends Module {
         val i_data = Input(UInt(32.W))  //写数据
         val i_MemW = Input(Bool())   //写使能
         val o_rdata = Output(UInt(32.W))
+        val valid = Input(Bool())
     })
     val dpic = Module(new V_LSU)
     val wmask = Wire(UInt(8.W))
@@ -30,6 +32,7 @@ class LSU extends Module {
         1.U -> 0x03.U(8.W) ,
         2.U -> 0x01.U(8.W)
     ))
+    dpic.io.valid := io.valid
     dpic.io.addr := io.addr
     dpic.io.wdata := io.i_data
     dpic.io.wmask := wmask
