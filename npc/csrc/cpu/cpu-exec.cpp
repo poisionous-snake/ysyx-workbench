@@ -67,7 +67,7 @@ void assert_fail_msg() {
 
 extern "C" void dpic_ebreak(void){
   npc_state.state = NPC_END;
-  npc_state.halt_pc = cpu.pc;
+  npc_state.halt_pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg
 }
 
 /* Reset npc. */
