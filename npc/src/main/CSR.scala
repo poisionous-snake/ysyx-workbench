@@ -34,8 +34,7 @@ class CSR extends Module {
     val bit7 = mstatus(7)
     val bit3 = mstatus(3)
     when(io.isECALL){
-        mstatus &= ~(1<<7) //MPIE <- MIE 
-        
+        mstatus := mstatus & (~(1<<7)).U //MPIE <- MIE 
         mstatus(3) := 0.U   //MIE = 0 
         mstatus(12,11) := "b11".U // MPP = 11 
         //set macuseSS
