@@ -177,6 +177,8 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_he1647bae__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h7b84cead__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h3d5139f8__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb3475881__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h693514b8__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h26780d8c__0 = 0;
