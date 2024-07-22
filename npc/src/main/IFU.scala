@@ -30,11 +30,14 @@ class IFU extends  Module{
     借助DPI-C 实现  将out都拉到顶层模块
      */
     val pc = Module (new PC)
-    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J,io.isECALL, io.isMRET),0.U)(Seq(
-        "b1000".U->io.dnpc_B,
-        "b0100".U->io.dnpc_J,
-        "b??10".U->io.dnpc_CSR,
-        "b??01".U->io.dnpc_CSR
+
+    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J,io.isECALL| io.isMRET),0.U)(Seq(
+        "b100".U->io.dnpc_B,
+        "b010".U->io.dnpc_J,
+        "b001".U->io.dnpc_CSR,
+        "b011".U->io.dnpc_CSR,
+        "b101".U->io.dnpc_CSR,
+        "b111".U->io.dnpc_CSR
     )) 
     pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
