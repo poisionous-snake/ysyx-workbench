@@ -1482,18 +1482,16 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata = vlSelf->__Vfunc_paddr_read__2__Vfuncout;
     if ((0U != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_19))) {
         VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp, vlSelf->Top__DOT___idu_io_RD2, 
-                                                                ((0U 
+                                                                ((2U 
                                                                   == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                                                  ? 0xfU
+                                                                  ? 1U
                                                                   : 
-                                                                 ((1U 
-                                                                   == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
+                                                                 (((1U 
+                                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_St_T)) 
+                                                                   | (0U 
+                                                                      != (IData)(vlSelf->Top__DOT___idu_io_out_St_T)))
                                                                    ? 3U
-                                                                   : 
-                                                                  ((2U 
-                                                                    == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                                                    ? 1U
-                                                                    : 0U))));
+                                                                   : 0xfU)));
     }
     vlSelf->Top__DOT__ifu__DOT___dnpc_T_1 = (((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
                                               << 2U) 
@@ -1517,11 +1515,11 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                                     ? 
                                                    ((2U 
                                                      & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
-                                                     ? 0U
+                                                     ? 4U
                                                      : 
                                                     ((1U 
                                                       & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
-                                                      ? 0U
+                                                      ? 4U
                                                       : 
                                                      (0xffU 
                                                       & vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata)))

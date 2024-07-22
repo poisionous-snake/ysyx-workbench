@@ -131,8 +131,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+5,"io_i_data", false,-1, 31,0);
     tracep->declBit(c+20,"io_i_MemW", false,-1);
     tracep->declBus(c+55,"io_o_rdata", false,-1, 31,0);
-    tracep->declBus(c+56,"casez_tmp", false,-1, 7,0);
-    tracep->declBus(c+55,"casez_tmp_0", false,-1, 31,0);
+    tracep->declBus(c+55,"casez_tmp", false,-1, 31,0);
     tracep->pushNamePrefix("dpic ");
     tracep->declBus(c+10,"addr", false,-1, 31,0);
     tracep->declBus(c+5,"wdata", false,-1, 31,0);
@@ -462,8 +461,8 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0)))));
     bufp->fullIData(oldp+55,(((4U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
                                ? ((2U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
-                                   ? 0U : ((1U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
-                                            ? 0U : 
+                                   ? 4U : ((1U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
+                                            ? 4U : 
                                            (0xffU & vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata)))
                                : ((2U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
                                    ? ((1U & (IData)(vlSelf->Top__DOT___idu_io_out_Ld_T))
@@ -483,12 +482,10 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                           | (0xffffU 
                                              & vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata))
                                        : vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata)))),32);
-    bufp->fullCData(oldp+56,(((0U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                               ? 0xfU : ((1U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                          ? 3U : ((2U 
-                                                   == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
-                                                   ? 1U
-                                                   : 0U)))),8);
+    bufp->fullCData(oldp+56,(((2U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T))
+                               ? 1U : (((1U == (IData)(vlSelf->Top__DOT___idu_io_out_St_T)) 
+                                        | (0U != (IData)(vlSelf->Top__DOT___idu_io_out_St_T)))
+                                        ? 3U : 0xfU))),8);
     bufp->fullIData(oldp+57,(vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata),32);
     bufp->fullIData(oldp+58,(vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD),32);
     bufp->fullIData(oldp+59,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc),32);
