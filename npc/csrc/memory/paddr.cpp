@@ -53,7 +53,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   out_of_bound(addr);
 }
 
-extern "C" int paddr_read(int raddr) {
+extern "C" int paddr_read(int raddr) {printf("%08x\n", addr);
   // IFDEF(CONFIG_MTRACE, trace_mread(addr));
   if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
   return mmio_read(raddr,4);
