@@ -19,7 +19,7 @@ uint8_t* new_space(int size) {
 }
 
 static void check_bound(IOMap *map, paddr_t addr) {
-  printf("%d",dut.reset);
+  // printf("%d",dut.reset);
   if (map == NULL) {
     Assert(map != NULL, "map.cpp:23:address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD, addr, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
   } else {
