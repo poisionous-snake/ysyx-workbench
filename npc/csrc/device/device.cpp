@@ -8,15 +8,15 @@
 void init_map();
 void init_serial();
 void init_timer();
-void init_vga();
-void init_i8042();
-void init_audio();
-void init_disk();
-void init_sdcard();
-// void init_alarm();
+// void init_vga();
+// void init_i8042();
+// void init_audio();
+// void init_disk();
+// void init_sdcard();
+// // void init_alarm();
 
-void send_key(uint8_t, bool);
-void vga_update_screen();
+// void send_key(uint8_t, bool);
+// void vga_update_screen();
 
 void device_update() {
   static uint64_t last = 0;
@@ -26,7 +26,7 @@ void device_update() {
   }
   last = now;
 
-  IFDEF(CONFIG_HAS_VGA, vga_update_screen());
+  // IFDEF(CONFIG_HAS_VGA, vga_update_screen());
 
 #ifndef CONFIG_TARGET_AM
   SDL_Event event;
