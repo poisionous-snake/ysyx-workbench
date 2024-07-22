@@ -103,8 +103,8 @@ void init_monitor(int argc, char *argv[]){
     /* Initialize memory. */
     init_mem();
 
-    // /* Initialize devices. *//*暂时不用*/
-    // IFDEF(CONFIG_DEVICE, init_device());
+    /* Initialize devices. */
+    init_device();
 
     /* Perform ISA dependent initialization. */
     init_isa();
