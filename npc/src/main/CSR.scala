@@ -34,18 +34,18 @@ class CSR extends Module {
     val bit7 = mstatus(7)
     val bit3 = mstatus(3)
     when(io.isECALL){
-        mstatus := mstatus & (~(1<<7)).U //MPIE <- MIE 
-        mstatus(3) := 0.U   //MIE = 0 
-        mstatus(12,11) := "b11".U // MPP = 11 
-        //set macuseSS
+        // mstatus := mstatus & (~(1<<7)).U //MPIE <- MIE 
+        // mstatus(3) := 0.U   //MIE = 0 
+        // mstatus(12,11) := "b11".U // MPP = 11 
+        //set macuse
         mcause := "hb".U
         //store pc 
         mepc := io.i_pc
     }
     when(io.isMRET) {
-        mstatus(3) := bit7
-        mstatus(7) := 1.U
-        mstatus(12,11) := "b00".U
+        // mstatus(3) := bit7
+        // mstatus(7) := 1.U
+        // mstatus(12,11) := "b00".U
     }  
     io.o_CSR_dnpc := MuxLookup(Cat(io.isMRET, io.isECALL), 0.U)(Seq(
         "b10".U -> mepc ,
