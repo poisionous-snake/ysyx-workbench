@@ -27,7 +27,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT___idu_io_out_WB_Src;
         CData/*3:0*/ Top__DOT___idu_io_out_ALUCtrl;
         CData/*0:0*/ Top__DOT___idu_io_out_pc_sel;
-        CData/*1:0*/ Top__DOT__ifu__DOT___dnpc_T;
+        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
+        CData/*0:0*/ Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_1;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_3;
@@ -46,7 +47,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h9d56945f__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h2eb53989__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h562311a4__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h3a878a5f__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h944b3323__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0;
@@ -55,7 +56,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h81a6f113__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h533b50d8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he1647bae__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h7b84cead__0;
         CData/*3:0*/ Top__DOT__idu__DOT____VdfgTmp_hb3475881__0;
