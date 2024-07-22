@@ -60,7 +60,6 @@ VM_USER_CLASSES = \
 	dut \
 	map \
 	mmio \
-	port-io \
 	serial \
 	timer \
 	hostcall \
@@ -114,8 +113,6 @@ dut.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
 map.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/map.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 mmio.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/mmio.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-port-io.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/port-io.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 serial.o: /home/yzy/ysyx-workbench/npc/csrc/device/serial.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
