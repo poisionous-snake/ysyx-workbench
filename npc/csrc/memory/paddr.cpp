@@ -56,7 +56,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 extern "C" int paddr_read(int raddr) {
   // IFDEF(CONFIG_MTRACE, trace_mread(addr));
   if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-  return mmio_read(raddr, 4);
+  return mmio_read(guest_to_host(raddr), 4);
 }
 
 extern "C" void paddr_write(int addr, int data, char mask) {
@@ -69,5 +69,5 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     default: panic("paddr_write wrong mask: %02x", mask);
   }//likely(cond) __builtin_expect(cond, 1)
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-  mmio_write(addr, 4, data); 
+  mmio_write(guest_to_host(addr), 4, data); 
 }
