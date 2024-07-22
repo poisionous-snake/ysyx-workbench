@@ -107,7 +107,7 @@ void init_monitor(int argc, char *argv[]){
 printf("AAA\n");
     /* Perform ISA dependent initialization. */
     init_isa();
-
+printf("AAA\n");
     long img_size = load_img();
 
     /* Initalize differential testing. */
