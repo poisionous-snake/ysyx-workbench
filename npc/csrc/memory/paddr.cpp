@@ -66,7 +66,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     case 0x0f: len = 4; break;
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
-  }if(dut.rest != 1){
+  }if(dut.reset != 1){
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
   else mmio_write(addr, len, data); }
 }
