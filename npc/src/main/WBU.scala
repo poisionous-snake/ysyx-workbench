@@ -28,7 +28,7 @@ class WBU extends Module {
     csr.io.CSR_op := io.i_CSR_op
     io.o_CSR_dnpc := csr.io.o_CSR_dnpc
     val snpc = io.WB_snpc + 4.U
-    io.WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(Seq(
+    io.WB_o_Result := MuxLookup(io.WB_Src, "h5".U(32.W))(Seq(
         0.U -> io.WB_ALU, 
         1.U -> snpc,
         2.U -> csr.io.o_RD,

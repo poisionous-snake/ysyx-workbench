@@ -25,7 +25,7 @@ class LSU extends Module {
     })
     val dpic = Module(new V_LSU)
     val wmask = Wire(UInt(8.W))
-    wmask := MuxLookup(io.St_T, 0.U)(Seq(
+    wmask := MuxLookup(io.St_T, "h3".U)(Seq(
         0.U -> 0x0f.U(8.W) ,
         1.U -> 0x03.U(8.W) ,
         2.U -> 0x01.U(8.W)
@@ -41,7 +41,7 @@ class LSU extends Module {
                 Half Unsigned 011
                 Byte Unsigned  100
      */
-    io.o_rdata := MuxLookup(io.LD_t, 0.U)(Seq(
+    io.o_rdata := MuxLookup(io.LD_t, "h4".U)(Seq(
         "b000".U -> dpic.io.r_data,
         "b001".U -> Cat(Fill(16,dpic.io.r_data(15)),dpic.io.r_data(15,0)),//读出的数据没做立即数扩展
         "b010".U -> Cat(Fill(24,dpic.io.r_data(7)),dpic.io.r_data(7,0)),
