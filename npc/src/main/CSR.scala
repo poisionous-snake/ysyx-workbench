@@ -33,7 +33,7 @@ class CSR extends Module {
     csr_choosen := Mux(io.CSR_op, io.i_WriteData, tmp)  
     when(io.isECALL){
         //set mstatus 
-        mstatus(7) := mstatus(3) //MPIE <- MIE 
+        //mstatus(7) := mstatus(3) //MPIE <- MIE 
         mstatus(3) := 0.U   //MIE = 0 
         mstatus(12,11) := "b11".U // MPP = 11 
         //set macuse
@@ -42,7 +42,7 @@ class CSR extends Module {
         mepc := io.i_pc
     }
     when(io.isMRET) {
-        mstatus(3) := mstatus(7) 
+        //mstatus(3) := mstatus(7) 
         mstatus(7) := 1.U
         mstatus(12,11) := "b00".U
     }  
@@ -50,6 +50,5 @@ class CSR extends Module {
         "b10".U -> mepc ,
         "b01".U -> mtvec
     ))
-
 }     
      
