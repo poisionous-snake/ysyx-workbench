@@ -17,7 +17,7 @@ uint64_t g_nr_guest_inst = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
 
-// void device_update();
+void device_update();
 
 static void trace_and_difftest(vaddr_t pc) {
   IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
@@ -43,7 +43,7 @@ static void execute(uint64_t n) {
     g_nr_guest_inst ++;
     trace_and_difftest(dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
     if (npc_state.state != NPC_RUNNING) break;
-    // IFDEF(CONFIG_DEVICE, device_update());
+    device_update();
   }
 }
 
