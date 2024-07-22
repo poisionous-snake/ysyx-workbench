@@ -19,7 +19,7 @@ static void restart() {
   // // cpu.csr.mstatus = 0x00001800;
   // /* The zero register is always 0. */
   // cpu.gpr[0] = 0;
-  cpu_reset(5);
+  cpu_reset(1);
 }
 
 void init_isa() {
