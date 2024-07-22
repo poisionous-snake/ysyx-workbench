@@ -73,7 +73,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   if(dut.reset != 1){
     if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
     else {/*printf("mmio_write\n");mmio_write(addr, len, data);*/
-      if(addr == 0xa00003f8) putch(data, stderr);
+      if(addr == 0xa00003f8) putc(data, stderr);
     }
   }
 }
