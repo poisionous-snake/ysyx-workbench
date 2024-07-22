@@ -120,5 +120,4 @@ void init_monitor(int argc, char *argv[]){
     init_disasm("riscv32""-pc-linux-gnu");
 
     welcome();
-    m_trace -> close();
 }
