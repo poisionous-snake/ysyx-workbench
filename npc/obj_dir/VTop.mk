@@ -77,8 +77,8 @@ VM_USER_CLASSES = \
 	disasm \
 	log \
 	state \
-	timer \
 	trace \
+	utils-timer \
 
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
@@ -93,7 +93,7 @@ VM_USER_DIR = \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor/sdb \
 	/home/yzy/ysyx-workbench/npc/csrc/riscv32 \
 	/home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest \
-	/home/yzy/ysyx-workbench/npc/csrc/utlis \
+	/home/yzy/ysyx-workbench/npc/csrc/utils \
 
 
 ### Default rules...
@@ -143,15 +143,15 @@ init.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/init.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 reg.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/reg.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-disasm.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/disasm.cc
+disasm.o: /home/yzy/ysyx-workbench/npc/csrc/utils/disasm.cc
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-log.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/log.cpp
+log.o: /home/yzy/ysyx-workbench/npc/csrc/utils/log.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-state.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/state.cpp
+state.o: /home/yzy/ysyx-workbench/npc/csrc/utils/state.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-timer.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/timer.cpp
+trace.o: /home/yzy/ysyx-workbench/npc/csrc/utils/trace.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-trace.o: /home/yzy/ysyx-workbench/npc/csrc/utlis/trace.cpp
+utils-timer.o: /home/yzy/ysyx-workbench/npc/csrc/utils/utils-timer.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 
 ### Link rules... (from --exe)
