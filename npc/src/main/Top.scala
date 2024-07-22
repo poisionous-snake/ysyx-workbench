@@ -53,6 +53,12 @@ class Top extends Module{
     idu.io.CSR_rs <> wbu.io.i_CSR_src
     idu.io.out.CSR_op <> wbu.io.i_CSR_op
     wbu.io.i_CSR_WD <> idu.io.RD2
+
+    idu.io.out.CSR_ecall <> wbu.io.isECALL
+    idu.io.out.CSR_mret  <> wbu.io.isMRET
+    idu.io.out.CSR_ecall <> ifu.io.isECALL
+    idu.io.out.CSR_mret  <> ifu.io.isMRET
+    ifu.io.dnpc_CSR <> wbu.io.o_CSR_dnpc
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)

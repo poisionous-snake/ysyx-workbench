@@ -20,6 +20,9 @@ class IFU extends  Module{
         val PCSrc_J = Input(Bool())
         val dnpc_B = Input(UInt(32.W))
         val dnpc_J = Input(UInt(32.W))
+        val dnpc_CSR = Input(UInt(32.W))
+        val isECALL = Input(Bool())
+        val isMRET = Input(Bool())
         val out  = Output(UInt(32.W))   
         val o_inst = Output(UInt(32.W))
     })
@@ -27,11 +30,13 @@ class IFU extends  Module{
     借助DPI-C 实现  将out都拉到顶层模块
      */
     val pc = Module (new PC)
-    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J),0.U)(Seq(
-        "b10".U->io.dnpc_B,
-        "b01".U->io.dnpc_J
+    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J,io.isECALL, io.isMRET),0.U)(Seq(
+        "b1000".U->io.dnpc_B,
+        "b0100".U->io.dnpc_J,
+        "b??10".U->io.dnpc_CSR,
+        "b??01".U->io.dnpc_CSR
     )) 
-    pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B
+    pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
     val fetch = Module(new Fetch)
