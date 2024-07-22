@@ -49,18 +49,15 @@ word_t paddr_read(paddr_t addr, int len) {
 void paddr_write(paddr_t addr, int len, word_t data) {
   IFDEF(CONFIG_MTRACE,display_pwrite(addr, len, data));
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
-  // IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
   out_of_bound(addr);
 }
 #define OFFSET 0x80000000
 extern "C" int paddr_read(int raddr) {
-  // IFDEF(CONFIG_MTRACE, trace_mread(addr));
   if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-  // return mmio_read(raddr+OFFSET,4);
+  return mmio_read(raddr+OFFSET,4);
 }
 
 extern "C" void paddr_write(int addr, int data, char mask) {
-  printf("%08x\n", addr);
   int len;
   switch (mask) {
     case 0x01: len = 1; break;
@@ -68,7 +65,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     case 0x0f: len = 4; break;
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
-  }//likely(cond) __builtin_expect(cond, 1)
+  }
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-  // mmio_write(addr+OFFSET, len, data); 
+  mmio_write(addr+OFFSET, len, data); 
 }
