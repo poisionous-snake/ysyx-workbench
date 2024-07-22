@@ -121,4 +121,5 @@ printf("AAA\n");
     // init_cpu();
 
     welcome();
+    m_trace -> close();
 }

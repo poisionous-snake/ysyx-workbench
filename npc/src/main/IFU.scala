@@ -31,7 +31,7 @@ class IFU extends  Module{
      */
     val pc = Module (new PC)
 
-    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J,io.isECALL| io.isMRET),0.U)(Seq(
+    val dnpc = MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J,io.isECALL|io.isMRET),0.U)(Seq(
         "b100".U->io.dnpc_B,
         "b010".U->io.dnpc_J,
         "b001".U->io.dnpc_CSR,
