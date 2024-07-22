@@ -31,21 +31,23 @@ class CSR extends Module {
     val tmp = RegInit(0.U(32.W))
     tmp := csr_choosen | io.i_WriteData
     csr_choosen := Mux(io.CSR_op, io.i_WriteData, tmp)  
-    // when(io.isECALL){
-    //     //set mstatus 
-    //     mstatus(7) := mstatus(3) //MPIE <- MIE 
-    //     mstatus(3) := 0.U   //MIE = 0 
-    //     mstatus(12,11) := "b11".U // MPP = 11 
-    //     //set macuse
-    //     mcause := "hb".U
-    //     //store pc 
-    //     mepc := io.i_pc
-    // }
-    // when(io.isMRET) {
-    //     mstatus(3) := mstatus(7) 
-    //     mstatus(7) := 1.U
-    //     mstatus(12,11) := "b00".U
-    // }  
+    val bit7 = mstatus(7)
+    val bit3 = mstatus(3)
+    when(io.isECALL){
+         
+        bit7 := bit3 //MPIE <- MIE 
+        bit3 := 0.U   //MIE = 0 
+        mstatus(12,11) := "b11".U // MPP = 11 
+        //set macuseSS
+        mcause := "hb".U
+        //store pc 
+        mepc := io.i_pc
+    }
+    when(io.isMRET) {
+        bit3 := bit7
+       bit7 := 1.U
+        mstatus(12,11) := "b00".U
+    }  
     io.o_CSR_dnpc := MuxLookup(Cat(io.isMRET, io.isECALL), 0.U)(Seq(
         "b10".U -> mepc ,
         "b01".U -> mtvec
