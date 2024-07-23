@@ -54,13 +54,17 @@ void paddr_write(paddr_t addr, int len, word_t data) {
  
 extern "C" int paddr_read(int raddr) {
   if(dut.reset != 1){
+    printf("");
     // if(difftest_skip)
-    if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-    else {if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
-      printf("mmio_read\n");return mmio_read(raddr, 4);}else{
+    if (likely(in_mpem(raddr))) return host_read(guest_to_host(raddr), 4);
+    else {
+      if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
+        printf("mmio_read\n");
+        return mmio_read(raddr, 4);
+      }else{
         return 0;
       }
-      }
+    }
     // if(raddr == CONFIG_SERIAL_MMIO){
     //   return 0;
     // }
@@ -81,8 +85,10 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   }
   if(dut.reset != 1){
     if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-    else {//printf("mmio_write\n");mmio_write(addr, len, data);
-        if(addr == 0xa00003f8) putc(data, stderr);
+    else {
+      printf("mmio_write\n");
+      mmio_write(addr, len, data);
+      // if(addr == 0xa00003f8) putc(data, stderr);
     }
   }
 }
