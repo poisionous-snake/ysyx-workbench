@@ -54,7 +54,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
  
 extern "C" int paddr_read(int raddr) {
   if(dut.reset != 1){
-    if(difftest_skip)
+    // if(difftest_skip)
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
     else {if(raddr == 0xa0000048 || raddr == 0xa000004c){
       printf("mmio_read\n");return mmio_read(raddr, 4);}else{
