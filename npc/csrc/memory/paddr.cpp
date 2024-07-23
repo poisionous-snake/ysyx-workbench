@@ -56,7 +56,7 @@ extern "C" int paddr_read(int raddr) {
   if(dut.reset != 1){
     // if(difftest_skip)
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-    else {if(raddr == 0xa0000048 || raddr == 0xa000004c){
+    else {if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
       printf("mmio_read\n");return mmio_read(raddr, 4);}else{
         return 0;
       }
