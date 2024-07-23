@@ -7,6 +7,7 @@ static IOMap maps[NR_MAP] = {};
 static int nr_map = 0;
 
 static IOMap* fetch_mmio_map(paddr_t addr) {
+  printf("DEBUG:fetch_mmio_map\n");
   int mapid = find_mapid_by_addr(maps, nr_map, addr);
   return (mapid == -1 ? NULL : &maps[mapid]);
 }
@@ -44,5 +45,6 @@ word_t mmio_read(paddr_t addr, int len) {
 }
 
 void mmio_write(paddr_t addr, int len, word_t data) {
+  printf("map_write\n");
   map_write(addr, len, data, fetch_mmio_map(addr));
 }
