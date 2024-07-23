@@ -51,11 +51,15 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   if (likely(in_pmem(addr))) { pmem_write(addr, len, data); return; }
   out_of_bound(addr);
 }
-#define OFFSET 0x80000000
+ 
 extern "C" int paddr_read(int raddr) {
   if(dut.reset != 1){
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-    else {printf("mmio_read\n");return mmio_read(raddr, 1);}
+    else {if(raddr == 0xa0000048 | raddr === 0xa000004c){
+      printf("mmio_read\n");return mmio_read(raddr, 4);}else{
+        return 0;
+      }
+      }
   }else{
     return 0;
   }
