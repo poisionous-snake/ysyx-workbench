@@ -38,7 +38,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_33;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_43;
         CData/*1:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_19;
-        CData/*4:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_45;
+        CData/*4:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_44;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs2;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs1;
         CData/*0:0*/ Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak;
@@ -57,7 +57,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h533b50d8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he1647bae__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h7b84cead__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h3d5139f8__0;
         CData/*3:0*/ Top__DOT__idu__DOT____VdfgTmp_hb3475881__0;
@@ -83,16 +82,16 @@ class VTop___024root final : public VerilatedModule {
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_32;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_36;
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_46;
+        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_54;
     };
     struct {
-        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_54;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT___idu_io_RD2;
         IData/*31:0*/ Top__DOT___ifu_io_o_inst;
         IData/*31:0*/ Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc;
         IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
         IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_23;
-        IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_56;
+        IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_57;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_0;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_1;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_2;

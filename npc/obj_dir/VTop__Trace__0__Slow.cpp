@@ -225,7 +225,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                                 (0x3fU 
                                                  & vlSelf->Top__DOT___ifu_io_o_inst)) 
                                                & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))));
-    bufp->fullIData(oldp+3,(((0U == ((0U != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_45))
+    bufp->fullIData(oldp+3,(((0U == ((0U != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_44))
                                       ? 0U : (0xfU 
                                               & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                  >> 0xfU))))
@@ -290,7 +290,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullCData(oldp+21,(vlSelf->Top__DOT___idu_io_out_WB_Src),2);
     bufp->fullBit(oldp+22,(vlSelf->Top__DOT___idu_io_out_pc_sel));
     bufp->fullBit(oldp+23,((0x3ffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_32))));
-    bufp->fullBit(oldp+24,((0xffffffffU == vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_56)));
+    bufp->fullBit(oldp+24,((0xffffffffU == vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_57)));
     bufp->fullBit(oldp+25,((0xffffffffU == vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_23)));
     bufp->fullBit(oldp+26,(((0xffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T)) 
                             | (IData)(((3U == (0x1fU 
@@ -369,7 +369,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                                                 | ((0x7fffU 
                                                                     == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_46)) 
                                                                    | (0xffffffffU 
-                                                                      == vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_56)))))))))))))))));
+                                                                      == vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_57)))))))))))))))));
     bufp->fullIData(oldp+35,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0),32);
     bufp->fullIData(oldp+36,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1),32);
     bufp->fullIData(oldp+37,(vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_2),32);
