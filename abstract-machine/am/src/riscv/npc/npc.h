@@ -5,6 +5,7 @@
 
 // #include ISA_H // the macro `ISA_H` is defined in CFLAGS
 //                // it will be expanded as "x86/x86.h", "mips/mips32.h", ...
+#include "../riscv.h"
 
 #if defined(__ISA_X86__)
 # define nemu_trap(code) asm volatile ("int3" : :"a"(code))

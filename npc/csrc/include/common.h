@@ -8,9 +8,13 @@
 #include <conf.h>
 #include <macro.h>
 
-
+#ifdef CONFIG_TARGET_AM
+#include <klib.h>
+#else
 #include <assert.h>
 #include <stdlib.h>
+#endif
+
 #include <inttypes.h>
 
 /* verilator */
@@ -41,4 +45,5 @@ typedef MUXDEF(PMEM64, uint64_t, uint32_t) paddr_t;
 typedef uint16_t ioaddr_t;
 
 #include <debug.h>
+
 #endif
