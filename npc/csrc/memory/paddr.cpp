@@ -55,9 +55,8 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
   uint64_t current_time;
-  // printf("####%p",raddr);
-  if(raddr == CONFIG_SERIAL_MMIO) {printf("###\n");return 0; }
-  if(likely(in_pmem(raddr))) {printf("###%x\n", host_read(guest_to_host(raddr),4));return host_read(guest_to_host(raddr), 4);}
+  if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
+  if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
   if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
     difftest_skip_ref();
     if(raddr == CONFIG_RTC_MMIO + 4){
