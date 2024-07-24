@@ -3,8 +3,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 #define paddr_t uint32_t
-#define FMT_PADDR "%08x" 
-#define FMT_WORD "%08x"
 #include <stdbool.h>
 #define ftrace_write Log
 static iNode ibuf[MAX_IRINGBUF]= {};
