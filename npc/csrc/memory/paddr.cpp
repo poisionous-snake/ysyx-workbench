@@ -55,20 +55,17 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
   uint64_t current_time;
-  if(dut.reset != 1){
-    if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
-    if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
-      difftest_skip_ref();
-      if(raddr == CONFIG_RTC_MMIO + 4){
-        return current_time >> 32; 
-      }else{
-        current_time = get_time();
-        return current_time;
-      }
+  if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
+  if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
+    difftest_skip_ref();
+    if(raddr == CONFIG_RTC_MMIO + 4){
+      return current_time >> 32; 
+    }else{
+      current_time = get_time();
+      return current_time;
     }
-  }else{
-    return 0;
   }
+  return 0;
 }
 
 extern "C" void paddr_write(int addr, int data, char mask) {
@@ -80,8 +77,6 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
   }
-  if(dut.reset != 1){
-    if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-    if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
-  }
+  if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
+  if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
 }
