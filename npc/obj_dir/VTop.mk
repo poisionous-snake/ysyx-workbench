@@ -60,6 +60,7 @@ VM_USER_CLASSES = \
 	dut \
 	alarm \
 	device \
+	intr \
 	map \
 	mmio \
 	serial \
@@ -115,6 +116,8 @@ dut.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
 alarm.o: /home/yzy/ysyx-workbench/npc/csrc/device/alarm.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 device.o: /home/yzy/ysyx-workbench/npc/csrc/device/device.cpp
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+intr.o: /home/yzy/ysyx-workbench/npc/csrc/device/intr.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 map.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/map.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
