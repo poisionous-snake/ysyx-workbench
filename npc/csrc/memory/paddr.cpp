@@ -59,7 +59,6 @@ extern "C" int paddr_read(int raddr) {
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
     if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
       difftest_skip_ref();
-      difftest_skip_ref();
       if(raddr == CONFIG_RTC_MMIO + 4){
         current_time = get_time();
         return current_time >> 32; 
@@ -83,6 +82,6 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   }
   if(dut.reset != 1){
     if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-    if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); difftest_skip_ref();(data, stderr); return;}
+    if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
   }
 }
