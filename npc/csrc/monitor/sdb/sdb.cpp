@@ -5,7 +5,7 @@
 #include <trace.h>
 #include "sdb.h"
 
-static int is_batch_mode = false;
+static int is_batch_mode = true;
 void cpu_reset(int);
 void init_regex();
 void init_wp_pool();
@@ -54,7 +54,7 @@ static int cmd_si(char *args)
   }
   else{
     sscanf(arg,"%d",&N);
-    if(N<0||N>9){
+    if( N<0 || N>9 ){
       printf("please enter number from 1~9. default:1\n");
       return 0;
     }
