@@ -55,7 +55,7 @@ void map_write(paddr_t addr, int len, word_t data, IOMap *map) {
   check_bound(map, addr);
   paddr_t offset = addr - map->low;
   printf("DE:P1\n");
-  printf("map.cpp:%p", map->space + offest);
+  printf("map.cpp:%p", map->space + offset);
   host_write(map->space + offset, len, data);
   printf("DE:P2\n");
   invoke_callback(map->callback, offset, len, true);
