@@ -3,7 +3,7 @@
 #include "../local-include/reg.h"
 
 #define CHECKPC if(ref_r->pc != dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg){\
-  printf("difftest fail at pc, except %#x got %#x\n", ref_r->pc, cpu.pc);\
+  printf("difftest fail at pc, except %#x got %#x\n", ref_r->pc, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);\
   return false;\
 }
 
