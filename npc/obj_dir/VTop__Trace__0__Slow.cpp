@@ -225,7 +225,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                                 (0x3fU 
                                                  & vlSelf->Top__DOT___ifu_io_o_inst)) 
                                                & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))));
-    bufp->fullIData(oldp+3,(((0U == ((0U != (IData)(vlSelf->Top__DOT__idu__DOT___output_orMatrixOutputs_T_44))
+    bufp->fullIData(oldp+3,(((0U == ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14))
                                       ? 0U : (0xfU 
                                               & (vlSelf->Top__DOT___ifu_io_o_inst 
                                                  >> 0xfU))))
