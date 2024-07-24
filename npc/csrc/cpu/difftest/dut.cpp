@@ -114,9 +114,9 @@ void difftest_step(vaddr_t pc) {
   }
   /*
   while (1) {
-    cpu_exec(1);     //outside this function 
-    difftest_exec(1);//
-    cpu_getreg(&r1);//don't need 
+    cpu_exec(1);   
+    difftest_exec(1);
+    cpu_getreg(&r1);
     difftest_regcpy(&r2, FROM_REF);
     assert(r1 == r2);
   }
