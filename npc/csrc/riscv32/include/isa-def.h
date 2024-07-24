@@ -11,7 +11,7 @@
 // }CSRs;
 
 typedef struct {
-  word_t gpr[MUXDEF(CONFIG_RVE, 16, 32)];
+  word_t gpr[16];
   vaddr_t pc;
   // CSRs csr;
 } CPU_state;
