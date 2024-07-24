@@ -20,7 +20,7 @@ static bool g_print_step = false;
 void device_update();
 
 static void trace_and_difftest(vaddr_t pc) {
-  // IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
+  IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
   IFDEF(CONFIG_WATCHPOINT, wp_difftest()); // this line
 }
 
@@ -61,7 +61,6 @@ void assert_fail_msg() {
   void display_iring(void);//declaration
   display_iring();/*MODIFIED*/
 #endif
-
   statistic();
 }
 
