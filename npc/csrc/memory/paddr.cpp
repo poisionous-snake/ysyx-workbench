@@ -60,7 +60,7 @@ extern "C" int paddr_read(int raddr) {
     if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
       difftest_skip_ref();
       if(raddr == CONFIG_RTC_MMIO + 4){
-        printf("AAAA\n");
+        // printf("AAAA\n");
         current_time = get_time();
         return current_time >> 32; 
       }else{
