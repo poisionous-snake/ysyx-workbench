@@ -92,7 +92,7 @@ static void checkregs(CPU_state *ref, vaddr_t pc) {
 
 void difftest_step(vaddr_t pc) {
   CPU_state ref_r;
-  
+  uint32_t npc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
   if (skip_dut_nr_inst > 0) {
     ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
     if (ref_r.pc == npc) {
