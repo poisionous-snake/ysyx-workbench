@@ -53,6 +53,7 @@ void paddr_write(paddr_t addr, int len, word_t data) {
 }
  
 extern "C" int paddr_read(int raddr) {
+  uint64_t current_time;
   if(dut.reset != 1){
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
     else {
@@ -60,7 +61,7 @@ extern "C" int paddr_read(int raddr) {
         // printf("mmio_read\n");
         // return mmio_read(raddr, 4);
         if(raddr == CONFIG_RTC_MMIO + 4){
-          uint64_t current_time = get_time();
+          current_time = get_time();
           return current_time >> 32; 
         }else{
           return current_time;
