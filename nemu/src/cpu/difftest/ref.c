@@ -20,10 +20,10 @@
 
 void init_mem();
 
-#define NGPR 32
+#define NGPR 16
 
 struct diff_context{
-  word_t gpr[32];
+  word_t gpr[16];
   word_t pc;
 };
 
