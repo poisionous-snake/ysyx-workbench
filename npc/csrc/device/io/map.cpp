@@ -37,7 +37,9 @@ void init_map() {
   assert(io_space);
   p_space = io_space;
 }
-
+/* map_read 和 map_write 用于将地址 addr 映射到 map 所指示的目标空间并进行访问
+   访问时，可能会触发相应的回调函数，对设备和目标空间的状态进行更新
+ */
 word_t map_read(paddr_t addr, int len, IOMap *map) {
   assert(len >= 1 && len <= 8);
   check_bound(map, addr);

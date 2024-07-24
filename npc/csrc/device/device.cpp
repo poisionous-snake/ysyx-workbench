@@ -2,7 +2,7 @@
 #include <utils.h>
 #include <device/alarm.h>
 #ifndef CONFIG_TARGET_AM
-#include <SDL2/SDL.h> //
+#include <SDL2/SDL.h> 
 #endif
 
 void init_map();
@@ -13,8 +13,7 @@ void init_timer();
 // void init_audio();
 // void init_disk();
 // void init_sdcard();
-// // void init_alarm();
-
+// void init_alarm();
 // void send_key(uint8_t, bool);
 // void vga_update_screen();
 
@@ -36,14 +35,14 @@ void device_update() {
         npc_state.state = NPC_QUIT;
         break;
 // #ifdef CONFIG_HAS_KEYBOARD
-//       // // If a key was pressed
-//       // case SDL_KEYDOWN:
-//       // case SDL_KEYUP: {
-//       //   uint8_t k = event.key.keysym.scancode;
-//       //   bool is_keydown = (event.key.type == SDL_KEYDOWN);
-//       //   // send_key(k, is_keydown);
-//       //   break;
-//       // }
+//       // If a key was pressed
+//       case SDL_KEYDOWN:
+//       case SDL_KEYUP: {
+//         uint8_t k = event.key.keysym.scancode;
+//         bool is_keydown = (event.key.type == SDL_KEYDOWN);
+//         send_key(k, is_keydown);
+//         break;
+//       }
 // #endif
       default: break;
     }
@@ -59,6 +58,7 @@ void device_update() {
 // }
 
 void init_device() {
+  IFDEF(CONFIG_TARGET_AM, ioe_init());
   init_map();//initialize
   IFDEF(CONFIG_HAS_SERIAL, init_serial());
   IFDEF(CONFIG_HAS_TIMER, init_timer());
