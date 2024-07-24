@@ -56,7 +56,7 @@ extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
   uint64_t current_time;
   // printf("####%p",raddr);
-  if(raddr == CONFIG_SERIAL_MMIO) {printf("###");difftest_skip_ref();return 0; }
+  if(raddr == CONFIG_SERIAL_MMIO) {printf("###\n");difftest_skip_ref();return 0; }
   if(likely(in_pmem(raddr))) {printf("###%x\n", host_read(guest_to_host(raddr),4));return host_read(guest_to_host(raddr), 4);}
   if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
     difftest_skip_ref();
