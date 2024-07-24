@@ -67,9 +67,9 @@ class IDU extends Module {
     RW -> 1 
      */
     val table = TruthTable(//  PC->1 RS1->0| RS2->1 IMM->0 
-        Map(/*val必须要在class内声明           *//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
-            //                          isEbreak+ | +-ALUSrc2                                       |
-            //                valid       LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+        Map(/*val必须要在class内声明     CSRop *//*###PCSrc### -> Step2 decoder(in ALU)*///RegWrite 1->write, 0 -> Don't Write                 UJBSI
+            //                     +|   | Ebreak+ | +-ALUSrc2                                       |
+            //                valid+|   | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
             Inst.LUI   -> BitPat("b00 0 ?   1 0 0 0 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
             Inst.AUIPC -> BitPat("b00 0 ?   0 0 0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
             Inst.JAL   -> BitPat("b00 0 ?   0 1 0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
