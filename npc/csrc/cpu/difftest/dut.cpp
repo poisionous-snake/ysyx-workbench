@@ -19,7 +19,7 @@ ref_difftest_raise_intr_t ref_difftest_raise_intr = nullptr;
 
 #ifdef CONFIG_DIFFTEST
 
-static bool is_skip_ref = false;
+bool is_skip_ref = false;
 static int skip_dut_nr_inst = 0;
 
 // this is used to let ref skip instructions which
