@@ -107,6 +107,7 @@ void difftest_step(vaddr_t pc) {
   }
 
   if (is_skip_ref) {
+    printf("#####################\n");
     // to skip the checking of an instruction, just copy the reg state to reference design
     cpu.gpr[ 0] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ;
     cpu.gpr[ 1] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ;
