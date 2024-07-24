@@ -52,15 +52,13 @@ void paddr_write(paddr_t addr, int len, word_t data) {
   out_of_bound(addr);
 }
  
-extern bool is_skip_ref ;
+extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
   uint64_t current_time;
   if(dut.reset != 1){
     if (likely(in_pmem(raddr))) return host_read(guest_to_host(raddr), 4);
     if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
-        // printf("mmio_read\n");
-        // return mmio_read(raddr, 4);
-      is_skip_ref = true;
+      difftest_skip_ref();
       if(raddr == CONFIG_RTC_MMIO + 4){
         current_time = get_time();
         return current_time >> 32; 
@@ -84,6 +82,6 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   }
   if(dut.reset != 1){
     if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
-    if(addr == CONFIG_SERIAL_MMIO) {is_skip_ref = true; (data, stderr); return;}
+    if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); (data, stderr); return;}
   }
 }

@@ -7,12 +7,11 @@
   return false;\
 }
 
-// #define CHECKDIFF(p) if(ref_r->csr.p != cpu.csr.p){\
-//   printf("difftest fail at " #p ", except %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
-//   return false;\
-// }
-  // "$0", "ra", "sp", "gp", "tp", "t0", "t1", "t2",
-  // "s0", "s1", "a0", "a1", "a2", "a3", "a4", "a5",
+#define CHECKDIFF(p) if(ref_r->csr.p != dut.rootp->){\
+  printf("difftest fail at " #p ", except %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
+  return false;\
+}
+
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   if(ref_r->gpr[ 0] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ) { Log("$0:REF %0x, NPC %0x",ref_r->gpr[ 0],cpu.gpr[ 0]); return false;}
   if(ref_r->gpr[ 1] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ) { Log("ra:REF %0x, NPC %0x",ref_r->gpr[ 1],cpu.gpr[ 1]); return false;}
