@@ -47,6 +47,7 @@ VM_USER_CFLAGS = \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
+	-lz \
 	-lreadline \
 	-lLLVM-14 \
 	-lSDL2 \

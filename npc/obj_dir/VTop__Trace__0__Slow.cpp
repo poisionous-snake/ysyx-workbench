@@ -1,184 +1,184 @@
 // Verilated -*- C++ -*-
 // DESCRIPTION: Verilator output: Tracing implementation internals
-#include "verilated_vcd_c.h"
+#include "verilated_fst_c.h"
 #include "VTop__Syms.h"
 
 
-VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf, VerilatedVcd* tracep) {
+VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf, VerilatedFst* tracep) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root__trace_init_sub__TOP__0\n"); );
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->pushNamePrefix("Top ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->pushNamePrefix("exu ");
-    tracep->declBit(c+1,"io_Src1", false,-1);
-    tracep->declBit(c+2,"io_Src2", false,-1);
-    tracep->declBus(c+3,"io_i_rd1", false,-1, 31,0);
-    tracep->declBus(c+4,"io_i_pc", false,-1, 31,0);
-    tracep->declBus(c+5,"io_i_rd2", false,-1, 31,0);
-    tracep->declBus(c+6,"io_i_ImmExt", false,-1, 31,0);
-    tracep->declBus(c+7,"io_i_alu_op", false,-1, 3,0);
-    tracep->declBus(c+8,"io_i_br_type", false,-1, 2,0);
-    tracep->declBit(c+9,"io_o_Branch", false,-1);
-    tracep->declBus(c+10,"io_o_alu_result", false,-1, 31,0);
-    tracep->declBus(c+11,"io_o_pc_taregt", false,-1, 31,0);
+    tracep->declBit(c+1,"io_Src1",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+2,"io_Src2",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+3,"io_i_rd1",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+4,"io_i_pc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+5,"io_i_rd2",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+6,"io_i_ImmExt",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+7,"io_i_alu_op",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 3,0);
+    tracep->declBus(c+8,"io_i_br_type",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 2,0);
+    tracep->declBit(c+9,"io_o_Branch",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+10,"io_o_alu_result",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+11,"io_o_pc_taregt",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->pushNamePrefix("alu ");
-    tracep->declBus(c+12,"io_data1", false,-1, 31,0);
-    tracep->declBus(c+13,"io_data2", false,-1, 31,0);
-    tracep->declBus(c+8,"io_br_type", false,-1, 2,0);
-    tracep->declBus(c+7,"io_alu_op", false,-1, 3,0);
-    tracep->declBit(c+9,"io_Branch", false,-1);
-    tracep->declBus(c+10,"io_result", false,-1, 31,0);
-    tracep->declBus(c+10,"casez_tmp", false,-1, 31,0);
-    tracep->declQuad(c+14,"newValue_7_2", false,-1, 62,0);
-    tracep->declBit(c+9,"casez_tmp_0", false,-1);
+    tracep->declBus(c+12,"io_data1",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+13,"io_data2",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+8,"io_br_type",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 2,0);
+    tracep->declBus(c+7,"io_alu_op",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 3,0);
+    tracep->declBit(c+9,"io_Branch",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+10,"io_result",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+10,"casez_tmp",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declQuad(c+14,"newValue_7_2",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1, 62,0);
+    tracep->declBit(c+9,"casez_tmp_0",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pctarget ");
-    tracep->declBus(c+4,"io_i_pc", false,-1, 31,0);
-    tracep->declBus(c+6,"io_i_ImmExt", false,-1, 31,0);
-    tracep->declBus(c+11,"io_o_PCtarget", false,-1, 31,0);
+    tracep->declBus(c+4,"io_i_pc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+6,"io_i_ImmExt",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+11,"io_o_PCtarget",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("idu ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBus(c+16,"io_i_inst", false,-1, 31,0);
-    tracep->declBus(c+17,"io_i_WriteData", false,-1, 31,0);
-    tracep->declBit(c+1,"io_out_ALUSrc1", false,-1);
-    tracep->declBit(c+2,"io_out_ALUSrc2", false,-1);
-    tracep->declBus(c+18,"io_out_Ld_T", false,-1, 2,0);
-    tracep->declBus(c+19,"io_out_St_T", false,-1, 1,0);
-    tracep->declBus(c+8,"io_out_br_type", false,-1, 2,0);
-    tracep->declBit(c+20,"io_out_MemW", false,-1);
-    tracep->declBus(c+21,"io_out_WB_Src", false,-1, 1,0);
-    tracep->declBus(c+7,"io_out_ALUCtrl", false,-1, 3,0);
-    tracep->declBit(c+22,"io_out_pc_sel", false,-1);
-    tracep->declBit(c+23,"io_out_CSR_op", false,-1);
-    tracep->declBit(c+24,"io_out_CSR_mret", false,-1);
-    tracep->declBit(c+25,"io_out_CSR_ecall", false,-1);
-    tracep->declBit(c+26,"io_out_o_LSU_valid", false,-1);
-    tracep->declBus(c+6,"io_o_ImmExt", false,-1, 31,0);
-    tracep->declBus(c+3,"io_RD1", false,-1, 31,0);
-    tracep->declBus(c+5,"io_RD2", false,-1, 31,0);
-    tracep->declBus(c+27,"io_CSR_rs", false,-1, 11,0);
-    tracep->declBus(c+28,"output_invInputs", false,-1, 29,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+16,"io_i_inst",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+17,"io_i_WriteData",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+1,"io_out_ALUSrc1",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+2,"io_out_ALUSrc2",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+18,"io_out_Ld_T",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 2,0);
+    tracep->declBus(c+19,"io_out_St_T",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 1,0);
+    tracep->declBus(c+8,"io_out_br_type",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 2,0);
+    tracep->declBit(c+20,"io_out_MemW",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+21,"io_out_WB_Src",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 1,0);
+    tracep->declBus(c+7,"io_out_ALUCtrl",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 3,0);
+    tracep->declBit(c+22,"io_out_pc_sel",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+23,"io_out_CSR_op",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+24,"io_out_CSR_mret",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+25,"io_out_CSR_ecall",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+26,"io_out_o_LSU_valid",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+6,"io_o_ImmExt",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+3,"io_RD1",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+5,"io_RD2",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+27,"io_CSR_rs",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 11,0);
+    tracep->declBus(c+28,"output_invInputs",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1, 29,0);
     tracep->pushNamePrefix("ebreak ");
-    tracep->declBit(c+29,"isEbreak", false,-1);
+    tracep->declBit(c+29,"isEbreak",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("extend ");
-    tracep->declBus(c+30,"io_ImmSrc", false,-1, 4,0);
-    tracep->declBus(c+31,"io_Imm", false,-1, 24,0);
-    tracep->declBus(c+6,"io_ImmExt", false,-1, 31,0);
+    tracep->declBus(c+30,"io_ImmSrc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 4,0);
+    tracep->declBus(c+31,"io_Imm",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 24,0);
+    tracep->declBus(c+6,"io_ImmExt",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("regs ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBus(c+32,"io_rs1", false,-1, 4,0);
-    tracep->declBus(c+33,"io_rs2", false,-1, 4,0);
-    tracep->declBus(c+34,"io_rd", false,-1, 4,0);
-    tracep->declBus(c+17,"io_WriteData", false,-1, 31,0);
-    tracep->declBus(c+3,"io_OutData1", false,-1, 31,0);
-    tracep->declBus(c+5,"io_OutData2", false,-1, 31,0);
-    tracep->declBit(c+35,"io_rdwen", false,-1);
-    tracep->declBus(c+36,"regOfVec_0", false,-1, 31,0);
-    tracep->declBus(c+37,"regOfVec_1", false,-1, 31,0);
-    tracep->declBus(c+38,"regOfVec_2", false,-1, 31,0);
-    tracep->declBus(c+39,"regOfVec_3", false,-1, 31,0);
-    tracep->declBus(c+40,"regOfVec_4", false,-1, 31,0);
-    tracep->declBus(c+41,"regOfVec_5", false,-1, 31,0);
-    tracep->declBus(c+42,"regOfVec_6", false,-1, 31,0);
-    tracep->declBus(c+43,"regOfVec_7", false,-1, 31,0);
-    tracep->declBus(c+44,"regOfVec_8", false,-1, 31,0);
-    tracep->declBus(c+45,"regOfVec_9", false,-1, 31,0);
-    tracep->declBus(c+46,"regOfVec_10", false,-1, 31,0);
-    tracep->declBus(c+47,"regOfVec_11", false,-1, 31,0);
-    tracep->declBus(c+48,"regOfVec_12", false,-1, 31,0);
-    tracep->declBus(c+49,"regOfVec_13", false,-1, 31,0);
-    tracep->declBus(c+50,"regOfVec_14", false,-1, 31,0);
-    tracep->declBus(c+51,"regOfVec_15", false,-1, 31,0);
-    tracep->declBus(c+52,"casez_tmp", false,-1, 31,0);
-    tracep->declBus(c+53,"casez_tmp_0", false,-1, 31,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+32,"io_rs1",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 4,0);
+    tracep->declBus(c+33,"io_rs2",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 4,0);
+    tracep->declBus(c+34,"io_rd",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 4,0);
+    tracep->declBus(c+17,"io_WriteData",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+3,"io_OutData1",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+5,"io_OutData2",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+35,"io_rdwen",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+36,"regOfVec_0",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+37,"regOfVec_1",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+38,"regOfVec_2",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+39,"regOfVec_3",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+40,"regOfVec_4",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+41,"regOfVec_5",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+42,"regOfVec_6",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+43,"regOfVec_7",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+44,"regOfVec_8",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+45,"regOfVec_9",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+46,"regOfVec_10",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+47,"regOfVec_11",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+48,"regOfVec_12",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+49,"regOfVec_13",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+50,"regOfVec_14",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+51,"regOfVec_15",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+52,"casez_tmp",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+53,"casez_tmp_0",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("ifu ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
-    tracep->declBit(c+9,"io_PCSrc_B", false,-1);
-    tracep->declBit(c+22,"io_PCSrc_J", false,-1);
-    tracep->declBus(c+11,"io_dnpc_B", false,-1, 31,0);
-    tracep->declBus(c+10,"io_dnpc_J", false,-1, 31,0);
-    tracep->declBus(c+54,"io_dnpc_CSR", false,-1, 31,0);
-    tracep->declBit(c+25,"io_isECALL", false,-1);
-    tracep->declBit(c+24,"io_isMRET", false,-1);
-    tracep->declBus(c+4,"io_out", false,-1, 31,0);
-    tracep->declBus(c+16,"io_o_inst", false,-1, 31,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+9,"io_PCSrc_B",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+22,"io_PCSrc_J",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+11,"io_dnpc_B",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+10,"io_dnpc_J",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+54,"io_dnpc_CSR",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+25,"io_isECALL",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+24,"io_isMRET",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+4,"io_out",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+16,"io_o_inst",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->pushNamePrefix("fetch ");
-    tracep->declBus(c+4,"pc", false,-1, 31,0);
-    tracep->declBus(c+16,"inst", false,-1, 31,0);
+    tracep->declBus(c+4,"pc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+16,"inst",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pc ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
-    tracep->declBus(c+55,"io_dnpc", false,-1, 31,0);
-    tracep->declBus(c+4,"io_pc", false,-1, 31,0);
-    tracep->declBit(c+56,"io_PCSrc", false,-1);
-    tracep->declBus(c+4,"pcReg", false,-1, 31,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+55,"io_dnpc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+4,"io_pc",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+56,"io_PCSrc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+4,"pcReg",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("lsu ");
-    tracep->declBus(c+18,"io_LD_t", false,-1, 2,0);
-    tracep->declBus(c+19,"io_St_T", false,-1, 1,0);
-    tracep->declBus(c+10,"io_addr", false,-1, 31,0);
-    tracep->declBus(c+5,"io_i_data", false,-1, 31,0);
-    tracep->declBit(c+20,"io_i_MemW", false,-1);
-    tracep->declBus(c+57,"io_o_rdata", false,-1, 31,0);
-    tracep->declBit(c+26,"io_valid", false,-1);
-    tracep->declBus(c+57,"casez_tmp", false,-1, 31,0);
+    tracep->declBus(c+18,"io_LD_t",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 2,0);
+    tracep->declBus(c+19,"io_St_T",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 1,0);
+    tracep->declBus(c+10,"io_addr",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+5,"io_i_data",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+20,"io_i_MemW",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+57,"io_o_rdata",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+26,"io_valid",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+57,"casez_tmp",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->pushNamePrefix("dpic ");
-    tracep->declBit(c+26,"valid", false,-1);
-    tracep->declBus(c+10,"addr", false,-1, 31,0);
-    tracep->declBus(c+5,"wdata", false,-1, 31,0);
-    tracep->declBus(c+58,"wmask", false,-1, 7,0);
-    tracep->declBus(c+59,"r_data", false,-1, 31,0);
-    tracep->declBit(c+20,"wen", false,-1);
-    tracep->declBus(c+59,"rdata", false,-1, 31,0);
+    tracep->declBit(c+26,"valid",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+10,"addr",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+5,"wdata",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+58,"wmask",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 7,0);
+    tracep->declBus(c+59,"r_data",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBit(c+20,"wen",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+59,"rdata",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("wbu ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
-    tracep->declBit(c+25,"io_isECALL", false,-1);
-    tracep->declBit(c+24,"io_isMRET", false,-1);
-    tracep->declBus(c+27,"io_i_CSR_src", false,-1, 11,0);
-    tracep->declBit(c+23,"io_i_CSR_op", false,-1);
-    tracep->declBus(c+3,"io_i_CSR_WD", false,-1, 31,0);
-    tracep->declBus(c+21,"io_WB_Src", false,-1, 1,0);
-    tracep->declBus(c+10,"io_WB_ALU", false,-1, 31,0);
-    tracep->declBus(c+4,"io_WB_snpc", false,-1, 31,0);
-    tracep->declBus(c+57,"io_WB_ReadData", false,-1, 31,0);
-    tracep->declBus(c+17,"io_WB_o_Result", false,-1, 31,0);
-    tracep->declBus(c+54,"io_o_CSR_dnpc", false,-1, 31,0);
-    tracep->declBus(c+17,"casez_tmp", false,-1, 31,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+25,"io_isECALL",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+24,"io_isMRET",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+27,"io_i_CSR_src",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 11,0);
+    tracep->declBit(c+23,"io_i_CSR_op",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+3,"io_i_CSR_WD",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+21,"io_WB_Src",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 1,0);
+    tracep->declBus(c+10,"io_WB_ALU",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+4,"io_WB_snpc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+57,"io_WB_ReadData",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+17,"io_WB_o_Result",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+54,"io_o_CSR_dnpc",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+17,"casez_tmp",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->pushNamePrefix("csr ");
-    tracep->declBit(c+65,"clock", false,-1);
-    tracep->declBit(c+66,"reset", false,-1);
-    tracep->declBit(c+25,"io_isECALL", false,-1);
-    tracep->declBit(c+24,"io_isMRET", false,-1);
-    tracep->declBus(c+27,"io_CSR_rs", false,-1, 11,0);
-    tracep->declBit(c+23,"io_CSR_op", false,-1);
-    tracep->declBus(c+3,"io_i_WriteData", false,-1, 31,0);
-    tracep->declBus(c+60,"io_o_RD", false,-1, 31,0);
-    tracep->declBus(c+4,"io_i_pc", false,-1, 31,0);
-    tracep->declBus(c+54,"io_o_CSR_dnpc", false,-1, 31,0);
-    tracep->declBus(c+61,"mstatus", false,-1, 31,0);
-    tracep->declBus(c+62,"mcause", false,-1, 31,0);
-    tracep->declBus(c+63,"mtvec", false,-1, 31,0);
-    tracep->declBus(c+64,"mepc", false,-1, 31,0);
-    tracep->declBus(c+60,"csr_choosen", false,-1, 31,0);
+    tracep->declBit(c+65,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+66,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+25,"io_isECALL",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+24,"io_isMRET",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+27,"io_CSR_rs",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 11,0);
+    tracep->declBit(c+23,"io_CSR_op",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBus(c+3,"io_i_WriteData",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+60,"io_o_RD",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+4,"io_i_pc",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+54,"io_o_CSR_dnpc",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1, 31,0);
+    tracep->declBus(c+61,"mstatus",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+62,"mcause",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+63,"mtvec",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+64,"mepc",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBus(c+60,"csr_choosen",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1, 31,0);
     tracep->popNamePrefix(3);
 }
 
-VL_ATTR_COLD void VTop___024root__trace_init_top(VTop___024root* vlSelf, VerilatedVcd* tracep) {
+VL_ATTR_COLD void VTop___024root__trace_init_top(VTop___024root* vlSelf, VerilatedFst* tracep) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root__trace_init_top\n"); );
@@ -186,11 +186,11 @@ VL_ATTR_COLD void VTop___024root__trace_init_top(VTop___024root* vlSelf, Verilat
     VTop___024root__trace_init_sub__TOP__0(vlSelf, tracep);
 }
 
-VL_ATTR_COLD void VTop___024root__trace_full_top_0(void* voidSelf, VerilatedVcd::Buffer* bufp);
-void VTop___024root__trace_chg_top_0(void* voidSelf, VerilatedVcd::Buffer* bufp);
-void VTop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/);
+VL_ATTR_COLD void VTop___024root__trace_full_top_0(void* voidSelf, VerilatedFst::Buffer* bufp);
+void VTop___024root__trace_chg_top_0(void* voidSelf, VerilatedFst::Buffer* bufp);
+void VTop___024root__trace_cleanup(void* voidSelf, VerilatedFst* /*unused*/);
 
-VL_ATTR_COLD void VTop___024root__trace_register(VTop___024root* vlSelf, VerilatedVcd* tracep) {
+VL_ATTR_COLD void VTop___024root__trace_register(VTop___024root* vlSelf, VerilatedFst* tracep) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root__trace_register\n"); );
@@ -200,9 +200,9 @@ VL_ATTR_COLD void VTop___024root__trace_register(VTop___024root* vlSelf, Verilat
     tracep->addCleanupCb(&VTop___024root__trace_cleanup, vlSelf);
 }
 
-VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffer* bufp);
+VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffer* bufp);
 
-VL_ATTR_COLD void VTop___024root__trace_full_top_0(void* voidSelf, VerilatedVcd::Buffer* bufp) {
+VL_ATTR_COLD void VTop___024root__trace_full_top_0(void* voidSelf, VerilatedFst::Buffer* bufp) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root__trace_full_top_0\n"); );
     // Init
     VTop___024root* const __restrict vlSelf VL_ATTR_UNUSED = static_cast<VTop___024root*>(voidSelf);
@@ -211,7 +211,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_top_0(void* voidSelf, VerilatedVcd:
     VTop___024root__trace_full_sub_0((&vlSymsp->TOP), bufp);
 }
 
-VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffer* bufp) {
+VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffer* bufp) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root__trace_full_sub_0\n"); );
