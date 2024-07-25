@@ -72,7 +72,7 @@ extern "C" void dpic_ebreak(void){
 /* Reset npc. */
 void cpu_reset(int n){
   dut.trace(m_trace,5);
-  m_trace -> open("waveform.vcd");
+  m_trace -> open("waveform.fst");
   dut.reset = 1;
   while(n--) exec_once();
   dut.reset = 0;
