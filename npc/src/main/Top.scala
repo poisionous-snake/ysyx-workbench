@@ -52,7 +52,7 @@ class Top extends Module{
     
     idu.io.CSR_rs <> wbu.io.i_CSR_src
     idu.io.out.CSR_op <> wbu.io.i_CSR_op
-    wbu.io.i_CSR_WD <> idu.io.RD2
+    wbu.io.i_CSR_WD <> idu.io.RD1
 
     idu.io.out.CSR_ecall <> wbu.io.isECALL
     idu.io.out.CSR_mret  <> wbu.io.isMRET
