@@ -13,14 +13,14 @@
 vluint64_t sim_time = 0;
 
 VTop * dut = NULL;
-VerilatedVcdC * m_trace = NULL;
+VerilatedFstC * m_trace = NULL;
 
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
     dut = new VTop;
-    m_trace = new VerilatedVcdC;
+    m_trace = new VerilatedFstC;
     //load_Inst(argv[1]);
     Verilated::traceEverOn(true);
     dut -> trace(m_trace, 5);
