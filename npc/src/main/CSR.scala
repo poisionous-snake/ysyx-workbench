@@ -36,16 +36,16 @@ class CSR extends Module {
     val tmp = RegInit(0.U(32.W))
     tmp := csr_choosen | io.i_WriteData
     when(io.CSR_rs === "h341".U){
-        mepc := Mux(io.CSR_op, csr_choosen, tmp)
+        mepc := Mux(io.CSR_op, io.i_WriteData, tmp)
     }    
     when(io.CSR_rs === "h342".U){
-        mcause := Mux(io.CSR_op, csr_choosen, tmp)
+        mcause := Mux(io.CSR_op, io.i_WriteData, tmp)
     }    
     when(io.CSR_rs === "h300".U){
-        mstatus := Mux(io.CSR_op, csr_choosen, tmp)
+        mstatus := Mux(io.CSR_op, io.i_WriteData, tmp)
     }    
     when(io.CSR_rs === "h305".U){
-        mtvec := Mux(io.CSR_op, csr_choosen, tmp)
+        mtvec := Mux(io.CSR_op, io.i_WriteData, tmp)
     }
     when(io.isECALL){
         mstatus := Cat(mstatus(31,13),"b11".U(2.W),mstatus(10,8),mstatus(3),mstatus(6,4),0.U(1.W),mstatus(2,0))
