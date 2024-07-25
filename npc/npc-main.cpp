@@ -15,6 +15,7 @@ int is_exit_status_bad();
 void display_iring();
 
 VTop dut;
+extern VerilatedFstC * m_trace;
 int main(int argc, char *argv[]){
     /* Initialize verilator. */
     Verilated::commandArgs(argc, argv);
