@@ -5,64 +5,69 @@
 #if !defined(__ISA_NATIVE__) || defined(__NATIVE_USE_KLIB__)
 
 size_t strlen(const char *s) {
-  size_t ret_val = 0;
-  while(*(s + ret_val)){
-    ret_val++;
+  assert(s != NULL);
+  int num = 0;
+  while(*s != '\0')
+  {
+    s++;
+    num++;
   }
-  return ret_val+1;
+  return num;
 }
 
-char *strcpy(char *dst, const char *src) {
-  size_t i = 0;
-
-  do{
-    *(dst+i) = *(src+i);
-    i++;
-  }while(*(src+i));
-
-  return dst;
+char *strcpy(char *dest, const char *src) {
+  if(dest == NULL || src == NULL) return NULL;
+  char *res = dest;//保存原始dst的首地址
+  while(*src != '\0'){
+    *dest = *src;
+    dest++;
+    src++;
+  }
+  *dest = '\0';
+  return res;
 }
 
 char *strncpy(char *dest, const char *src, size_t n) {
-  size_t i;
-
-  for(i = 0;i < n && src[i] != '\0'; i++ )
-    dest[i] = src[i];
-  for(;i < n;i++)
-    dest[i] = '\0';
-
-  return dest;
+  if (dest == NULL || src == NULL || n < 0) return NULL;
+  char *res = dest;
+  while (n--){
+    *dest = *src;
+    dest++;
+    src++;
+  }
+  *dest = '\0';
+  return res;
 }
 
 char *strcat(char *dest, const char *src) {
-  size_t dest_len = strlen(dest);
-  size_t i;
-
-  for(i = 0; src[i] != '\0';i++)
-    dest[dest_len + i ] = src[i];
-  dest[dest_len + i] = '\0';
-
-  return dest;
+  if(dest == NULL || src == NULL)return NULL;
+  char *res = dest;//保存原始dst的首地址
+  while(*src != '\0'){
+    *dest = *src;
+    dest++;
+    src++;
+  }
+  *dest = '\0';
+  return res;
 }
 
-int strcmp(const char *s1, const char *s2) {
-  size_t i;
-
-  if(strlen(s1) < strlen(s2)){
-    return s2[strlen(s2)-1];
-  }else if(strlen(s1)> strlen(s2)){
-    return s1[strlen(s1)-1];
-  }else{
-    for(i = 0;i<strlen(s1);i++){
-      if(s1[i]==s2[i]){
-        continue;
-      }else{
-        return s1[i]-s2[i];
-      }
+int strcmp(const char *str1, const char *str2) {
+  assert((str1 != NULL) && (str2 != NULL));
+  while ((*str1 != '\0') && (*str2 != '\0')){
+    if (*str1 == *str2){
+      str1++;
+      str2++;
+    }else{
+      if (*str1 > *str2) return 1;
+      else return -1;
     }
   }
- 
-  return 0;
+  if (*str1 == '\0' && *str2 == '\0')
+    return 0;
+  else if (*str1 == '\0' && *str2 != '\0')
+    return -1;
+  else 
+    return 1;
 }
 
 int strncmp(const char *s1, const char *s2, size_t n) {
@@ -114,7 +119,6 @@ int memcmp(const void *s1, const void *s2, size_t n) {
     if(tmp[i]==tmp2[i]) continue;
     else return tmp[i] - tmp2[i];
   } 
-
   return 0;
 }
 

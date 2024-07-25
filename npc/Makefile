@@ -58,6 +58,6 @@ am_run:
 
 wave: sim 
 	@echo "### WAVE ###"
-	gtkwave waveform.vcd
+	gtkwave waveform.fst
 
 -include ../Makefile
