@@ -308,18 +308,15 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                            | (0U != (IData)(vlSelf->Top__DOT___idu_io_out_St_T)))
                                            ? 3U : 0xfU))),8);
         bufp->chgIData(oldp+58,(vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata),32);
-        bufp->chgIData(oldp+59,(((0x3ffU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_33))
-                                  ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__csr_choosen
-                                  : vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp)),32);
+        bufp->chgIData(oldp+59,(vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD),32);
         bufp->chgIData(oldp+60,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus),32);
         bufp->chgIData(oldp+61,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mcause),32);
         bufp->chgIData(oldp+62,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec),32);
         bufp->chgIData(oldp+63,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc),32);
-        bufp->chgIData(oldp+64,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__csr_choosen),32);
-        bufp->chgIData(oldp+65,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp),32);
+        bufp->chgIData(oldp+64,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp),32);
     }
-    bufp->chgBit(oldp+66,(vlSelf->clock));
-    bufp->chgBit(oldp+67,(vlSelf->reset));
+    bufp->chgBit(oldp+65,(vlSelf->clock));
+    bufp->chgBit(oldp+66,(vlSelf->reset));
 }
 
 void VTop___024root__trace_cleanup(void* voidSelf, VerilatedVcd* /*unused*/) {
