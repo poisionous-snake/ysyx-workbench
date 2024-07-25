@@ -67,9 +67,9 @@ class IDU extends Module {
     RW -> 1 
      */
     val table = TruthTable(//  PC->1 RS1->0| RS2->1 IMM->0 
-        Map(//val必须要在class内声明     CSRop      ALUSrc1                                        RegWrite  1->write, 0->Don't Write
-            //                     +|   | Ebreak+ | +-ALUSrc2                                UJBSI  |
-            //                valid+|   | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+        Map(//                    Ecall +CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
+            //                 Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
+            //                valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
             Inst.LUI   -> BitPat("b00 0 ?   1 0 0 0 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
             Inst.AUIPC -> BitPat("b00 0 ?   0 0 0 1 0   ???  ??   111     ??     ?    0000   10000  1 1 "),
             Inst.JAL   -> BitPat("b00 0 ?   0 1 0 1 0   ???  ??   111     01     ?    0000   01000  1 1 "),
@@ -155,7 +155,7 @@ class IDU extends Module {
     //PCSrc -> inALU  
     /* 调用DPI-C 机制 */  //将isEbrak和isIllegal直接接到顶层模块
     regs.io.rdwen := output(1)
-    regs.io.WriteData := io.i_WriteData  /*TEMP*///Expexted from WBU
+    regs.io.WriteData := io.i_WriteData  //Expexted from WBU
     extend.io.ImmSrc := output(6,2)
     extend.io.Imm := io.i_inst(31,7)
 

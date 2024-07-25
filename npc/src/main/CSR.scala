@@ -21,7 +21,7 @@ class CSR extends Module {
     val mepc    = RegInit(0.U(32.W))
     
     val csr_choosen = Wire(UInt(32.W))
-    csr_choosen := MuxLookup(io.CSR_rs, "h2".U)(Seq(
+    csr_choosen := MuxLookup(io.CSR_rs, "h0".U)(Seq(
         "h341".U -> mepc,
         "h342".U -> mcause,
         "h300".U -> mstatus,
@@ -32,18 +32,18 @@ class CSR extends Module {
     tmp := csr_choosen | io.i_WriteData
     csr_choosen := Mux(io.CSR_op, io.i_WriteData, tmp)  
     when(io.isECALL){
-        val tmp2 = Cat(mstatus(31,13),"b11".U(2.W),mstatus(10,8),mstatus(3),mstatus(6,4),0.U(1.W),mstatus(2,0))
-        mstatus := tmp2
+        mstatus := Cat(mstatus(31,13),"b11".U(2.W),mstatus(10,8),mstatus(3),mstatus(6,4),0.U(1.W),mstatus(2,0))
+        // mstatus := tmp2
         mcause := "hb".U
         //store pc 
         mepc := io.i_pc
     }
     when(io.isMRET) {
-        val tmp3 = Cat(mstatus(31,13),"b00".U(2.W),mstatus(10,8),1.U(1.W),mstatus(6,4),mstatus(7),mstatus(2,0))
+        mstatus := Cat(mstatus(31,13),"b00".U(2.W),mstatus(10,8),1.U(1.W),mstatus(6,4),mstatus(7),mstatus(2,0))
         // mstatus(3) := bit7
         // mstatus(7) := 1.U
         // mstatus(12,11) := "b00".U
-        mstatus := tmp3
+        // mstatus := tmp3
     }  
     io.o_CSR_dnpc := MuxLookup(Cat(io.isMRET, io.isECALL), 0.U)(Seq(
         "b10".U -> mepc ,
