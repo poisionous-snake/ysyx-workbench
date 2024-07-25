@@ -43,9 +43,9 @@ Context* __am_irq_handle(Context *c) {
 extern void __am_asm_trap(void);
 
 bool cte_init(Context*(*handler)(Event, Context*)) {
-  // initialize exception entry
-  asm volatile("csrw mtvec, %0" : : "r"(__am_asm_trap));
-
+  // initialize exception entry         要写入mtvec的值
+  asm volatile("csrw mtvec, %0" : : "r"(__am_asm_trap));//将__am_asm_trap的值写入mtvec
+  //                       占位符 表示这是一个寄存器
   // register event handler
   user_handler = handler;
 

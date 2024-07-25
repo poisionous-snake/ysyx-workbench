@@ -63,7 +63,7 @@ class IDU extends Module {
               read_data -> 11 
      */
     /* 
-    RS -> 0 -> |
+    RS -> 0 -> |运算
     RW -> 1 
      */
     val table = TruthTable(//  PC->1 RS1->0| RS2->1 IMM->0 
@@ -167,7 +167,7 @@ class IDU extends Module {
     io.CSR_rs := Mux(isMRET, "h300".U, io.i_inst(31,20) )
     io.out.CSR_ecall := isECALL  
     io.out.CSR_mret := isMRET 
+
     /* DPI-C Ebreak */
     ebreak.io.isEbreak := output(24).asBool
-
 }
