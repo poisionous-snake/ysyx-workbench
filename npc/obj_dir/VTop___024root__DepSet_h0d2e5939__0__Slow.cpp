@@ -220,9 +220,6 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mcause = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__wbu__DOT__csr__DOT___csr_choosen_T_1 = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__wbu__DOT__csr__DOT___csr_choosen_T_3 = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__wbu__DOT__csr__DOT___csr_choosen_T_5 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T = VL_RAND_RESET_I(2);
     vlSelf->__VdfgTmp_hdc1a9d65__0 = 0;
