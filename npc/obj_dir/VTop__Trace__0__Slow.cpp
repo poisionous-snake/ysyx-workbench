@@ -11,11 +11,11 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     // Init
     const int c = vlSymsp->__Vm_baseCode;
     // Body
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->pushNamePrefix("Top ");
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->pushNamePrefix("exu ");
     tracep->declBit(c+1,"io_Src1", false,-1);
     tracep->declBit(c+2,"io_Src2", false,-1);
@@ -45,7 +45,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+11,"io_o_PCtarget", false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("idu ");
-    tracep->declBit(c+62,"clock", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
     tracep->declBus(c+16,"io_i_inst", false,-1, 31,0);
     tracep->declBus(c+17,"io_i_WriteData", false,-1, 31,0);
     tracep->declBit(c+1,"io_out_ALUSrc1", false,-1);
@@ -74,7 +74,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+6,"io_ImmExt", false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("regs ");
-    tracep->declBit(c+62,"clock", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
     tracep->declBus(c+31,"io_rs1", false,-1, 4,0);
     tracep->declBus(c+32,"io_rs2", false,-1, 4,0);
     tracep->declBus(c+33,"io_rd", false,-1, 4,0);
@@ -102,8 +102,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+52,"casez_tmp_0", false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("ifu ");
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->declBit(c+9,"io_PCSrc_B", false,-1);
     tracep->declBit(c+22,"io_PCSrc_J", false,-1);
     tracep->declBus(c+11,"io_dnpc_B", false,-1, 31,0);
@@ -118,8 +118,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+16,"inst", false,-1, 31,0);
     tracep->popNamePrefix(1);
     tracep->pushNamePrefix("pc ");
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->declBus(c+54,"io_dnpc", false,-1, 31,0);
     tracep->declBus(c+4,"io_pc", false,-1, 31,0);
     tracep->declBit(c+55,"io_PCSrc", false,-1);
@@ -144,8 +144,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+58,"rdata", false,-1, 31,0);
     tracep->popNamePrefix(2);
     tracep->pushNamePrefix("wbu ");
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->declBit(c+25,"io_isECALL", false,-1);
     tracep->declBit(c+24,"io_isMRET", false,-1);
     tracep->declBit(c+23,"io_i_CSR_op", false,-1);
@@ -158,8 +158,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+53,"io_o_CSR_dnpc", false,-1, 31,0);
     tracep->declBus(c+17,"casez_tmp", false,-1, 31,0);
     tracep->pushNamePrefix("csr ");
-    tracep->declBit(c+62,"clock", false,-1);
-    tracep->declBit(c+63,"reset", false,-1);
+    tracep->declBit(c+65,"clock", false,-1);
+    tracep->declBit(c+66,"reset", false,-1);
     tracep->declBit(c+25,"io_isECALL", false,-1);
     tracep->declBit(c+24,"io_isMRET", false,-1);
     tracep->declBit(c+23,"io_CSR_op", false,-1);
@@ -167,8 +167,11 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+59,"io_o_RD", false,-1, 31,0);
     tracep->declBus(c+4,"io_i_pc", false,-1, 31,0);
     tracep->declBus(c+53,"io_o_CSR_dnpc", false,-1, 31,0);
-    tracep->declBus(c+60,"mepc", false,-1, 31,0);
-    tracep->declBus(c+61,"tmp", false,-1, 31,0);
+    tracep->declBus(c+60,"mstatus", false,-1, 31,0);
+    tracep->declBus(c+61,"mcause", false,-1, 31,0);
+    tracep->declBus(c+62,"mtvec", false,-1, 31,0);
+    tracep->declBus(c+63,"mepc", false,-1, 31,0);
+    tracep->declBus(c+64,"tmp", false,-1, 31,0);
     tracep->declBus(c+59,"csr_choosen", false,-1, 31,0);
     tracep->popNamePrefix(3);
 }
@@ -448,22 +451,29 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                        : ((1U & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs2))
                                            ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1
                                            : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0))))),32);
-    bufp->fullIData(oldp+53,((((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)) 
-                               | (2U != (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)))
-                               ? 0U : vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc)),32);
+    bufp->fullIData(oldp+53,(((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                               ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec
+                               : ((2U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                                   ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc
+                                   : 0U))),32);
     bufp->fullIData(oldp+54,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                      | (1U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)))))
-                               ? (((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)) 
-                                   | (2U != (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)))
-                                   ? 0U : vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc)
-                               : ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
-                                   ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
-                                   : ((4U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
-                                       ? (vlSelf->Top__DOT___idu_io_o_ImmExt 
-                                          + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
-                                       : 0U)))),32);
+                               ? ((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                                   ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec
+                                   : ((2U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                                       ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc
+                                       : 0U)) : ((2U 
+                                                  == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
+                                                  ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
+                                                  : 
+                                                 ((4U 
+                                                   == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
+                                                   ? 
+                                                  (vlSelf->Top__DOT___idu_io_o_ImmExt 
+                                                   + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
+                                                   : 0U)))),32);
     bufp->fullBit(oldp+55,(((IData)(vlSelf->Top__DOT___idu_io_out_pc_sel) 
                             | ((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
                                | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0)))));
@@ -496,8 +506,11 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                         ? 3U : 0xfU))),8);
     bufp->fullIData(oldp+58,(vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata),32);
     bufp->fullIData(oldp+59,(vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD),32);
-    bufp->fullIData(oldp+60,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc),32);
-    bufp->fullIData(oldp+61,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp),32);
-    bufp->fullBit(oldp+62,(vlSelf->clock));
-    bufp->fullBit(oldp+63,(vlSelf->reset));
+    bufp->fullIData(oldp+60,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus),32);
+    bufp->fullIData(oldp+61,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mcause),32);
+    bufp->fullIData(oldp+62,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec),32);
+    bufp->fullIData(oldp+63,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc),32);
+    bufp->fullIData(oldp+64,(vlSelf->Top__DOT__wbu__DOT__csr__DOT__tmp),32);
+    bufp->fullBit(oldp+65,(vlSelf->clock));
+    bufp->fullBit(oldp+66,(vlSelf->reset));
 }

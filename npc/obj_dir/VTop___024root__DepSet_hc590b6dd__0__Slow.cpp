@@ -1460,13 +1460,14 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
             | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                   | (1U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)))))
-            ? (((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)) 
-                | (2U != (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T)))
-                ? 0U : vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc)
-            : ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
-                ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
-                : ((4U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
-                    ? (vlSelf->Top__DOT___idu_io_o_ImmExt 
-                       + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
-                    : 0U)));
+            ? ((1U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mtvec
+                : ((2U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
+                    ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc
+                    : 0U)) : ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
+                               ? vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp
+                               : ((4U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1))
+                                   ? (vlSelf->Top__DOT___idu_io_o_ImmExt 
+                                      + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
+                                   : 0U)));
 }
