@@ -133,6 +133,7 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT___idu_io_out_ALUCtrl = VL_RAND_RESET_I(4);
     vlSelf->Top__DOT___idu_io_out_pc_sel = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT___idu_io_o_ImmExt = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT___idu_io_RD1 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT___idu_io_RD2 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT___idu_io_CSR_rs = VL_RAND_RESET_I(12);
     vlSelf->Top__DOT___ifu_io_o_inst = VL_RAND_RESET_I(32);

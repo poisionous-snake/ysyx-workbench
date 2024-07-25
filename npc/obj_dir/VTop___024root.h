@@ -89,6 +89,7 @@ class VTop___024root final : public VerilatedModule {
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
         SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_55;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
+        IData/*31:0*/ Top__DOT___idu_io_RD1;
         IData/*31:0*/ Top__DOT___idu_io_RD2;
         IData/*31:0*/ Top__DOT___ifu_io_o_inst;
         IData/*31:0*/ Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc;

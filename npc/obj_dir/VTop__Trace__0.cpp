@@ -37,61 +37,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedVcd::Buffe
                                                    (0x3fU 
                                                     & vlSelf->Top__DOT___ifu_io_o_inst)) 
                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0)))))))));
-        bufp->chgIData(oldp+2,(((0U == ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14))
-                                         ? 0U : (0xfU 
-                                                 & (vlSelf->Top__DOT___ifu_io_o_inst 
-                                                    >> 0xfU))))
-                                 ? 0U : ((8U & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                          ? ((4U & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                              ? ((2U 
-                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                  ? 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_15
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_14)
-                                                  : 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_13
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_12))
-                                              : ((2U 
-                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                  ? 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_11
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_10)
-                                                  : 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_9
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_8)))
-                                          : ((4U & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                              ? ((2U 
-                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                  ? 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_7
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_6)
-                                                  : 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_5
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_4))
-                                              : ((2U 
-                                                  & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                  ? 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_3
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_2)
-                                                  : 
-                                                 ((1U 
-                                                   & (IData)(vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1))
-                                                   ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1
-                                                   : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0)))))),32);
+        bufp->chgIData(oldp+2,(vlSelf->Top__DOT___idu_io_RD1),32);
         bufp->chgIData(oldp+3,(vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg),32);
         bufp->chgIData(oldp+4,(vlSelf->Top__DOT___idu_io_RD2),32);
         bufp->chgIData(oldp+5,(vlSelf->Top__DOT___idu_io_o_ImmExt),32);
