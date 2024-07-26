@@ -57,7 +57,7 @@ class LSU extends Module {
     dmem.io.valid := io.valid
     dmem.io.waddr := io.addr
     dmem.io.wdata := io.i_data
-    dmem.io.wmask := wmask
+    // dmem.io.wmask := wmask
     dmem.io.wen := io.i_MemW   
     
     io.o_rdata := MuxLookup(io.LD_t, "h4".U)(Seq(

@@ -9,10 +9,16 @@ class DataMem extends Module{
         val raddr = Input(UInt(8.W))
         val waddr = Input(UInt(8.W))
         val wdata = Input(UInt(32.W))
-        val wmask = Input(UInt(8.W))
+        // val wmask = Input(UInt(8.W))
         val rdata = Output(UInt(32.W))
         val wen = Input(Bool())
     })
     val M = Mem(1024/4, UInt(32.W))
+    when(io.valid){
+        io.rdata := M(io.raddr)
+        when(io.wen){
+            M(io.waddr) := io.wdata
+        }
+    }
 
 }
