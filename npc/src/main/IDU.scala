@@ -119,7 +119,7 @@ class IDU extends Module {
 
     val regs   = Module(new RegFile)
     val extend = Module(new Extend)
-    // val ebreak = Module(new Ebreak)
+    val ebreak = Module(new Ebreak)
 
     regs.io.rs1 := io.i_inst(19,15)
     regs.io.rs2 := io.i_inst(24,20)
@@ -170,5 +170,5 @@ class IDU extends Module {
     io.out.CSR_mret := isMRET 
 
     /* DPI-C Ebreak */
-    // ebreak.io.isEbreak := output(24).asBool
+    ebreak.io.isEbreak := output(24).asBool
 }
