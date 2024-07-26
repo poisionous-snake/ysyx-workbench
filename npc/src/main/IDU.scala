@@ -35,6 +35,7 @@ class IDU extends Module {
         val RD1 = Output(UInt(32.W))
         val RD2 = Output(UInt(32.W))
         val CSR_rs = Output(UInt(12.W))
+        //val TMPreg = Output(UInt(32.W))
     })
     /*
     br_type -> ltu 000

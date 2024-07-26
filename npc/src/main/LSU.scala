@@ -2,7 +2,6 @@ package LSU  //load store unit
 import chisel3._
 import chisel3.util._
 
-import DataMem._
 // class V_LSU extends BlackBox with HasBlackBoxPath{
 //     val io = IO (new Bundle {
 //         val valid = Input(Bool())
@@ -30,41 +29,41 @@ class LSU extends Module {
         1.U -> 0x03.U(8.W) ,
         2.U -> 0x01.U(8.W)
     ))
-    // /* DPI-C */ 
-    // val dpic = Module(new V_LSU)
-    // dpic.io.valid := io.valid
-    // dpic.io.addr := io.addr
-    // dpic.io.wdata := io.i_data
-    // dpic.io.wmask := wmask
-    // dpic.io.wen := io.i_MemW 
-    // /*   
-    // ld_type ->  Word  000//无需扩展,但需要标记
-    //             Half   001
-    //             Byte   010 
-    //             Half Unsigned 011
-    //             Byte Unsigned  100
-    //  */
-    // io.o_rdata := MuxLookup(io.LD_t, "h0".U)(Seq(
-    //     "b000".U -> dpic.io.r_data,
-    //     "b001".U -> Cat(Fill(16,dpic.io.r_data(15)),dpic.io.r_data(15,0)),//读出的数据没做立即数扩展
-    //     "b010".U -> Cat(Fill(24,dpic.io.r_data(7)),dpic.io.r_data(7,0)),
-    //     "b011".U -> Cat(Fill(16,0.U),dpic.io.r_data(15,0)),
-    //     "b100".U -> Cat(Fill(24,0.U),dpic.io.r_data(7,0))
-    // ))
+    /* DPI-C */ 
+    val dpic = Module(new V_LSU)
+    dpic.io.valid := io.valid
+    dpic.io.addr := io.addr
+    dpic.io.wdata := io.i_data
+    dpic.io.wmask := wmask
+    dpic.io.wen := io.i_MemW 
+    /*   
+    ld_type ->  Word  000//无需扩展,但需要标记
+                Half   001
+                Byte   010 
+                Half Unsigned 011
+                Byte Unsigned  100
+     */
+    io.o_rdata := MuxLookup(io.LD_t, "h0".U)(Seq(
+        "b000".U -> dpic.io.r_data,
+        "b001".U -> Cat(Fill(16,dpic.io.r_data(15)),dpic.io.r_data(15,0)),//读出的数据没做立即数扩展
+        "b010".U -> Cat(Fill(24,dpic.io.r_data(7)),dpic.io.r_data(7,0)),
+        "b011".U -> Cat(Fill(16,0.U),dpic.io.r_data(15,0)),
+        "b100".U -> Cat(Fill(24,0.U),dpic.io.r_data(7,0))
+    ))
 
     /* Performance test */
-    val dmem = Module(new DataMem)
-    dmem.io.valid := io.valid
-    dmem.io.addr := io.addr
-    dmem.io.wdata := io.i_data
-    // dmem.io.wmask := wmask
-    dmem.io.wen := io.i_MemW   
+    // val dmem = Module(new DataMem)
+    // dmem.io.valid := io.valid
+    // dmem.io.addr := io.addr
+    // dmem.io.wdata := io.i_data
+    // // dmem.io.wmask := wmask
+    // dmem.io.wen := io.i_MemW   
     
-    io.o_rdata := MuxLookup(io.LD_t, "h4".U)(Seq(
-        "b000".U -> dmem.io.rdata,
-        "b001".U -> Cat(Fill(16,dmem.io.rdata(15)),dmem.io.rdata(15,0)),//读出的数据没做立即数扩展
-        "b010".U -> Cat(Fill(24,dmem.io.rdata(7)), dmem.io.rdata(7,0)),
-        "b011".U -> Cat(Fill(16,0.U),dmem.io.rdata(15,0)),
-        "b100".U -> Cat(Fill(24,0.U),dmem.io.rdata(7,0))
-    ))
+    // io.o_rdata := MuxLookup(io.LD_t, "h4".U)(Seq(
+    //     "b000".U -> dmem.io.rdata,
+    //     "b001".U -> Cat(Fill(16,dmem.io.rdata(15)),dmem.io.rdata(15,0)),//读出的数据没做立即数扩展
+    //     "b010".U -> Cat(Fill(24,dmem.io.rdata(7)), dmem.io.rdata(7,0)),
+    //     "b011".U -> Cat(Fill(16,0.U),dmem.io.rdata(15,0)),
+    //     "b100".U -> Cat(Fill(24,0.U),dmem.io.rdata(7,0))
+    // ))
 }
