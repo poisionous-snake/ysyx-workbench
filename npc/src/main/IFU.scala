@@ -2,7 +2,7 @@ package IFU
 import chisel3._
 import chisel3.util._
 
-import DpicStub._
+// import DpicStub._
 import PC._
 
 import InstMem._
@@ -50,7 +50,7 @@ class IFU extends  Module{
     
     /* Performance test */
     val imem = Module(new InstMem)
-    dontTouch(imem)
+
     imem.io.pc := pc.io.pc 
     io.o_inst := imem.io.inst   
 } 
