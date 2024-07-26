@@ -2,17 +2,18 @@ package LSU  //load store unit
 import chisel3._
 import chisel3.util._
 
-// class V_LSU extends BlackBox with HasBlackBoxPath{
-//     val io = IO (new Bundle {
-//         val valid = Input(Bool())
-//         val addr = Input(UInt(32.W))
-//         val wdata = Input(UInt(32.W))
-//         val wmask = Input(UInt(8.W))
-//         val r_data = Output(UInt(32.W))
-//         val wen = Input(Bool())
-//     })
-//     addPath("./src/main/resources/lsu-dpic.sv")
-// }
+class V_LSU extends BlackBox with HasBlackBoxPath{
+    val io = IO (new Bundle {
+        val valid = Input(Bool())
+        val addr = Input(UInt(32.W))
+        val wdata = Input(UInt(32.W))
+        val wmask = Input(UInt(8.W))
+        val r_data = Output(UInt(32.W))
+        val wen = Input(Bool())
+    })
+    addPath("./src/main/resources/lsu-dpic.sv")
+}
+
 class LSU extends Module {
     val io = IO (new Bundle {
         val LD_t = Input(UInt(3.W)) //用来给读出的数据作立即数扩展
