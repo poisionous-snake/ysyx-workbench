@@ -11,7 +11,7 @@ class InstMem extends Module{
     }) 
     // val M = Mem(1024/4, UInt(32.W))
     // io.inst := M(io.pc)
-    val regOfVec = RegInit(VecInit(Fill(1024/4, 0.U(32.W)))) // E extention 16 Register of 32-bit UInts
+    val regOfVec = RegInit(VecInit(Seq.Fill(1024/4)(0.U(32.W)))) // E extention 16 Register of 32-bit UInts
 
 //   val initRegOfVec = RegInit(VecInit(Seq.fill(16)(0.U(32.W))))
     for(i <- 0 until 256){
