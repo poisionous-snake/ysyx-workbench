@@ -50,6 +50,7 @@ class IFU extends  Module{
     
     /* Performance test */
     val imem = Module(new InstMem)
+    dontTouch(imem)
     imem.io.pc := pc.io.pc 
     io.o_inst := imem.io.inst   
 } 
