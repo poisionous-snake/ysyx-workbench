@@ -6,6 +6,6 @@ object Elaborate extends App {
     "disallowPackedArrays",
     "locationInfoStyle=wrapInAtSquareBracket"
   ).reduce(_ + "," + _))
-  circt.stage.ChiselStage.emitSystemVerilogFile(new Top.Top(), args=Array("--throw-on-first-error", "--split-verilog", "--target-dir=./build"), firtoolOptions)
+  circt.stage.ChiselStage.emitSystemVerilogFile(new Top.Top(), args=Array("--throw-on-first-error", /* "--split-verilog", */"--target-dir=./build"), firtoolOptions)
 }
 
