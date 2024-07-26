@@ -22,6 +22,7 @@ checkformat:
 clean:
 	-rm -rf $(BUILD_DIR) 
 	-rm -rf obj_dir
+	-rm -rf waveform.fst
 
 .PHONY: test verilog help reformat checkformat clean
 
