@@ -6,8 +6,7 @@ import chisel3.util._
 class DataMem extends Module{
     val io = IO(new Bundle{
         val valid = Input(Bool())
-        val raddr = Input(UInt(8.W))
-        val waddr = Input(UInt(8.W))
+        val addr = Input(UInt(8.W))
         val wdata = Input(UInt(32.W))
         // val wmask = Input(UInt(8.W))
         val rdata = Output(UInt(32.W))
@@ -15,9 +14,9 @@ class DataMem extends Module{
     })
     val M = Mem(1024/4, UInt(32.W))
     when(io.valid){
-        io.rdata := M(io.raddr)
+        io.rdata := M(io.addr)
         when(io.wen){
-            M(io.waddr) := io.wdata
+            M(io.addr) := io.wdata
         }
     }.otherwise{
         io.rdata := 0.U

@@ -55,7 +55,7 @@ class LSU extends Module {
     /* Performance test */
     val dmem = Module(new DataMem)
     dmem.io.valid := io.valid
-    dmem.io.waddr := io.addr
+    dmem.io.addr := io.addr
     dmem.io.wdata := io.i_data
     // dmem.io.wmask := wmask
     dmem.io.wen := io.i_MemW   
