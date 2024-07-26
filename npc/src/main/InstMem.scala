@@ -9,7 +9,6 @@ class InstMem extends Module{
         val pc = Input(UInt(8.W))
         val inst = Output(UInt(32.W))
     })
-    val M = Mem(1024/4, UInt(32.W))
-    loadMemoryFromFile(M, "/home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/dummy-riscv32e-npc.bin")
+    val M = RegInit(Vec(1024/4, "h00000413".U(32.W)))
     io.inst := M(io.pc)
 }

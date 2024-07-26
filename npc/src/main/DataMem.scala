@@ -12,7 +12,7 @@ class DataMem extends Module{
         val rdata = Output(UInt(32.W))
         val wen = Input(Bool())
     })
-    val M = Mem(1024/4, UInt(32.W))
+    val M = RegInit(Vec(1024/4, "h00000413".U(32.W)))
     when(io.valid){
         io.rdata := M(io.addr)
         when(io.wen){
