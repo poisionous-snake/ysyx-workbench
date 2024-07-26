@@ -7,7 +7,7 @@ import chisel3.util.experimental.decode._
 import Inst._
 import RegFile._
 import Extend._
-import Ebreak._
+// import Ebreak._
 
 class ID_EX_Message extends Bundle{
     val ALUSrc1   = Bool()
