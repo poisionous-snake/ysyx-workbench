@@ -41,6 +41,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_19;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs2;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs1;
+        CData/*0:0*/ Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h09d0560d__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h9d56945f__0;
@@ -64,6 +65,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT__idu__DOT____VdfgTmp_haa5b168b__0;
         CData/*1:0*/ Top__DOT__idu__DOT____VdfgTmp_h9e0b382a__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1bd4d9ea__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
         CData/*0:0*/ Top__DOT__idu__DOT__regs__DOT___GEN;
@@ -81,10 +83,10 @@ class VTop___024root final : public VerilatedModule {
         SData/*13:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_13;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_20;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_33;
-        SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
-        SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
     };
     struct {
+        SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
+        SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
         SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_55;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT___idu_io_RD1;
@@ -122,7 +124,7 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mepc;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT___GEN;
         IData/*31:0*/ __Vfunc_paddr_read__0__Vfuncout;
-        IData/*31:0*/ __Vfunc_paddr_read__1__Vfuncout;
+        IData/*31:0*/ __Vfunc_paddr_read__2__Vfuncout;
         IData/*31:0*/ __VstlIterCount;
         IData/*31:0*/ __VactIterCount;
         VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
