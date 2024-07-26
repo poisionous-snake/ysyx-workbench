@@ -16,7 +16,7 @@ class Top extends Module{
     val io = IO(new Bundle{
        
     })
-    // val stub = Module(new DpicStub)
+    val stub = Module(new DpicStub)
     val ifu = Module(new IFU)
     val idu = Module(new IDU)
     val exu = Module(new EXU)
