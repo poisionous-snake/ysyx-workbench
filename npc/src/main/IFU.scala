@@ -1,18 +1,19 @@
 package IFU
 import chisel3._
 import chisel3.util._
+
 import DpicStub._
 import PC._
-import ALU.ALU_op.add
 
+import InstMem._
 
-class Fetch extends BlackBox with HasBlackBoxPath{
-    val io = IO(new Bundle{
-        val pc = Input(UInt(32.W))
-        val inst = Output(UInt(32.W))
-    })
-    addPath("./src/main/resources/ifu-dpic.sv")
-}
+// class Fetch extends BlackBox with HasBlackBoxPath{
+//     val io = IO(new Bundle{
+//         val pc = Input(UInt(32.W))
+//         val inst = Output(UInt(32.W))
+//     })
+//     addPath("./src/main/resources/ifu-dpic.sv")
+// }
 
 class IFU extends  Module{
     val io = IO(new Bundle{
@@ -42,9 +43,15 @@ class IFU extends  Module{
     pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
-    val fetch = Module(new Fetch)
-    fetch.io.pc := pc.io.pc
-    io.o_inst := fetch.io.inst
+    /* DPI-C */
+    // val fetch = Module(new Fetch)
+    // fetch.io.pc := pc.io.pc
+    // io.o_inst := fetch.io.inst   
+    
+    /* Performance test */
+    val imem = Module(new InstMem)
+    imem.io.pc := pc.io.pc 
+    io.o_inst := imem.io.inst   
 } 
 
 

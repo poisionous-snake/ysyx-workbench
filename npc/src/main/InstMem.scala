@@ -1,0 +1,13 @@
+package InstMem
+
+import chisel3._
+import chisel3.util._
+
+class InstMem extends Module{
+    val io = IO(new Bundle{
+        val pc = Input(UInt(8.W))
+        val inst = Output(UInt(32.W))
+    })
+    val M = Mem(1024/4, UInt(32.W))
+    io.inst := M(io.pc)
+}

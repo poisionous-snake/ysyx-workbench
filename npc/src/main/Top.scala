@@ -9,6 +9,9 @@ import IDU._
 import LSU._
 import IFU._
 
+import InstMem._
+import DataMem._
+
 class Top extends Module{ 
     val io = IO(new Bundle{
        
@@ -20,6 +23,9 @@ class Top extends Module{
     val lsu = Module(new LSU)
     val wbu = Module(new WBU)
 
+    val imem = Module(new InstMem)
+    val dmem = Module(new DataMem)
+    
     ifu.io.PCSrc_B <> exu.io.o_Branch //Branch 有条件跳转
     ifu.io.PCSrc_J <> idu.io.out.pc_sel //Jal Jalr 无条件跳转
     ifu.io.dnpc_B <> exu.io.o_pc_taregt
