@@ -19,6 +19,8 @@ class DataMem extends Module{
         when(io.wen){
             M(io.waddr) := io.wdata
         }
+    }.otherwise{
+        io.rdata := 0.U
     }
 
 }
