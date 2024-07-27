@@ -5,6 +5,7 @@ import chisel3.util._
 import DpicStub._
 import PC._
 import Fetch._
+import SRAM._
 // import InstMem._
 
 class IFU extends  Module{
@@ -36,10 +37,15 @@ class IFU extends  Module{
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
     /* DPI-C */
-    val fetch = Module(new Fetch)
-    fetch.io.pc := pc.io.pc
-    io.o_inst := fetch.io.inst   
+    // val fetch = Module(new Fetch)
+    // fetch.io.pc := pc.io.pc
+    // io.o_inst := fetch.io.inst   
     
+    /* 将IFU访问的存储器改造成SRAM */
+    val sram_fetch = Module(new SRAM)
+    sram_fetch.io.pc := pc.io.pc
+    io.o_inst := sram_fetch.io.inst
+
     /* Performance test */
     // val imem = Module(new InstMem)
 
