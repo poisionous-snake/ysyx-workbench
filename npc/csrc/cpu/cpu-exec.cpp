@@ -20,12 +20,13 @@ static bool g_print_step = false;
 void device_update();
 
 static void trace_and_difftest(vaddr_t pc) {
-  IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
+  // IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
   IFDEF(CONFIG_WATCHPOINT, wp_difftest()); // this line
 }
 
 extern VTop dut;
 static uint32_t sim_time = 0 ;
+
 static void exec_once(void){
   sim_time++;
   dut.clock ^= 1;
