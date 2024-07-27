@@ -5,9 +5,7 @@ import chisel3.util._
 import DpicStub._
 import PC._
 import Fetch._
-import SRAM._
-// import InstMem._
-import SRAM._
+import Sram._
 
 class IFU extends  Module{
     val io = IO(new Bundle{
