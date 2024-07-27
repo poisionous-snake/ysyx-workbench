@@ -4,16 +4,8 @@ import chisel3.util._
 
 import DpicStub._
 import PC._
-
+import Fetch._
 // import InstMem._
-
-class Fetch extends BlackBox with HasBlackBoxPath{
-    val io = IO(new Bundle{
-        val pc = Input(UInt(32.W))
-        val inst = Output(UInt(32.W))
-    })
-    addPath("./src/main/resources/ifu-dpic.sv")
-}
 
 class IFU extends  Module{
     val io = IO(new Bundle{
