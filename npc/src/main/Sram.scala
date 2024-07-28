@@ -15,7 +15,7 @@ class SRAM extends Module{
     
     state := MuxLookup(state,    IDLE)(List(
            IDLE         -> Mux( io.axi.AW.valid ,   WRITE_START,IDLE    )  , 
-           WRITE_START  -> State.AXI.WRITE_VALID ,
+           WRITE_START  -> WRITE_VALID ,
            WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready,    WRITE_READY,    WRITE_VALID ),   
            WRITE_READY  -> Mux( io.axi.B.valid,    WRITE_BREADY,    WRITE_READY ),
            WRITE_BREADY -> WRITE_END    ,
