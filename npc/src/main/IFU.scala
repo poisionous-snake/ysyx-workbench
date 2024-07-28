@@ -36,7 +36,7 @@ class IFU extends  Module{
         "b101".U->io.dnpc_CSR,
         "b111".U->io.dnpc_CSR
     )) 
-    pc.io.stall := true.B   //end 
+    pc.io.stall := false.B   //end 
     pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
@@ -44,17 +44,12 @@ class IFU extends  Module{
     // val fetch = Module(new Fetch)
     // fetch.io.pc := pc.io.pc
     // io.o_inst := fetch.io.inst   
-    
-    /* 将IFU访问的存储器改造成SRAM */
-    val sram_fetch = Module(new SRAM)
-    sram_fetch.io.pc := pc.io.pc
-    io.o_inst := sram_fetch.io.inst
 
     // val rdata  = RegInit(0.U(32.W))
     // val araddr = RgeInit(0.U(32.W))
     // val state  = RegInit(0.U(4.W))
     //val IDLE::WRITE_START::WRITE_VALID::WRITE_READY::WRITE_BREADY::WRITE_END::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(11)
-    val IDLE::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(5)
+    //val IDLE::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(5)
     // state := MuxLookup(state, IDLE)(List(
     //     IDLE         -> Mux(io.i_end ,Mux(io.i_MemW,    WRITE_START, READ_START), IDLE) ,  
         
