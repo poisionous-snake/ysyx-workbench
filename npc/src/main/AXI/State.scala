@@ -17,7 +17,19 @@ object AXI_STATE {
     def READ_FINISH  =  BitPat("b1001") 
     def READ_END     =  BitPat("b1010") 
 }
-
+val 
+    IDLE         ::
+    WRITE_START  ::
+    WRITE_VALID  ::
+    WRITE_READY  ::
+    WRITE_BREADY ::
+    WRITE_END    ::
+    READ_START   ::
+    READ_VALID   ::
+    READ_READY   ::
+    READ_FINISH  ::
+    READ_END     ::
+    Nil = Enum(11)
 /* 
 WRITE_START 
 

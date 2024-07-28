@@ -1,8 +1,8 @@
 package LSU  //load store unit 
 import chisel3._
 import chisel3.util._
-import _root_.AXI.State.AXI_STATE.WRITE_START
-import _root_.AXI.State.AXI_STATE.READ_START
+import _root_.AXI.   WRITE_START
+import _root_.AXI.   READ_START
 
 class V_LSU extends BlackBox with HasBlackBoxPath{
     val io = IO (new Bundle {
@@ -24,8 +24,9 @@ class LSU extends Module {
         val i_data = Input(UInt(32.W))  //写数据
         val i_MemW = Input(Bool())   //写使能 only Store
         val o_rdata = Output(UInt(32.W))
-        val valid = Input(Bool()) // both Load  & store 
-        val axi   = new Signal.AXI
+        val valid = Input(Bool()) // both Load  & store from IDU
+        val o_end = Output(Bool())
+        val axi = new Signal.AXI
     })
     val wmask = Wire(UInt(8.W))
     wmask := MuxLookup(io.St_T, "h3".U)(Seq(
@@ -75,20 +76,20 @@ class LSU extends Module {
     // val state = RegInit(0.U(4.W))
 
     // araddr := io.addr
-    // state := MuxLookup(state, State.AXI_STATE.IDLE)(List(
-    //     State.AXI_STATE.IDLE         -> Mux(io.valid ,Mux(io.i_MemW, State.AXI_STATE.WRITE_START, READ_START), IDLE) ,  
+    // state := MuxLookup(state,    IDLE)(List(
+    //        IDLE         -> Mux(io.valid ,Mux(io.i_MemW,    WRITE_START, READ_START), IDLE) ,  
     //     /* Write */
-    //     State.AXI_STATE.WRITE_START  -> State.AXI.WRITE_VALID,
-    //     State.AXI_STATE.WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready, State.AXI_STATE.WRITE_READY, State.AXI_STATE.WRITE_VALID )   ,
-    //     State.AXI_STATE.WRITE_READY  -> Mux( io.axi.B.valid, State.AXI_STATE.WRITE_BREADY, State.AXI_STATE.WRITE_READY )   ,
-    //     State.AXI_STATE.WRITE_BREADY -> WRITE_END    ,
-    //     State.AXI_STATE.WRITE_END    -> State.AXI_STATE.IDLE,
+    //        WRITE_START  -> State.AXI.WRITE_VALID,
+    //        WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready,    WRITE_READY,    WRITE_VALID )   ,
+    //        WRITE_READY  -> Mux( io.axi.B.valid,    WRITE_BREADY,    WRITE_READY )   ,
+    //        WRITE_BREADY -> WRITE_END    ,
+    //        WRITE_END    ->    IDLE,
     //     /* Read */
-    //     State.AXI_STATE.READ_START   -> READ_VALID,
-    //     State.AXI_STATE.READ_VALID   -> Mux(io.axi.AR.ready, State.AXI_STATE.READ_READY, State.AXI_STATE.READ_VALID    )   ,
-    //     State.AXI_STATE.READ_READY   -> Mux(io.axi.R.valid , State.AXI_STATE.READ_FINISH, State.AXI_STATE.READ_READY    )  , 
-    //     State.AXI_STATE.READ_FINISH  /*-> State.AXI_STATE.READ_END   ,
-    //     State.AXI_STATE.READ_END  */   -> State.AXI_STATE.IDLE,
+    //        READ_START   -> READ_VALID,
+    //        READ_VALID   -> Mux(io.axi.AR.ready,    READ_READY,    READ_VALID    )   ,
+    //        READ_READY   -> Mux(io.axi.R.valid ,    READ_FINISH,    READ_READY    )  , 
+    //        READ_FINISH  /*->    READ_END   ,
+    //        READ_END  */   ->    IDLE,
     // ))
 
     // switch (state){
@@ -98,48 +99,48 @@ class LSU extends Module {
     //     io.axi.R.ready := false.U
     //     io.axi.B.ready := false.U 
 
-    //     // isCase(State.AXI_STATE.IDLE){
+    //     // isCase(   IDLE){
 
     //     // }
     //     // /* WRITE */
-    //     // isCase(State.AXI_STATE.WRITE_START){
+    //     // isCase(   WRITE_START){
             
     //     // }
-    //     // isCase(State.AXI_STATE.WRITE_VALID){
+    //     // isCase(   WRITE_VALID){
 
     //     // }
-    //     // isCase(State.AXI_STATE.WRITE_VALID){
+    //     // isCase(   WRITE_VALID){
 
     //     // }
-    //     // isCase(State.AXI_STATE.WRITE_VALID){
+    //     // isCase(   WRITE_VALID){
 
     //     // }
-    //     // isCase(State.AXI_STATE.WRITE_VALID){
+    //     // isCase(   WRITE_VALID){
 
     //     // }
     //     /* READ */
-    //     isCase(State.AXI_STATE.READ_START){
+    //     isCase(   READ_START){
     //         io.axi.AR.araddr := araddr 
     //         io.axi.AR.valid  := true.B
     //     }
-    //     isCase(State.AXI_STATE.READ_VALID){
+    //     isCase(   READ_VALID){
     //         io.axi.AR.valid := true.B  //slave读数据需要时间
     //     }
     //     //read ready         isCa()
-    //     isCase(State.AXI_STATE.WRITE_ready){
+    //     isCase(   WRITE_ready){
             
     //     }
-    //     isCase(State.AXI_STATE.READ_FINISH){
+    //     isCase(   READ_FINISH){
     //         rdata := io.axi.R.bits.rdata
     //         io.axi.R.ready := true.B
     //     }
-    //     // isCase(State.AXI_STATE.r_VALID){
+    //     // isCase(   r_VALID){
 
     //     // }
-    //     isCase(State.AXI_STATE.READ_END){
+    //     isCase(   READ_END){
 
     //     }
-    //     // isCase(State.AXI_STATE.WRITE_VALID){
+    //     // isCase(   WRITE_VALID){
 
     //     // }
     //     defualt{
