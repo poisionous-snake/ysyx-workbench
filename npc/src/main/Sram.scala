@@ -3,8 +3,8 @@ import chisel3._
 import chisel3.util._
 
 import Fetch._
-import AXI.Signal
-import AXI.State
+// import AXI.Signal
+// import AXI.State
 
 class SRAM extends Module{
     val io = IO(new Bundle{

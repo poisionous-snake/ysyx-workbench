@@ -3,6 +3,7 @@ import chisel3._
 import chisel3.util._
 import _root_.AXI.   WRITE_START
 import _root_.AXI.   READ_START
+import _root_.AXI.Signal
 
 class V_LSU extends BlackBox with HasBlackBoxPath{
     val io = IO (new Bundle {
