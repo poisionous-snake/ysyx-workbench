@@ -25,7 +25,7 @@ static void trace_and_difftest(vaddr_t pc) {
 }
 
 extern VTop dut;
-static uint32_t sim_time = 0 ;
+static uint32_t sim_time = 0;
 
 static void exec_once(void){
   sim_time++;

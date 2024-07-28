@@ -45,12 +45,84 @@ class IFU extends  Module{
     sram_fetch.io.pc := pc.io.pc
     io.o_inst := sram_fetch.io.inst
 
-    /* Performance test */
-    // val imem = Module(new InstMem)
+    val rdata  = RegInit(0.U(32.W))
+    val araddr = RgeInit(0.U(32.W))
+    val state  = RegInit(0.U(4.W))
 
-    // imem.io.pc := pc.io.pc 
-    // io.o_inst := imem.io.inst   
-} 
+    state := MuxLookup(state, State.AXI_STATE.IDLE)(List(
+        State.AXI_STATE.IDLE         -> Mux(io.valid ,Mux(io.i_MemW, State.AXI_STATE.WRITE_START, READ_START), IDLE) ,  
+        /* Write */
+        State.AXI_STATE.WRITE_START  -> State.AXI.WRITE_VALID,
+        State.AXI_STATE.WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready, State.AXI_STATE.WRITE_READY, State.AXI_STATE.WRITE_VALID )   ,
+        State.AXI_STATE.WRITE_READY  -> Mux( io.axi.B.valid, State.AXI_STATE.WRITE_BREADY, State.AXI_STATE.WRITE_READY )   ,
+        State.AXI_STATE.WRITE_BREADY -> WRITE_END    ,
+        State.AXI_STATE.WRITE_END    -> State.AXI_STATE.IDLE,
+        /* Read */
+        State.AXI_STATE.READ_START   -> READ_VALID,
+        State.AXI_STATE.READ_VALID   -> Mux(io.axi.AR.ready, State.AXI_STATE.READ_READY, State.AXI_STATE.READ_VALID    )   ,
+        State.AXI_STATE.READ_READY   -> Mux(io.axi.R.valid , State.AXI_STATE.READ_FINISH, State.AXI_STATE.READ_READY    )  , 
+        State.AXI_STATE.READ_FINISH  /*-> State.AXI_STATE.READ_END   ,
+        State.AXI_STATE.READ_END  */   -> State.AXI_STATE.IDLE,
+    ))
+
+    switch (state){
+        io.axi.AW.valid := false.U
+        io.axi.W.valid := false.U
+        io.axi.AR.valid := false.U
+        io.axi.R.ready := false.U
+        io.axi.B.ready := false.U 
+
+        isCase(State.AXI_STATE.IDLE){
+
+        }
+        /* WRITE */
+        isCase(State.AXI_STATE.WRITE_START){
+            
+        }
+        isCase(State.AXI_STATE.WRITE_VALID){
+
+        }
+        isCase(State.AXI_STATE.WRITE_VALID){
+
+        }
+        isCase(State.AXI_STATE.WRITE_VALID){
+
+        }
+        isCase(State.AXI_STATE.WRITE_VALID){
+
+        }
+        /* READ */
+        isCase(State.AXI_STATE.READ_START){
+            io.axi.AR.araddr := araddr 
+            io.axi.AR.valid  := true.B
+        }
+        isCase(State.AXI_STATE.READ_VALID){
+            io.axi.AR.valid := true.B  //slave读数据需要时间
+        }
+        //read ready         isCa()
+        isCase(State.AXI_STATE.WRITE_ready){
+            
+        }
+        isCase(State.AXI_STATE.READ_FINISH){
+            rdata := io.axi.R.bits.rdata
+            io.axi.R.ready := true.B
+        }
+        // isCase(State.AXI_STATE.r_VALID){
+
+        // }
+        isCase(State.AXI_STATE.READ_END){
+
+        }
+        // isCase(State.AXI_STATE.WRITE_VALID){
+
+        // }
+        default{
+            
+        }
+    }
+    io.o_rdata := rdata
+}
+
 
 
 
