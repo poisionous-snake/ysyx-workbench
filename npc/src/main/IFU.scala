@@ -3,6 +3,7 @@ import chisel3._
 import chisel3.util._
 
 import DpicStub._
+import AXI.Signal
 import PC._
 import Fetch._
 import Sram._
@@ -18,6 +19,7 @@ class IFU extends  Module{
         val isMRET   = Input(Bool())
         val out      = Output(UInt(32.W))   
         val o_inst   = Output(UInt(32.W))
+        val axi      = new Signal.AXI
         // val i_end    = Input(Bool()) // from WBU WBU写回完成之后PC再加4 
         //在WBU read/write的最后一个state， 发出end信号
     })
@@ -51,8 +53,8 @@ class IFU extends  Module{
     // val rdata  = RegInit(0.U(32.W))
     // val araddr = RgeInit(0.U(32.W))
     // val state  = RegInit(0.U(4.W))
-    // // val IDLE::WRITE_START::WRITE_VALID::WRITE_READY::WRITE_BREADY::WRITE_END::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(11)
-    // val IDLE::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(5)
+    //val IDLE::WRITE_START::WRITE_VALID::WRITE_READY::WRITE_BREADY::WRITE_END::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(11)
+    val IDLE::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(5)
     // state := MuxLookup(state, IDLE)(List(
     //     IDLE         -> Mux(io.i_end ,Mux(io.i_MemW,    WRITE_START, READ_START), IDLE) ,  
         
@@ -76,48 +78,48 @@ class IFU extends  Module{
     //     io.axi.R.ready := false.U
     //     io.axi.B.ready := false.U 
 
-    //     isCase(   IDLE){
+    //     is(   IDLE){
 
     //     }
     //     /* WRITE */
-    //     // isCase(   WRITE_START){
+    //     // is(   WRITE_START){
             
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
     //     /* READ */
-    //     isCase(   READ_START){
+    //     is(   READ_START){
     //         io.axi.AR.araddr := araddr 
     //         io.axi.AR.valid  := true.B
     //     }
-    //     isCase(   READ_VALID){
+    //     is(   READ_VALID){
     //         io.axi.AR.valid := true.B  //slave读数据需要时间
     //     }
     //     //read ready         isCa()
-    //     isCase(   WRITE_ready){
+    //     is(   WRITE_ready){
             
     //     }
-    //     isCase(   READ_FINISH){
+    //     is(   READ_FINISH){
     //         rdata := io.axi.R.bits.rdata
     //         io.axi.R.ready := true.B
     //     }
-    //     // isCase(   READ_VALID){
+    //     // is(   READ_VALID){
 
     //     // }
-    //     isCase(   READ_END){
+    //     is(   READ_END){
 
     //     }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
     //     default{

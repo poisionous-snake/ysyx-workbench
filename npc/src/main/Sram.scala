@@ -3,77 +3,51 @@ import chisel3._
 import chisel3.util._
 
 import Fetch._
-// import AXI.Signal
+import AXI.Signal
 // import AXI.State
 
 class SRAM extends Module{
     val io = IO(new Bundle{
-        // val axi = Flipped(new Signal.AXI)
-        val pc = Input(UInt(32.W))
-        val inst = Output(UInt(32.W))
+        val axi = Flipped(new Signal.AXI)
     })
-    val inst_fetch = Module(new Fetch)
-    inst_fetch.io.pc := io.pc
-    io.inst := inst_fetch.io.inst
-    // val state = RegInit(0.U(4.W))
     
-    // state := MuxLookup(state,    IDLE)(List(
-    //        IDLE         -> Mux( io.axi.AW.valid ,   WRITE_START,IDLE    )  , 
-    //        WRITE_START  -> WRITE_VALID ,
-    //        WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready,    WRITE_READY,    WRITE_VALID ),   
-    //        WRITE_READY  -> Mux( io.axi.B.valid,    WRITE_BREADY,    WRITE_READY ),
-    //        WRITE_BREADY -> WRITE_END    ,
-    //        WRITE_END    ->    IDLE,
-    //        READ_START   -> READ_VALID,
-    //        READ_VALID   -> Mux(io.axi.AR.ready, READ_READY, READ_VALID    )   ,
-    //        READ_READY   -> Mux(io.axi.R.valid , READ_FINISH, READ_READY    )  , 
-    //        READ_FINISH  -> READ_END   ,
-    //        READ_END     -> IDLE
-    // ))
+    /* Wrapped as DPI-C */
+    val inst_fetch = Module(new Fetch)
+    val rdata = RegInit(UInt(32.W))
+    inst_fetch.io.pc := io.axi.AR.bits.araddr
+    rdata := inst_fetch.io.inst       
 
-    // switch (state){
-    //     io.axi.AW.ready := false.B
-    //     io.axi.W.ready  := false.B
-    //     io.axi.AR.ready := false.B
-    //     io.axi.R.valid  := false.B
-    //     io.axi.B.valid  := false.B 
+    val state = RegInit(0.U(4.W))
+    val idle :: wait_ready :: Nil = Enum(2)
 
-    //     is(   IDLE){
-    //         io.axi.AW.ready := true.B
-    //         io.axi.W.ready  := true.B
-    //         io.axi.AR.ready := true.B
-    //         io.axi.R.valid  := true.B
-    //         io.axi.B.valid  := true.B 
-    //     }
-    //     is(   WRITE_START){
+    state := MuxLookup(state, idle)(List(
+        idle       -> Mux(io.axi.AR.valid & io.axi.AR.ready, wait_ready, idle ),
+        wait_ready -> Mux(io.axi.R.ready & io.axi.R.valid, idle ,wait_ready )
+    ))
+    
+    switch (state){
+        is(idle){
+            /* Read */        
+            io.axi.AR.ready := true.B
+            io.axi.R.valid  := false.B
+            /* Write */
+            io.axi.AW.ready := false.B
+            io.axi.W.ready  := false.B
+            io.axi.B.valid  := false.B 
 
-    //     }
-    //     is(   WRITE_VALID){
+        }
 
-    //     }
-    //     is(   WRITE_VALID){
+        is(wait_ready){
+            /* Read */        
+            io.axi.AR.ready := false.B
+            io.axi.R.valid  := true.B
+            /* Write */
+            io.axi.AW.ready := false.B
+            io.axi.W.ready  := false.B
+            io.axi.B.valid  := false.B 
 
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    //     isCase(   WRITE_VALID){
-
-    //     }
-    // }
+            io.axi.R.bits.rdata := rdata
+            
+        }
+    }
 }

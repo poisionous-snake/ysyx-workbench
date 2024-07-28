@@ -9,8 +9,7 @@ import IDU._
 import LSU._
 import IFU._
 
-// import InstMem._
-// import DataMem._
+import Sram._
 
 class Top extends Module{ 
     val io = IO(new Bundle{
@@ -23,8 +22,8 @@ class Top extends Module{
     val lsu = Module(new LSU)
     val wbu = Module(new WBU)
 
-    // val imem = Module(new InstMem)
-    // val dmem = Module(new DataMem)
+    val imem = Module(new SRAM)
+    // val dmem = Module(new SRAM)
 
     ifu.io.PCSrc_B <> exu.io.o_Branch //Branch 有条件跳转
     ifu.io.PCSrc_J <> idu.io.out.pc_sel //Jal Jalr 无条件跳转
@@ -69,6 +68,7 @@ class Top extends Module{
 
     /* multi-cycle signals */
     // ifu.io.i_end <> ifu.io.i_end
+    ifu.io.axi <> imem.io.axi
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)

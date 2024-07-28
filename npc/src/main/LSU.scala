@@ -100,48 +100,48 @@ class LSU extends Module {
     //     io.axi.R.ready := false.U
     //     io.axi.B.ready := false.U 
 
-    //     // isCase(   IDLE){
+    //     // is(   IDLE){
 
     //     // }
     //     // /* WRITE */
-    //     // isCase(   WRITE_START){
+    //     // is(   WRITE_START){
             
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
     //     /* READ */
-    //     isCase(   READ_START){
+    //     is(   READ_START){
     //         io.axi.AR.araddr := araddr 
     //         io.axi.AR.valid  := true.B
     //     }
-    //     isCase(   READ_VALID){
+    //     is(   READ_VALID){
     //         io.axi.AR.valid := true.B  //slave读数据需要时间
     //     }
     //     //read ready         isCa()
-    //     isCase(   WRITE_ready){
+    //     is(   WRITE_ready){
             
     //     }
-    //     isCase(   READ_FINISH){
+    //     is(   READ_FINISH){
     //         rdata := io.axi.R.bits.rdata
     //         io.axi.R.ready := true.B
     //     }
-    //     // isCase(   r_VALID){
+    //     // is(   r_VALID){
 
     //     // }
-    //     isCase(   READ_END){
+    //     is(   READ_END){
 
     //     }
-    //     // isCase(   WRITE_VALID){
+    //     // is(   WRITE_VALID){
 
     //     // }
     //     defualt{
