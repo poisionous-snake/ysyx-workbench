@@ -13,7 +13,7 @@ class SRAM extends Module{
     
     /* Wrapped as DPI-C */
     val inst_fetch = Module(new Fetch)
-    val rdata = RegInit(UInt(32.W))
+    val rdata = RegInit(0.U(32.W))
     inst_fetch.io.pc := io.axi.AR.bits.araddr
     rdata := inst_fetch.io.inst       
 
