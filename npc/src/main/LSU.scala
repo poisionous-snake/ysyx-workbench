@@ -26,7 +26,7 @@ class LSU extends Module {
         val i_MemW = Input(Bool())   //写使能 only Store
         val o_rdata = Output(UInt(32.W))
         val valid = Input(Bool()) // both Load  & store from IDU
-        val o_end = Output(Bool())
+        // val o_end = Output(Bool())
         val axi = new Signal.AXI
     })
     val wmask = Wire(UInt(8.W))

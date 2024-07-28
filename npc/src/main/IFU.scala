@@ -18,7 +18,7 @@ class IFU extends  Module{
         val isMRET   = Input(Bool())
         val out      = Output(UInt(32.W))   
         val o_inst   = Output(UInt(32.W))
-        val i_end    = Input(Bool()) // from WBU WBU写回完成之后PC再加4 
+        // val i_end    = Input(Bool()) // from WBU WBU写回完成之后PC再加4 
         //在WBU read/write的最后一个state， 发出end信号
     })
     /* 
@@ -34,7 +34,7 @@ class IFU extends  Module{
         "b101".U->io.dnpc_CSR,
         "b111".U->io.dnpc_CSR
     )) 
-    pc.io.stall := ~io.i_end    //end 
+    pc.io.stall := true.B   //end 
     pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
