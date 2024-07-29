@@ -23,13 +23,9 @@ class VTop___024root final : public VerilatedModule {
         VL_IN8(reset,0,0);
         CData/*2:0*/ Top__DOT___idu_io_out_Ld_T;
         CData/*1:0*/ Top__DOT___idu_io_out_St_T;
-        CData/*2:0*/ Top__DOT___idu_io_out_br_type;
         CData/*1:0*/ Top__DOT___idu_io_out_WB_Src;
         CData/*3:0*/ Top__DOT___idu_io_out_ALUCtrl;
-        CData/*0:0*/ Top__DOT___idu_io_out_pc_sel;
-        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*0:0*/ Top__DOT__ifu__DOT__state;
-        CData/*0:0*/ Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_1;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_3;
@@ -51,22 +47,18 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h09d0560d__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h9d56945f__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h2eb53989__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h562311a4__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b25c036__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b1fc553__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h944b3323__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b3da09c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hfde5e981__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h574ea676__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h81a6f113__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h533b50d8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b21f083__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he1647bae__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b1fc553__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h4b3da09c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h3d5139f8__0;
         CData/*3:0*/ Top__DOT__idu__DOT____VdfgTmp_hb3475881__0;
@@ -76,17 +68,9 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT__idu__DOT____VdfgTmp_h9e0b382a__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
         CData/*0:0*/ Top__DOT__idu__DOT__regs__DOT___GEN;
         CData/*0:0*/ Top__DOT__idu__DOT__extend__DOT____VdfgTmp_h8dab74a5__0;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___slt_result_T_4;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___sltu_result_T_2;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp_0;
-        CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___io_Branch_T_20;
-    };
-    struct {
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0;
-        CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
         CData/*3:0*/ Top__DOT__imem__DOT__state;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_arready_0;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_6;
@@ -99,17 +83,17 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ __VactContinue;
         SData/*11:0*/ Top__DOT___idu_io_CSR_rs;
         SData/*15:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_12;
+    };
+    struct {
         SData/*13:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_13;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_20;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_33;
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
-        SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_55;
         SData/*11:0*/ __VdfgTmp_hb2d4cb2e__0;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT___idu_io_RD1;
         IData/*31:0*/ Top__DOT___idu_io_RD2;
-        IData/*31:0*/ Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc;
         IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
         IData/*29:0*/ Top__DOT__idu__DOT__output_invInputs;
         IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_24;
@@ -149,8 +133,6 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ __Vfunc_paddr_read__3__Vfuncout;
         IData/*31:0*/ __VstlIterCount;
         IData/*31:0*/ __VactIterCount;
-    };
-    struct {
         VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
     };
     VlTriggerVec<1> __VstlTriggered;
