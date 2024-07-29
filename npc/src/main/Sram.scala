@@ -53,7 +53,7 @@ class SRAM extends Module {
   Write transaction dependencies
   - the master must
    */
-  w_state := MuxLookup(state, w_idle)(
+  w_state := MuxLookup(w_state, w_idle)(
     List(
       w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
       w_start -> Mux(io.axi.bready, w_start, w_end),
