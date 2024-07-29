@@ -42,19 +42,19 @@ class IFU extends  Module{
     io.out := pc.io.pc
     val state = RegInit(0.U(1.W))
     val ifu_idle :: ifu_read_start :: Nil = Enum(1)
-    state := MuxLookup(state, idle)(List(
+    state := MuxLookup(state, ifu_idle)(List(
         ifu_idle       -> Mux(io.axi.arready & io.axi.arvalid, ifu_read_start, ifu_idle ),
         ifu_read_start -> Mux(io.axi.rready  & io.axi.rvalid , ifu_idle , ifu_read_start )
     ))
     switch(state){
-        is(idle){
+        is(ifu_idle){
             io.axi.arvalid := true.B
             io.axi.rready := false.B
             io.axi.araddr := pc.io.pc 
             pc.io.stall := false.B 
             io.o_inst := 0.U
         }
-        is(read_start){
+        is(ifu_read_start){
             io.axi.arvalid := false.B
             io.axi.rready := true.B
             io.axi.araddr := 0.U 
