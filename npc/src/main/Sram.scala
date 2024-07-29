@@ -29,6 +29,13 @@ class SRAM extends Module {
 
   val w_idle :: w_start :: w_bready :: w_end :: Nil = Enum(4)
   val w_state = RegInit(0.U(4.W))
+  when(w_state === w_idle){
+
+  }.elsewhen(w_state === w_start ){
+
+  }.otherwise{
+
+  }
   /*
   VALID mustnot be dependent of READY
 
