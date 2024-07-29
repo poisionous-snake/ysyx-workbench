@@ -33,6 +33,10 @@ class SRAM extends Module{
         io.axi.awready := false.B
         io.axi.wready  := false.B
         io.axi.bvalid  := false.B 
+
+        io.axi.rdata := 0.U 
+        io.axi.awready := false.B 
+        io.axi.wready := false.B
     }.elsewhen(state === wait_ready){
         /* Read */        
         io.axi.arready := false.B
@@ -42,11 +46,16 @@ class SRAM extends Module{
         io.axi.wready  := false.B
         io.axi.bvalid  := false.B 
 
-        io.axi.rdata := rdata   
+        io.axi.rdata := rdata 
+        io.axi.awready := false.B 
+        io.axi.wready := false.B  
     }.otherwise{
         io.axi.rvalid := false.B
         io.axi.bvalid := false.B
-        // io.axi.araddr  := 0.U
+        io.axi.rdata := 0.U
+        io.axi.awready := false.B 
+        io.axi.wready := false.B
     }
+    
     
 }

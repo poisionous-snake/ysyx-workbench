@@ -56,6 +56,14 @@ class LSU extends Module {
         "b011".U -> Cat(Fill(16,0.U),dpic.io.r_data(15,0)),
         "b100".U -> Cat(Fill(24,0.U),dpic.io.r_data(7,0))
     ))
+    io.axi.arvalid := false.B 
+    io.axi.araddr := 0.U 
+    io.axi.rready := false.B 
+    io.axi.awvalid := false.B 
+    io.axi.awaddr := 0.U
+    io.axi.wdata := 0.U 
+    io.axi.wstrb := 0.U 
+     
 
     /* Performance test */
     // val dmem = Module(new DataMem)
