@@ -22,8 +22,8 @@ class SRAM extends Module {
 
   state := MuxLookup(state, idle)(
     List(
-      idle -> Mux(io.axi.arvalid & io.axi.arready, wait_ready, idle),
-      wait_ready -> Mux(io.axi.rready & io.axi.rvalid, idle, wait_ready)
+      idle -> Mux(io.axi.arvalid , wait_ready, idle),
+      wait_ready -> Mux(io.axi.rready , idle, wait_ready)
     )
   )
 
