@@ -37,7 +37,6 @@ class SRAM extends Module {
     io.axi.wready := false.B
     io.axi.bvalid := false.B
 
-    io.axi.rdata := 0.U
     io.axi.awready := false.B
     io.axi.wready := false.B
   }.elsewhen(state === wait_ready) {
