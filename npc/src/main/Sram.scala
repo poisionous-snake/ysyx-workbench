@@ -21,7 +21,7 @@ class SRAM extends Module {
   /* val  */
 
   val w_idle :: w_start :: w_bready :: w_end :: Nil = Enum(4)
-  val w_state = RegInit(UInt(32.W))
+  val w_state = RegInit(0.U(4.W))
   /*
   VALID mustnot be dependent of READY
 
