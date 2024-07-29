@@ -17,11 +17,9 @@ class IFU extends Module {
     val dnpc_CSR = Input(UInt(32.W))
     val isECALL = Input(Bool())
     val isMRET = Input(Bool())
-    val out = Output(UInt(32.W))  // pc 
-    val o_inst = Output(UInt(32.W))   // inst 
+    val out = Output(UInt(32.W)) // pc
+    val o_inst = Output(UInt(32.W)) // inst
     val axi = new Signal.AXI
-    // val i_end    = Input(Bool()) // from WBU WBU写回完成之后PC再加4
-    // 在WBU read/write的最后一个state， 发出end信号
   })
   /*
     借助DPI-C 实现  将out都拉到顶层模块
@@ -44,7 +42,7 @@ class IFU extends Module {
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
 
-    val idle :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
+  val idle :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
     Enum(6)
   // io.axi.arvalid := false.B
   // io.axi.araddr := 0.U
@@ -65,11 +63,11 @@ class IFU extends Module {
     List(
       idle /*-> read_start,
       /* read */
-      read_start */-> read_valid,
+      read_start */ -> read_valid,
       read_valid -> Mux(io.axi.arready, read_ready, read_valid),
       read_ready -> Mux(io.axi.rvalid, read_finish, read_ready),
-      read_finish /*-> read_end,
-      read_end */-> idle
+      read_finish -> read_end,
+      read_end  -> idle
     )
   )
 
@@ -87,7 +85,7 @@ class IFU extends Module {
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
-  /* full initialize*/ 
+  /* full initialize*/
   /* you cant order a circuit to  */
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
@@ -103,40 +101,45 @@ class IFU extends Module {
     //   io.axi.arvalid := true.B
     //   io.axi.rready := false.B
     // }
+    //把pc 传给 MEM 后， pc 都不能 变
     .elsewhen(state === read_valid) {
       araddr := pc.io.pc
-      pc.io.stall := true.B 
+      pc.io.stall := true.B  // PC 暂停
       io.axi.arvalid := true.B
       io.axi.rready := false.B
     }
     .elsewhen(state === read_ready) {
-      io.axi.arvalid := false.B 
+      pc.io.stall := true.B // PC 暂停
+      io.axi.arvalid := false.B
       io.axi.rready := true.B
     }
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
-      io.axi.awvalid := false.B
+      io.axi.awvalid := true.B
       io.axi.rready := true.B
       /*  */
-      pc.io.stall := false.B
+      pc.io.stall := true.B // 把 pc 
     }
-    .elsewhen(state === read_end) {}
+    .elsewhen(state === read_end) {
+                 pc.io.stall := false.B       // 等一拍到上升沿后 rdata 才会变， 这是时候传出 rdata的值才有效 而非 全0 ， 如果不用 寄存器 暂时存储 rdata的值， 就会出现 没有完全初始化的现象
+    }
     .otherwise {
-     io.axi.awvalid := false.B
-     io.axi.wvalid := false.B
-     io.axi.arvalid := false.B
-     io.axi.rready := false.B
-     io.axi.bready := false.B
+      io.axi.awvalid := false.B
+      io.axi.wvalid := false.B
+      io.axi.arvalid := false.B
+      io.axi.rready := false.B
+      io.axi.bready := false.B
+      pc.io.stall := true.B 
     }
   // io.axi.arvalid := arvalid
- io.axi.araddr := araddr
-  //io.axi.rready := rready
-  //io.axi.awvalid := awvalid
+  io.axi.araddr := araddr
+  // io.axi.rready := rready
+  // io.axi.awvalid := awvalid
   io.axi.awaddr := awaddr
-  //io.axi.wvalid := wvalid
+  // io.axi.wvalid := wvalid
   io.axi.wdata := wdata
   io.axi.wstrb := "b1111".U
-  //io.axi.bready := bready
+  // io.axi.bready := bready
 
   /*  */
   io.o_inst := rdata
