@@ -107,8 +107,8 @@ class IFU extends Module {
       io.axi.rready := false.B
     }
     .elsewhen(state === read_ready) {
-      io.axi.arvlid := false.B 
-      io.axi.rready := true.B
+      // io.axi.arvalid := false.B 
+      // io.axi.rready := true.B
     }
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
