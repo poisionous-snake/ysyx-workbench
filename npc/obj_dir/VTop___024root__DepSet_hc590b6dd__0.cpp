@@ -235,10 +235,10 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
         vlSelf->Top__DOT__imem__DOT__state = 0U;
     } else {
         vlSelf->Top__DOT__lsu__DOT__state = vlSelf->Top__DOT__lsu__DOT__casez_tmp_0;
-        if ((1U & (~ (((((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                         | (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))) 
-                        | (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))) 
-                       | (3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))) 
+        if ((1U & (~ (((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                       | ((1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                          | ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                             | (3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))))) 
                       | (4U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)))))) {
             vlSelf->Top__DOT__ifu__DOT__rdata = (((1U 
                                                    != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
