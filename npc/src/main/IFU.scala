@@ -17,8 +17,8 @@ class IFU extends Module {
     val dnpc_CSR = Input(UInt(32.W))
     val isECALL = Input(Bool())
     val isMRET = Input(Bool())
-    // val out = Output(UInt(32.W))
-    val o_inst = Output(UInt(32.W))
+    val out = Output(UInt(32.W))  // pc 
+    val o_inst = Output(UInt(32.W))   // inst 
     val axi = new Signal.AXI
     // val i_end    = Input(Bool()) // from WBU WBU写回完成之后PC再加4
     // 在WBU read/write的最后一个state， 发出end信号
@@ -42,7 +42,7 @@ class IFU extends Module {
   pc.io.stall := false.B // end
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
-//   io.out := pc.io.pc
+  io.out := pc.io.pc
 //   val state = RegInit(0.U(1.W))
 //   val ifu_idle :: ifu_read_start :: Nil = Enum(2)
 //   state := MuxLookup(state, ifu_idle)(
@@ -169,6 +169,9 @@ class IFU extends Module {
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
       io.axi.rready := true.B
+
+      /*  */
+      pc.io.stall = false.B
     }
     .elsewhen(state === read_end) {}
     .otherwise {
