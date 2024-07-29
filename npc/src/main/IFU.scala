@@ -116,21 +116,21 @@ class IFU extends Module {
     }
     .elsewhen(state === read_end) {}
     .otherwise {
-      awvalid := false.B
-      wvalid := false.B
-      arvalid := false.B
-      rready := false.B
-      bready := false.B
+     io.axi.awvalid := false.B
+     io.axi.wvalid := false.B
+     io.axi.arvalid := false.B
+     io.axi.rready := false.B
+     io.axi.bready := false.B
     }
   // io.axi.arvalid := arvalid
  io.axi.araddr := araddr
   //io.axi.rready := rready
-  io.axi.awvalid := awvalid
+  //io.axi.awvalid := awvalid
   io.axi.awaddr := awaddr
-  io.axi.wvalid := wvalid
+  //io.axi.wvalid := wvalid
   io.axi.wdata := wdata
   io.axi.wstrb := "b1111".U
-  io.axi.bready := bready
+  //io.axi.bready := bready
 
   /*  */
   io.o_inst := rdata
