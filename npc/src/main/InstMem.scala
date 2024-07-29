@@ -8,7 +8,7 @@
 //     val io = IO(new Bundle{
 //         val pc = Input(UInt(8.W))
 //         val inst = Output(UInt(32.W))
-//     }) 
+//     })
 //     // val M = Mem(1024/4, UInt(32.W))
 //     // io.inst := M(io.pc)
 //     val regOfVec = RegInit(VecInit(Seq.fill(1024/4)(0.U(32.W)))) // E extention 16 Register of 32-bit UInts

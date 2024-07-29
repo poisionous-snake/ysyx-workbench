@@ -4,59 +4,84 @@ import chisel3.util._
 import chisel3.experimental._
 
 object ALU_op {
-    val add :: sub :: slt :: sltu :: and :: or :: xor :: sll :: srl :: sra :: Nil = Enum(10) 
+  val add :: sub :: slt :: sltu :: and :: or :: xor :: sll :: srl :: sra :: Nil =
+    Enum(10)
 }
 
-class ALUIO extends Bundle{
-    val data1   = Input(UInt(32.W))
-    val data2   = Input(UInt(32.W))
-    val br_type = Input (UInt(3.W))
-    val alu_op = Input(UInt(4.W))
-    val Branch = Output(Bool())  // PCSrc 
-    val result  = Output(UInt(32.W))
+class ALUIO extends Bundle {
+  val data1 = Input(UInt(32.W))
+  val data2 = Input(UInt(32.W))
+  val br_type = Input(UInt(3.W))
+  val alu_op = Input(UInt(4.W))
+  val Branch = Output(Bool()) // PCSrc
+  val result = Output(UInt(32.W))
 }
 
 class ALU extends Module {
-    val io = IO(new ALUIO)
+  val io = IO(new ALUIO)
 
-    val adder1       = Wire(UInt(32.W))
-    val adder2       = Wire(UInt(32.W))
-    val adder_cin    = Wire(UInt( 1.W))
-    val adder_result = Wire(UInt(32.W))
-    val adder_cout   = Wire(UInt( 1.W))
+  val adder1 = Wire(UInt(32.W))
+  val adder2 = Wire(UInt(32.W))
+  val adder_cin = Wire(UInt(1.W))
+  val adder_result = Wire(UInt(32.W))
+  val adder_cout = Wire(UInt(1.W))
 
-    adder1    := io.data1 
-    adder2    := Mux(((io.alu_op === ALU_op.sub)|(io.alu_op === ALU_op.slt)|(io.alu_op === ALU_op.sltu )), ~io.data2, io.data2) 
-    adder_cin := Mux(((io.alu_op === ALU_op.sub)|(io.alu_op === ALU_op.slt)|(io.alu_op === ALU_op.sltu )),    "b1".U,   "b0".U)
-    val temp = Wire(UInt(33.W))
-    temp := adder1 + adder2 + adder_cin
-    adder_cout := temp(32)
-    adder_result := temp(31, 0)
+  adder1 := io.data1
+  adder2 := Mux(
+    ((io.alu_op === ALU_op.sub) | (io.alu_op === ALU_op.slt) | (io.alu_op === ALU_op.sltu)),
+    ~io.data2,
+    io.data2
+  )
+  adder_cin := Mux(
+    ((io.alu_op === ALU_op.sub) | (io.alu_op === ALU_op.slt) | (io.alu_op === ALU_op.sltu)),
+    "b1".U,
+    "b0".U
+  )
+  val temp = Wire(UInt(33.W))
+  temp := adder1 + adder2 + adder_cin
+  adder_cout := temp(32)
+  adder_result := temp(31, 0)
 
-    val slt_result  = Cat(Fill(31, 0.U), Mux(io.data1.asSInt < io.data2.asSInt, 1.U , 0.U))
-    //( (io.data2(31) & ~io.data1(31)) | (~(io.data2(31) ^ io.data1(31)) & adder_result(31)) ))
-    val sltu_result = Cat(Fill(31, 0.U), Mux(io.data1 < io.data2, 1.U, 0.U))
+  val slt_result =
+    Cat(Fill(31, 0.U), Mux(io.data1.asSInt < io.data2.asSInt, 1.U, 0.U))
+  // ( (io.data2(31) & ~io.data1(31)) | (~(io.data2(31) ^ io.data1(31)) & adder_result(31)) ))
+  val sltu_result = Cat(Fill(31, 0.U), Mux(io.data1 < io.data2, 1.U, 0.U))
 
-    val newValue = Seq(
-        ALU_op.add   -> (   adder_result  )  ,                 
-        ALU_op.sub   -> (   adder_result  )  ,                   
-        ALU_op.slt   -> (   slt_result  )  ,                   
-        ALU_op.sltu  -> (   sltu_result   )  ,                 
-        ALU_op.and   -> (   io.data1 & io.data2   )  ,            
-        ALU_op.or    -> (   io.data1 | io.data2   )  ,            
-        ALU_op.xor   -> (   io.data1 ^ io.data2   )  ,                  
-        ALU_op.sll   -> (   io.data1 << io.data2(4,0)  )  ,                
-        ALU_op.srl   -> (   io.data1 >> io.data2(4,0)  )  ,                   
-        ALU_op.sra   -> (   (io.data1.asSInt >> io.data2(4,0)).asUInt  )         
-    )
+  val newValue = Seq(
+    ALU_op.add -> (adder_result),
+    ALU_op.sub -> (adder_result),
+    ALU_op.slt -> (slt_result),
+    ALU_op.sltu -> (sltu_result),
+    ALU_op.and -> (io.data1 & io.data2),
+    ALU_op.or -> (io.data1 | io.data2),
+    ALU_op.xor -> (io.data1 ^ io.data2),
+    ALU_op.sll -> (io.data1 << io.data2(4, 0)),
+    ALU_op.srl -> (io.data1 >> io.data2(4, 0)),
+    ALU_op.sra -> ((io.data1.asSInt >> io.data2(4, 0)).asUInt)
+  )
 
-    io.result := MuxLookup(io.alu_op, 1.U(32.W))(newValue)
+  io.result := MuxLookup(io.alu_op, 1.U(32.W))(newValue)
 
-    io.Branch := 
-        Mux(io.br_type === BitPat("b010"),  (io.data1 === io.data2),
-        Mux(io.br_type === BitPat("b101"),  (io.data1 =/= io.data2),
-        Mux(io.br_type === BitPat("b001"),  slt_result(0),
-        Mux(io.br_type === BitPat("b100"), ~slt_result(0),
-        Mux(io.br_type === BitPat("b000"),  sltu_result(0),
-        Mux(io.br_type === BitPat("b011"), ~sltu_result(0), 0.U)))))).asBool
+  io.Branch :=
+    Mux(
+      io.br_type === BitPat("b010"),
+      (io.data1 === io.data2),
+      Mux(
+        io.br_type === BitPat("b101"),
+        (io.data1 =/= io.data2),
+        Mux(
+          io.br_type === BitPat("b001"),
+          slt_result(0),
+          Mux(
+            io.br_type === BitPat("b100"),
+            ~slt_result(0),
+            Mux(
+              io.br_type === BitPat("b000"),
+              sltu_result(0),
+              Mux(io.br_type === BitPat("b011"), ~sltu_result(0), 0.U)
+            )
+          )
+        )
+      )
+    ).asBool
 }
