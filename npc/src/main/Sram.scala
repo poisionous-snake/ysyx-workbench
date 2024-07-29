@@ -45,7 +45,8 @@ class SRAM extends Module{
         io.axi.rdata := rdata   
     }.otherwise{
         io.axi.rvalid := false.B
-        io.axi.araddr  := 0.U
+        io.axi.bvalid := false.B
+        // io.axi.araddr  := 0.U
     }
     
 }
