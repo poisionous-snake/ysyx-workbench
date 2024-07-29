@@ -122,9 +122,9 @@ class IFU extends Module {
       rready := false.B
       bready := false.B
     }
-  io.axi.arvalid := arvalid
-  io.axi.araddr := araddr
-  io.axi.rready := rready
+  // io.axi.arvalid := arvalid
+ io.axi.araddr := araddr
+  //io.axi.rready := rready
   io.axi.awvalid := awvalid
   io.axi.awaddr := awaddr
   io.axi.wvalid := wvalid
