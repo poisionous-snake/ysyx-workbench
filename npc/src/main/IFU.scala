@@ -104,7 +104,8 @@ class IFU extends Module {
     //   io.axi.rready := false.B
     // }
     .elsewhen(state === read_valid) {
-      araddr := pc.io.pc 
+      araddr := pc.io.pc
+      pc.io.stall := true.B 
       io.axi.arvalid := true.B
       io.axi.rready := false.B
     }
