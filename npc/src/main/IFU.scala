@@ -63,13 +63,13 @@ class IFU extends Module {
   // araddr := io.addr
   state := MuxLookup(state, idle)(
     List(
-      idle -> read_start,
+      idle /*-> read_start,
       /* read */
-      read_start -> read_valid,
+      read_start */-> read_valid,
       read_valid -> Mux(io.axi.arready, read_ready, read_valid),
       read_ready -> Mux(io.axi.rvalid, read_finish, read_ready),
-      read_finish -> read_end,
-      read_end -> idle
+      read_finish /*-> read_end,
+      read_end */-> idle
     )
   )
 
@@ -87,7 +87,8 @@ class IFU extends Module {
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
-  /* full initialize*/
+  /* full initialize*/ 
+  /* you cant order a circuit to  */
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
   io.axi.arvalid := false.B
@@ -97,12 +98,13 @@ class IFU extends Module {
   when(state === idle) {}
 
     /* read */
-    .elsewhen(state === read_start) {
-      araddr := pc.io.pc
-      io.axi.arvalid := true.B
-      io.axi.rready := false.B
-    }
+    // .elsewhen(state === read_start) {
+    //   araddr := pc.io.pc
+    //   io.axi.arvalid := true.B
+    //   io.axi.rready := false.B
+    // }
     .elsewhen(state === read_valid) {
+      araddr := pc.io.pc 
       io.axi.arvalid := true.B
       io.axi.rready := false.B
     }
