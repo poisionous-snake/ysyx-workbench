@@ -172,4 +172,5 @@ class LSU extends Module {
   io.axi.wdata := wdata
   io.axi.wstrb := "b1111".U
   io.axi.bready := bready
+  io.o_rdata := rdata
 }

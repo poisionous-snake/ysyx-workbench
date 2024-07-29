@@ -4,6 +4,7 @@ import chisel3.util._
 
 import Fetch._
 import AXI.Signal
+import os.stat
 // import AXI.State
 
 class SRAM extends Module {
@@ -16,6 +17,35 @@ class SRAM extends Module {
   val rdata = RegInit(0.U(32.W))
   inst_fetch.io.pc := io.axi.araddr
   rdata := inst_fetch.io.inst
+
+  /* val  */
+
+  val w_idle :: w_start :: w_bready :: w_end :: Nil = Enum(4)
+  val w_state = RegInit(UInt(32.W))
+  /*
+  VALID mustnot be dependent of READY
+
+  Read transaction dependencies
+  - the master must not wait for slave to assert ARREADY before asserting ARVALID
+  - the slave can wait for ARVALID to be asserted before it asserts ARREADY
+  - the slave can assert ARREADY before ARVALID is asserted
+  - the slave must wait for both ARVALID and ARREDAY to be asserted before it asserts AVALID to  indicat that valid data is avaible
+  - the slave must not wait the master to assert READY before asserting AVALID
+  - the master can wait for RVALID to be asserted before it asserts RREADY
+  - the master can assert RREADY before RVALID is asserted
+
+  idle -> AWVALID  high
+
+  Write transaction dependencies
+  - the master must
+   */
+  w_state := MuxLookup(state, w_idle)(
+    List(
+      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
+      w_start -> Mux(io.axi.bready, w_start, w_end),
+      w_end -> w_idle
+    )
+  )
 
   val state = RegInit(0.U(4.W))
   val idle :: wait_ready :: Nil = Enum(2)
