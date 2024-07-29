@@ -171,7 +171,7 @@ class IFU extends Module {
       io.axi.rready := true.B
 
       /*  */
-      pc.io.stall = false.B
+      pc.io.stall := false.B
     }
     .elsewhen(state === read_end) {}
     .otherwise {
