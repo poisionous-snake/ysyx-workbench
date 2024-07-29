@@ -55,7 +55,7 @@ class IFU extends Module {
   io.axi.awaddr := 0.U
 
   /* read transaction signal */
-  io.axi.awvalid := false.B
+  io.axi.arvalid := false.B
   io.axi.rready := false.B
 
   /* FSM */
