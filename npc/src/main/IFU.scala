@@ -41,7 +41,7 @@ class IFU extends  Module{
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
     val state = RegInit(0.U(1.W))
-    val idle :: read_start :: Nil = Enum(2)
+    val idle :: read_start :: Nil = Enum(1)
     state := MuxLookup(state, idle)(List(
         idle       -> Mux(io.axi.arready & io.axi.arvalid, read_start, idle ),
         read_start -> Mux(io.axi.rready  & io.axi.rvalid , idle , read_start )
