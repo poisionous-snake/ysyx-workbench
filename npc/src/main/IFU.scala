@@ -87,7 +87,7 @@ class IFU extends Module {
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
-  /*  */
+  /* full initialize*/
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
   io.axi.arvalid := false.B
@@ -107,8 +107,8 @@ class IFU extends Module {
       io.axi.rready := false.B
     }
     .elsewhen(state === read_ready) {
-      // io.axi.arvalid := false.B 
-      // io.axi.rready := true.B
+      io.axi.arvalid := false.B 
+      io.axi.rready := true.B
     }
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
