@@ -52,11 +52,12 @@ class IFU extends  Module{
             io.axi.rready := false.B
             io.axi.araddr := pc.io.pc 
             pc.io.stall := false.B 
-            io.o_inst := io.axi.rdata
+            io.o_inst := 0.U
         }
         is(read_start){
             io.axi.arvalid := false.B
             io.axi.rready := true.B
+            io.axi.araddr := 0.U 
             pc.io.stall := true.B          
             io.o_inst :=io.axi.rdata
         }
