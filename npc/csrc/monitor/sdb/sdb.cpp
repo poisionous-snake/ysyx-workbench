@@ -163,6 +163,7 @@ void sdb_set_batch_mode() {
 }
 
 void sdb_mainloop() {
+  printf("AAAAAAAAAAAAAAA\n");
   cpu_reset(2);
   /*Check batchmode*/
   if (is_batch_mode) {
