@@ -40,6 +40,28 @@ class IFU extends  Module{
     pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
     pc.io.dnpc  := dnpc
     io.out := pc.io.pc
+    val state = RegInit(0.U(1.W))
+    val idle :: read_start :: Nil = Enum(2)
+    state := MuxLookup(state, idle)(List(
+        idle       -> Mux(io.axi.arready & io.axi.arvalid, read_start, idle ),
+        read_start -> Mux(io.axi.rready  & io.axi.rvalid , idle , read_start )
+    ))
+    switch(state){
+        is(idle){
+            pc.io.stall := false.B 
+            io.o_inst := io.axi.rdata
+        }
+        is(read_start){
+            pc.io.stall := true.B          
+            io.o_inst :=io.axi.rdata
+        }
+    }
+    io.axi.awvalid := false.B
+    io.axi.awaddr := 0.U 
+    io.axi.wvalid := false.B
+    io.axi.wdata  := 0.U 
+    io.axi.wstrb  := 0.U
+    io.axi.bready := false.B
     /* DPI-C */
     // val fetch = Module(new Fetch)
     // fetch.io.pc := pc.io.pc
