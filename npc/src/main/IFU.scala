@@ -39,60 +39,16 @@ class IFU extends Module {
         "b111".U -> io.dnpc_CSR
       )
     )
-  pc.io.stall := false.B // end
+  pc.io.stall := true.B // end
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
-//   val state = RegInit(0.U(1.W))
-//   val ifu_idle :: ifu_read_start :: Nil = Enum(2)
-//   state := MuxLookup(state, ifu_idle)(
-//     List(
-//       ifu_idle -> Mux(
-//         io.axi.arready & io.axi.arvalid,
-//         ifu_read_start,
-//         ifu_idle
-//       ),
-//       ifu_read_start -> Mux(
-//         io.axi.rready & io.axi.rvalid,
-//         ifu_idle,
-//         ifu_read_start
-//       )
-//     )
-//   )
 
-//   when(state === ifu_idle) {
-//     io.axi.arvalid := true.B
-//     io.axi.rready := false.B
-//     io.axi.araddr := pc.io.pc
-//     pc.io.stall := false.B
-//     io.o_inst := 0.U
-//   }
-//     .elsewhen(state === ifu_read_start) {
-//       io.axi.arvalid := false.B
-//       io.axi.rready := true.B
-//       io.axi.araddr := 0.U
-//       pc.io.stall := true.B
-//       io.o_inst := io.axi.rdata
-//     }
-//     .otherwise {
-//       io.axi.arvalid := false.B
-//       io.axi.rready := false.B
-//       io.axi.araddr := 0.U
-//       pc.io.stall := false.B
-//       io.o_inst := 0.U
-//     }
-
-//   io.axi.awvalid := false.B
-//   io.axi.awaddr := 0.U
-//   io.axi.wvalid := false.B
-//   io.axi.wdata := 0.U
-//   io.axi.wstrb := 0.U
-//   io.axi.bready := false.B
     val idle :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
     Enum(6)
-  io.axi.arvalid := false.B
-  io.axi.araddr := 0.U
-  io.axi.rready := false.B
+  // io.axi.arvalid := false.B
+  // io.axi.araddr := 0.U
+  // io.axi.rready := false.B
   io.axi.awvalid := false.B
   io.axi.awaddr := 0.U
   io.axi.wdata := 0.U
