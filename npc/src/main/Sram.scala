@@ -50,6 +50,7 @@ class SRAM extends Module{
         io.axi.awready := false.B 
         io.axi.wready := false.B  
     }.otherwise{
+        io.axi.arready := false.B
         io.axi.rvalid := false.B
         io.axi.bvalid := false.B
         io.axi.rdata := 0.U

@@ -63,7 +63,9 @@ class LSU extends Module {
     io.axi.awaddr := 0.U
     io.axi.wdata := 0.U 
     io.axi.wstrb := 0.U 
-     
+    io.axi.bready := false.B  
+    io.axi.wvalid := false.B 
+
 
     /* Performance test */
     // val dmem = Module(new DataMem)
