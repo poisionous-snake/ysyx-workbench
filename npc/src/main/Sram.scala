@@ -59,5 +59,6 @@ class SRAM extends Module {
     io.axi.awready := false.B
     io.axi.wready := false.B
   }
+  io.axi.rdata := rdata
 
 }
