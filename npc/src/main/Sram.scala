@@ -18,6 +18,13 @@ class SRAM extends Module {
   inst_fetch.io.pc := io.axi.araddr
   rdata := inst_fetch.io.inst
 
+  /*  */
+  io.axi.arready := false.B
+  io.axi.rready := false.B 
+
+  io.axi.awready := false.B 
+  io.axi.wready := false.B 
+  io.axi.bvalid := false.B
   /* val  */
 
   val w_idle :: w_start :: w_bready :: w_end :: Nil = Enum(4)
