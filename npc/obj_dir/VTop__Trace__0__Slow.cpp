@@ -415,20 +415,21 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                            ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1
                                            : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0))))),32);
     bufp->fullBit(oldp+57,(((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                            & ((1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                               | (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))))));
+                            & (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_hcecbd660__0))));
     bufp->fullBit(oldp+58,((0U == (IData)(vlSelf->Top__DOT__imem__DOT__state))));
     bufp->fullIData(oldp+59,(vlSelf->Top__DOT__ifu__DOT__araddr),32);
     bufp->fullBit(oldp+60,(((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
                             & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))));
-    bufp->fullBit(oldp+61,(((~ (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)) 
-                            & (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))));
+    bufp->fullBit(oldp+61,(((~ (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_hfbc8a70f__0)) 
+                            & ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                               | (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))))));
     bufp->fullIData(oldp+62,((((1U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
                                | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
                                ? 0U : vlSelf->Top__DOT__imem__DOT__rdata)),32);
     bufp->fullCData(oldp+63,(vlSelf->Top__DOT__ifu__DOT__state),4);
     bufp->fullBit(oldp+64,(((4U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                            | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN))));
+                            | ((IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_hfbc8a70f__0) 
+                               | (3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))))));
     bufp->fullIData(oldp+65,(vlSelf->Top__DOT__imem__DOT__rdata),32);
     bufp->fullCData(oldp+66,(vlSelf->Top__DOT__imem__DOT__state),4);
     bufp->fullIData(oldp+67,(vlSelf->Top__DOT__imem__DOT___inst_fetch_inst),32);
