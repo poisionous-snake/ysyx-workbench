@@ -56,8 +56,6 @@ class SRAM extends Module {
 
   val state = RegInit(0.U(4.W))
   val idle :: wait_ready :: Nil = Enum(2)
-  // v
-  // val
   state := MuxLookup(state, idle)(
     List(
       idle -> Mux(io.axi.arvalid, wait_ready, idle),
@@ -66,16 +64,7 @@ class SRAM extends Module {
   )
 
   when(state === idle) {
-    /* Read */
-    io.axi.arready := true.B
-    io.axi.rvalid := false.B
-    /* Write */
-    io.axi.awready := false.B
-    io.axi.wready := false.B
-    io.axi.bvalid := false.B
 
-    io.axi.awready := false.B
-    io.axi.wready := false.B
   }.elsewhen(state === wait_ready) {
     /* Read */
     io.axi.arready := false.B
