@@ -41,8 +41,10 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 build: $(BIN) 
 
 ARGS = --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
+ARGS += --log=$(NPC_HOEM)/build/npc-log.txt
 
 sim: build
+	touch ./build/npc-log.txt
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f VTop.mk VTop
