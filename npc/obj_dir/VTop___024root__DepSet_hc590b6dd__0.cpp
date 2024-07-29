@@ -177,16 +177,17 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
         }
         vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus 
             = __Vdly__Top__DOT__wbu__DOT__csr__DOT__mstatus;
-        __Vdly__Top__DOT__ifu__DOT__pc__DOT__pcReg 
-            = ((1U & (((IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_h17d9fffe__0) 
-                       | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                          | ((5U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                             | (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state))))) 
-                      | (~ ((IData)(vlSelf->Top__DOT___idu_io_out_pc_sel) 
-                            | ((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
-                               | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0))))))
-                ? ((IData)(4U) + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg)
-                : vlSelf->Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc);
+        if ((1U & (~ ((IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_h17d9fffe__0) 
+                      | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                         | ((5U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                            | (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))))))) {
+            __Vdly__Top__DOT__ifu__DOT__pc__DOT__pcReg 
+                = (((IData)(vlSelf->Top__DOT___idu_io_out_pc_sel) 
+                    | ((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
+                       | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0)))
+                    ? vlSelf->Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc
+                    : ((IData)(4U) + vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg));
+        }
         vlSelf->Top__DOT__dmem__DOT__rdata = vlSelf->Top__DOT__dmem__DOT___inst_fetch_inst;
         vlSelf->Top__DOT__dmem__DOT__state = vlSelf->Top__DOT__dmem__DOT___state_T_4;
         if ((1U & (~ (((((((0U == (IData)(vlSelf->Top__DOT__lsu__DOT__state)) 
