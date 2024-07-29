@@ -14,40 +14,39 @@ class SRAM extends Module{
     /* Wrapped as DPI-C */
     val inst_fetch = Module(new Fetch)
     val rdata = RegInit(0.U(32.W))
-    inst_fetch.io.pc := io.axi.AR.bits.araddr
+    inst_fetch.io.pc := io.axi.araddr
     rdata := inst_fetch.io.inst       
 
     val state = RegInit(0.U(4.W))
     val idle :: wait_ready :: Nil = Enum(2)
 
     state := MuxLookup(state, idle)(List(
-        idle       -> Mux(io.axi.AR.valid & io.axi.AR.ready, wait_ready, idle ),
-        wait_ready -> Mux(io.axi.R.ready & io.axi.R.valid, idle ,wait_ready )
+        idle       -> Mux(io.axi.arvalid & io.axi.arready, wait_ready, idle ),
+        wait_ready -> Mux(io.axi.rready & io.axi.rvalid, idle ,wait_ready )
     ))
     
     switch (state){
         is(idle){
             /* Read */        
-            io.axi.AR.ready := true.B
-            io.axi.R.valid  := false.B
+            io.axi.arready := true.B
+            io.axi.rvalid  := false.B
             /* Write */
-            io.axi.AW.ready := false.B
-            io.axi.W.ready  := false.B
-            io.axi.B.valid  := false.B 
+            io.axi.awready := false.B
+            io.axi.wready  := false.B
+            io.axi.bvalid  := false.B 
 
         }
 
         is(wait_ready){
             /* Read */        
-            io.axi.AR.ready := false.B
-            io.axi.R.valid  := true.B
+            io.axi.arready := false.B
+            io.axi.rvalid  := true.B
             /* Write */
-            io.axi.AW.ready := false.B
-            io.axi.W.ready  := false.B
-            io.axi.B.valid  := false.B 
+            io.axi.awready := false.B
+            io.axi.wready  := false.B
+            io.axi.bvalid  := false.B 
 
-            io.axi.R.bits.rdata := rdata
-            
+            io.axi.rdata := rdata   
         }
     }
 }
