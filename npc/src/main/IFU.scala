@@ -159,7 +159,7 @@ class IFU extends Module {
     // .elsewhen(state === write_end) {}
     /* read */
     .elsewhen(state === read_start) {
-      araddr := io.pc
+      araddr := pc.io.pc
       io.axi.arvalid := true.B
     }
     .elsewhen(state === read_valid) {
@@ -187,4 +187,7 @@ class IFU extends Module {
   io.axi.wdata := wdata
   io.axi.wstrb := "b1111".U
   io.axi.bready := bready
+
+  /*  */
+  io.o_inst := rdata
 }
