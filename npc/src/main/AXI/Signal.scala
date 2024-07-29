@@ -23,7 +23,7 @@ class AXI extends Bundle {
   val wvalid = Output(Bool())
   val wready = Input(Bool())
   val wdata = Output(UInt(32.W))
-  val wstrb = Output(UInt(32.W))
+  val wstrb = Output(UInt(4.W))
 
   /* B */
   val bvalid = Input(Bool())

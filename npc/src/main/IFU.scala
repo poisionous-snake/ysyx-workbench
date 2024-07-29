@@ -43,131 +43,148 @@ class IFU extends Module {
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
-  val state = RegInit(0.U(1.W))
-  val ifu_idle :: ifu_read_start :: Nil = Enum(2)
-  state := MuxLookup(state, ifu_idle)(
-    List(
-      ifu_idle -> Mux(
-        io.axi.arready & io.axi.arvalid,
-        ifu_read_start,
-        ifu_idle
-      ),
-      ifu_read_start -> Mux(
-        io.axi.rready & io.axi.rvalid,
-        ifu_idle,
-        ifu_read_start
-      )
-    )
-  )
+//   val state = RegInit(0.U(1.W))
+//   val ifu_idle :: ifu_read_start :: Nil = Enum(2)
+//   state := MuxLookup(state, ifu_idle)(
+//     List(
+//       ifu_idle -> Mux(
+//         io.axi.arready & io.axi.arvalid,
+//         ifu_read_start,
+//         ifu_idle
+//       ),
+//       ifu_read_start -> Mux(
+//         io.axi.rready & io.axi.rvalid,
+//         ifu_idle,
+//         ifu_read_start
+//       )
+//     )
+//   )
 
-  when(state === ifu_idle) {
-    io.axi.arvalid := true.B
-    io.axi.rready := false.B
-    io.axi.araddr := pc.io.pc
-    pc.io.stall := false.B
-    io.o_inst := 0.U
-  }
-    .elsewhen(state === ifu_read_start) {
-      io.axi.arvalid := false.B
-      io.axi.rready := true.B
-      io.axi.araddr := 0.U
-      pc.io.stall := true.B
-      io.o_inst := io.axi.rdata
-    }
-    .otherwise {
-      io.axi.arvalid := false.B
-      io.axi.rready := false.B
-      io.axi.araddr := 0.U
-      pc.io.stall := false.B
-      io.o_inst := 0.U
-    }
+//   when(state === ifu_idle) {
+//     io.axi.arvalid := true.B
+//     io.axi.rready := false.B
+//     io.axi.araddr := pc.io.pc
+//     pc.io.stall := false.B
+//     io.o_inst := 0.U
+//   }
+//     .elsewhen(state === ifu_read_start) {
+//       io.axi.arvalid := false.B
+//       io.axi.rready := true.B
+//       io.axi.araddr := 0.U
+//       pc.io.stall := true.B
+//       io.o_inst := io.axi.rdata
+//     }
+//     .otherwise {
+//       io.axi.arvalid := false.B
+//       io.axi.rready := false.B
+//       io.axi.araddr := 0.U
+//       pc.io.stall := false.B
+//       io.o_inst := 0.U
+//     }
 
+//   io.axi.awvalid := false.B
+//   io.axi.awaddr := 0.U
+//   io.axi.wvalid := false.B
+//   io.axi.wdata := 0.U
+//   io.axi.wstrb := 0.U
+//   io.axi.bready := false.B
+    val idle :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
+    Enum(11)
+  io.axi.arvalid := false.B
+  io.axi.araddr := 0.U
+  io.axi.rready := false.B
   io.axi.awvalid := false.B
   io.axi.awaddr := 0.U
-  io.axi.wvalid := false.B
   io.axi.wdata := 0.U
   io.axi.wstrb := 0.U
   io.axi.bready := false.B
-  /* DPI-C */
-  // val fetch = Module(new Fetch)
-  // fetch.io.pc := pc.io.pc
-  // io.o_inst := fetch.io.inst
+  io.axi.wvalid := false.B
 
-  // val rdata  = RegInit(0.U(32.W))
+  // val rdata = RegInit(0.U(32.W))
   // val araddr = RgeInit(0.U(32.W))
-  // val state  = RegInit(0.U(4.W))
-  // val IDLE::WRITE_START::WRITE_VALID::WRITE_READY::WRITE_BREADY::WRITE_END::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(11)
-  // val IDLE::READ_START::READ_VALID::READ_READY::READ_FINISH::READ_END::Nil = Enum(5)
-  // state := MuxLookup(state, IDLE)(List(
-  //     IDLE         -> Mux(io.i_end ,Mux(io.i_MemW,    WRITE_START, READ_START), IDLE) ,
+  val state = RegInit(0.U(4.W))
 
-  //     // WRITE_START  -> State.AXI.WRITE_VALID,
-  //     // WRITE_VALID  -> Mux( io.axi.AW.ready & io.axi.W.ready,    WRITE_READY,    WRITE_VALID )   ,
-  //     // WRITE_READY  -> Mux( io.axi.B.valid,    WRITE_BREADY,    WRITE_READY )   ,
-  //     // WRITE_BREADY -> WRITE_END    ,
-  //     // WRITE_END    ->    IDLE,
+  // araddr := io.addr
+  state := MuxLookup(state, idle)(
+    List(
+      idle -> read_start,
+      /* read */
+      read_start -> read_valid,
+      read_valid -> Mux(io.axi.arready, read_ready, read_valid),
+      read_ready -> Mux(io.axi.rvalid, read_finish, read_ready),
+      read_finish -> read_end,
+      read_end -> idle
+    )
+  )
 
-  //     READ_START   -> READ_VALID,
-  //     READ_VALID   -> Mux(io.axi.AR.ready,    READ_READY,    READ_VALID    )   ,
-  //     READ_READY   -> Mux(io.axi.R.valid ,    READ_FINISH,    READ_READY    )  ,
-  //     READ_FINISH  /*->    READ_END   ,
-  //     READ_END  */   ->    IDLE,
-  // ))
+  /* if rst */
+  val awvalid = RegInit(0.U(1.W))
+  val wvalid = RegInit(0.U(1.W))
+  val arvalid = RegInit(0.U(1.W))
 
-  // switch (state){
-  //     io.axi.AW.valid := false.U
-  //     io.axi.W.valid := false.U
-  //     io.axi.AR.valid := false.U
-  //     io.axi.R.ready := false.U
-  //     io.axi.B.ready := false.U
+  val rready = RegInit(0.U(1.W))
+  val bready = RegInit(0.U(1.W))
 
-  //     .elsewhen IDLE){
+  val awaddr = RegInit(0.U(32.W))
+  val araddr = RegInit(0.U(32.W))
 
-  //     }
-  //     /* WRITE */
-  //     // .elsewhen WRITE_START){
+  val wdata = RegInit(0.U(32.W))
+  val rdata = RegInit(0.U(32.W))
 
-  //     // }
-  //     // .elsewhen WRITE_VALID){
+  /*  */
+  awvalid := false.B
+  wvalid := false.B
+  arvalid := false.B
+  rready := false.B
+  bready := false.B
 
-  //     // }
-  //     // .elsewhen WRITE_VALID){
-
-  //     // }
-  //     // .elsewhen WRITE_VALID){
-
-  //     // }
-  //     // .elsewhen WRITE_VALID){
-
-  //     // }
-  //     /* READ */
-  //     .elsewhen READ_START){
-  //         io.axi.AR.araddr := araddr
-  //         io.axi.AR.valid  := true.B
-  //     }
-  //     .elsewhen READ_VALID){
-  //         io.axi.AR.valid := true.B  //slave读数据需要时间
-  //     }
-  //     //read ready         isCa()
-  //     .elsewhen WRITE_ready){
-
-  //     }
-  //     .elsewhen READ_FINISH){
-  //         rdata := io.axi.R.bits.rdata
-  //         io.axi.R.ready := true.B
-  //     }
-  //     // .elsewhen READ_VALID){
-
-  //     // }
-  //     .elsewhen READ_END){
-
-  //     }
-  //     // .elsewhen WRITE_VALID){
-
-  //     // }
-  //     default{
-
-  //     }
-  // }
-  // io.o_rdata := rdata
+  when(state === idle) {}
+    /* write */
+    // .elsewhen(state === write_start) {
+    //   awaddr := io.addr
+    //   wdata := io.i_data
+    //   awvalid := true.B
+    //   wvalid := true.B
+    //   bready := true.B
+    // }
+    // .elsewhen(state === write_valid) {
+    //   awvalid := true.B
+    //   wvalid := true.B
+    //   bready := true.B
+    // }
+    // .elsewhen(state === write_ready) {
+    //   bready := true.B
+    // }
+    // .elsewhen(state === write_bready) {}
+    // .elsewhen(state === write_end) {}
+    /* read */
+    .elsewhen(state === read_start) {
+      araddr := io.addr
+      io.axi.arvalid := true.B
+    }
+    .elsewhen(state === read_valid) {
+      io.axi.arvalid := true.B
+    }
+    .elsewhen(state === read_ready) {}
+    .elsewhen(state === read_finish) {
+      rdata := io.axi.rdata
+      io.axi.rready := true.B
+    }
+    .elsewhen(state === read_end) {}
+    .otherwise {
+      awvalid := false.B
+      wvalid := false.B
+      arvalid := false.B
+      rready := false.B
+      bready := false.B
+    }
+  io.axi.arvalid := arvalid
+  io.axi.araddr := araddr
+  io.axi.rready := rready
+  io.axi.awvalid := awvalid
+  io.axi.awaddr := awaddr
+  io.axi.wvalid := wvalid
+  io.axi.wdata := wdata
+  io.axi.wstrb := "b1111".U
+  io.axi.bready := bready
 }

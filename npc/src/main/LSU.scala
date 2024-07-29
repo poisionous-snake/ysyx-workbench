@@ -118,65 +118,58 @@ class LSU extends Module {
 
   /*  */
   awvalid := false.B
-  wvalid  := false.B
+  wvalid := false.B
   arvalid := false.B
-  rready  := false.B
-  bready  := false.B
+  rready := false.B
+  bready := false.B
 
   when(state === idle) {}
     /* write */
     .elsewhen(state === write_start) {
-        awaddr := io.addr
-        wdata  := io.i_data
-        awvalid := true.B
-        wvalid := true.B 
-        bready := true.B 
+      awaddr := io.addr
+      wdata := io.i_data
+      awvalid := true.B
+      wvalid := true.B
+      bready := true.B
     }
     .elsewhen(state === write_valid) {
-        awvalid := true.B
-        wvalid := true.B 
-        bready := true.B
+      awvalid := true.B
+      wvalid := true.B
+      bready := true.B
     }
     .elsewhen(state === write_ready) {
-        bready := true.B
+      bready := true.B
     }
-    .elsewhen(state === write_bready) {
-
-    }
-    .elsewhen(state === write_end) {
-
-    }
+    .elsewhen(state === write_bready) {}
+    .elsewhen(state === write_end) {}
     /* read */
     .elsewhen(state === read_start) {
       araddr := io.addr
       io.axi.arvalid := true.B
     }
     .elsewhen(state === read_valid) {
-      io.axi.arvalid := true.B 
+      io.axi.arvalid := true.B
     }
-    .elsewhen(state === read_ready) {
-
-    }
+    .elsewhen(state === read_ready) {}
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
       io.axi.rready := true.B
     }
-    .elsewhen(state === read_end){
-
-    }.otherwise{
-        awvalid := false.B
-  wvalid  := false.B
-  arvalid := false.B
-  rready  := false.B
-  bready  := false.B
+    .elsewhen(state === read_end) {}
+    .otherwise {
+      awvalid := false.B
+      wvalid := false.B
+      arvalid := false.B
+      rready := false.B
+      bready := false.B
     }
-    io.axi.arvalid         := arvalid
-    io.axi.araddr          := araddr
-    io.axi.rready         := rready
-    io.axi.awvalid         :=awvalid
-    io.axi. awaddr        :=awaddr
-    io.axi. wvalid        := wvalid
-    io.axi. wdata        := wdata
-    io.axi.wstrb := "b1111".U
-    io.axi.bready := bready
+  io.axi.arvalid := arvalid
+  io.axi.araddr := araddr
+  io.axi.rready := rready
+  io.axi.awvalid := awvalid
+  io.axi.awaddr := awaddr
+  io.axi.wvalid := wvalid
+  io.axi.wdata := wdata
+  io.axi.wstrb := "b1111".U
+  io.axi.bready := bready
 }
