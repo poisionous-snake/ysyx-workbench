@@ -18,7 +18,10 @@ class PC extends Module{
    /* cycle-cycle */
    // pcReg := Mux(io.PCSrc, io.dnpc, snpc)
    /* multi-cycle */
-   pcReg := Mux(io.stall, pcReg, Mux(io.PCSrc, io.dnpc, snpc))
+   when ( ~io.stall ){
+      pcReg := snpc 
+   }
+   // pcReg := Mux(io.stall, pcReg, Mux(io.PCSrc, io.dnpc, snpc))
    
    io.pc := pcReg
 }
