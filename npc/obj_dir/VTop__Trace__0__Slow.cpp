@@ -461,8 +461,10 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
                                ? 0U : vlSelf->Top__DOT__imem__DOT__rdata)),32);
     bufp->fullCData(oldp+68,(vlSelf->Top__DOT__ifu__DOT__state),4);
-    bufp->fullBit(oldp+69,(((4U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                            | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN))));
+    bufp->fullBit(oldp+69,(((IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_h17d9fffe__0) 
+                            | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                               | ((5U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                                  | (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))))));
     bufp->fullIData(oldp+70,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
