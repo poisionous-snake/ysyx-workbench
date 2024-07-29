@@ -140,11 +140,9 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__ifu__DOT___state_T_4 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT___state_T_6 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT___state_T_8 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT___state_T_10 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__araddr = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__ifu__DOT__rdata = VL_RAND_RESET_I(32);
-    vlSelf->Top__DOT__ifu__DOT____VdfgTmp_hcecbd660__0 = 0;
-    vlSelf->Top__DOT__ifu__DOT____VdfgTmp_hfbc8a70f__0 = 0;
+    vlSelf->Top__DOT__ifu__DOT____VdfgTmp_h17d9fffe__0 = 0;
     vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T = VL_RAND_RESET_I(8);
     vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_1 = VL_RAND_RESET_I(8);
