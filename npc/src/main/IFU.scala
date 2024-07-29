@@ -139,37 +139,22 @@ class IFU extends Module {
   bready := false.B
 
   when(state === idle) {}
-    /* write */
-    // .elsewhen(state === write_start) {
-    //   awaddr := io.addr
-    //   wdata := io.i_data
-    //   awvalid := true.B
-    //   wvalid := true.B
-    //   bready := true.B
-    // }
-    // .elsewhen(state === write_valid) {
-    //   awvalid := true.B
-    //   wvalid := true.B
-    //   bready := true.B
-    // }
-    // .elsewhen(state === write_ready) {
-    //   bready := true.B
-    // }
-    // .elsewhen(state === write_bready) {}
-    // .elsewhen(state === write_end) {}
+
     /* read */
     .elsewhen(state === read_start) {
       araddr := pc.io.pc
       io.axi.arvalid := true.B
+      io.axi.rready := false.B
     }
     .elsewhen(state === read_valid) {
       io.axi.arvalid := true.B
+      io.axi.rready := false.B
     }
     .elsewhen(state === read_ready) {}
     .elsewhen(state === read_finish) {
       rdata := io.axi.rdata
+      io.axi.awvalid := false.B
       io.axi.rready := true.B
-
       /*  */
       pc.io.stall := false.B
     }
