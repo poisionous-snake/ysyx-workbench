@@ -23,7 +23,7 @@ class Top extends Module{
     val wbu = Module(new WBU)
 
     val imem = Module(new SRAM)
-    // val dmem = Module(new SRAM)
+    val dmem = Module(new SRAM)
 
     ifu.io.PCSrc_B <> exu.io.o_Branch //Branch 有条件跳转
     ifu.io.PCSrc_J <> idu.io.out.pc_sel //Jal Jalr 无条件跳转
@@ -69,6 +69,8 @@ class Top extends Module{
     /* multi-cycle signals */
     // ifu.io.i_end <> ifu.io.i_end
     ifu.io.axi <> imem.io.axi
+
+    lsu.io.axi <> dmem.io.axi
     // StageConnect(ifu.io.out, idu.io.in)
     // StageConnect(idu.io.out, exu.io.in)
     // StageConnect(exu.io.out, wbu.io.in)

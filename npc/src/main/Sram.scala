@@ -25,28 +25,27 @@ class SRAM extends Module{
         wait_ready -> Mux(io.axi.rready & io.axi.rvalid, idle ,wait_ready )
     ))
     
-    switch (state){
-        is(idle){
-            /* Read */        
-            io.axi.arready := true.B
-            io.axi.rvalid  := false.B
-            /* Write */
-            io.axi.awready := false.B
-            io.axi.wready  := false.B
-            io.axi.bvalid  := false.B 
+    when(state === idle){
+        /* Read */        
+        io.axi.arready := true.B
+        io.axi.rvalid  := false.B
+        /* Write */
+        io.axi.awready := false.B
+        io.axi.wready  := false.B
+        io.axi.bvalid  := false.B 
+    }.elsewhen(state === wait_ready){
+        /* Read */        
+        io.axi.arready := false.B
+        io.axi.rvalid  := true.B
+        /* Write */
+        io.axi.awready := false.B
+        io.axi.wready  := false.B
+        io.axi.bvalid  := false.B 
 
-        }
-
-        is(wait_ready){
-            /* Read */        
-            io.axi.arready := false.B
-            io.axi.rvalid  := true.B
-            /* Write */
-            io.axi.awready := false.B
-            io.axi.wready  := false.B
-            io.axi.bvalid  := false.B 
-
-            io.axi.rdata := rdata   
-        }
+        io.axi.rdata := rdata   
+    }.otherwise{
+        io.axi.arvalid := false.B
+        io.axi.araddr  := 0.U
     }
+    
 }
