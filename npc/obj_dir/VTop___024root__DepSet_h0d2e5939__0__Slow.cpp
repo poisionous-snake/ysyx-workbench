@@ -13,16 +13,11 @@ VL_ATTR_COLD void VTop___024root___eval_static(VTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_static\n"); );
 }
 
-VL_ATTR_COLD void VTop___024root___eval_initial__TOP(VTop___024root* vlSelf);
-
 VL_ATTR_COLD void VTop___024root___eval_initial(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_initial\n"); );
     // Body
-    VTop___024root___eval_initial__TOP(vlSelf);
-    vlSelf->__Vm_traceActivity[1U] = 1U;
-    vlSelf->__Vm_traceActivity[0U] = 1U;
     vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
 }
 
@@ -135,6 +130,7 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT___idu_io_out_St_T = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT___idu_io_out_WB_Src = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT___idu_io_out_ALUCtrl = VL_RAND_RESET_I(4);
+    vlSelf->Top__DOT___idu_io_out_o_LSU_valid = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT___idu_io_o_ImmExt = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT___idu_io_RD1 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT___idu_io_RD2 = VL_RAND_RESET_I(32);
@@ -214,6 +210,9 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__exu__DOT____Vcellinp__alu__io_data1 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0 = 0;
+    vlSelf->Top__DOT__lsu__DOT__state = VL_RAND_RESET_I(4);
+    vlSelf->Top__DOT__lsu__DOT__casez_tmp_0 = VL_RAND_RESET_I(4);
+    vlSelf->Top__DOT__lsu__DOT__araddr = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__lsu__DOT__dpic__DOT__rdata = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__casez_tmp = VL_RAND_RESET_I(32);
@@ -237,6 +236,8 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->__VdfgTmp_he79a2dd2__0 = 0;
     vlSelf->__Vfunc_paddr_read__1__Vfuncout = 0;
     vlSelf->__Vfunc_paddr_read__3__Vfuncout = 0;
+    vlSelf->__Vfunc_paddr_read__4__Vfuncout = 0;
+    vlSelf->__Vtableidx1 = 0;
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
