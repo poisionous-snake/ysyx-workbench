@@ -35,13 +35,13 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___stl_sequent__TOP__0\n"); );
     // Body
-    vlSelf->Top__DOT__imem__DOT___state_T_6 = (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
+    vlSelf->Top__DOT__imem__DOT___state_T_4 = (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_10 = (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_8 = (3U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_6 = (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_4 = (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_2 = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
-    vlSelf->Top__DOT__dmem__DOT___state_T_6 = (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
+    vlSelf->Top__DOT__dmem__DOT___state_T_4 = (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__ifu__DOT__araddr, vlSelf->__Vfunc_paddr_read__3__Vfuncout);
     vlSelf->Top__DOT__imem__DOT___inst_fetch_inst = vlSelf->__Vfunc_paddr_read__3__Vfuncout;
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__4__Vfuncout);
