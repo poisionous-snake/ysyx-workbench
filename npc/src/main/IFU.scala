@@ -65,8 +65,8 @@ class IFU extends Module {
     List(
       idle -> read_start,
       read_start -> Mux(io.axi.arready, read_valid, read_start),
-      read_valid -> read_ready ,
-      read_ready -> Mux(io.axi.rvalid, read_finish, read_ready),
+      read_valid /*-> read_ready ,
+      read_ready */-> Mux(io.axi.rvalid, read_finish, read_ready),
       read_finish -> idle
     )
   )
