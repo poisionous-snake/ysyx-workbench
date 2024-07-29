@@ -48,10 +48,15 @@ class IFU extends  Module{
     ))
     switch(state){
         is(idle){
+            io.axi.arvalid := true.B
+            io.axi.rready := false.B
+            io.axi.araddr := pc.io.pc 
             pc.io.stall := false.B 
             io.o_inst := io.axi.rdata
         }
         is(read_start){
+            io.axi.arvalid := false.B
+            io.axi.rready := true.B
             pc.io.stall := true.B          
             io.o_inst :=io.axi.rdata
         }
