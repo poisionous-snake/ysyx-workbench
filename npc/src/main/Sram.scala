@@ -20,7 +20,7 @@ class SRAM extends Module {
 
   /*  */
   io.axi.arready := false.B
-  io.axi.rready := false.B 
+  io.axi.rvalid := false.B 
 
   io.axi.awready := false.B 
   io.axi.wready := false.B 
