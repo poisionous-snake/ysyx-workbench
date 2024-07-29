@@ -41,7 +41,7 @@ $(BIN):verilog $(VSRCS) $(CSRCS)
 build: $(BIN) 
 
 ARGS = --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so
-ARGS += --log=$(NPC_HOEM)/build/npc-log.txt
+ARGS += --log=$(NPC_HOME)/build/npc-log.txt
 
 sim: build
 	touch ./build/npc-log.txt
