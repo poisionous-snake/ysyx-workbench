@@ -54,7 +54,7 @@ class SRAM extends Module {
     )
   )
 
-  val state = RegInit(0.U(4.W))
+  val state = RegInit(0.U(1.W))
   val idle :: wait_ready :: Nil = Enum(2)
   state := MuxLookup(state, idle)(
     List(
