@@ -21,7 +21,6 @@ class VTop___024root final : public VerilatedModule {
     struct {
         VL_IN8(clock,0,0);
         VL_IN8(reset,0,0);
-        CData/*2:0*/ Top__DOT___idu_io_out_Ld_T;
         CData/*2:0*/ Top__DOT___idu_io_out_br_type;
         CData/*1:0*/ Top__DOT___idu_io_out_WB_Src;
         CData/*3:0*/ Top__DOT___idu_io_out_ALUCtrl;
@@ -49,18 +48,15 @@ class VTop___024root final : public VerilatedModule {
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs1;
         CData/*0:0*/ Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h09d0560d__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h2eb53989__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h562311a4__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h944b3323__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
+        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_hfde5e981__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h574ea676__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h81a6f113__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h533b50d8__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he1647bae__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_habe40415__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h3d5139f8__0;
@@ -72,7 +68,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h1bd4d9ea__0;
         CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0;
-        CData/*0:0*/ Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0;
         CData/*0:0*/ Top__DOT__idu__DOT__regs__DOT___GEN;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___slt_result_T_4;
         CData/*0:0*/ Top__DOT__exu__DOT__alu__DOT___sltu_result_T_2;
@@ -83,18 +78,15 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_10;
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_12;
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_14;
-    };
-    struct {
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_16;
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_18;
         CData/*0:0*/ Top__DOT__lsu__DOT__io_axi_wvalid_0;
         CData/*0:0*/ Top__DOT__lsu__DOT__io_axi_bready_0;
-        CData/*0:0*/ Top__DOT__lsu__DOT___GEN_0;
+        CData/*0:0*/ Top__DOT__lsu__DOT___GEN;
+    };
+    struct {
         CData/*0:0*/ Top__DOT__lsu__DOT__io_axi_arvalid_0;
-        CData/*0:0*/ Top__DOT__lsu__DOT___GEN_2;
-        CData/*0:0*/ Top__DOT__lsu__DOT__io_axi_rready_0;
         CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_h11329dc6__0;
-        CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_h14edda95__0;
         CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
         CData/*3:0*/ Top__DOT__imem__DOT__w_state;
         CData/*0:0*/ Top__DOT__imem__DOT___w_state_T_6;
@@ -113,7 +105,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_3;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_5;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_9;
-        CData/*0:0*/ Top__DOT__dmem__DOT__io_axi_rvalid_0;
         CData/*0:0*/ __VdfgTmp_he69d2776__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
@@ -149,18 +140,17 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
-    };
-    struct {
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data2;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data1;
         IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp;
         IData/*31:0*/ Top__DOT__lsu__DOT__araddr;
-        IData/*31:0*/ Top__DOT__lsu__DOT__rdata;
         IData/*31:0*/ Top__DOT__wbu__DOT___csr_io_o_RD;
         IData/*31:0*/ Top__DOT__wbu__DOT__casez_tmp;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mstatus;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mcause;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mtvec;
+    };
+    struct {
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mepc;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT___GEN;
         IData/*31:0*/ Top__DOT__imem__DOT___data_fetch_inst;
