@@ -145,6 +145,7 @@ class LSU extends Module {
     .elsewhen(state === read_end) {}
     io.o_rdata := rdata
     io.axi.araddr := araddr 
+    io.axi.awaddr := awaddr 
     io.axi.wdata := wdata 
     io.axi.wstrb  := wstrb
 }
