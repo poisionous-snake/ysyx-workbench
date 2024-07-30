@@ -33,13 +33,14 @@ class SRAM extends Module {
   w_state := MuxLookup(w_state, w_idle)(
     List(
       w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
-      w_start -> Mux(io.axi.bready, w_idle, w_start)
+      w_start -> Mux(io.axi.bready, w_bready, w_start),
+      w_bready -> w_idle
     )
   )
   when(w_state === w_start){
-     io.axi.wready := true.B 
+    io.axi.wready := true.B 
     io.axi.awready := true.B 
-  }.elsewhen(w_state === w_start ){
+  }.elsewhen(w_state === w_bready ){
     io.axi.bvalid := true.B
   }.otherwise{
 
