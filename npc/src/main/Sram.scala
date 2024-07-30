@@ -32,19 +32,20 @@ class SRAM extends Module {
   val w_idle :: aw_handshake :: write_delay :: write_ready :: Nil = Enum(4)
   w_state := MuxLookup(w_state, w_idle)(
     List(
-      idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, idle),
+      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, idle),
       aw_handshake -> read_delay,
       read_delay -> read_ready,
-      read_ready -> Mux(io.axi.rvalid & io.axi.rready, idle, read_ready)
+      read_ready -> Mux(io.axi.bvalid & io.axi.bready, w_idle, read_ready)
     )
   )
 
   when(w_state === w_idle) {}
     .elsewhen(w_state === aw_handshake) {
-      io.axi.arready := true.B
+      io.axi.awready := true.B
+      io.axi.wready := true.B 
     }
     .elsewhen(w_state === write_ready) {
-      io.axi.rvalid := true.B
+      io.axi.bvalid := true.B
     }
     .elsewhen(w_state === write_delay) {
       /* do nothing  write for data */
