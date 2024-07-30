@@ -6,6 +6,7 @@ import Fetch._
 import AXI.Signal
 import os.stat
 import os.read
+import os.write
 // import AXI.State
 
 class SRAM extends Module {
@@ -26,26 +27,29 @@ class SRAM extends Module {
   io.axi.awready := false.B
   io.axi.wready := false.B
   io.axi.bvalid := false.B
-  /* val  */
 
-  val w_idle :: w_start :: w_shake :: w_bready :: Nil = Enum(4)
   val w_state = RegInit(0.U(4.W))
+  val w_idle :: aw_handshake :: write_delay :: write_ready :: Nil = Enum(4)
   w_state := MuxLookup(w_state, w_idle)(
     List(
-      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_shake , w_idle),
-      w_shake -> w_start ,
-      w_start -> Mux(io.axi.bready, w_bready, w_start),
-      w_bready -> w_idle
+      idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, idle),
+      aw_handshake -> read_delay,
+      read_delay -> read_ready,
+      read_ready -> Mux(io.axi.rvalid & io.axi.rready, idle, read_ready)
     )
   )
-  when(w_state === w_start) {
-    io.axi.wready := true.B
-    io.axi.awready := true.B
-  }.elsewhen(w_state === w_shake ){
-    io.axi.bvalid := true.B 
-  }.elsewhen(w_state === w_bready) {
-    io.axi.bvalid := true.B
-  }
+
+  when(w_state === w_idle) {}
+    .elsewhen(w_state === aw_handshake) {
+      io.axi.arready := true.B
+    }
+    .elsewhen(w_state === write_ready) {
+      io.axi.rvalid := true.B
+    }
+    .elsewhen(state === write_delay) {
+      /* do nothing  write for data */
+    }
+
   /*
   VALID mustnot be dependent of READY
 
@@ -65,18 +69,18 @@ class SRAM extends Module {
    */
 
   val state = RegInit(0.U(4.W))
-  val idle :: aw_handshake :: read_delay :: read_ready :: Nil = Enum(4)
+  val idle :: ar_handshake :: read_delay :: read_ready :: Nil = Enum(4)
   state := MuxLookup(state, idle)(
     List(
-      idle -> Mux(io.axi.arvalid, aw_handshake, idle),
-      aw_handshake -> read_delay,
+      idle -> Mux(io.axi.arvalid, ar_handshake, idle),
+      ar_handshake -> read_delay,
       read_delay -> read_ready,
       read_ready -> Mux(io.axi.rvalid & io.axi.rready, idle, read_ready)
     )
   )
 
   when(state === idle) {}
-    .elsewhen(state === aw_handshake) {
+    .elsewhen(state === ar_handshake) {
       io.axi.arready := true.B
     }
     .elsewhen(state === read_ready) {

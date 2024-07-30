@@ -47,16 +47,25 @@ class LSU extends Module {
       /* write */
       write_start -> Mux(
         io.axi.awready & io.axi.wready,
-        write_ready,
+        write_valid,
         write_start
       ),
-      write_ready -> Mux(io.axi.bvalid, idle, write_ready),
+      write_valid -> Mux(
+        io.axi.bvalid & io.axi.bready,
+        idle,
+        write_valid
+      ),
       /* read  */
-      read_start -> read_valid,
-      read_valid -> Mux(io.axi.arready, read_ready, read_valid),
-      read_ready -> Mux(io.axi.rvalid, read_finish, read_ready),
-      read_finish -> read_end,
-      read_end -> idle
+      read_start -> Mux(
+        io.axi.arvalid & io.axi.arready,
+        read_valid,
+        read_start
+      ),
+      read_valid -> Mux(
+        io.axi.rready & io.axi.rvalid, 
+        idle, 
+        read_valid
+      )
     )
   )
 
