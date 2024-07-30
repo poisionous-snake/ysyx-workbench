@@ -18,8 +18,14 @@ class EXU extends Module {
     val o_Branch = Output(Bool())
     val o_alu_result = Output(UInt(32.W))
     val o_pc_taregt = Output(UInt(32.W))
-  })
 
+    val i_valid = Input(Bool()) // from idu
+    val o_valid = Output(Bool()) // to lsu
+    val i_ready = Input(Bool()) // from lsu
+    val o_ready = Output(Bool()) // to idu
+  })
+  io.o_ready := false.B
+  io.o_ready := false.B
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
   alu.io.data1 := Mux(io.Src1, io.i_pc, io.i_rd1)

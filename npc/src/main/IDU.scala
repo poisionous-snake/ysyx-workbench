@@ -10,23 +10,24 @@ import Extend._
 import Ebreak._
 
 class IDU2EXU extends Bundle {
-  val ALUSrc1     = Bool()
-  val ALUSrc2     = Bool()
-  val Ld_T        = UInt(3.W)
-  val St_T        = UInt(2.W)
-  val br_type     = UInt(3.W)
-  val MemW        = Bool()
-  val WB_Src      = UInt(2.W)
-  val isIllegal   = Bool()
-  val ALUCtrl     = UInt(4.W)
-  val pc_sel      = Bool()
-  val CSR_op      = Bool()
-  val CSR_mret    = Bool()
-  val CSR_ecall   = Bool()
+  val ALUSrc1 = Bool()
+  val ALUSrc2 = Bool()
+  val Ld_T = UInt(3.W)
+  val St_T = UInt(2.W)
+  val br_type = UInt(3.W)
+  val MemW = Bool()
+  val WB_Src = UInt(2.W)
+  val isIllegal = Bool()
+  val ALUCtrl = UInt(4.W)
+  val pc_sel = Bool()
+  val CSR_op = Bool()
+  val CSR_mret = Bool()
+  val CSR_ecall = Bool()
   val o_LSU_valid = Bool()
-  val ImmExt      = Bool()
-  val RD1         = UInt(32.W)
-  val RD2         = UInt(32.W)
+  // val ImmExt      = Bool()
+  // val RD1         = UInt(32.W)
+  // val RD2         = UInt(32.W)
+
 }
 
 class IDU extends Module {
@@ -34,11 +35,17 @@ class IDU extends Module {
     val i_inst = Input(UInt(32.W))
     val i_WriteData = Input(UInt(32.W))
     val out = Output(new IDU2EXU)
-    val o_ImmExt = Output(UInt(32.W))//
-    val RD1 = Output(UInt(32.W))  //
-    val RD2 = Output(UInt(32.W))//
-    val CSR_rs = Output(UInt(12.W))//
+    val o_ImmExt = Output(UInt(32.W)) //
+    val RD1 = Output(UInt(32.W)) //
+    val RD2 = Output(UInt(32.W)) //
+    val CSR_rs = Output(UInt(12.W)) //
+    val i_valid = Input(Bool()) // from ifu
+    val o_valid = Output(Bool()) // to exu
+    val i_ready = Input(Bool()) // from exu
+    val o_ready = Output(Bool()) // to ifu
   })
+  io.o_ready := false.B
+  io.o_ready := false.B
   /*
     br_type -> ltu 000
                lt 001

@@ -9,9 +9,6 @@ import Fetch._
 import Sram._
 import os.stat
 
-class  IFU2IDU extends Bundle{
-  val inst = Output(UInt(32.W))
-}
 class IFU extends Module {
   val io = IO(new Bundle {
     val PCSrc_B = Input(Bool())
@@ -23,17 +20,16 @@ class IFU extends Module {
     val isMRET = Input(Bool())
     val out = Output(UInt(32.W)) // pc
     val o_inst = Output(UInt(32.W)) // inst
-    val out_valid = Output(Bool())
-    val out_ready = Input(Bool())
+    // val out_valid = Output(Bool())
+    // val out_ready = Input(Bool())
     val axi = new Signal.AXI
+    val i_valid = Input(Bool()) // from wbu
+    val o_valid = Output(Bool()) // to idu
+    val i_ready = Input(Bool()) // from idu
+    val o_ready = Output(Bool()) // to wbu
   })
-  /* Inter-module state machine */
-  val s_idle :: s_wait_ready :: Nil = Enum(2)
-  val m_state = RegInit(s_idle)
-  m_state := MuxLookup(m_state, s_idle)(List(
-    s_idle  -> Mux(io.out_valid, s_wait_ready, s_idle), 
-    s_wait_ready -> Mux(io.out_ready, s_idle, s_wait_ready)
-  ))
+  io.o_ready := false.B
+  io.o_ready := false.B
 
   val pc = Module(new PC)
 
@@ -80,7 +76,7 @@ class IFU extends Module {
         read_valid,
         read_start
       ),
-      read_valid  -> Mux(
+      read_valid -> Mux(
         io.axi.rready & io.axi.rvalid,
         idle,
         read_valid

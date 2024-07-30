@@ -42,7 +42,7 @@ class SRAM extends Module {
   when(w_state === w_idle) {}
     .elsewhen(w_state === aw_handshake) {
       io.axi.awready := true.B
-      io.axi.wready := true.B 
+      io.axi.wready := true.B
     }
     .elsewhen(w_state === write_ready) {
       io.axi.bvalid := true.B

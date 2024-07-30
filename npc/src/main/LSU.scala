@@ -26,7 +26,14 @@ class LSU extends Module {
     val o_rdata = Output(UInt(32.W))
     val valid = Input(Bool()) // both Load  & store from IDU
     val axi = new Signal.AXI
+
+    val i_valid = Input(Bool()) // from exu
+    val o_valid = Output(Bool()) // to wbu
+    val i_ready = Input(Bool()) // from wbu
+    val o_ready = Output(Bool()) // to exu
   })
+  io.o_ready := false.B
+  io.o_ready := false.B
   val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h3".U)(
     Seq(
@@ -35,8 +42,8 @@ class LSU extends Module {
       2.U -> 0x01.U(8.W)
     )
   )
-
-  val idle :: write_start :: write_valid :: write_ready :: write_bready :: write_end :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
+  /*              +------write----+            +-------read------+       */
+  val idle :: write_start :: write_valid :: read_start :: read_valid :: Nil =
     Enum(11)
 
   val state = RegInit(0.U(4.W))
@@ -62,8 +69,8 @@ class LSU extends Module {
         read_start
       ),
       read_valid -> Mux(
-        io.axi.rready & io.axi.rvalid, 
-        idle, 
+        io.axi.rready & io.axi.rvalid,
+        idle,
         read_valid
       )
     )
@@ -91,9 +98,6 @@ class LSU extends Module {
       io.axi.awvalid := true.B
       io.axi.wvalid := true.B
     }
-    .elsewhen(state === write_ready) {
-      io.axi.bready := true.B
-    }
     .elsewhen(state === write_valid) {
       io.axi.bready := true.B
     }
@@ -105,12 +109,7 @@ class LSU extends Module {
     .elsewhen(state === read_valid) {
       io.axi.arvalid := true.B
     }
-    .elsewhen(state === read_ready) {}
-    .elsewhen(state === read_finish) {
-      rdata := io.axi.rdata
-      io.axi.rready := true.B
-    }
-    .elsewhen(state === read_end) {}
+
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> rdata,

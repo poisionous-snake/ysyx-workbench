@@ -17,7 +17,14 @@ class WBU extends Module {
     val WB_ReadData = Input(UInt(32.W))
     val WB_o_Result = Output(UInt(32.W))
     val o_CSR_dnpc = Output(UInt(32.W))
+
+    val i_valid = Input(Bool()) // from lsu
+    val o_valid = Output(Bool()) // to ifu
+    val i_ready = Input(Bool()) // from ifu
+    val o_ready = Output(Bool()) // to lsu
   })
+  io.o_ready := false.B
+  io.o_ready := false.B 
   val csr = Module(new CSR)
   csr.io.i_pc := io.WB_snpc
   csr.io.isECALL := io.isECALL
