@@ -65,27 +65,14 @@ class LSU extends Module {
 
   val idle :: write_start :: write_valid :: write_ready :: write_bready :: write_end :: read_start :: read_valid :: read_ready :: read_finish :: read_end :: Nil =
     Enum(11)
-  io.axi.arvalid := false.B
-  io.axi.araddr := 0.U
-  io.axi.rready := false.B
-  io.axi.awvalid := false.B
-  io.axi.awaddr := 0.U
-  io.axi.wdata := 0.U
-  io.axi.wstrb := 0.U
-  io.axi.bready := false.B
-  io.axi.wvalid := false.B
 
-  // val rdata = RegInit(0.U(32.W))
-  // val araddr = RgeInit(0.U(32.W))
   val state = RegInit(0.U(4.W))
 
-  // araddr := io.addr
   state := MuxLookup(state, idle)(
     List(
       idle -> Mux(io.valid, Mux(io.i_MemW, write_start, read_start), idle),
       /* write */
-      write_start /*-> write_valid,
-      write_valid */-> Mux(
+      write_start -> Mux(
         io.axi.awready & io.axi.wready,
         write_ready,
         write_start 
@@ -103,12 +90,12 @@ class LSU extends Module {
   )
 
   /* if rst */
-  val awvalid = RegInit(0.U(1.W))
-  val wvalid = RegInit(0.U(1.W))
-  val arvalid = RegInit(0.U(1.W))
+  // val awvalid = RegInit(0.U(1.W))
+  // val wvalid = RegInit(0.U(1.W))
+  // val arvalid = RegInit(0.U(1.W))
 
-  val rready = RegInit(0.U(1.W))
-  val bready = RegInit(0.U(1.W))
+  // val rready = RegInit(0.U(1.W))
+  // val bready = RegInit(0.U(1.W))
 
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
@@ -134,15 +121,13 @@ class LSU extends Module {
       io.axi.bready := true.B 
     }
     .elsewhen(state === write_valid) {
-      awvalid := false.B
-      wvalid :=false.B
-      bready := true.B
+      io.axi.bready := true.B
     }
-    .elsewhen(state === write_end) {
-      bready := true.B
-    }
-    .elsewhen(state === write_bready) {}
-    .elsewhen(state === write_end) {}
+    // .elsewhen(state === write_end) {
+    //   bready := true.B
+    // }
+    // .elsewhen(state === write_bready) {}
+    // .elsewhen(state === write_end) {}
     /* read */
     .elsewhen(state === read_start) {
       araddr := io.addr
@@ -158,5 +143,5 @@ class LSU extends Module {
     }
     .elsewhen(state === read_end) {}
     io.o_rdata := rdata
-    
+
 }
