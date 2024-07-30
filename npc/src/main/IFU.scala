@@ -61,9 +61,9 @@ class IFU extends Module {
   /* FSM */
   val state = RegInit(0.U(4.W))
 
-  state := MuxLookup(state, idle)(
+  state := MuxLookup(state, read_start)(
     List(
-      idle -> read_start,
+      /*idle -> read_start,*/
       read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
       read_valid /*-> read_ready ,
       read_ready */-> Mux(io.axi.rvalid, idle, read_valid)
@@ -86,8 +86,7 @@ class IFU extends Module {
 
 
   when(state === idle) {
-    pc.io.stall := false.B
-    /* don't care */
+
   }
     .elsewhen(state === read_start) {
       /* valid -> 1, araddr 有效 */
