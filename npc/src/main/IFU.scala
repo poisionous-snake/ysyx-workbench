@@ -42,8 +42,8 @@ class IFU extends Module {
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
 
-  val idle :: read_start :: read_valid :: read_ready :: read_finish :: Nil =
-    Enum(5)
+  val idle :: read_start :: read_valid  :: /*read_finish ::*/ Nil =
+    Enum(4)
 
   /* write transaction signal */
   io.axi.awvalid := false.B
@@ -66,8 +66,8 @@ class IFU extends Module {
       idle -> read_start,
       read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
       read_valid /*-> read_ready ,
-      read_ready */-> Mux(io.axi.rvalid, read_finish, read_valid),
-      read_finish -> idle
+      read_ready */-> Mux(io.axi.rvalid, idle, read_valid)
+      //read_finish -> idle
     )
   )
 
