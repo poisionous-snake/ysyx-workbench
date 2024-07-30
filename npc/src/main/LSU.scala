@@ -84,15 +84,15 @@ class LSU extends Module {
     List(
       idle -> Mux(io.valid, Mux(io.i_MemW, write_start, read_start), idle),
       /* write */
-      write_start -> write_valid,
-      write_valid -> Mux(
+      write_start /*-> write_valid,
+      write_valid */-> Mux(
         io.axi.awready & io.axi.wready,
         write_ready,
-        write_valid
+        write_start 
       ),
-      write_ready -> Mux(io.axi.bvalid, write_bready, write_ready),
-      write_bready -> write_end,
-      write_end -> idle,
+      write_ready -> Mux(io.axi.bvalid, idle, write_ready),
+      // write_bready -> write_end,
+      // write_end -> idle,
       /* read */
       read_start -> read_valid,
       read_valid -> Mux(io.axi.arready, read_ready, read_valid),
@@ -117,27 +117,28 @@ class LSU extends Module {
   val rdata = RegInit(0.U(32.W))
 
   /*  */
-  awvalid := false.B
-  wvalid := false.B
-  arvalid := false.B
-  rready := false.B
-  bready := false.B
+  io.axi.awvalid := false.B
+  io.axi.wvalid  := false.B
+  io.axi.arvalid := false.B
+  io.axi.rready  := false.B
+  io.axi.bready  := false.B
 
   when(state === idle) {}
     /* write */
     .elsewhen(state === write_start) {
       awaddr := io.addr
       wdata := io.i_data
-      awvalid := true.B
-      wvalid := true.B
-      bready := true.B
+      io.axi.awvalid := true.B
+      io.axi.wvalid  := true.B
+    }.elsewhen(state === write_ready){
+      io.axi.bready := true.B 
     }
     .elsewhen(state === write_valid) {
-      awvalid := true.B
-      wvalid := true.B
+      awvalid := false.B
+      wvalid :=false.B
       bready := true.B
     }
-    .elsewhen(state === write_ready) {
+    .elsewhen(state === write_end) {
       bready := true.B
     }
     .elsewhen(state === write_bready) {}
@@ -163,14 +164,5 @@ class LSU extends Module {
       rready := false.B
       bready := false.B
     }
-  io.axi.arvalid := arvalid
-  io.axi.araddr := araddr
-  io.axi.rready := rready
-  io.axi.awvalid := awvalid
-  io.axi.awaddr := awaddr
-  io.axi.wvalid := wvalid
-  io.axi.wdata := wdata
-  io.axi.wstrb := "b1111".U
-  io.axi.bready := bready
-  io.o_rdata := rdata
+
 }
