@@ -13,11 +13,16 @@ VL_ATTR_COLD void VTop___024root___eval_static(VTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_static\n"); );
 }
 
+VL_ATTR_COLD void VTop___024root___eval_initial__TOP(VTop___024root* vlSelf);
+
 VL_ATTR_COLD void VTop___024root___eval_initial(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_initial\n"); );
     // Body
+    VTop___024root___eval_initial__TOP(vlSelf);
+    vlSelf->__Vm_traceActivity[1U] = 1U;
+    vlSelf->__Vm_traceActivity[0U] = 1U;
     vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
 }
 
@@ -214,9 +219,16 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__exu__DOT__alu__DOT___io_Branch_T_20 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0 = 0;
     vlSelf->Top__DOT__lsu__DOT__state = VL_RAND_RESET_I(4);
-    vlSelf->Top__DOT__lsu__DOT__casez_tmp = VL_RAND_RESET_I(4);
-    vlSelf->Top__DOT__lsu__DOT__araddr = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__lsu__DOT___state_T_7 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_9 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_11 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_13 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_15 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_17 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT___state_T_19 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__lsu__DOT___GEN_2 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h45ab9132__0 = 0;
     vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__casez_tmp = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus = VL_RAND_RESET_I(32);
@@ -235,12 +247,12 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__dmem__DOT___inst_fetch_inst = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__dmem__DOT__rdata = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__dmem__DOT__state = VL_RAND_RESET_I(4);
+    vlSelf->Top__DOT__dmem__DOT___state_T_3 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__dmem__DOT___state_T_5 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__dmem__DOT___state_T_9 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__dmem__DOT__io_axi_rvalid_0 = VL_RAND_RESET_I(1);
     vlSelf->__VdfgTmp_he69d2776__0 = 0;
     vlSelf->__Vfunc_paddr_read__1__Vfuncout = 0;
-    vlSelf->__Vfunc_paddr_read__2__Vfuncout = 0;
-    vlSelf->__Vtableidx1 = 0;
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
