@@ -30,4 +30,3 @@ class AXI extends Bundle {
   val bready = Output(Bool())
   // val bresp = Input(UInt(32.W))
 }
-

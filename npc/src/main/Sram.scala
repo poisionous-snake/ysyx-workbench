@@ -21,10 +21,10 @@ class SRAM extends Module {
 
   /*  */
   io.axi.arready := false.B
-  io.axi.rvalid := false.B 
+  io.axi.rvalid := false.B
 
-  io.axi.awready := false.B 
-  io.axi.wready := false.B 
+  io.axi.awready := false.B
+  io.axi.wready := false.B
   io.axi.bvalid := false.B
   /* val  */
 
@@ -32,15 +32,15 @@ class SRAM extends Module {
   val w_state = RegInit(0.U(4.W))
   w_state := MuxLookup(w_state, w_idle)(
     List(
-      w_idle ->  Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
+      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
       w_start -> Mux(io.axi.bready, w_bready, w_start),
       w_bready -> w_idle
     )
   )
-  when(w_state === w_start){
-    io.axi.wready  := true.B 
-    io.axi.awready := true.B 
-  }.elsewhen(w_state === w_bready ){
+  when(w_state === w_start) {
+    io.axi.wready := true.B
+    io.axi.awready := true.B
+  }.elsewhen(w_state === w_bready) {
     io.axi.bvalid := true.B
   }
   /*
@@ -61,27 +61,27 @@ class SRAM extends Module {
   - the master must
    */
 
-
   val state = RegInit(0.U(4.W))
   val idle :: aw_handshake :: read_delay :: read_ready :: Nil = Enum(4)
   state := MuxLookup(state, idle)(
     List(
       idle -> Mux(io.axi.arvalid, aw_handshake, idle),
       aw_handshake -> read_delay,
-      read_delay -> read_ready ,
+      read_delay -> read_ready,
       read_ready -> Mux(io.axi.rvalid & io.axi.rready, idle, read_ready)
     )
   )
 
-  when(state === idle) {
-
-  }.elsewhen(state === aw_handshake){
-    io.axi.arready := true.B 
-  }.elsewhen(state === read_ready) {
-    io.axi.rvalid := true.B 
-  }.elsewhen(state === read_delay){
-        /* do nothing  write for data */
-  }
+  when(state === idle) {}
+    .elsewhen(state === aw_handshake) {
+      io.axi.arready := true.B
+    }
+    .elsewhen(state === read_ready) {
+      io.axi.rvalid := true.B
+    }
+    .elsewhen(state === read_delay) {
+      /* do nothing  write for data */
+    }
 
   io.axi.rdata := rdata
 

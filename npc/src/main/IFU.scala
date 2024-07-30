@@ -42,7 +42,7 @@ class IFU extends Module {
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
 
-  val idle :: read_start :: read_valid  :: read_finish :: Nil =
+  val idle :: read_start :: read_valid :: read_finish :: Nil =
     Enum(4)
 
   /* write transaction signal */
@@ -51,7 +51,7 @@ class IFU extends Module {
   io.axi.wvalid := false.B
 
   io.axi.wdata := 0.U
-  io.axi.wstrb := 0.U 
+  io.axi.wstrb := 0.U
   io.axi.awaddr := 0.U
 
   /* read transaction signal */
@@ -64,9 +64,17 @@ class IFU extends Module {
   state := MuxLookup(state, read_start)(
     List(
       /*idle -> read_start,*/
-      read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
+      read_start -> Mux(
+        io.axi.arvalid & io.axi.arready,
+        read_valid,
+        read_start
+      ),
       read_valid /*-> read_ready ,
-      read_ready */-> Mux(io.axi.rready & io.axi.rvalid, read_finish, read_valid),
+      read_ready */ -> Mux(
+        io.axi.rready & io.axi.rvalid,
+        read_finish,
+        read_valid
+      ),
       read_finish -> read_start
     )
   )
@@ -84,28 +92,25 @@ class IFU extends Module {
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
-
-  when(state === idle) {
-
-  }
+  when(state === idle) {}
     .elsewhen(state === read_start) {
-      /* valid -> 1, araddr 有效 */ 
+      /* valid -> 1, araddr 有效 */
       araddr := pc.io.pc
       io.axi.arvalid := true.B
     }
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
-      when (io.axi.rvalid === true.B){
-        pc.io.stall := false.B     //握手之后PC再转
+      when(io.axi.rvalid === true.B) {
+        pc.io.stall := false.B // 握手之后PC再转
       }
       io.axi.rready := true.B
     }
-    // .elsewhen(state === read_finish) {
-    //   rdata := io.axi.rdata
-    //   io.axi.rready := true.B
-    //   pc.io.stall := false.B // 把 pc
-    // }
+  // .elsewhen(state === read_finish) {
+  //   rdata := io.axi.rdata
+  //   io.axi.rready := true.B
+  //   pc.io.stall := false.B // 把 pc
+  // }
 
   io.axi.araddr := araddr
-  io.o_inst     := rdata
+  io.o_inst := rdata
 }

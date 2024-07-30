@@ -68,9 +68,9 @@ class IDU extends Module {
     RW -> 1
    */
   val table = TruthTable( //  PC->1 RS1->0| RS2->1 IMM->0
-    Map(//Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
-   // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
-   //valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+    Map( // Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
+      // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
+      // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
       Inst.LUI -> BitPat(
         "b00 0 ?   1 0 0 0 0   ???  ??   111     ??     ?    0000   10000  1 1 "
       ),
