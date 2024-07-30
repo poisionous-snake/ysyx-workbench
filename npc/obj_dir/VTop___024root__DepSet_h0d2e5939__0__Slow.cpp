@@ -126,6 +126,7 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     // Body
     vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT___idu_io_out_Ld_T = VL_RAND_RESET_I(3);
     vlSelf->Top__DOT___idu_io_out_br_type = VL_RAND_RESET_I(3);
     vlSelf->Top__DOT___idu_io_out_WB_Src = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT___idu_io_out_ALUCtrl = VL_RAND_RESET_I(4);
@@ -168,15 +169,18 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1 = VL_RAND_RESET_I(5);
     vlSelf->Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_hb0892c4e__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h09d0560d__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h0be15fb8__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h2eb53989__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h562311a4__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h944b3323__0 = 0;
-    vlSelf->Top__DOT__idu__DOT____VdfgTmp_habe40415__0 = 0;
-    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_hfde5e981__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h574ea676__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h81a6f113__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h533b50d8__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_he1647bae__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_habe40415__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h1c9cd521__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h39ced28c__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h3d5139f8__0 = 0;
@@ -188,6 +192,7 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h1bd4d9ea__0 = 0;
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0 = 0;
+    vlSelf->Top__DOT__idu__DOT____VdfgTmp_h97d653bf__0 = 0;
     vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_2 = VL_RAND_RESET_I(32);
