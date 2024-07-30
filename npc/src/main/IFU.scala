@@ -7,7 +7,11 @@ import AXI.Signal
 import PC._
 import Fetch._
 import Sram._
+import os.stat
 
+class  IFU2IDU extends Bundle{
+  val inst = Output(UInt(32.W))
+}
 class IFU extends Module {
   val io = IO(new Bundle {
     val PCSrc_B = Input(Bool())
@@ -19,11 +23,18 @@ class IFU extends Module {
     val isMRET = Input(Bool())
     val out = Output(UInt(32.W)) // pc
     val o_inst = Output(UInt(32.W)) // inst
+    val out_valid = Output(Bool())
+    val out_ready = Input(Bool())
     val axi = new Signal.AXI
   })
-  /*
-    借助DPI-C 实现  将out都拉到顶层模块
-   */
+  /* Inter-module state machine */
+  val s_idle :: s_wait_ready :: Nil = Enum(2)
+  val m_state = RegInit(s_idle)
+  m_state := MuxLookup(m_state, s_idle)(List(
+    s_idle  -> Mux(io.out_valid, s_wait_ready, s_idle), 
+    s_wait_ready -> Mux(io.out_ready, s_idle, s_wait_ready)
+  ))
+
   val pc = Module(new PC)
 
   val dnpc =

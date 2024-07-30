@@ -8,7 +8,6 @@ class WBU extends Module {
   val io = IO(new Bundle {
     val isECALL = Input(Bool())
     val isMRET = Input(Bool())
-    // val i_csr_pc = Input(UInt(32.W))
     val i_CSR_src = Input(UInt(12.W))
     val i_CSR_op = Input(Bool())
     val i_CSR_WD = Input(UInt(32.W))

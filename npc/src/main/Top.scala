@@ -14,6 +14,7 @@ import Sram._
 class Top extends Module {
   val io = IO(new Bundle {})
   val stub = Module(new DpicStub)
+
   val ifu = Module(new IFU)
   val idu = Module(new IDU)
   val exu = Module(new EXU)
@@ -23,7 +24,7 @@ class Top extends Module {
   val imem = Module(new SRAM)
   val dmem = Module(new SRAM)
   // ifu - idu - exu - lsu - wbu 
-  
+
   ifu.io.PCSrc_B <> exu.io.o_Branch // Branch 有条件跳转
   ifu.io.PCSrc_J <> idu.io.out.pc_sel // Jal Jalr 无条件跳转
   ifu.io.dnpc_B <> exu.io.o_pc_taregt
@@ -66,9 +67,7 @@ class Top extends Module {
   ifu.io.dnpc_CSR <> wbu.io.o_CSR_dnpc
 
   /* multi-cycle signals */
-  // ifu.io.i_end <> ifu.io.i_end
   ifu.io.axi <> imem.io.axi
-
   lsu.io.axi <> dmem.io.axi
   // StageConnect(ifu.io.out, idu.io.in)
   // StageConnect(idu.io.out, exu.io.in)
