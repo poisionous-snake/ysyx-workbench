@@ -96,15 +96,17 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_awready;
         CData/*3:0*/ Top__DOT__imem__DOT__w_state;
-        CData/*0:0*/ Top__DOT__imem__DOT___w_state_T_7;
+        CData/*0:0*/ Top__DOT__imem__DOT___w_state_T_5;
+        CData/*0:0*/ Top__DOT__imem__DOT___w_state_T_9;
         CData/*3:0*/ Top__DOT__imem__DOT__state;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_3;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_5;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_9;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_rvalid_0;
         CData/*3:0*/ Top__DOT__dmem__DOT__w_state;
+        CData/*0:0*/ Top__DOT__dmem__DOT___w_state_T_5;
         CData/*0:0*/ Top__DOT__dmem__DOT__io_axi_wready_0;
-        CData/*0:0*/ Top__DOT__dmem__DOT___w_state_T_7;
+        CData/*0:0*/ Top__DOT__dmem__DOT___w_state_T_9;
         CData/*3:0*/ Top__DOT__dmem__DOT__state;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_3;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_5;
@@ -147,10 +149,10 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data2;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data1;
-        IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp;
-        IData/*31:0*/ Top__DOT__lsu__DOT__araddr;
     };
     struct {
+        IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp;
+        IData/*31:0*/ Top__DOT__lsu__DOT__araddr;
         IData/*31:0*/ Top__DOT__lsu__DOT__rdata;
         IData/*31:0*/ Top__DOT__wbu__DOT___csr_io_o_RD;
         IData/*31:0*/ Top__DOT__wbu__DOT__casez_tmp;

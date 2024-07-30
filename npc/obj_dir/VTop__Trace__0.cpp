@@ -37,7 +37,8 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
         bufp->chgBit(oldp+6,(vlSelf->Top__DOT__lsu__DOT__io_axi_wvalid_0));
         bufp->chgBit(oldp+7,((1U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state))));
         bufp->chgBit(oldp+8,(((1U != (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)) 
-                              & (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)))));
+                              & ((2U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)) 
+                                 | (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state))))));
         bufp->chgBit(oldp+9,(((~ (IData)(vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h11329dc6__0)) 
                               & (IData)(vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h14edda95__0))));
         bufp->chgCData(oldp+10,(vlSelf->Top__DOT__dmem__DOT__w_state),4);
@@ -309,7 +310,8 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
                                   | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0)))));
         bufp->chgBit(oldp+76,((1U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state))));
         bufp->chgBit(oldp+77,(((1U != (IData)(vlSelf->Top__DOT__imem__DOT__w_state)) 
-                               & (2U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state)))));
+                               & ((2U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state)) 
+                                  | (3U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state))))));
         bufp->chgCData(oldp+78,(vlSelf->Top__DOT__imem__DOT__w_state),4);
         bufp->chgCData(oldp+79,(vlSelf->Top__DOT__imem__DOT__state),4);
         bufp->chgIData(oldp+80,(vlSelf->Top__DOT__imem__DOT___data_fetch_inst),32);

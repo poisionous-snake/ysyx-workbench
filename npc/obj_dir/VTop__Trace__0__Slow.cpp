@@ -294,7 +294,8 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullBit(oldp+7,(vlSelf->Top__DOT__lsu__DOT__io_axi_wvalid_0));
     bufp->fullBit(oldp+8,((1U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state))));
     bufp->fullBit(oldp+9,(((1U != (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)) 
-                           & (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)))));
+                           & ((2U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state)) 
+                              | (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__w_state))))));
     bufp->fullBit(oldp+10,(((~ (IData)(vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h11329dc6__0)) 
                             & (IData)(vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h14edda95__0))));
     bufp->fullCData(oldp+11,(vlSelf->Top__DOT__dmem__DOT__w_state),4);
@@ -565,7 +566,8 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                | (IData)(vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0)))));
     bufp->fullBit(oldp+77,((1U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state))));
     bufp->fullBit(oldp+78,(((1U != (IData)(vlSelf->Top__DOT__imem__DOT__w_state)) 
-                            & (2U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state)))));
+                            & ((2U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state)) 
+                               | (3U == (IData)(vlSelf->Top__DOT__imem__DOT__w_state))))));
     bufp->fullCData(oldp+79,(vlSelf->Top__DOT__imem__DOT__w_state),4);
     bufp->fullCData(oldp+80,(vlSelf->Top__DOT__imem__DOT__state),4);
     bufp->fullIData(oldp+81,(vlSelf->Top__DOT__imem__DOT___data_fetch_inst),32);
