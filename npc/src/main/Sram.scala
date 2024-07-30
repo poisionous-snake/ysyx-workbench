@@ -46,7 +46,7 @@ class SRAM extends Module {
     .elsewhen(w_state === write_ready) {
       io.axi.rvalid := true.B
     }
-    .elsewhen(state === write_delay) {
+    .elsewhen(w_state === write_delay) {
       /* do nothing  write for data */
     }
 
