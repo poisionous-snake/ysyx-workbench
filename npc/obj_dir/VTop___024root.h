@@ -81,16 +81,22 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_15;
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_17;
         CData/*0:0*/ Top__DOT__lsu__DOT___state_T_19;
+        CData/*0:0*/ Top__DOT__lsu__DOT__io_axi_wvalid_0;
         CData/*0:0*/ Top__DOT__lsu__DOT___GEN_2;
-        CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_h45ab9132__0;
     };
     struct {
+        CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_h06823e99__0;
+        CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_h11329dc6__0;
         CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
+        CData/*0:0*/ Top__DOT__imem__DOT__io_axi_awready;
+        CData/*3:0*/ Top__DOT__imem__DOT__w_state;
         CData/*3:0*/ Top__DOT__imem__DOT__state;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_3;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_5;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_9;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_rvalid_0;
+        CData/*3:0*/ Top__DOT__dmem__DOT__w_state;
+        CData/*0:0*/ Top__DOT__dmem__DOT__io_axi_wready_0;
         CData/*3:0*/ Top__DOT__dmem__DOT__state;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_3;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_5;
@@ -143,14 +149,14 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mepc;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT___GEN;
         IData/*31:0*/ Top__DOT__imem__DOT___inst_fetch_inst;
+    };
+    struct {
         IData/*31:0*/ Top__DOT__imem__DOT__rdata;
         IData/*31:0*/ Top__DOT__dmem__DOT___inst_fetch_inst;
         IData/*31:0*/ Top__DOT__dmem__DOT__rdata;
         IData/*31:0*/ __Vfunc_paddr_read__1__Vfuncout;
         IData/*31:0*/ __VstlIterCount;
         IData/*31:0*/ __VactIterCount;
-    };
-    struct {
         VlUnpacked<CData/*0:0*/, 2> __Vm_traceActivity;
     };
     VlTriggerVec<1> __VstlTriggered;

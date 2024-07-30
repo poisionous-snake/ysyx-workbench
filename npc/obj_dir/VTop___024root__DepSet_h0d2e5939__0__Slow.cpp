@@ -227,8 +227,10 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__lsu__DOT___state_T_17 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT___state_T_19 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__lsu__DOT__io_axi_wvalid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT___GEN_2 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h45ab9132__0 = 0;
+    vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h06823e99__0 = 0;
+    vlSelf->Top__DOT__lsu__DOT____VdfgTmp_h11329dc6__0 = 0;
     vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__casez_tmp = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus = VL_RAND_RESET_I(32);
@@ -237,8 +239,10 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT___GEN = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__imem__DOT__io_axi_awready = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__imem__DOT___inst_fetch_inst = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__imem__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__imem__DOT__w_state = VL_RAND_RESET_I(4);
     vlSelf->Top__DOT__imem__DOT__state = VL_RAND_RESET_I(4);
     vlSelf->Top__DOT__imem__DOT___state_T_3 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__imem__DOT___state_T_5 = VL_RAND_RESET_I(1);
@@ -246,6 +250,8 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__dmem__DOT___inst_fetch_inst = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__dmem__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__dmem__DOT__w_state = VL_RAND_RESET_I(4);
+    vlSelf->Top__DOT__dmem__DOT__io_axi_wready_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__dmem__DOT__state = VL_RAND_RESET_I(4);
     vlSelf->Top__DOT__dmem__DOT___state_T_3 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__dmem__DOT___state_T_5 = VL_RAND_RESET_I(1);
