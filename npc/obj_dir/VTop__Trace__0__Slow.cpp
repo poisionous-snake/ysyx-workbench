@@ -542,7 +542,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullCData(oldp+73,(vlSelf->Top__DOT__ifu__DOT__state),4);
     bufp->fullBit(oldp+74,((1U & ((~ ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
                                       & (IData)(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0))) 
-                                  | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0)))));
+                                  | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)))));
     bufp->fullIData(oldp+75,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
