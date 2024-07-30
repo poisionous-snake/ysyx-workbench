@@ -73,17 +73,7 @@ class SRAM extends Module {
   when(state === idle) {
 
   }.elsewhen(state === wait_ready) {
-    /* Read */
     io.axi.arready := true.B
-    io.axi.rvalid := true.B
-    /* Write */
-    io.axi.awready := false.B
-    io.axi.wready := false.B
-    io.axi.bvalid := false.B
-
-    io.axi.rdata := rdata
-    io.axi.awready := false.B
-    io.axi.wready := false.B
   }.otherwise {
     io.axi.arready := false.B
     io.axi.rvalid := false.B
