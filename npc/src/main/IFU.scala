@@ -64,9 +64,9 @@ class IFU extends Module {
   state := MuxLookup(state, idle)(
     List(
       idle -> read_start,
-      read_start -> Mux(io.axi.arready, read_valid, read_start),
+      read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
       read_valid /*-> read_ready ,
-      read_ready */-> Mux(io.axi.rvalid, read_finish, read_ready),
+      read_ready */-> Mux(io.axi.rvalid, read_finish, read_valid),
       read_finish -> idle
     )
   )
