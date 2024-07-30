@@ -32,7 +32,7 @@ class SRAM extends Module {
   val w_idle :: aw_handshake :: write_delay :: write_ready :: Nil = Enum(4)
   w_state := MuxLookup(w_state, w_idle)(
     List(
-      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, idle),
+      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, w_idle),
       aw_handshake -> read_delay,
       read_delay -> read_ready,
       read_ready -> Mux(io.axi.bvalid & io.axi.bready, w_idle, read_ready)
