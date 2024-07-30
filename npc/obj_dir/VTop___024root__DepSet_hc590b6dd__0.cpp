@@ -28,7 +28,7 @@ void VTop___024root___eval_triggers__act(VTop___024root* vlSelf) {
 }
 
 void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(IData/*31:0*/ raddr, IData/*31:0*/ &paddr_read__Vfuncrtn);
-extern const VlUnpacked<CData/*3:0*/, 512> VTop__ConstPool__TABLE_hb348fa6e_0;
+extern const VlUnpacked<CData/*3:0*/, 512> VTop__ConstPool__TABLE_h21ac534d_0;
 void VTop___024unit____Vdpiimwrap_dpic_ebreak_TOP____024unit();
 
 VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) {
@@ -255,9 +255,7 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
         vlSelf->Top__DOT__ifu__DOT__state = ((IData)(vlSelf->Top__DOT__ifu__DOT___state_T_8)
                                               ? 0U : 
                                              ((IData)(vlSelf->Top__DOT__ifu__DOT___state_T_6)
-                                               ? ((IData)(vlSelf->Top__DOT__imem__DOT__state)
-                                                   ? 4U
-                                                   : 3U)
+                                               ? 3U
                                                : ((IData)(vlSelf->Top__DOT__ifu__DOT___state_T_4)
                                                    ? 
                                                   ((IData)(vlSelf->Top__DOT__imem__DOT__state)
@@ -1199,7 +1197,7 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                               ? 1U : 6U)
                                           : 0U) << 4U) 
                                        | (IData)(vlSelf->Top__DOT__lsu__DOT__state)));
-    vlSelf->Top__DOT__lsu__DOT__casez_tmp = VTop__ConstPool__TABLE_hb348fa6e_0
+    vlSelf->Top__DOT__lsu__DOT__casez_tmp = VTop__ConstPool__TABLE_h21ac534d_0
         [vlSelf->__Vtableidx1];
     vlSelf->Top__DOT__wbu__DOT___csr_io_o_RD = ((0x305U 
                                                  == (IData)(vlSelf->Top__DOT___idu_io_CSR_rs))
