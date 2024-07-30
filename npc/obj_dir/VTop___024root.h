@@ -25,9 +25,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*1:0*/ Top__DOT___idu_io_out_WB_Src;
         CData/*3:0*/ Top__DOT___idu_io_out_ALUCtrl;
         CData/*0:0*/ Top__DOT___idu_io_out_pc_sel;
-        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*3:0*/ Top__DOT__ifu__DOT__state;
-        CData/*0:0*/ Top__DOT__ifu__DOT___state_T_3;
+        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*0:0*/ Top__DOT__ifu__DOT___state_T_5;
         CData/*0:0*/ Top__DOT__ifu__DOT___state_T_7;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_arvalid_0;
@@ -83,9 +82,9 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_rvalid_0;
         CData/*3:0*/ Top__DOT__dmem__DOT__state;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_5;
+        CData/*0:0*/ Top__DOT__dmem__DOT___state_T_9;
     };
     struct {
-        CData/*0:0*/ Top__DOT__dmem__DOT___state_T_9;
         CData/*0:0*/ __VdfgTmp_he69d2776__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
