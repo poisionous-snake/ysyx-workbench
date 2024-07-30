@@ -66,8 +66,8 @@ class IFU extends Module {
       /*idle -> read_start,*/
       read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
       read_valid /*-> read_ready ,
-      read_ready */-> Mux(io.axi.rvalid, idle, read_valid)
-      //read_finish -> idle
+      read_ready */-> Mux(io.axi.rready & io.axi.rvalid, read_start, read_valid)
+      // read_finish -> idle
     )
   )
 
@@ -89,14 +89,15 @@ class IFU extends Module {
 
   }
     .elsewhen(state === read_start) {
-      /* valid -> 1, araddr 有效 */
-      pc.io.stall := true.B 
+      /* valid -> 1, araddr 有效 */ 
       araddr := pc.io.pc
       io.axi.arvalid := true.B
     }
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
-      pc.io.stall := false.B    // PC暂停
+      when (io.axi.rvalid === true.B){
+        pc.io.stall := false.B
+      }
       io.axi.rready := true.B
     }
     // .elsewhen(state === read_finish) {
