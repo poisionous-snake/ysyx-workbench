@@ -34,10 +34,13 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___stl_sequent__TOP__0\n"); );
     // Body
-    vlSelf->Top__DOT__ifu__DOT___state_T_8 = (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
-    vlSelf->Top__DOT__ifu__DOT___state_T_6 = (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
-    vlSelf->Top__DOT__ifu__DOT___state_T_4 = (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
-    vlSelf->Top__DOT__ifu__DOT___state_T_2 = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
+    vlSelf->Top__DOT__ifu__DOT___state_T_9 = (4U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
+    vlSelf->Top__DOT__ifu__DOT___state_T_7 = (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
+    vlSelf->Top__DOT__ifu__DOT___state_T_5 = (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
+    vlSelf->Top__DOT__ifu__DOT___state_T_3 = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
+    vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = 
+        ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+         & (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)));
     vlSelf->Top__DOT__imem__DOT___state_T_9 = (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
     vlSelf->Top__DOT__imem__DOT___state_T_5 = (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
     vlSelf->Top__DOT__imem__DOT___state_T_3 = (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state));

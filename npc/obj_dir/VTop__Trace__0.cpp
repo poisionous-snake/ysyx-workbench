@@ -266,8 +266,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
                                   : ((2U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
                                       ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc
                                       : 0U))),32);
-        bufp->chgBit(oldp+58,(((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                               & (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))));
+        bufp->chgBit(oldp+58,(vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0));
         bufp->chgBit(oldp+59,(((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
                                & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))));
         bufp->chgIData(oldp+60,(vlSelf->Top__DOT__ifu__DOT__araddr),32);

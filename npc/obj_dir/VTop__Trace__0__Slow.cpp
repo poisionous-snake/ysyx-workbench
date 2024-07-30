@@ -137,6 +137,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+65,"state",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 3,0);
     tracep->declBus(c+61,"araddr",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->declBus(c+22,"rdata",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
+    tracep->declBit(c+59,"io_axi_arvalid_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->pushNamePrefix("pc ");
     tracep->declBit(c+79,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+80,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
@@ -491,8 +492,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                                : ((2U == (IData)(vlSelf->Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T))
                                    ? vlSelf->Top__DOT__wbu__DOT__csr__DOT__mepc
                                    : 0U))),32);
-    bufp->fullBit(oldp+59,(((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                            & (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))));
+    bufp->fullBit(oldp+59,(vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0));
     bufp->fullBit(oldp+60,(((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
                             & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))));
     bufp->fullIData(oldp+61,(vlSelf->Top__DOT__ifu__DOT__araddr),32);

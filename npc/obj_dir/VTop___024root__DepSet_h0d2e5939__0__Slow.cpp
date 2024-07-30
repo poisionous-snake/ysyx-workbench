@@ -135,12 +135,13 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT___idu_io_CSR_rs = VL_RAND_RESET_I(12);
     vlSelf->Top__DOT__ifu__DOT___dnpc_T_1 = VL_RAND_RESET_I(3);
     vlSelf->Top__DOT__ifu__DOT__state = VL_RAND_RESET_I(4);
-    vlSelf->Top__DOT__ifu__DOT___state_T_2 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT___state_T_4 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT___state_T_6 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT___state_T_8 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__ifu__DOT___state_T_3 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__ifu__DOT___state_T_5 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__ifu__DOT___state_T_7 = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__ifu__DOT___state_T_9 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__araddr = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__ifu__DOT__rdata = VL_RAND_RESET_I(32);
+    vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT___GEN = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT____Vcellinp__pc__io_dnpc = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0 = 0;
