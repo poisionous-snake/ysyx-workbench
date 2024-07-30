@@ -5,6 +5,7 @@ import chisel3.util._
 import Fetch._
 import AXI.Signal
 import os.stat
+import os.read
 // import AXI.State
 
 class SRAM extends Module {
@@ -61,20 +62,24 @@ class SRAM extends Module {
     )
   )
 
-  val state = RegInit(0.U(1.W))
-  val idle :: wait_ready :: Nil = Enum(2)
+  val state = RegInit(0.U(4.W))
+  val idle :: read_ready ::read_delay :: Nil = Enum(2)
   state := MuxLookup(state, idle)(
     List(
-      idle -> Mux(io.axi.arvalid, wait_ready, idle),
-      wait_ready -> Mux(io.axi.rready, idle, wait_ready)
+      idle -> Mux(io.axi.arvalid, read_delay, idle),
+      read_delay -> read_ready ,
+      read_ready -> Mux(io.axi.rready, idle, read_ready)
     )
   )
 
   when(state === idle) {
 
-  }.elsewhen(state === wait_ready) {
-    io.axi.arready := true.B
-  }.otherwise {
+  }.elsewhen(state === read_ready) {
+    io.axi.rvalid := true.B 
+  }.elsewhen(state === read_delay){
+        /* do nothing  write for data */
+  }
+  .otherwise {
     io.axi.arready := false.B
     io.axi.rvalid := false.B
     io.axi.bvalid := false.B
