@@ -24,6 +24,7 @@ class VTop___024root final : public VerilatedModule {
     CData/*0:0*/ Top__DOT__ifu__DOT___state_T_5;
     CData/*0:0*/ Top__DOT__ifu__DOT___state_T_7;
     CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_arvalid_0;
+    CData/*0:0*/ Top__DOT__ifu__DOT___GEN;
     CData/*3:0*/ Top__DOT__lsu__DOT__state;
     CData/*0:0*/ Top__DOT__lsu__DOT___state_T_9;
     CData/*0:0*/ Top__DOT__lsu__DOT___state_T_11;
@@ -42,6 +43,7 @@ class VTop___024root final : public VerilatedModule {
     CData/*0:0*/ __Vtrigrprev__TOP__clock;
     CData/*0:0*/ __VactContinue;
     IData/*31:0*/ Top__DOT__ifu__DOT__araddr;
+    IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
     IData/*31:0*/ Top__DOT__lsu__DOT__araddr;
     IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mstatus;
     IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mcause;
