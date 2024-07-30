@@ -103,6 +103,7 @@ class LSU extends Module {
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
+  val wstrb = RegInit(0.U(4.W))
   /*  */
   io.axi.awvalid := false.B
   io.axi.wvalid  := false.B
@@ -143,5 +144,7 @@ class LSU extends Module {
     }
     .elsewhen(state === read_end) {}
     io.o_rdata := rdata
-
+    io.axi.araddr := araddr 
+    io.axi.wdata := wdata 
+    io.axi.wstrb  := wstrb
 }
