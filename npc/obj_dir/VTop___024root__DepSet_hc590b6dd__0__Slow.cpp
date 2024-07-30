@@ -38,11 +38,15 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__ifu__DOT___state_T_6 = (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_4 = (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
     vlSelf->Top__DOT__ifu__DOT___state_T_2 = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__state));
-    vlSelf->Top__DOT__imem__DOT___state_T_8 = (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
-    vlSelf->Top__DOT__imem__DOT___state_T_4 = (2U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
-    vlSelf->Top__DOT__imem__DOT___state_T_2 = (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
-    vlSelf->Top__DOT__dmem__DOT___state_T_8 = (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
-    vlSelf->Top__DOT__dmem__DOT___state_T_4 = (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
+    vlSelf->Top__DOT__imem__DOT___state_T_9 = (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
+    vlSelf->Top__DOT__imem__DOT___state_T_5 = (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
+    vlSelf->Top__DOT__imem__DOT___state_T_3 = (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state));
+    vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0 = 
+        ((~ ((0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+             | (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))) 
+         & (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
+    vlSelf->Top__DOT__dmem__DOT___state_T_9 = (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
+    vlSelf->Top__DOT__dmem__DOT___state_T_5 = (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state));
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__ifu__DOT__araddr, vlSelf->__Vfunc_paddr_read__1__Vfuncout);
     vlSelf->Top__DOT__imem__DOT___inst_fetch_inst = vlSelf->__Vfunc_paddr_read__1__Vfuncout;
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__2__Vfuncout);
@@ -959,11 +963,11 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                      ? vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_1
                                                      : vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_0)))));
     vlSelf->__Vtableidx1 = ((((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-                              & (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))) 
+                              & (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))) 
                              << 9U) | ((((~ ((0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-                                             | (2U 
+                                             | (1U 
                                                 == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))) 
-                                         & (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))) 
+                                         & (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))) 
                                         << 8U) | ((
                                                    (((0U 
                                                       == (IData)(vlSelf->Top__DOT__lsu__DOT__state)) 
