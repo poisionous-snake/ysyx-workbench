@@ -61,21 +61,19 @@ class IFU extends Module {
   /* FSM */
   val state = RegInit(0.U(4.W))
 
-  state := MuxLookup(state, read_start)(
+  state := MuxLookup(state, idle)(
     List(
-      /*idle -> read_start,*/
+      idle -> read_start,
       read_start -> Mux(
         io.axi.arvalid & io.axi.arready,
         read_valid,
         read_start
       ),
-      read_valid /*-> read_ready ,
-      read_ready */ -> Mux(
+      read_valid  -> Mux(
         io.axi.rready & io.axi.rvalid,
-        read_finish,
+        idle,
         read_valid
-      ),
-      read_finish -> read_start
+      )
     )
   )
 
