@@ -28,11 +28,12 @@ class SRAM extends Module {
   io.axi.bvalid := false.B
   /* val  */
 
-  val w_idle :: w_start :: w_bready :: Nil = Enum(3)
+  val w_idle :: w_start :: w_shake :: w_bready :: Nil = Enum(4)
   val w_state = RegInit(0.U(4.W))
   w_state := MuxLookup(w_state, w_idle)(
     List(
-      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_start, w_idle),
+      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, w_shake , w_idle),
+      w_shake -> w_start ,
       w_start -> Mux(io.axi.bready, w_bready, w_start),
       w_bready -> w_idle
     )
@@ -40,6 +41,8 @@ class SRAM extends Module {
   when(w_state === w_start) {
     io.axi.wready := true.B
     io.axi.awready := true.B
+  }.elsewhen(w_state === w_shake ){
+    io.axi.bvalid := true.B 
   }.elsewhen(w_state === w_bready) {
     io.axi.bvalid := true.B
   }
