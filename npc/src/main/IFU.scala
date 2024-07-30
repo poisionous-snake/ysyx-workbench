@@ -43,7 +43,7 @@ class IFU extends Module {
   io.out := pc.io.pc
 
   val idle :: read_start :: read_valid  :: /*read_finish ::*/ Nil =
-    Enum(4)
+    Enum(3)
 
   /* write transaction signal */
   io.axi.awvalid := false.B
