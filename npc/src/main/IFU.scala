@@ -66,8 +66,8 @@ class IFU extends Module {
       /*idle -> read_start,*/
       read_start -> Mux(io.axi.arvalid & io.axi.arready, read_valid, read_start),
       read_valid /*-> read_ready ,
-      read_ready */-> Mux(io.axi.rready & io.axi.rvalid, read_start, read_valid)
-      // read_finish -> idle
+      read_ready */-> Mux(io.axi.rready & io.axi.rvalid, read_finish, read_valid)
+      read_finish -> read_start
     )
   )
 
@@ -96,7 +96,7 @@ class IFU extends Module {
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
       when (io.axi.rvalid === true.B){
-        pc.io.stall := false.B
+        pc.io.stall := false.B     //握手之后PC再转
       }
       io.axi.rready := true.B
     }
