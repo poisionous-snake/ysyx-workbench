@@ -96,7 +96,7 @@ class IFU extends Module {
     }
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
-      pc.io.stall := true.B    // PC暂停
+      pc.io.stall := false.B    // PC暂停
       io.axi.rready := true.B
     }
     // .elsewhen(state === read_finish) {
