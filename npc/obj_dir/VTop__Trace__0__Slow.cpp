@@ -138,6 +138,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBus(c+61,"araddr",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->declBus(c+22,"rdata",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->declBit(c+59,"io_axi_arvalid_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
+    tracep->declBit(c+63,"io_axi_rready_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->pushNamePrefix("pc ");
     tracep->declBit(c+79,"clock",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+80,"reset",-1,FST_VD_INPUT,FST_VT_VCD_WIRE, false,-1);
@@ -497,12 +498,12 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
                             & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))));
     bufp->fullIData(oldp+61,(vlSelf->Top__DOT__ifu__DOT__araddr),32);
     bufp->fullBit(oldp+62,(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0));
-    bufp->fullBit(oldp+63,(((~ (IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0)) 
-                            & (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)))));
+    bufp->fullBit(oldp+63,(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0));
     bufp->fullIData(oldp+64,(vlSelf->Top__DOT__imem__DOT__rdata),32);
     bufp->fullCData(oldp+65,(vlSelf->Top__DOT__ifu__DOT__state),4);
-    bufp->fullBit(oldp+66,(((2U != (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
-                            | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0))));
+    bufp->fullBit(oldp+66,((1U & ((~ ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT__state)) 
+                                      & (IData)(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0))) 
+                                  | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0)))));
     bufp->fullIData(oldp+67,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
