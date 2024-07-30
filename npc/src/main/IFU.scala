@@ -98,11 +98,11 @@ class IFU extends Module {
       pc.io.stall := true.B    // PC暂停
       io.axi.rready := true.B
     }
-    .elsewhen(state === read_finish) {
-      rdata := io.axi.rdata
-      io.axi.rready := true.B
-      pc.io.stall := false.B // 把 pc
-    }
+    // .elsewhen(state === read_finish) {
+    //   rdata := io.axi.rdata
+    //   io.axi.rready := true.B
+    //   pc.io.stall := false.B // 把 pc
+    // }
 
   io.axi.araddr := araddr
   io.o_inst     := rdata
