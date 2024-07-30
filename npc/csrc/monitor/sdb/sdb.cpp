@@ -54,10 +54,10 @@ static int cmd_si(char *args)
   }
   else{
     sscanf(arg,"%d",&N);
-    if( N<0 || N>9 ){
-      printf("please enter number from 1~9. default:1\n");
-      return 0;
-    }
+    // if( N<0 || N>9 ){
+    //   printf("please enter number from 1~9. default:1\n");
+    //   return 0;
+    // }
     cpu_exec(N);
   }
   return 0;
