@@ -157,12 +157,6 @@ class LSU extends Module {
       io.axi.rready := true.B
     }
     .elsewhen(state === read_end) {}
-    .otherwise {
-      awvalid := false.B
-      wvalid := false.B
-      arvalid := false.B
-      rready := false.B
-      bready := false.B
-    }
-
+    io.o_rdata := rdata
+    
 }
