@@ -44,7 +44,7 @@ class LSU extends Module {
   )
   /*              +------write----+            +-------read------+       */
   val idle :: write_start :: write_valid :: read_start :: read_valid :: Nil =
-    Enum(11)
+    Enum(5)
 
   val state = RegInit(0.U(4.W))
 
