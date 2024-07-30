@@ -24,7 +24,7 @@ class EXU extends Module {
     val i_ready = Input(Bool()) // from lsu
     val o_ready = Output(Bool()) // to idu
   })
-  io.o_ready := false.B
+  io.o_valid := false.B
   io.o_ready := false.B
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)

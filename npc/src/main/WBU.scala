@@ -23,7 +23,7 @@ class WBU extends Module {
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
   })
-  io.o_ready := false.B
+  io.o_valid := false.B
   io.o_ready := false.B 
   val csr = Module(new CSR)
   csr.io.i_pc := io.WB_snpc

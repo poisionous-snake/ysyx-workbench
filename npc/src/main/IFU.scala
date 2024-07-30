@@ -29,7 +29,7 @@ class IFU extends Module {
     val o_ready = Output(Bool()) // to wbu
   })
   io.o_ready := false.B
-  io.o_ready := false.B
+  io.o_valid := false.B
 
   val pc = Module(new PC)
 

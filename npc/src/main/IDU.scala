@@ -44,7 +44,7 @@ class IDU extends Module {
     val i_ready = Input(Bool()) // from exu
     val o_ready = Output(Bool()) // to ifu
   })
-  io.o_ready := false.B
+  io.o_valid := false.B
   io.o_ready := false.B
   /*
     br_type -> ltu 000

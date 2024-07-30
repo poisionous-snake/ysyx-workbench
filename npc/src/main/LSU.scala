@@ -32,7 +32,7 @@ class LSU extends Module {
     val i_ready = Input(Bool()) // from wbu
     val o_ready = Output(Bool()) // to exu
   })
-  io.o_ready := false.B
+  io.o_valid := false.B
   io.o_ready := false.B
   val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h3".U)(
