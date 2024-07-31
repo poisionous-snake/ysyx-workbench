@@ -24,7 +24,27 @@ class WBU extends Module {
     val o_ready = Output(Bool()) // to lsu
   })
   io.o_valid := false.B
-  io.o_ready := false.B 
+  io.o_ready := false.B
+  val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
+  val state = RegInit(s_BeforeSK1)
+  val next_state = WireDefault(state)
+  next_state := MuxLookup(state, s_BeforeSK1)(
+    List(
+      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
+      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+    )
+  )
+  when(next_state === s_BeforeSK1) {
+    io.o_valid := false.B
+    io.i_ready := true.B
+    /* 将时序逻辑元件的写/读使能全部置为0 */
+  }.elsewhen(next_state === s_BetweenSK12) {
+    io.o_valid  := true.B 
+    io.i_ready := false.B
+    /* 先完成本模块需要的事务，完成之后将o_valid拉高 
+    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
+    */
+  }
   val csr = Module(new CSR)
   csr.io.i_pc := io.WB_snpc
   csr.io.isECALL := io.isECALL

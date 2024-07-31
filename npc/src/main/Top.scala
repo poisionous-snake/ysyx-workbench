@@ -76,15 +76,15 @@ class Top extends Module {
   ifu.io.o_ready <> wbu.io.i_ready
   ifu.io.i_valid <> wbu.io.o_valid
 
-  idu.io.o_valid <> exu.io.i_valid 
-  idu.io.i_ready <> exu.io.o_ready 
+  idu.io.o_valid <> exu.io.i_valid
+  idu.io.i_ready <> exu.io.o_ready
 
-  exu.io.o_valid <> lsu.io.i_valid 
-  exu.io.i_ready <> lsu.io.o_ready 
+  exu.io.o_valid <> lsu.io.i_valid
+  exu.io.i_ready <> lsu.io.o_ready
 
-  lsu.io.o_valid <> wbu.io.i_valid 
-  lsu.io.i_ready <> wbu.io.o_ready 
- 
+  lsu.io.o_valid <> wbu.io.i_valid
+  lsu.io.i_ready <> wbu.io.o_ready
+
 }
 
 object StageConnect {
