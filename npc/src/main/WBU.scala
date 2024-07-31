@@ -23,10 +23,12 @@ class WBU extends Module {
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
   })
+
   val ready = RegInit(io.i_ready)
   val valid = RegInit(io.o_valid)
   io.o_ready := ready
   io.o_valid := valid
+  
   ready := false.B
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)

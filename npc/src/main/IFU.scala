@@ -134,12 +134,6 @@ class IFU extends Module {
       }
       io.axi.rready := true.B
     }
-  // .elsewhen(state === read_finish) {
-  //   rdata := io.axi.rdata
-  //   io.axi.rready := true.B
-  //   pc.io.stall := false.B // 把 pc
-  // }
-
   io.axi.araddr := araddr
   io.o_inst := rdata
 }
