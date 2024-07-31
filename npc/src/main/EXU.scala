@@ -25,8 +25,8 @@ class EXU extends Module {
     val o_ready = Output(Bool()) // to idu
   })
 
-  val ready = RegInit(io.i_ready)
-  val valid = RegInit(io.o_valid)
+  val ready = RegInit(io.o_ready)
+  val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
 

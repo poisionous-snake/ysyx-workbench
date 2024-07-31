@@ -28,8 +28,8 @@ class IFU extends Module {
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
   })
-  val ready = RegInit(io.i_ready)
-  val valid = RegInit(io.o_valid)
+  val ready = RegInit(io.o_ready)
+  val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
   ready := false.B
@@ -45,7 +45,7 @@ class IFU extends Module {
   )
   
   when(next_state === s_BeforeSK1) {
-    valid := true.B
+    valid := false.B
     ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(next_state === s_BetweenSK12) {
