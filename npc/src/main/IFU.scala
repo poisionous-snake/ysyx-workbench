@@ -36,7 +36,7 @@ class IFU extends Module {
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BetweenSK12) // IFU 初始化为 SK12状态
   val next_state = WireDefault(m_state)
-  next_state := MuxLookup(m_state, s_BeforeSK1)(
+  next_state := MuxLookup(m_state, s_BetweenSK12)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1), //和上一级握手
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12) //和下一级握手
