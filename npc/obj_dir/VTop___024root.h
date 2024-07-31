@@ -35,7 +35,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_arvalid_0;
         CData/*0:0*/ Top__DOT__ifu__DOT___GEN;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_rready_0;
-        CData/*0:0*/ Top__DOT__ifu__DOT___next_state_T_2;
         CData/*0:0*/ Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0;
         CData/*0:0*/ Top__DOT__idu__DOT__ready;
         CData/*0:0*/ Top__DOT__idu__DOT__valid;
@@ -49,6 +48,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_34;
         CData/*7:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_44;
         CData/*1:0*/ Top__DOT__idu__DOT___output_orMatrixOutputs_T_19;
+        CData/*0:0*/ Top__DOT__idu__DOT__next_state;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs2;
         CData/*4:0*/ Top__DOT__idu__DOT____Vcellinp__regs__io_rs1;
         CData/*0:0*/ Top__DOT__idu__DOT____Vcellinp__ebreak__isEbreak;
