@@ -40,11 +40,11 @@ class WBU extends Module {
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
     )
   )
-  when(next_state === s_BeforeSK1) {
+  when(m_state === s_BeforeSK1) {
     valid := false.B
     ready := true.B
     /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(next_state === s_BetweenSK12) {
+  }.elsewhen(m_state === s_BetweenSK12) {
     ready := false.B
     valid := true.B /* TODO */
     /*
