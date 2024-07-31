@@ -73,6 +73,8 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                   == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
     vlSelf->Top__DOT__imem__DOT___w_state_T_6 = (1U 
                                                  == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
+    vlSelf->Top__DOT__ifu__DOT___next_state_T_2 = ((IData)(vlSelf->Top__DOT__idu__DOT__ready) 
+                                                   & (IData)(vlSelf->Top__DOT__ifu__DOT__valid));
     vlSelf->Top__DOT__exu__DOT__next_state = ((IData)(vlSelf->Top__DOT__exu__DOT__ready) 
                                               & (IData)(vlSelf->Top__DOT__idu__DOT__valid));
     vlSelf->Top__DOT__lsu__DOT__next_state = ((IData)(vlSelf->Top__DOT__exu__DOT__valid) 
