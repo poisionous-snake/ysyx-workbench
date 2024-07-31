@@ -28,8 +28,8 @@ class IFU extends Module {
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
   })
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
+  val ready = RegInit(false.B)
+  val valid = RegInit(true.B)
   io.o_ready := ready
   io.o_valid := valid
   ready := false.B
