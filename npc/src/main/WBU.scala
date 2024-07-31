@@ -25,7 +25,7 @@ class WBU extends Module {
   })
 
   val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.io_valid)
+  val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
   
