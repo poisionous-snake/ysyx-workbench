@@ -35,9 +35,9 @@ class LSU extends Module {
   io.o_valid := false.B
   io.o_ready := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
-  val state = RegInit(s_BeforeSK1)
+  val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(state)
-  next_state := MuxLookup(state, s_BeforeSK1)(
+  next_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
