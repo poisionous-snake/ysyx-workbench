@@ -20,16 +20,14 @@ class IFU extends Module {
     val isMRET = Input(Bool())
     val out = Output(UInt(32.W)) // pc
     val o_inst = Output(UInt(32.W)) // inst
-    // val out_valid = Output(Bool())
-    // val out_ready = Input(Bool())
     val axi = new Signal.AXI
     val i_valid = Input(Bool()) // from wbu
-    val o_valid = Output(Bool()) // to idu
+    val o_valid = Output(Bool())// to idu
     val i_ready = Input(Bool()) // from idu
-    val o_ready = Output(Bool()) // to wbu
+    val o_ready = Output(Bool())// to wbu
   })
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
+  val ready = RegInit(false.B)
+  val valid = RegInit(false.B)
   io.o_ready := ready
   io.o_valid := valid
 

@@ -24,8 +24,8 @@ class WBU extends Module {
     val o_ready = Output(Bool()) // to lsu
   })
 
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
+  val ready = RegInit(false.B)
+  val valid = RegInit(false.B)
   io.o_ready := ready
   io.o_valid := valid
   
