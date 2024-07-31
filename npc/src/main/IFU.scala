@@ -43,9 +43,10 @@ class IFU extends Module {
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
     )
   )
+  
   when(next_state === s_BeforeSK1) {
-    valid := false.B
-    ready := true.B
+    valid := true.B
+    ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(next_state === s_BetweenSK12) {
     ready := false.B
