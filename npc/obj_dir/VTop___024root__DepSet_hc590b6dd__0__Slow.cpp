@@ -73,14 +73,6 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                   == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
     vlSelf->Top__DOT__imem__DOT___w_state_T_6 = (1U 
                                                  == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
-    vlSelf->Top__DOT__ifu__DOT___next_state_T_2 = ((IData)(vlSelf->Top__DOT__idu__DOT__ready) 
-                                                   & (IData)(vlSelf->Top__DOT__ifu__DOT__valid));
-    vlSelf->Top__DOT__exu__DOT__next_state = ((IData)(vlSelf->Top__DOT__exu__DOT__ready) 
-                                              & (IData)(vlSelf->Top__DOT__idu__DOT__valid));
-    vlSelf->Top__DOT__lsu__DOT__next_state = ((IData)(vlSelf->Top__DOT__exu__DOT__valid) 
-                                              & (IData)(vlSelf->Top__DOT__lsu__DOT__ready));
-    vlSelf->Top__DOT__wbu__DOT__next_state = ((IData)(vlSelf->Top__DOT__lsu__DOT__valid) 
-                                              & (IData)(vlSelf->Top__DOT__wbu__DOT__ready));
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__ifu__DOT__araddr, vlSelf->__Vfunc_paddr_read__1__Vfuncout);
     vlSelf->Top__DOT__imem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__1__Vfuncout;
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__2__Vfuncout);
