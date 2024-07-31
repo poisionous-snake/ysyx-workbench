@@ -112,10 +112,10 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                          & (IData)(vlSelf->Top__DOT___idu_io_o_valid));
     vlSelf->Top__DOT__exu__DOT__ready = ((IData)(vlSelf->reset) 
                                          & (IData)(vlSelf->Top__DOT__exu__DOT__io_o_ready_0));
-    vlSelf->Top__DOT__idu__DOT__valid = ((IData)(vlSelf->reset) 
-                                         & (IData)(vlSelf->Top__DOT__ifu__DOT__io_o_valid_0));
     vlSelf->Top__DOT__idu__DOT__ready = ((IData)(vlSelf->reset) 
                                          & (IData)(vlSelf->Top__DOT___idu_io_o_ready));
+    vlSelf->Top__DOT__idu__DOT__valid = ((IData)(vlSelf->reset) 
+                                         & (IData)(vlSelf->Top__DOT__ifu__DOT__io_o_valid_0));
     if (((IData)(vlSelf->Top__DOT__idu__DOT__regs__DOT___GEN) 
          & (0x780U == (0x780U & vlSelf->Top__DOT__ifu__DOT__rdata)))) {
         vlSelf->Top__DOT__idu__DOT__regs__DOT__regOfVec_15 
@@ -329,9 +329,6 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                                   == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
     vlSelf->Top__DOT__imem__DOT___w_state_T_6 = (1U 
                                                  == (IData)(vlSelf->Top__DOT__imem__DOT__w_state));
-    vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = ((IData)(vlSelf->Top__DOT__ifu__DOT__m_state) 
-                                                & ((IData)(vlSelf->Top__DOT__ifu__DOT__m_state) 
-                                                   | (IData)(vlSelf->Top__DOT__ifu__DOT__valid)));
     vlSelf->Top__DOT__wbu__DOT__io_o_ready_0 = (1U 
                                                 & ((~ (IData)(vlSelf->Top__DOT__wbu__DOT__m_state)) 
                                                    | ((~ (IData)(vlSelf->Top__DOT__wbu__DOT__m_state)) 
@@ -350,12 +347,12 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                                 & ((~ (IData)(vlSelf->Top__DOT__exu__DOT__m_state)) 
                                                    | ((~ (IData)(vlSelf->Top__DOT__exu__DOT__m_state)) 
                                                       & (IData)(vlSelf->Top__DOT__exu__DOT__ready))));
-    vlSelf->Top__DOT___idu_io_o_valid = ((IData)(vlSelf->Top__DOT__idu__DOT__m_state) 
-                                         & ((IData)(vlSelf->Top__DOT__idu__DOT__m_state) 
-                                            | (IData)(vlSelf->Top__DOT__idu__DOT__valid)));
     vlSelf->Top__DOT___idu_io_o_ready = (1U & ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
                                                | ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
                                                   & (IData)(vlSelf->Top__DOT__idu__DOT__ready))));
+    vlSelf->Top__DOT___idu_io_o_valid = ((IData)(vlSelf->Top__DOT__idu__DOT__m_state) 
+                                         & ((IData)(vlSelf->Top__DOT__idu__DOT__m_state) 
+                                            | (IData)(vlSelf->Top__DOT__idu__DOT__valid)));
     if (vlSelf->reset) {
         vlSelf->Top__DOT__lsu__DOT__araddr = 0U;
     } else if ((1U & (~ ((IData)(vlSelf->Top__DOT__lsu__DOT___GEN) 
@@ -1691,6 +1688,9 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                   | (0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_21))))
             ? vlSelf->Top__DOT__ifu__DOT__pc__DOT__pcReg
             : vlSelf->Top__DOT___idu_io_RD1);
+    vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = ((IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0) 
+                                                | ((IData)(vlSelf->Top__DOT__ifu__DOT__m_state) 
+                                                   & (IData)(vlSelf->Top__DOT__ifu__DOT__valid)));
     vlSelf->Top__DOT__wbu__DOT__csr__DOT___GEN = ((- (IData)(
                                                              (1U 
                                                               & (~ (IData)(
