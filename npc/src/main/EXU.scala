@@ -25,8 +25,8 @@ class EXU extends Module {
     val o_ready = Output(Bool()) // to idu
   })
 
-  val ready = RegInit(false.B)
-  val valid = RegInit(false.B)
+  val ready = RegInit(io.o_ready)
+  val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
 
@@ -34,7 +34,7 @@ class EXU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-  // next_sate -> combinational logic
+  //next_sate -> combinational logic
   val next_state = WireDefault(m_state)
   next_state := MuxLookup(m_state, s_BeforeSK1)(
     List(

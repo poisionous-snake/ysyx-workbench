@@ -44,8 +44,8 @@ class IDU extends Module {
     val i_ready = Input(Bool()) // from exu
     val o_ready = Output(Bool()) // to ifu
   })
-  val ready = RegInit(false.B)
-  val valid = RegInit(false.B)
+  val ready = RegInit(io.o_ready)
+  val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
   ready := false.B
