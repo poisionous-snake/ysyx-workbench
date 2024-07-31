@@ -54,7 +54,7 @@ class IDU extends Module {
   next_state := MuxLookup(state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.i_ready, s_BetweenSK12, s_BeforeSK1),
-      s_BetweenSK12 -> Mux(io.o_valid & io.o_ready, s_BeforeSK1, s_BetweenSK12)
+      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
     )
   )
   when(next_state === s_BeforeSK1) {
