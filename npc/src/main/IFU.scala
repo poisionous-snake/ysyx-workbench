@@ -32,8 +32,8 @@ class IFU extends Module {
   val valid = RegInit(true.B)
   io.o_ready := ready
   io.o_valid := valid
-  ready := false.B
-  valid := false.B
+  // ready := false.B
+  // valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(m_state)
