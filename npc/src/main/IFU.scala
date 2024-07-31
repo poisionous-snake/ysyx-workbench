@@ -90,7 +90,7 @@ class IFU extends Module {
 
   /* FSM */
   val state = RegInit(0.U(4.W))
-
+  val n_state = WireDefault(idle)
   state := MuxLookup(state, idle)(
     List(
       idle -> Mux(io.i_valid, read_start, idle),
@@ -125,6 +125,7 @@ class IFU extends Module {
       /* valid -> 1, araddr 有效 */
       araddr := pc.io.pc
       io.axi.arvalid := true.B
+    
     }
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
