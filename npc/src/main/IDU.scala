@@ -68,6 +68,7 @@ class IDU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
+ 
   /*
     br_type -> ltu 000
                lt 001
