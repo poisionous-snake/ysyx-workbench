@@ -22,9 +22,9 @@ class IFU extends Module {
     val o_inst = Output(UInt(32.W)) // inst
     val axi = new Signal.AXI
     val i_valid = Input(Bool()) // from wbu
-    val o_valid = Output(Bool())// to idu
+    val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu
-    val o_ready = Output(Bool())// to wbu
+    val o_ready = Output(Bool()) // to wbu
   })
   val ready = RegInit(false.B)
   val valid = RegInit(false.B)
@@ -36,8 +36,16 @@ class IFU extends Module {
   val next_state = WireDefault(m_state)
   next_state := MuxLookup(m_state, s_BetweenSK12)(
     List(
-      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1), //和上一级握手
-      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12) //和下一级握手
+      s_BeforeSK1 -> Mux(
+        io.i_valid & io.o_ready,
+        s_BetweenSK12,
+        s_BeforeSK1
+      ), // 和上一级握手
+      s_BetweenSK12 -> Mux(
+        io.o_valid & io.i_ready,
+        s_BeforeSK1,
+        s_BetweenSK12
+      ) // 和下一级握手
     )
   )
   ready := false.B
@@ -48,7 +56,7 @@ class IFU extends Module {
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(next_state === s_BetweenSK12) {
     ready := false.B
-    //valid := true.B /* TODO */
+    // valid := true.B /* TODO */
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
@@ -125,7 +133,7 @@ class IFU extends Module {
       /* valid -> 1, araddr 有效 */
       araddr := pc.io.pc
       io.axi.arvalid := true.B
-    
+
     }
     .elsewhen(state === read_valid) {
       rdata := io.axi.rdata
@@ -133,7 +141,7 @@ class IFU extends Module {
         pc.io.stall := false.B // 握手之后PC再转
       }
       io.axi.rready := true.B
-      valid := true.B
+      // valid := true.B
     }
   io.axi.araddr := araddr
   io.o_inst := rdata
