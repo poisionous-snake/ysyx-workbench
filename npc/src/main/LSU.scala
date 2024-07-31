@@ -32,8 +32,12 @@ class LSU extends Module {
     val i_ready = Input(Bool()) // from wbu
     val o_ready = Output(Bool()) // to exu
   })
-  io.o_valid := false.B
+  val ready = RegInit(io.i_ready)
+  val valid = RegInit(io.o_valid)
+  io.o_ready := ready
+  io.o_valid := valid
   io.o_ready := false.B
+  io.o_valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(m_state)
@@ -44,13 +48,14 @@ class LSU extends Module {
     )
   )
   when(next_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B
+    valid := false.B
+    ready := true.B
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(next_state === s_BetweenSK12) {
-    io.o_ready := false.B
-    io.o_valid := false.B
-    /* 先完成本模块需要的事务，完成之后将o_valid拉高
+    ready := false.B
+    valid := true.B /* TODO */
+    /*
+    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
