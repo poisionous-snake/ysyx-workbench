@@ -34,7 +34,7 @@ class EXU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-  //next_sate -> combinational logic
+  // next_sate -> combinational logic
   val next_state = WireDefault(m_state)
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(

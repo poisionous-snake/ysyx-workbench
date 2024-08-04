@@ -28,12 +28,12 @@ class WBU extends Module {
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
-  
+
   ready := false.B
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-  val next_state = WireDefault(m_state) //next state 声明的是wire类型
+  val next_state = WireDefault(m_state) // next state 声明的是wire类型
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
