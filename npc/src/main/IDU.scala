@@ -44,6 +44,10 @@ class IDU extends Module {
     val i_ready = Input(Bool()) // from exu
     val o_ready = Output(Bool()) // to ifu
   })
+  val regs = Module(new RegFile)
+  val extend = Module(new Extend)
+  val ebreak = Module(new Ebreak)
+
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
 
@@ -246,10 +250,6 @@ class IDU extends Module {
       "b00 0 ? 0 0 0 ? ?   ???  ??   111     ??     ?    ????   ?????  0 0"
     )
   )
-
-  val regs = Module(new RegFile)
-  val extend = Module(new Extend)
-  val ebreak = Module(new Ebreak)
 
   regs.io.rs1 := io.i_inst(19, 15)
   regs.io.rs2 := io.i_inst(24, 20)
