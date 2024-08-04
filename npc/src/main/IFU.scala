@@ -34,7 +34,7 @@ class IFU extends Module {
   io.o_valid := valid
   ready := false.B
   valid := false.B
-  val s_idle :: s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(3)
+  val  s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BetweenSK12) // IFU 初始化为 SK12
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
