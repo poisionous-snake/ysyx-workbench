@@ -256,8 +256,8 @@ class IDU extends Module {
   regs.io.rs1 := io.i_inst(19, 15)
   regs.io.rs2 := io.i_inst(24, 20)
   regs.io.rd := io.i_inst(11, 7)
-  regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
-  regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
+  // regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
+  // regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
   val output = Wire(UInt(31.W))
 
   output := decoder(io.i_inst, table)
@@ -283,8 +283,8 @@ class IDU extends Module {
   // io.out.RegWrite  := output(  1 ).asBool  // 1  -> IDU.RegW
   io.out.isIllegal := output(0).asBool // 1  -> Top
 
-  // regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
-  // regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
+  regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
+  regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
 
   // PCSrc -> inALU
   /* 调用DPI-C 机制 */ // 将isEbrak和isIllegal直接接到顶层模块
