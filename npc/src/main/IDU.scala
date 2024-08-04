@@ -297,6 +297,9 @@ class IDU extends Module {
   // io.RD1 := regs.io.OutData1
   // io.RD2 := regs.io.OutData2
 
+  io.RD1 := RD1
+  io.RD2 := RD2
+
   io.CSR_rs := Mux(isMRET, "h300".U, io.i_inst(31, 20))
   io.out.CSR_ecall := isECALL
   io.out.CSR_mret := isMRET
