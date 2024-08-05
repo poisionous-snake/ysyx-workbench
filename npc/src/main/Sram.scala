@@ -7,7 +7,6 @@ import AXI.Signal
 import os.stat
 import os.read
 import os.write
-// import AXI.State
 
 class SRAM extends Module {
   val io = IO(new Bundle {

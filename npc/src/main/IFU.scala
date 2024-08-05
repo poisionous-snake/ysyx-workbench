@@ -62,24 +62,21 @@ class IFU extends Module {
   io.axi.rready := false.B
   io.o_ready := false.B
   io.o_valid := false.B
-  /* default */
-  // ready := false.B
-  // valid := false.B
   /* ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
     在IFU的这个状态可以确保不被任何事务打扰，
     WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
-    也就是IFU的arvalid信号始终可以置1，
+    也就是IFU的arvalid信号始终可以置1，imem做完工作之后将rvalid置1
    */
   /*             inter-module                inter           */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
   val m_state = RegInit(s_wait_ready) // IFU 初始化为 SK12
- // val next_state = WireDefault(m_state) //
+
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
-
   val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
+
   m_state := MuxLookup(m_state, s_wait_ready)(
     List(
       s_BeforeSK1 -> Mux(
@@ -112,18 +109,15 @@ class IFU extends Module {
   }.elsewhen(m_state === s_wait_ready) {
     araddr := pc.io.pc
     io.axi.arvalid := true.B
-    //
   }.elsewhen(m_state === s_wait_valid) {
     rdata := io.axi.rdata
     when(io.axi.rvalid === true.B) {
       pc.io.stall := false.B // 握手之后PC再转
     }
     io.axi.rready := true.B
-    //io.o_valid := true.B
-    //
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
-    io.o_valid := true.B /* TODO *//* See below */
+    io.o_valid := true.B 
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
