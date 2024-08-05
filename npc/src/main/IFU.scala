@@ -60,8 +60,8 @@ class IFU extends Module {
   /* read transaction signal */
   io.axi.arvalid := false.B
   io.axi.rready := false.B
-  // io.o_ready := ready
-  // io.o_valid := valid
+  io.o_ready := false.B
+  io.o_valid := false.B
   /* default */
   // ready := false.B
   // valid := false.B
