@@ -27,6 +27,12 @@ class EXU extends Module {
 
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
+
+  /*-----Multi-cycle Processor-----*/
+  val alu_result = RegInit(0.U(32.W))
+  alu_result := alu.io.result
+  io.o_alu_result := alu_result
+
   io.o_ready := ready
   io.o_valid := valid
 
@@ -65,7 +71,8 @@ class EXU extends Module {
   alu.io.alu_op := io.i_alu_op
   alu.io.br_type := io.i_br_type
   io.o_Branch := alu.io.Branch // diliver to  IFU as PC sel
-  io.o_alu_result := alu.io.result
+  /*-----Single-cycle Processor-----*/
+  // io.o_alu_result := alu.io.result
   pctarget.io.i_pc := io.i_pc
   pctarget.io.i_ImmExt := io.i_ImmExt
   io.o_pc_taregt := pctarget.io.o_PCtarget
