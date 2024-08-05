@@ -24,7 +24,7 @@ class EXU extends Module {
     val i_ready = Input(Bool()) // from lsu
     val o_ready = Output(Bool()) // to idu
   })
-  
+
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
 
@@ -33,7 +33,7 @@ class EXU extends Module {
 
   /*-----Multi-cycle Processor-----*/
   val alu_result = RegInit(0.U(32.W))
-  //alu_result := alu.io.result  --> at needed point 
+  // alu_result := alu.io.result  --> at needed point
   io.o_alu_result := alu_result
 
   io.o_ready := ready
@@ -64,7 +64,7 @@ class EXU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
- 
+
   alu.io.data1 := Mux(io.Src1, io.i_pc, io.i_rd1)
   alu.io.data2 := Mux(
     io.Src2,

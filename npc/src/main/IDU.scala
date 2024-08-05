@@ -55,13 +55,13 @@ class IDU extends Module {
   val RD1 = RegInit(0.U(32.W))
   val RD2 = RegInit(0.U(32.W))
   io.RD1 := RD1
-  io.RD2 := RD2 
+  io.RD2 := RD2
 
   io.o_ready := ready
   io.o_valid := valid
   ready := false.B
   valid := false.B
-  val s_idle :: s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(3)
+  val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(m_state)
   m_state := MuxLookup(m_state, s_BeforeSK1)(
@@ -70,13 +70,19 @@ class IDU extends Module {
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
     )
   )
-  when(m_state === s_BeforeSK1) {
+  next_state := MuxLookup(m_state, s_BeforeSK1)(
+    List(
+      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
+      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+    )
+  )
+  when(next_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
     // RD1 := regs.io.OutData1
     // RD2 := regs.io.OutData2
     /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === s_BetweenSK12) {
+  }.elsewhen(next_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
     RD1 := regs.io.OutData1
