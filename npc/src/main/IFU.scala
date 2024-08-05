@@ -63,8 +63,8 @@ class IFU extends Module {
   io.o_ready := ready
   io.o_valid := valid
   /* default */
-  ready := false.B
-  valid := false.B
+  // ready := false.B
+  // valid := false.B
   /* ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
     在IFU的这个状态可以确保不被任何事务打扰，
     WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
