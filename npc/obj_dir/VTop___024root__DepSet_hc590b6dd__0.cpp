@@ -155,10 +155,10 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
                                                     & (IData)(vlSelf->Top__DOT___idu_io_o_ready))
                                                     ? 0U
                                                     : 3U)
-                                                : ((IData)(vlSelf->Top__DOT__ifu__DOT___next_state_T_10)
+                                                : ((IData)(vlSelf->Top__DOT__ifu__DOT___m_state_T_10)
                                                     ? 2U
                                                     : 
-                                                   ((IData)(vlSelf->Top__DOT__ifu__DOT___next_state_T_8) 
+                                                   ((IData)(vlSelf->Top__DOT__ifu__DOT___m_state_T_8) 
                                                     | ((IData)(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0) 
                                                        & (IData)(vlSelf->Top__DOT__ifu__DOT__ready)))));
         __Vdly__Top__DOT__ifu__DOT__ready = vlSelf->Top__DOT__ifu__DOT___GEN;
@@ -685,10 +685,10 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
             | (4U == (IData)(vlSelf->Top__DOT__lsu__DOT__state))));
     vlSelf->Top__DOT__ifu__DOT__m_state = __Vdly__Top__DOT__ifu__DOT__m_state;
     vlSelf->Top__DOT__ifu__DOT___GEN = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
-    vlSelf->Top__DOT__ifu__DOT___next_state_T_10 = 
-        (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
-    vlSelf->Top__DOT__ifu__DOT___next_state_T_8 = (1U 
-                                                   == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
+    vlSelf->Top__DOT__ifu__DOT___m_state_T_10 = (2U 
+                                                 == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
+    vlSelf->Top__DOT__ifu__DOT___m_state_T_8 = (1U 
+                                                == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
     vlSelf->Top__DOT__ifu__DOT___GEN_0 = ((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
                                           | (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
     vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14 

@@ -28,8 +28,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__ifu__DOT__ready;
         CData/*0:0*/ Top__DOT__ifu__DOT__valid;
         CData/*1:0*/ Top__DOT__ifu__DOT__m_state;
-        CData/*0:0*/ Top__DOT__ifu__DOT___next_state_T_8;
-        CData/*0:0*/ Top__DOT__ifu__DOT___next_state_T_10;
+        CData/*0:0*/ Top__DOT__ifu__DOT___m_state_T_8;
+        CData/*0:0*/ Top__DOT__ifu__DOT___m_state_T_10;
         CData/*0:0*/ Top__DOT__ifu__DOT___GEN;
         CData/*0:0*/ Top__DOT__ifu__DOT___GEN_0;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_o_valid_0;

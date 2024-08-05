@@ -34,10 +34,10 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___stl_sequent__TOP__0\n"); );
     // Body
     vlSelf->Top__DOT__ifu__DOT___GEN = (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
-    vlSelf->Top__DOT__ifu__DOT___next_state_T_10 = 
-        (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
-    vlSelf->Top__DOT__ifu__DOT___next_state_T_8 = (1U 
-                                                   == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
+    vlSelf->Top__DOT__ifu__DOT___m_state_T_10 = (2U 
+                                                 == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
+    vlSelf->Top__DOT__ifu__DOT___m_state_T_8 = (1U 
+                                                == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state));
     vlSelf->Top__DOT__lsu__DOT___state_T_18 = (4U == (IData)(vlSelf->Top__DOT__lsu__DOT__state));
     vlSelf->Top__DOT__lsu__DOT___state_T_16 = (3U == (IData)(vlSelf->Top__DOT__lsu__DOT__state));
     vlSelf->Top__DOT__lsu__DOT___state_T_14 = (2U == (IData)(vlSelf->Top__DOT__lsu__DOT__state));
