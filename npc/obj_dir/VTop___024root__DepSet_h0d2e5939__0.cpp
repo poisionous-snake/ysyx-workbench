@@ -7,10 +7,82 @@
 
 #include "VTop___024root.h"
 
+VL_INLINE_OPT void VTop___024root___act_sequent__TOP__0(VTop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___act_sequent__TOP__0\n"); );
+    // Body
+    vlSelf->Top__DOT__ifu__DOT__io_o_ready_0 = ((0U 
+                                                 == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
+                                                | ((((1U 
+                                                      == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
+                                                     | (2U 
+                                                        == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))) 
+                                                    | (3U 
+                                                       != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))) 
+                                                   & (IData)(vlSelf->Top__DOT__ifu__DOT__io_o_ready_0)));
+}
+
+VL_INLINE_OPT void VTop___024root___act_sequent__TOP__1(VTop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___act_sequent__TOP__1\n"); );
+    // Body
+    vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = ((0U 
+                                                 != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
+                                                & (((1U 
+                                                     != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
+                                                    & (2U 
+                                                       == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))) 
+                                                   | (IData)(vlSelf->Top__DOT__ifu__DOT__io_o_valid_0)));
+}
+
+VL_INLINE_OPT void VTop___024root___act_comb__TOP__0(VTop___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___act_comb__TOP__0\n"); );
+    // Body
+    vlSelf->Top__DOT__ifu__DOT__casez_tmp = ((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))
+                                              ? ((IData)(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0) 
+                                                 & (IData)(vlSelf->Top__DOT__ifu__DOT__io_o_ready_0))
+                                              : ((1U 
+                                                  == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))
+                                                  ? 
+                                                 (((IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0) 
+                                                   & ((0U 
+                                                       != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+                                                      & (1U 
+                                                         == (IData)(vlSelf->Top__DOT__imem__DOT__state))))
+                                                   ? 2U
+                                                   : 1U)
+                                                  : 
+                                                 ((2U 
+                                                   == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))
+                                                   ? 
+                                                  (2U 
+                                                   | ((IData)(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0) 
+                                                      & (IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0)))
+                                                   : 
+                                                  (((IData)(vlSelf->Top__DOT__ifu__DOT__io_o_valid_0) 
+                                                    & (IData)(vlSelf->Top__DOT___idu_io_o_ready))
+                                                    ? 0U
+                                                    : 3U))));
+}
+
 void VTop___024root___eval_act(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_act\n"); );
+    // Body
+    if (vlSelf->__VactTriggered.at(0U)) {
+        VTop___024root___act_sequent__TOP__0(vlSelf);
+    }
+    if (vlSelf->__VactTriggered.at(1U)) {
+        VTop___024root___act_sequent__TOP__1(vlSelf);
+    }
+    if ((vlSelf->__VactTriggered.at(0U) | vlSelf->__VactTriggered.at(1U))) {
+        VTop___024root___act_comb__TOP__0(vlSelf);
+    }
 }
 
 void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf);
@@ -20,9 +92,19 @@ void VTop___024root___eval_nba(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_nba\n"); );
     // Body
-    if (vlSelf->__VnbaTriggered.at(0U)) {
+    if (vlSelf->__VnbaTriggered.at(2U)) {
         VTop___024root___nba_sequent__TOP__0(vlSelf);
         vlSelf->__Vm_traceActivity[1U] = 1U;
+    }
+    if ((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(2U))) {
+        VTop___024root___act_sequent__TOP__0(vlSelf);
+    }
+    if ((vlSelf->__VnbaTriggered.at(1U) | vlSelf->__VnbaTriggered.at(2U))) {
+        VTop___024root___act_sequent__TOP__1(vlSelf);
+    }
+    if (((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U)) 
+         | vlSelf->__VnbaTriggered.at(2U))) {
+        VTop___024root___act_comb__TOP__0(vlSelf);
     }
 }
 
@@ -39,7 +121,7 @@ void VTop___024root___eval(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval\n"); );
     // Init
-    VlTriggerVec<1> __VpreTriggered;
+    VlTriggerVec<3> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body

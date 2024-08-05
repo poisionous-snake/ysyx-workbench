@@ -18,6 +18,10 @@ VL_ATTR_COLD void VTop___024root___eval_initial(VTop___024root* vlSelf) {
     VTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VTop___024root___eval_initial\n"); );
     // Body
+    vlSelf->__Vtrigrprev__TOP__Top__DOT__ifu__DOT__io_o_ready_0 
+        = vlSelf->Top__DOT__ifu__DOT__io_o_ready_0;
+    vlSelf->__Vtrigrprev__TOP__Top__DOT__ifu__DOT__io_o_valid_0 
+        = vlSelf->Top__DOT__ifu__DOT__io_o_valid_0;
     vlSelf->__Vtrigrprev__TOP__clock = vlSelf->clock;
 }
 
@@ -72,10 +76,19 @@ VL_ATTR_COLD void VTop___024root___dump_triggers__stl(VTop___024root* vlSelf) {
     if (vlSelf->__VstlTriggered.at(0U)) {
         VL_DBG_MSGF("         'stl' region trigger index 0 is active: Internal 'stl' trigger - first iteration\n");
     }
+    if (vlSelf->__VstlTriggered.at(1U)) {
+        VL_DBG_MSGF("         'stl' region trigger index 1 is active: @([hybrid] Top.ifu.io_o_ready_0)\n");
+    }
+    if (vlSelf->__VstlTriggered.at(2U)) {
+        VL_DBG_MSGF("         'stl' region trigger index 2 is active: @([hybrid] Top.ifu.io_o_valid_0)\n");
+    }
 }
 #endif  // VL_DEBUG
 
 VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf);
+void VTop___024root___act_sequent__TOP__0(VTop___024root* vlSelf);
+void VTop___024root___act_sequent__TOP__1(VTop___024root* vlSelf);
+void VTop___024root___act_comb__TOP__0(VTop___024root* vlSelf);
 
 VL_ATTR_COLD void VTop___024root___eval_stl(VTop___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
@@ -86,6 +99,16 @@ VL_ATTR_COLD void VTop___024root___eval_stl(VTop___024root* vlSelf) {
         VTop___024root___stl_sequent__TOP__0(vlSelf);
         vlSelf->__Vm_traceActivity[1U] = 1U;
         vlSelf->__Vm_traceActivity[0U] = 1U;
+    }
+    if ((vlSelf->__VstlTriggered.at(0U) | vlSelf->__VstlTriggered.at(1U))) {
+        VTop___024root___act_sequent__TOP__0(vlSelf);
+    }
+    if ((vlSelf->__VstlTriggered.at(0U) | vlSelf->__VstlTriggered.at(2U))) {
+        VTop___024root___act_sequent__TOP__1(vlSelf);
+    }
+    if (((vlSelf->__VstlTriggered.at(0U) | vlSelf->__VstlTriggered.at(1U)) 
+         | vlSelf->__VstlTriggered.at(2U))) {
+        VTop___024root___act_comb__TOP__0(vlSelf);
     }
 }
 
@@ -99,7 +122,13 @@ VL_ATTR_COLD void VTop___024root___dump_triggers__act(VTop___024root* vlSelf) {
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VactTriggered.at(0U)) {
-        VL_DBG_MSGF("         'act' region trigger index 0 is active: @(posedge clock)\n");
+        VL_DBG_MSGF("         'act' region trigger index 0 is active: @([hybrid] Top.ifu.io_o_ready_0)\n");
+    }
+    if (vlSelf->__VactTriggered.at(1U)) {
+        VL_DBG_MSGF("         'act' region trigger index 1 is active: @([hybrid] Top.ifu.io_o_valid_0)\n");
+    }
+    if (vlSelf->__VactTriggered.at(2U)) {
+        VL_DBG_MSGF("         'act' region trigger index 2 is active: @(posedge clock)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -114,7 +143,13 @@ VL_ATTR_COLD void VTop___024root___dump_triggers__nba(VTop___024root* vlSelf) {
         VL_DBG_MSGF("         No triggers active\n");
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @(posedge clock)\n");
+        VL_DBG_MSGF("         'nba' region trigger index 0 is active: @([hybrid] Top.ifu.io_o_ready_0)\n");
+    }
+    if (vlSelf->__VnbaTriggered.at(1U)) {
+        VL_DBG_MSGF("         'nba' region trigger index 1 is active: @([hybrid] Top.ifu.io_o_valid_0)\n");
+    }
+    if (vlSelf->__VnbaTriggered.at(2U)) {
+        VL_DBG_MSGF("         'nba' region trigger index 2 is active: @(posedge clock)\n");
     }
 }
 #endif  // VL_DEBUG
@@ -138,8 +173,6 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT__ready = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT__valid = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT___dnpc_T_1 = VL_RAND_RESET_I(3);
     vlSelf->Top__DOT__ifu__DOT__m_state = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT__ifu__DOT__araddr = VL_RAND_RESET_I(32);
@@ -281,7 +314,11 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->__VdfgTmp_he69d2776__0 = 0;
     vlSelf->__Vfunc_paddr_read__1__Vfuncout = 0;
     vlSelf->__Vfunc_paddr_read__2__Vfuncout = 0;
+    vlSelf->__Vtrigrprev__TOP__Top__DOT__ifu__DOT__io_o_ready_0 = VL_RAND_RESET_I(1);
+    vlSelf->__Vtrigrprev__TOP__Top__DOT__ifu__DOT__io_o_valid_0 = VL_RAND_RESET_I(1);
+    vlSelf->__VstlDidInit = 0;
     vlSelf->__Vtrigrprev__TOP__clock = VL_RAND_RESET_I(1);
+    vlSelf->__VactDidInit = 0;
     for (int __Vi0 = 0; __Vi0 < 2; ++__Vi0) {
         vlSelf->__Vm_traceActivity[__Vi0] = 0;
     }

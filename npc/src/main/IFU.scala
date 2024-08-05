@@ -26,8 +26,8 @@ class IFU extends Module {
     val o_ready = Output(Bool()) // to wbu
   })
 
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.o_valid)
+  val ready = RegInit(true.B)
+  val valid = RegInit(true.B)
   val pc = Module(new PC)
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
