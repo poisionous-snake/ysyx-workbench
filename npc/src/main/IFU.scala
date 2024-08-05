@@ -29,7 +29,7 @@ class IFU extends Module {
 
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.o_valid)
-   val pc = Module(new PC)
+  val pc = Module(new PC)
 
   io.o_ready := ready
   io.o_valid := valid
