@@ -73,7 +73,7 @@ class IFU extends Module {
   /*             inter-module                inter           */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_BetweenSK12) // IFU 初始化为 SK12
+  val m_state = RegInit(s_wait_ready) // IFU 初始化为 SK12
   val next_state = WireDefault(m_state) //
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
