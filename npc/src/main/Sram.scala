@@ -19,37 +19,30 @@ class SRAM extends Module {
   data_fetch.io.pc := io.axi.araddr
   rdata := data_fetch.io.inst
 
-  /*  */
   io.axi.arready := false.B
   io.axi.rvalid := false.B
-
   io.axi.awready := false.B
   io.axi.wready := false.B
   io.axi.bvalid := false.B
 
-  val w_state = RegInit(0.U(4.W))
-  val w_idle :: aw_handshake :: write_delay :: write_ready :: Nil = Enum(4)
-  w_state := MuxLookup(w_state, w_idle)(
+  val s_idle :: s_wait_ready :: s_wait_valid :: Nil = Enum(3)
+  val state = RegInit(s_idle)
+
+  state := MuxLookup(state, s_idle)(
     List(
-      w_idle -> Mux(io.axi.awvalid & io.axi.wvalid, aw_handshake, w_idle),
-      aw_handshake -> write_delay,
-      write_delay -> write_ready,
-      write_ready -> Mux(io.axi.bvalid & io.axi.bready, w_idle, write_ready)
+      s_idle -> Mux(io.axi.arvalid | io.axi.awvalid, s_wait_ready, s_idle),
+      s_wait_ready -> Mux(
+        (io.axi.arvalid & io.axi.arready) | ((io.axi.awvalid & io.axi.awready) & (io.axi.wvalid & io.axi.wready)),
+        s_wait_valid,
+        s_wait_ready
+      ),
+      s_wait_valid -> Mux(io.axi.rready & io, axi.rvalid, s_idle, s_wait_valid)
     )
   )
 
-  when(w_state === w_idle) {}
-    .elsewhen(w_state === aw_handshake) {
-      io.axi.awready := true.B
-      io.axi.wready := true.B
-    }
-    .elsewhen(w_state === write_ready) {
-      io.axi.bvalid := true.B
-    }
-    .elsewhen(w_state === write_delay) {
-      /* do nothing  write for data */
-    }
-
+  when(state === s_idle) {}
+    .elsewhen(state === s_wait_ready) {}
+    .elsewhen(state === s_wait_ready) {}
   /*
   VALID mustnot be dependent of READY
 
@@ -67,28 +60,6 @@ class SRAM extends Module {
   Write transaction dependencies
   - the master must
    */
-
-  val state = RegInit(0.U(4.W))
-  val idle :: ar_handshake :: read_delay :: read_ready :: Nil = Enum(4)
-  state := MuxLookup(state, idle)(
-    List(
-      idle -> Mux(io.axi.arvalid, ar_handshake, idle),
-      ar_handshake -> read_delay,
-      read_delay -> read_ready,
-      read_ready -> Mux(io.axi.rvalid & io.axi.rready, idle, read_ready)
-    )
-  )
-
-  when(state === idle) {}
-    .elsewhen(state === ar_handshake) {
-      io.axi.arready := true.B
-    }
-    .elsewhen(state === read_ready) {
-      io.axi.rvalid := true.B
-    }
-    .elsewhen(state === read_delay) {
-      /* do nothing  write for data */
-    }
 
   io.axi.rdata := rdata
 
