@@ -76,15 +76,15 @@ class IFU extends Module {
     )
   )
   m_state := next_state
-  when(m_state === s_BeforeSK1) {
+  when(next_state === s_BeforeSK1) {
     valid := false.B
     ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === s_wait_ready) {
+  }.elsewhen(next_state === s_wait_ready) {
     araddr := pc.io.pc
     io.axi.arvalid := true.B
     //
-  }.elsewhen(m_state === s_wait_valid) {
+  }.elsewhen(next_state === s_wait_valid) {
     rdata := io.axi.rdata
     when(io.axi.rvalid === true.B) {
       pc.io.stall := false.B // 握手之后PC再转
@@ -92,7 +92,7 @@ class IFU extends Module {
     io.axi.rready := true.B
     io.o_valid := true.B
     //
-  }.elsewhen(m_state === s_BetweenSK12) {
+  }.elsewhen(next_state === s_BetweenSK12) {
     ready := false.B
     // io.o_valid := true.B /* TODO *//* See below */
     /*
