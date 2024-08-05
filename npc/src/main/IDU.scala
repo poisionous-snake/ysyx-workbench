@@ -64,20 +64,20 @@ class IDU extends Module {
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(m_state)
-  // m_state := MuxLookup(m_state, s_BeforeSK1)(
+  m_state := MuxLookup(m_state, s_BeforeSK1)(
+    List(
+      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
+      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+    )
+  // )
+  // next_state := MuxLookup(m_state, s_BeforeSK1)(
   //   List(
   //     s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
   //     s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
   //   )
   // )
-  next_state := MuxLookup(m_state, s_BeforeSK1)(
-    List(
-      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
-      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
-    )
-  )
   //m_state := next_state
-  when(next_state === s_BeforeSK1) {
+  when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
     // RD1 := regs.io.OutData1
@@ -85,7 +85,7 @@ class IDU extends Module {
     /* 将时序逻辑元件的写/读使能全部置为0 
        保证本模块的状态不会变
      */ 
-  }.elsewhen(next_state === s_BetweenSK12) {
+  }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     //io.o_valid := true.B /* TODO */
     RD1 := regs.io.OutData1
