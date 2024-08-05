@@ -30,7 +30,27 @@ class IFU extends Module {
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.o_valid)
   val pc = Module(new PC)
+  
+  pc.io.stall := true.B // pc 一直阻塞
+  pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
+  pc.io.dnpc := dnpc
+  io.out := pc.io.pc
 
+  // val idle :: read_start :: read_valid :: read_finish :: Nil =
+  //   Enum(4)
+
+  /* write transaction signal */
+  io.axi.awvalid := false.B
+  io.axi.bready := false.B
+  io.axi.wvalid := false.B
+
+  io.axi.wdata := 0.U
+  io.axi.wstrb := 0.U
+  io.axi.awaddr := 0.U
+
+  /* read transaction signal */
+  io.axi.arvalid := false.B
+  io.axi.rready := false.B
   io.o_ready := ready
   io.o_valid := valid
   /* default */
@@ -113,26 +133,26 @@ class IFU extends Module {
         "b111".U -> io.dnpc_CSR
       )
     )
-  pc.io.stall := true.B // pc 一直阻塞
-  pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
-  pc.io.dnpc := dnpc
-  io.out := pc.io.pc
+  // pc.io.stall := true.B // pc 一直阻塞
+  // pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
+  // pc.io.dnpc := dnpc
+  // io.out := pc.io.pc
 
-  // val idle :: read_start :: read_valid :: read_finish :: Nil =
-  //   Enum(4)
+  // // val idle :: read_start :: read_valid :: read_finish :: Nil =
+  // //   Enum(4)
 
-  /* write transaction signal */
-  io.axi.awvalid := false.B
-  io.axi.bready := false.B
-  io.axi.wvalid := false.B
+  // /* write transaction signal */
+  // io.axi.awvalid := false.B
+  // io.axi.bready := false.B
+  // io.axi.wvalid := false.B
 
-  io.axi.wdata := 0.U
-  io.axi.wstrb := 0.U
-  io.axi.awaddr := 0.U
+  // io.axi.wdata := 0.U
+  // io.axi.wstrb := 0.U
+  // io.axi.awaddr := 0.U
 
-  /* read transaction signal */
-  io.axi.arvalid := false.B
-  io.axi.rready := false.B
+  // /* read transaction signal */
+  // io.axi.arvalid := false.B
+  // io.axi.rready := false.B
 
   /* FSM */
   // val state = RegInit(0.U(4.W))
