@@ -671,7 +671,7 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
     if (vlSelf->reset) {
         vlSelf->Top__DOT__ifu__DOT__rdata = 0U;
         vlSelf->Top__DOT__imem__DOT__rdata = 0U;
-        vlSelf->Top__DOT__ifu__DOT__m_state = 3U;
+        vlSelf->Top__DOT__ifu__DOT__m_state = 1U;
     } else {
         if ((1U & (~ ((IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0) 
                       | (2U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))))) {
