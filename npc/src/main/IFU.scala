@@ -106,8 +106,8 @@ class IFU extends Module {
   )
   // m_state := next_state
   when(m_state === s_BeforeSK1) {
-    valid := false.B
-    ready := true.B // ready to pre module
+    io.o_valid := false.B
+    io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
     araddr := pc.io.pc
@@ -122,7 +122,7 @@ class IFU extends Module {
     io.o_valid := true.B
     //
   }.elsewhen(m_state === s_BetweenSK12) {
-    ready := false.B
+    io.o_ready := false.B
     // io.o_valid := true.B /* TODO *//* See below */
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
