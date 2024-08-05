@@ -51,12 +51,13 @@ class IFU extends Module {
       ) // 和下一级握手
     )
   )
+  m_state := next_state
   when(m_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B // ready to pre module
+    valid := false.B
+    ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
+    ready := false.B
     // io.o_valid := true.B /* TODO */
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
