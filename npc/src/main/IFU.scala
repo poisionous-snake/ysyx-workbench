@@ -7,7 +7,6 @@ import AXI.Signal
 import PC._
 import Fetch._
 import Sram._
-import os.stat
 
 class IFU extends Module {
   val io = IO(new Bundle {
@@ -30,7 +29,7 @@ class IFU extends Module {
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.o_valid)
   val pc = Module(new PC)
-    val dnpc =
+  val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
         "b100".U -> io.dnpc_B,
