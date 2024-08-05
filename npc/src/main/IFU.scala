@@ -44,6 +44,11 @@ class IFU extends Module {
     Enum(4)
   val m_state = RegInit(s_BetweenSK12) // IFU 初始化为 SK12
   val next_state = WireDefault(m_state) //
+  val awaddr = RegInit(0.U(32.W))
+  val araddr = RegInit(0.U(32.W))
+
+  val wdata = RegInit(0.U(32.W))
+  val rdata = RegInit(0.U(32.W))
   next_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(
@@ -111,8 +116,8 @@ class IFU extends Module {
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
 
-  val idle :: read_start :: read_valid :: read_finish :: Nil =
-    Enum(4)
+  // val idle :: read_start :: read_valid :: read_finish :: Nil =
+  //   Enum(4)
 
   /* write transaction signal */
   io.axi.awvalid := false.B
@@ -128,29 +133,29 @@ class IFU extends Module {
   io.axi.rready := false.B
 
   /* FSM */
-  val state = RegInit(0.U(4.W))
-  val axi_next_sate = WireDefault(state)
-  state := MuxLookup(state, idle)(
-    List(
-      idle -> Mux(io.i_valid, read_start, idle),
-      read_start -> Mux(
-        io.axi.arvalid & io.axi.arready,
-        read_valid,
-        read_start
-      ),
-      read_valid -> Mux(
-        io.axi.rready & io.axi.rvalid,
-        idle,
-        read_valid
-      )
-    )
-  )
+  // val state = RegInit(0.U(4.W))
+  // val axi_next_sate = WireDefault(state)
+  // state := MuxLookup(state, idle)(
+  //   List(
+  //     idle -> Mux(io.i_valid, read_start, idle),
+  //     read_start -> Mux(
+  //       io.axi.arvalid & io.axi.arready,
+  //       read_valid,
+  //       read_start
+  //     ),
+  //     read_valid -> Mux(
+  //       io.axi.rready & io.axi.rvalid,
+  //       idle,
+  //       read_valid
+  //     )
+  //   )
+  // )
 
-  val awaddr = RegInit(0.U(32.W))
-  val araddr = RegInit(0.U(32.W))
+  // val awaddr = RegInit(0.U(32.W))
+  // val araddr = RegInit(0.U(32.W))
 
-  val wdata = RegInit(0.U(32.W))
-  val rdata = RegInit(0.U(32.W))
+  // val wdata = RegInit(0.U(32.W))
+  // val rdata = RegInit(0.U(32.W))
 
   // when(state === idle) {}
   //   .elsewhen(state === read_start) {
