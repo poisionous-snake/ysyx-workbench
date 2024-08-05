@@ -24,10 +24,6 @@ class IDU2EXU extends Bundle {
   val CSR_mret = Bool()
   val CSR_ecall = Bool()
   val o_LSU_valid = Bool()
-  // val ImmExt      = Bool()
-  // val RD1         = UInt(32.W)
-  // val RD2         = UInt(32.W)
-
 }
 
 class IDU extends Module {
@@ -69,7 +65,7 @@ class IDU extends Module {
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
     )
-  // )
+  )
   // next_state := MuxLookup(m_state, s_BeforeSK1)(
   //   List(
   //     s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
