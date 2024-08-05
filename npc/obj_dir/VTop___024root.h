@@ -168,9 +168,9 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
+        IData/*31:0*/ Top__DOT__exu__DOT__alu_result;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data2;
         IData/*31:0*/ Top__DOT__exu__DOT____Vcellinp__alu__io_data1;
-        IData/*31:0*/ Top__DOT__exu__DOT__alu__DOT__casez_tmp;
         IData/*31:0*/ Top__DOT__lsu__DOT__araddr;
         IData/*31:0*/ Top__DOT__wbu__DOT___csr_io_o_RD;
         IData/*31:0*/ Top__DOT__wbu__DOT__casez_tmp;
