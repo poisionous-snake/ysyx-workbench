@@ -7,7 +7,7 @@
   return false;\
 }
 
-#define MUTLTI_CYCLE_CHECKPC if((ref_r->pc + 4 != dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg ) && (ref_r->pc != 0x80000004)){\
+#define MUTLTI_CYCLE_CHECKPC if((ref_r->pc != dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg + 4  ) && (ref_r->pc != 0x80000004)){\
   printf("difftest fail at pc, expect %#x got %#x\n", ref_r->pc, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);\
   return false;\
 }
