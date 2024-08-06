@@ -24,7 +24,7 @@ class IFU extends Module {
     val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
-    val tmp_difftest = Output(Bool())  // for difftest 
+    //val tmp_difftest = Output(Bool())  // for difftest 
   })
 
   val pc = Module(new PC)
@@ -98,7 +98,7 @@ class IFU extends Module {
     )
   )
   when(m_state === s_BeforeSK1) {
-    io.tmp_difftest := true.B
+    //io.tmp_difftest := true.B
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
