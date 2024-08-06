@@ -19,10 +19,10 @@ class SRAM extends Module {
   data_fetch.io.pc := io.axi.araddr
   rdata := data_fetch.io.inst
 
-  io.axi.arready :=true.B
+  io.axi.arready :=false.B
   io.axi.rvalid := false.B
-  io.axi.awready := true.B
-  io.axi.wready := true.B
+  io.axi.awready := false.B
+  io.axi.wready := false.B
   io.axi.bvalid := false.B
   val s_wait_valid :: sr_prepare_data :: sr_wait_ready :: sw_prepare_data :: sw_wait_ready :: Nil =
     Enum(5)
