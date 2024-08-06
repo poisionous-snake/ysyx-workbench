@@ -26,8 +26,7 @@ class SRAM extends Module {
   io.axi.bvalid := false.B
   val s_wait_valid :: sr_prepare_data :: sr_wait_ready :: sw_prepare_data :: sw_wait_ready :: Nil = Enum(5)
   val state = RegInit(s_wait_valid)
-  val next_state = WireDefault(state)
-  next_state := MuxLookup(state, s_wait_valid)(
+  state := MuxLookup(state, s_wait_valid)(
     List(
       s_wait_valid -> Mux(
         io.axi.arvalid | io.axi.awvalid,
@@ -57,22 +56,19 @@ class SRAM extends Module {
         sr_wait_ready
       )
     )
-  )
-  //state := next_state 
-  when(next_state === s_wait_valid) {
+  ) 
+  when(state === s_wait_valid) {
     //
-  }.elsewhen(next_state === sw_prepare_data) {
+  }.elsewhen(state === sw_prepare_data) {
     io.axi.arready := true.B
-  }.elsewhen(next_state === sw_wait_ready) {
+  }.elsewhen(state === sw_wait_ready) {
     io.axi.bvalid := true.B
-  }.elsewhen(next_state === sr_prepare_data){
+  }.elsewhen(state === sr_prepare_data){
     io.axi.awready := true.B
     io.axi.wready := true.B
-  }.elsewhen(next_state === sr_wait_ready){
+  }.elsewhen(state === sr_wait_ready){
     io.axi.rvalid := true.B
   }
-  state := next_state
-
   /*
   VALID mustnot be dependent of READY
 
