@@ -24,25 +24,53 @@ class SRAM extends Module {
   io.axi.awready := false.B
   io.axi.wready := false.B
   io.axi.bvalid := false.B
-
-  val s_idle :: s_wait_ready :: s_wait_valid :: Nil = Enum(3)
-  val state = RegInit(s_idle)
-
-  state := MuxLookup(state, s_idle)(
+  val s_wait_valid :: sr_prepare_data :: sr_wait_ready :: sw_prepare_data :: sw_wait_ready :: Nil = Enum(5)
+  val state = RegInit(s_wait_valid)
+  val next_state = WireDefault(state)
+  next_state := MuxLookup(state, s_wait_valid)(
     List(
-      s_idle -> Mux(io.axi.arvalid | io.axi.awvalid, s_wait_ready, s_idle),
-      s_wait_ready -> Mux(
-        (io.axi.arvalid & io.axi.arready) | ((io.axi.awvalid & io.axi.awready) & (io.axi.wvalid & io.axi.wready)),
-        s_wait_valid,
-        s_wait_ready
+      s_wait_valid -> Mux(
+        io.axi.arvalid | io.axi.awvalid,
+        Mux(io.axi.arvalid, sr_prepare_data, sw_prepare_data),
+        s_wait_valid
       ),
-      s_wait_valid -> Mux(io.axi.rready & io, axi.rvalid, s_idle, s_wait_valid)
+      /*-----write-----*/ 
+      sw_prepare_data-> Mux(
+        ((io.axi.awvalid & io.axi.awready) & (io.axi.wvalid & io.axi.wready)),
+        sw_wait_ready,
+        sw_prepare_data
+      ),
+      sw_wait_ready -> Mux(
+        (io.axi.bvalid & io.axi.bready),
+        s_wait_valid,
+        sw_wait_ready
+      ),
+      /*-----read-----*/ 
+      sr_prepare_data -> Mux(
+        (io.axi.arvalid & io.axi.arready),
+        sr_wait_ready,
+        sr_prepare_data
+      ),
+      sr_wait_ready -> Mux(
+        (io.axi.rready & io.axi.rvalid),
+        s_wait_valid,
+        sr_wait_ready
+      )
     )
   )
-
-  when(state === s_idle) {}
-    .elsewhen(state === s_wait_ready) {}
-    .elsewhen(state === s_wait_ready) {}
+  state := next_state 
+  when(next_state === s_wait_valid) {
+    //
+  }.elsewhen(next_state === sw_prepare_data) {
+    io.axi.arready := true.B
+  }.elsewhen(next_state === sw_wait_ready) {
+    io.axi.bvalid := true.B
+  }.elsewhen(next_state === sr_prepare_data){
+    io.axi.awready := true.B
+    io.axi.wready := true.B
+  }.elsewhen(next_state === sr_wait_ready){
+    io.axi.rvalid := true.B
+  }
   /*
   VALID mustnot be dependent of READY
 
