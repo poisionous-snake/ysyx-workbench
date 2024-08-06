@@ -26,8 +26,6 @@ class IFU extends Module {
     val o_ready = Output(Bool()) // to wbu
   })
 
-  // val ready = RegInit(true.B)
-  // val valid = RegInit(true.B)
   val pc = Module(new PC)
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
@@ -57,6 +55,7 @@ class IFU extends Module {
   /* read transaction signal */
   io.axi.arvalid := false.B
   io.axi.rready := false.B
+
   io.o_ready := false.B
   io.o_valid := false.B
   /* ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
@@ -67,11 +66,9 @@ class IFU extends Module {
   /*             inter-module                inter           */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_ready) 
+  val m_state = RegInit(s_wait_ready)
 
-  val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
-  val wdata = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
 
   m_state := MuxLookup(m_state, s_wait_ready)(

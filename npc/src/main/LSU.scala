@@ -32,34 +32,8 @@ class LSU extends Module {
     val i_ready = Input(Bool()) // from wbu
     val o_ready = Output(Bool()) // to exu
   })
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
-  io.o_ready := ready
-  io.o_valid := valid
-  ready := false.B
-  valid := false.B
-  val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
-    Enum(4)
-  val m_state = RegInit(s_BeforeSK1)
 
-  m_state := MuxLookup(m_state, s_BeforeSK1)(
-    List(
-      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
-      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
-    )
-  )
-  when(m_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
-    io.o_valid := true.B /* TODO */
-    /*
-    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
-    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
-     */
-  }
+  /*-----wmask-----*/
   val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h3".U)(
     Seq(
@@ -68,47 +42,6 @@ class LSU extends Module {
       2.U -> 0x01.U(8.W)
     )
   )
-  /*              +------write----+            +-------read------+       */
-  val idle :: write_start :: write_valid :: read_start :: read_valid :: Nil =
-    Enum(5)
-
-  val state = RegInit(0.U(4.W))
-
-  state := MuxLookup(state, idle)(
-    List(
-      idle -> Mux(io.valid, Mux(io.i_MemW, write_start, read_start), idle),
-      /* write */
-      write_start -> Mux(
-        io.axi.awready & io.axi.wready,
-        write_valid,
-        write_start
-      ),
-      write_valid -> Mux(
-        io.axi.bvalid & io.axi.bready,
-        idle,
-        write_valid
-      ),
-      /* read  */
-      read_start -> Mux(
-        io.axi.arvalid & io.axi.arready,
-        read_valid,
-        read_start
-      ),
-      read_valid -> Mux(
-        io.axi.rready & io.axi.rvalid,
-        idle,
-        read_valid
-      )
-    )
-  )
-
-  val awaddr = RegInit(0.U(32.W))
-  val araddr = RegInit(0.U(32.W))
-
-  val wdata = RegInit(0.U(32.W))
-  val rdata = RegInit(0.U(32.W))
-
-  val wstrb = RegInit(0.U(4.W))
   /* Initialization */
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
@@ -116,26 +49,88 @@ class LSU extends Module {
   io.axi.rready := false.B
   io.axi.bready := false.B
 
-  when(state === idle) {}
-    /* write */
-    .elsewhen(state === write_start) {
-      awaddr := io.addr
-      wdata := io.i_data
-      io.axi.awvalid := true.B
-      io.axi.wvalid := true.B
-    }
-    .elsewhen(state === write_valid) {
-      io.axi.bready := true.B
-    }
-    /* read */
-    .elsewhen(state === read_start) {
-      araddr := io.addr
-      io.axi.arvalid := true.B
-    }
-    .elsewhen(state === read_valid) {
-      io.axi.arvalid := true.B
-    }
+  io.o_ready := false.B
+  io.o_valid :=false.B
+ 
+  val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
+    Enum(6)
+  val m_state = RegInit(s_BeforeSK1)
 
+  val awaddr = RegInit(0.U(32.W))
+  val araddr = RegInit(0.U(32.W))
+  val rdata = RegInit(0.U(32.W))
+  val wdata = RegInit(0.U(32.W))
+  val wstrb = RegInit(0.U(32.W))
+
+  m_state := MuxLookup(m_state, s_BeforeSK1)(
+    List(
+      s_BeforeSK1 -> Mux(
+        io.i_valid & io.o_ready, // 和上一级握手
+        Mux(
+          io.valid, // 判断是否是Load/Store指令
+          Mux(io.i_MemW, sw_wait_ready, sr_wait_ready), // 判断是Load还是store
+          s_BetweenSK12 // 不是Load/Store指令直接跳转到最后一个状态，等待与下游模块握手
+        ),
+        s_BeforeSK1
+      ), // 和上一级握手 -> 完成本模块的任务 -> valid拉高 -> 与下一模块握手
+      /* read */
+      sr_wait_ready -> Mux(
+        (io.axi.arvalid & io.axi.arready),
+        sr_wait_valid,
+        sr_wait_ready
+      ),
+      sr_wait_valid -> Mux(
+        (io.axi.rvalid & io.axi.rready),
+        s_BetweenSK12,
+        sr_wait_valid
+      ),
+      /* write */
+      sw_wait_ready -> Mux(
+        ((io.axi.awvalid & io.axi.awready) & (io.axi.wvalid & io.axi.wready)),
+        sw_wait_valid,
+        sw_wait_ready
+      ),
+      sw_wait_valid -> Mux(
+        (io.axi.bvalid & io.axi.bready),
+        s_BetweenSK12,
+        sw_wait_valid
+      ),
+      s_BetweenSK12 -> Mux(
+        io.o_valid & io.i_ready,
+        s_BeforeSK1,
+        s_BetweenSK12
+      ) // 和下一级握手
+    )
+  )
+  when(m_state === s_BeforeSK1) {
+    io.o_valid := false.B
+    io.o_ready := true.B
+    /* 将时序逻辑元件的写/读使能全部置为0 */
+  }.elsewhen(m_state === sr_wait_ready){
+    araddr := io.addr
+    io.axi.arvalid := true.B 
+  }.elsewhen(m_state === sr_wait_valid){
+    io.axi.rready := false.B 
+  }.elsewhen(m_state === sw_wait_ready){
+    awaddr := io.addr
+    wdata := io.i_data
+    wstrb := wmask
+    io.axi.awvalid := true.B 
+    io.axi.wvalid := true.B
+  }.elsewhen(m_state === sw_wait_valid){
+    io.axi.bready := false.B 
+  }.elsewhen(m_state === s_BetweenSK12) {
+    io.o_ready := false.B
+    io.o_valid := true.B
+    /*
+    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
+    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
+     */
+  }
+  io.axi.araddr := araddr
+  io.axi.awaddr := awaddr
+  io.axi.wdata := wdata
+  io.axi.wstrb := wstrb
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> rdata,
@@ -148,8 +143,4 @@ class LSU extends Module {
       "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
     )
   )
-  io.axi.araddr := araddr
-  io.axi.awaddr := awaddr
-  io.axi.wdata := wdata
-  io.axi.wstrb := wstrb
 }
