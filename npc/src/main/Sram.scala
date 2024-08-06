@@ -19,12 +19,13 @@ class SRAM extends Module {
   data_fetch.io.pc := io.axi.araddr
   rdata := data_fetch.io.inst
 
-  io.axi.arready := false.B
+  io.axi.arready :=true.B
   io.axi.rvalid := false.B
-  io.axi.awready := false.B
-  io.axi.wready := false.B
+  io.axi.awready := true.B
+  io.axi.wready := true.B
   io.axi.bvalid := false.B
-  val s_wait_valid :: sr_prepare_data :: sr_wait_ready :: sw_prepare_data :: sw_wait_ready :: Nil = Enum(5)
+  val s_wait_valid :: sr_prepare_data :: sr_wait_ready :: sw_prepare_data :: sw_wait_ready :: Nil =
+    Enum(5)
   val state = RegInit(s_wait_valid)
   state := MuxLookup(state, s_wait_valid)(
     List(
@@ -33,8 +34,8 @@ class SRAM extends Module {
         Mux(io.axi.arvalid, sr_prepare_data, sw_prepare_data),
         s_wait_valid
       ),
-      /*-----write-----*/ 
-      sw_prepare_data-> Mux(
+      /*-----write-----*/
+      sw_prepare_data -> Mux(
         ((io.axi.awvalid & io.axi.awready) & (io.axi.wvalid & io.axi.wready)),
         sw_wait_ready,
         sw_prepare_data
@@ -44,7 +45,7 @@ class SRAM extends Module {
         s_wait_valid,
         sw_wait_ready
       ),
-      /*-----read-----*/ 
+      /*-----read-----*/
       sr_prepare_data -> Mux(
         (io.axi.arvalid & io.axi.arready),
         sr_wait_ready,
@@ -56,17 +57,20 @@ class SRAM extends Module {
         sr_wait_ready
       )
     )
-  ) 
+  )
   when(state === s_wait_valid) {
     //
   }.elsewhen(state === sw_prepare_data) {
     io.axi.arready := true.B
   }.elsewhen(state === sw_wait_ready) {
+    io.axi.arready := false.B
     io.axi.bvalid := true.B
-  }.elsewhen(state === sr_prepare_data){
+  }.elsewhen(state === sr_prepare_data) {
     io.axi.awready := true.B
     io.axi.wready := true.B
-  }.elsewhen(state === sr_wait_ready){
+  }.elsewhen(state === sr_wait_ready) { 
+    io.axi.awready := false.B
+    io.axi.wready := false.B
     io.axi.rvalid := true.B
   }
   /*
