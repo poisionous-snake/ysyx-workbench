@@ -97,10 +97,6 @@ class SRAM extends Module {
     io.axi.wready := false.B
     io.axi.bvalid := true.B
   }.elsewhen(state === sr_prepare_data) {
-    /*-----DPI-C-----*/
-    kernel.io.addr := io.axi.araddr
-    rdata := kernel.io.r_data
-
     io.axi.arready := true.B
   }.elsewhen(state === sr_wait_ready) {
     io.axi.arready := false.B

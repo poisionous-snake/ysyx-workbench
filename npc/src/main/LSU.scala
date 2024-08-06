@@ -26,7 +26,6 @@ class LSU extends Module {
     val o_rdata = Output(UInt(32.W))
     val valid = Input(Bool()) // both Load  & store from IDU
     val axi = new Signal.AXI
-
     val i_valid = Input(Bool()) // from exu
     val o_valid = Output(Bool()) // to wbu
     val i_ready = Input(Bool()) // from wbu
