@@ -19,7 +19,7 @@ class SRAM extends Module {
   data_fetch.io.pc := io.axi.araddr
   rdata := data_fetch.io.inst
 
-  io.axi.arready :=false.B
+  io.axi.arready := false.B
   io.axi.rvalid := false.B
   io.axi.awready := false.B
   io.axi.wready := false.B
@@ -62,14 +62,14 @@ class SRAM extends Module {
     //
   }.elsewhen(state === sw_prepare_data) {
     io.axi.awready := true.B
-    io.axi.wready := true.B 
+    io.axi.wready := true.B
   }.elsewhen(state === sw_wait_ready) {
     io.axi.awready := false.B
     io.axi.wready := false.B
     io.axi.bvalid := true.B
   }.elsewhen(state === sr_prepare_data) {
     io.axi.arready := true.B
-  }.elsewhen(state === sr_wait_ready) { 
+  }.elsewhen(state === sr_wait_ready) {
     io.axi.arready := false.B
     io.axi.rvalid := true.B
   }

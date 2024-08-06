@@ -26,8 +26,8 @@ class IFU extends Module {
     val o_ready = Output(Bool()) // to wbu
   })
 
-  val ready = RegInit(true.B)
-  val valid = RegInit(true.B)
+  // val ready = RegInit(true.B)
+  // val valid = RegInit(true.B)
   val pc = Module(new PC)
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
@@ -44,9 +44,6 @@ class IFU extends Module {
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
-
-  // val idle :: read_start :: read_valid :: read_finish :: Nil =
-  //   Enum(4)
 
   /* write transaction signal */
   io.axi.awvalid := false.B
@@ -70,7 +67,7 @@ class IFU extends Module {
   /*             inter-module                inter           */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_ready) // IFU 初始化为 SK12
+  val m_state = RegInit(s_wait_ready) 
 
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
