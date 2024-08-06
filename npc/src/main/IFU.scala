@@ -95,7 +95,6 @@ class IFU extends Module {
       ) // 和下一级握手
     )
   )
-  // m_state := next_state
   when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
