@@ -126,6 +126,7 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     // Body
     vlSelf->clock = VL_RAND_RESET_I(1);
     vlSelf->reset = VL_RAND_RESET_I(1);
+    vlSelf->io_tmp_difftest = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT___idu_io_out_St_T = VL_RAND_RESET_I(2);
     vlSelf->Top__DOT___idu_io_out_br_type = VL_RAND_RESET_I(3);
     vlSelf->Top__DOT___idu_io_out_WB_Src = VL_RAND_RESET_I(2);
@@ -135,7 +136,6 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT___idu_io_CSR_rs = VL_RAND_RESET_I(12);
     vlSelf->Top__DOT___idu_io_o_valid = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT___idu_io_o_ready = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__ifu__DOT___dnpc_T_1 = VL_RAND_RESET_I(3);

@@ -399,16 +399,13 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
             = (0x1fU & (vlSelf->Top__DOT__ifu__DOT__rdata 
                         >> 0x14U));
     }
+    vlSelf->io_tmp_difftest = ((~ ((IData)(vlSelf->Top__DOT__ifu__DOT___GEN) 
+                                   | (2U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))) 
+                               & (3U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
     vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0 = (
                                                    (~ (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)) 
                                                    & (2U 
                                                       == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
-    vlSelf->Top__DOT__ifu__DOT__io_o_valid_0 = ((~ 
-                                                 ((IData)(vlSelf->Top__DOT__ifu__DOT___GEN) 
-                                                  | (2U 
-                                                     == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))) 
-                                                & (3U 
-                                                   == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
     vlSelf->Top__DOT__imem__DOT____VdfgTmp_h6ddc002e__0 
         = ((IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_h307e26ae__0) 
            | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
@@ -1027,7 +1024,7 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                    | ((IData)(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0) 
                                                       & (IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0)))
                                                    : 
-                                                  (((IData)(vlSelf->Top__DOT__ifu__DOT__io_o_valid_0) 
+                                                  (((IData)(vlSelf->io_tmp_difftest) 
                                                     & (IData)(vlSelf->Top__DOT___idu_io_o_ready))
                                                     ? 0U
                                                     : 3U))));
