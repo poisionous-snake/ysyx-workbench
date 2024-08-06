@@ -98,6 +98,7 @@ class IFU extends Module {
     )
   )
   when(m_state === s_BeforeSK1) {
+    io.tmp_difftest := true.B
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
@@ -113,7 +114,7 @@ class IFU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B
-    io.tmp_difftest := true.B   // 错开difftest
+    //io.tmp_difftest := true.B   // 错开difftest
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
