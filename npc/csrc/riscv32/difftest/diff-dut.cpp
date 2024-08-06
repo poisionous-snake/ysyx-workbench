@@ -7,13 +7,19 @@
   return false;\
 }
 
+#define MUTLTI_CYCLE_CHECKPC if(ref_r->pc != dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg + 4){\
+  printf("difftest fail at pc, expect %#x got %#x\n", ref_r->pc, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);\
+  return false;\
+}
+
 #define CHECKDIFF(p) if(ref_r->csr.p != dut.rootp->){\
   printf("difftest fail at " #p ", expect %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
   return false;\
 }
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-  CHECKPC;
+  //CHECKPC;
+  MUTLTI_CYCLE_CHECKPC;
   if(ref_r->gpr[ 0] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ) { Log("$0:REF %0x, NPC %0x",ref_r->gpr[ 0],dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ); return false;}
   if(ref_r->gpr[ 1] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ) { Log("ra:REF %0x, NPC %0x",ref_r->gpr[ 1],dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ); return false;}
   if(ref_r->gpr[ 2] != dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_2 ) { Log("sp:REF %0x, NPC %0x",ref_r->gpr[ 2],dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_2 ); return false;}
