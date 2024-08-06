@@ -107,9 +107,9 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_17;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_19;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_21;
-        CData/*0:0*/ Top__DOT__imem__DOT___GEN;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_arready_0;
         CData/*0:0*/ Top__DOT__imem__DOT__io_axi_rvalid_0;
+        CData/*0:0*/ Top__DOT__imem__DOT____VdfgTmp_h19fb79c1__0;
         CData/*2:0*/ Top__DOT__dmem__DOT__state;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_13;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_15;
@@ -117,8 +117,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_19;
         CData/*0:0*/ Top__DOT__dmem__DOT___state_T_21;
         CData/*0:0*/ Top__DOT__dmem__DOT__io_axi_wready_0;
-        CData/*0:0*/ Top__DOT__dmem__DOT___GEN;
         CData/*0:0*/ Top__DOT__dmem__DOT__io_axi_arready_0;
+        CData/*0:0*/ Top__DOT__dmem__DOT____VdfgTmp_h19fb79c1__0;
         CData/*0:0*/ __VdfgTmp_he69d2776__0;
         CData/*0:0*/ __Vtrigrprev__TOP__clock;
         CData/*0:0*/ __VactContinue;
