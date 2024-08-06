@@ -26,6 +26,7 @@ class WBU extends Module {
     val tmp_difftest = Output(Bool())
   })
   io.tmp_difftest := false.B
+  //io.tmp_difftest := false.B
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
