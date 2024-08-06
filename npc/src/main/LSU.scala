@@ -109,7 +109,7 @@ class LSU extends Module {
     araddr := io.addr
     io.axi.arvalid := true.B
   }.elsewhen(m_state === sr_wait_valid) {
-    io.axi.rready := false.B
+    io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
     awaddr := io.addr
     wdata := io.i_data
@@ -117,7 +117,7 @@ class LSU extends Module {
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
   }.elsewhen(m_state === sw_wait_valid) {
-    io.axi.bready := false.B
+    io.axi.bready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B
