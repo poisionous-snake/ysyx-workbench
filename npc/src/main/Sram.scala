@@ -58,7 +58,7 @@ class SRAM extends Module {
       )
     )
   )
-  state := next_state 
+  //state := next_state 
   when(next_state === s_wait_valid) {
     //
   }.elsewhen(next_state === sw_prepare_data) {
@@ -71,6 +71,8 @@ class SRAM extends Module {
   }.elsewhen(next_state === sr_wait_ready){
     io.axi.rvalid := true.B
   }
+  state := next_sate
+
   /*
   VALID mustnot be dependent of READY
 
