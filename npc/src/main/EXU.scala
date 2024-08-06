@@ -23,8 +23,9 @@ class EXU extends Module {
     val o_valid = Output(Bool()) // to lsu
     val i_ready = Input(Bool()) // from lsu
     val o_ready = Output(Bool()) // to idu
+    val tmp_difftest = Output(Bool())
   })
-
+  io.tmp_difftest := false.B 
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
 
@@ -59,6 +60,7 @@ class EXU extends Module {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
     alu_result := alu.io.result
+    io.tmp_difftest := true.B
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
