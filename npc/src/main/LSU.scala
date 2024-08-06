@@ -50,8 +50,8 @@ class LSU extends Module {
   io.axi.bready := false.B
 
   io.o_ready := false.B
-  io.o_valid :=false.B
- 
+  io.o_valid := false.B
+
   val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(6)
   val m_state = RegInit(s_BeforeSK1)
@@ -106,19 +106,19 @@ class LSU extends Module {
     io.o_valid := false.B
     io.o_ready := true.B
     /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === sr_wait_ready){
+  }.elsewhen(m_state === sr_wait_ready) {
     araddr := io.addr
-    io.axi.arvalid := true.B 
-  }.elsewhen(m_state === sr_wait_valid){
-    io.axi.rready := false.B 
-  }.elsewhen(m_state === sw_wait_ready){
+    io.axi.arvalid := true.B
+  }.elsewhen(m_state === sr_wait_valid) {
+    io.axi.rready := false.B
+  }.elsewhen(m_state === sw_wait_ready) {
     awaddr := io.addr
     wdata := io.i_data
     wstrb := wmask
-    io.axi.awvalid := true.B 
+    io.axi.awvalid := true.B
     io.axi.wvalid := true.B
-  }.elsewhen(m_state === sw_wait_valid){
-    io.axi.bready := false.B 
+  }.elsewhen(m_state === sw_wait_valid) {
+    io.axi.bready := false.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B

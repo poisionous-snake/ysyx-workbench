@@ -8,6 +8,18 @@ import os.stat
 import os.read
 import os.write
 
+class V_LSU extends BlackBox with HasBlackBoxPath {
+  val io = IO(new Bundle {
+    val valid = Input(Bool())
+    val addr = Input(UInt(32.W))
+    val wdata = Input(UInt(32.W))
+    val wmask = Input(UInt(8.W))
+    val r_data = Output(UInt(32.W))
+    val wen = Input(Bool())
+  })
+  addPath("./src/main/resources/lsu-dpic.sv")
+}
+
 class SRAM extends Module {
   val io = IO(new Bundle {
     val axi = Flipped(new Signal.AXI)
@@ -15,7 +27,10 @@ class SRAM extends Module {
 
   /* Wrapped as DPI-C */
   val data_fetch = Module(new Fetch)
+  val kernel = Module(new V_LSU)
+
   val rdata = RegInit(0.U(32.W))
+
   data_fetch.io.pc := io.axi.araddr
   rdata := data_fetch.io.inst
 
@@ -61,6 +76,11 @@ class SRAM extends Module {
   when(state === s_wait_valid) {
     //
   }.elsewhen(state === sw_prepare_data) {
+    /*-----DPI-C-----*/
+    kernel.io.addr := io.axi.awaddr
+    kernel.io.wdata := io.axi.wdata
+    kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
+
     io.axi.awready := true.B
     io.axi.wready := true.B
   }.elsewhen(state === sw_wait_ready) {
@@ -68,6 +88,10 @@ class SRAM extends Module {
     io.axi.wready := false.B
     io.axi.bvalid := true.B
   }.elsewhen(state === sr_prepare_data) {
+    /*-----DPI-C-----*/
+    kernel.io.addr := io.axi.araddr
+    rdata := kernel.io.r_data
+    
     io.axi.arready := true.B
   }.elsewhen(state === sr_wait_ready) {
     io.axi.arready := false.B
@@ -92,5 +116,4 @@ class SRAM extends Module {
    */
 
   io.axi.rdata := rdata
-
 }
