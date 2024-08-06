@@ -12,7 +12,9 @@ import IFU._
 import Sram._
 
 class Top extends Module {
-  val io = IO(new Bundle {})
+  val io = IO(new Bundle {
+    val tmp_difftest = Output(Bool())
+  })
   val stub = Module(new DpicStub)
 
   val ifu = Module(new IFU)
@@ -23,8 +25,10 @@ class Top extends Module {
 
   val imem = Module(new SRAM)
   val dmem = Module(new SRAM)
-  // ifu - idu - exu - lsu - wbu
 
+  io.tmp_difftest := ifu.io.tmp_difftest
+  
+  // ifu - idu - exu - lsu - wbu
   ifu.io.PCSrc_B <> exu.io.o_Branch // Branch 有条件跳转
   ifu.io.PCSrc_J <> idu.io.out.pc_sel // Jal Jalr 无条件跳转
   ifu.io.dnpc_B <> exu.io.o_pc_taregt
