@@ -61,17 +61,17 @@ class SRAM extends Module {
   when(state === s_wait_valid) {
     //
   }.elsewhen(state === sw_prepare_data) {
-    io.axi.arready := true.B
-  }.elsewhen(state === sw_wait_ready) {
-    io.axi.arready := false.B
-    io.axi.bvalid := true.B
-  }.elsewhen(state === sr_prepare_data) {
     io.axi.awready := true.B
-    io.axi.wready := true.B
-  }.elsewhen(state === sr_wait_ready) { 
+    io.axi.wready := true.B 
+  }.elsewhen(state === sw_wait_ready) {
     io.axi.awready := false.B
     io.axi.wready := false.B
-    io.axi.wvalid := true.B
+    io.axi.bvalid := true.B
+  }.elsewhen(state === sr_prepare_data) {
+    io.axi.arready := true.B
+  }.elsewhen(state === sr_wait_ready) { 
+    io.axi.arready := false.B
+    io.axi.rvalid := true.B
   }
   /*
   VALID mustnot be dependent of READY
