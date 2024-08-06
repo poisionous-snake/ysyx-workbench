@@ -444,7 +444,7 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
         bufp->chgBit(oldp+96,(vlSelf->Top__DOT__wbu__DOT__io_o_ready_0));
         bufp->chgBit(oldp+97,(vlSelf->Top__DOT__lsu__DOT__ready));
         bufp->chgBit(oldp+98,(vlSelf->Top__DOT__lsu__DOT__valid));
-        bufp->chgBit(oldp+99,(vlSelf->Top__DOT__lsu__DOT__m_state));
+        bufp->chgCData(oldp+99,(vlSelf->Top__DOT__lsu__DOT__m_state),2);
         bufp->chgCData(oldp+100,(vlSelf->Top__DOT__lsu__DOT__state),4);
         bufp->chgBit(oldp+101,(vlSelf->Top__DOT__wbu__DOT__ready));
         bufp->chgBit(oldp+102,(vlSelf->Top__DOT__wbu__DOT__valid));

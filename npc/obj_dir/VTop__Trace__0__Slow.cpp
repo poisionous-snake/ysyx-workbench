@@ -234,7 +234,7 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBit(c+25,"io_o_ready",-1,FST_VD_OUTPUT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+98,"ready",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1);
     tracep->declBit(c+99,"valid",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1);
-    tracep->declBit(c+100,"m_state",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1);
+    tracep->declBus(c+100,"m_state",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 1,0);
     tracep->declBit(c+25,"io_o_ready_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+96,"io_o_valid_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBus(c+101,"state",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 3,0);
@@ -740,7 +740,7 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullBit(oldp+97,(vlSelf->Top__DOT__wbu__DOT__io_o_ready_0));
     bufp->fullBit(oldp+98,(vlSelf->Top__DOT__lsu__DOT__ready));
     bufp->fullBit(oldp+99,(vlSelf->Top__DOT__lsu__DOT__valid));
-    bufp->fullBit(oldp+100,(vlSelf->Top__DOT__lsu__DOT__m_state));
+    bufp->fullCData(oldp+100,(vlSelf->Top__DOT__lsu__DOT__m_state),2);
     bufp->fullCData(oldp+101,(vlSelf->Top__DOT__lsu__DOT__state),4);
     bufp->fullBit(oldp+102,(vlSelf->Top__DOT__wbu__DOT__ready));
     bufp->fullBit(oldp+103,(vlSelf->Top__DOT__wbu__DOT__valid));

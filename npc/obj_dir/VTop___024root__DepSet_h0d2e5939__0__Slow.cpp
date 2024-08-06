@@ -226,7 +226,8 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__exu__DOT__alu__DOT____VdfgTmp_h97f4c63b__0 = 0;
     vlSelf->Top__DOT__lsu__DOT__ready = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__valid = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__lsu__DOT__m_state = VL_RAND_RESET_I(1);
+    vlSelf->Top__DOT__lsu__DOT__m_state = VL_RAND_RESET_I(2);
+    vlSelf->Top__DOT__lsu__DOT___m_state_T_4 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__io_o_ready_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__io_o_valid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__lsu__DOT__state = VL_RAND_RESET_I(4);
