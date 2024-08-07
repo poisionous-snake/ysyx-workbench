@@ -48,7 +48,7 @@ class IFU extends Module {
   pc.io.stall := true.B // pc 一直阻塞
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
-  io.out := pc.io.pc
+  // io.out := pc.io.pc
 
   /* write transaction signal */
   io.axi.awvalid := false.B
