@@ -27,7 +27,7 @@ class IFU extends Module {
     val tmp_difftest = Output(Bool())  // for difftest 
   })
   io.tmp_difftest := false.B
-  when(io.o_valid & io.i_ready ){
+  when(io.i_valid & io.o_ready ){
     io.tmp_difftest := true.B
   }
   val pc = Module(new PC)
