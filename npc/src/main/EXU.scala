@@ -59,7 +59,7 @@ class EXU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
-    when(io.i_ready := true.B){
+    when(io.i_ready ){
     alu_result := alu.io.result
     }
     io.tmp_difftest := true.B
