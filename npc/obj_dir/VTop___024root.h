@@ -174,7 +174,7 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__lsu__DOT__wdata;
         IData/*31:0*/ Top__DOT__lsu__DOT__wstrb;
         IData/*31:0*/ Top__DOT__wbu__DOT___csr_io_o_RD;
-        IData/*31:0*/ Top__DOT__wbu__DOT__casez_tmp;
+        IData/*31:0*/ Top__DOT__wbu__DOT__WB_Result;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mstatus;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mcause;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mtvec;
