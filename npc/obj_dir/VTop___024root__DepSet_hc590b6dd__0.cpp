@@ -91,7 +91,7 @@ VL_INLINE_OPT void VTop___024root___nba_sequent__TOP__0(VTop___024root* vlSelf) 
         vlSelf->Top__DOT__wbu__DOT__ready = 0U;
         vlSelf->Top__DOT__exu__DOT__valid = 0U;
         if ((1U & (~ ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
-                      | (~ (IData)(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0)))))) {
+                      | (~ (IData)(vlSelf->Top__DOT__ifu__DOT___m_state_T)))))) {
             __Vdly__Top__DOT__ifu__DOT__pc__DOT__pcReg 
                 = (((IData)(vlSelf->Top__DOT___idu_io_out_pc_sel) 
                     | ((IData)(vlSelf->Top__DOT__exu__DOT__alu__DOT__casez_tmp_0) 
