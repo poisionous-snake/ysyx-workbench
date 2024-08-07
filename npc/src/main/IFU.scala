@@ -24,7 +24,7 @@ class IFU extends Module {
     val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
-    val tmp_difftest = Output(Bool())  // for difftest 
+    val tmp_difftest = Output(Bool()) // for difftest
   })
   io.tmp_difftest := false.B
   // when(io.i_valid & io.o_ready ){
@@ -32,7 +32,7 @@ class IFU extends Module {
   //   pc.io.stall := false.B
   // }
   val pc = Module(new PC)
-  when(io.i_valid & io.o_ready ){
+  when(io.i_valid & io.o_ready) {
     io.tmp_difftest := true.B
     // pc.io.stall := false.B
   }
@@ -67,7 +67,7 @@ class IFU extends Module {
 
   io.o_ready := false.B
   io.o_valid := false.B
-  // io.tmp_difftest := false.B 
+  // io.tmp_difftest := false.B
   /* ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
     在IFU的这个状态可以确保不被任何事务打扰，
     WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
@@ -106,11 +106,11 @@ class IFU extends Module {
     )
   )
   when(m_state === s_BeforeSK1) {
-    //io.tmp_difftest := true.B
-    when(io.i_valid ){
+    // io.tmp_difftest := true.B
+    when(io.i_valid) {
       pc.io.stall := false.B
     }
-    //pc.io.stall := false.B
+    // pc.io.stall := false.B
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
@@ -127,7 +127,7 @@ class IFU extends Module {
     io.o_ready := false.B
     io.o_valid := true.B
     // pc.io.stall := false.B
-    //io.tmp_difftest := true.B   // 错开difftest
+    // io.tmp_difftest := true.B   // 错开difftest
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))

@@ -25,7 +25,7 @@ class EXU extends Module {
     val o_ready = Output(Bool()) // to idu
     val tmp_difftest = Output(Bool())
   })
-  io.tmp_difftest := false.B 
+  io.tmp_difftest := false.B
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
 
@@ -59,8 +59,8 @@ class EXU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
-    when(io.i_ready ){
-    alu_result := alu.io.result
+    when(io.i_ready) {
+      alu_result := alu.io.result
     }
     io.tmp_difftest := true.B
     /*
