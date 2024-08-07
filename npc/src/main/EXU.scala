@@ -59,7 +59,9 @@ class EXU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
+    when(io.i_ready := true.B){
     alu_result := alu.io.result
+    }
     io.tmp_difftest := true.B
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
