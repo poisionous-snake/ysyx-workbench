@@ -31,6 +31,26 @@ class WBU extends Module {
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
+val  WB_Result= RegInit(0.U(32.W))
+io.WB_o_Result := WB_Result 
+  val csr = Module(new CSR)
+  
+  csr.io.i_pc := io.WB_snpc
+  csr.io.isECALL := io.isECALL
+  csr.io.isMRET := io.isMRET
+  csr.io.CSR_rs := io.i_CSR_src
+  csr.io.i_WriteData := io.i_CSR_WD
+  csr.io.CSR_op := io.i_CSR_op
+  io.o_CSR_dnpc := csr.io.o_CSR_dnpc
+  val snpc = io.WB_snpc + 4.U
+  // io.WB_o_Result := MuxLookup(io.WB_Src, "h5".U(32.W))(
+  //   Seq(
+  //     0.U -> io.WB_ALU,
+  //     1.U -> snpc,
+  //     2.U -> csr.io.o_RD,
+  //     3.U -> io.WB_ReadData
+  //   )
+  // )
 
   ready := false.B
   valid := false.B
@@ -50,22 +70,7 @@ class WBU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
-    io.tmp_difftest := true.B
-    /*
-    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
-    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
-     */
-  }
-  val csr = Module(new CSR)
-  csr.io.i_pc := io.WB_snpc
-  csr.io.isECALL := io.isECALL
-  csr.io.isMRET := io.isMRET
-  csr.io.CSR_rs := io.i_CSR_src
-  csr.io.i_WriteData := io.i_CSR_WD
-  csr.io.CSR_op := io.i_CSR_op
-  io.o_CSR_dnpc := csr.io.o_CSR_dnpc
-  val snpc = io.WB_snpc + 4.U
-  io.WB_o_Result := MuxLookup(io.WB_Src, "h5".U(32.W))(
+    WB_Result := MuxLookup(io.WB_Src, "h5".U(32.W))(
     Seq(
       0.U -> io.WB_ALU,
       1.U -> snpc,
@@ -73,6 +78,29 @@ class WBU extends Module {
       3.U -> io.WB_ReadData
     )
   )
+    //io.tmp_difftest := true.B
+    /*
+    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
+    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
+     */
+  }
+  // val csr = Module(new CSR)
+  // csr.io.i_pc := io.WB_snpc
+  // csr.io.isECALL := io.isECALL
+  // csr.io.isMRET := io.isMRET
+  // csr.io.CSR_rs := io.i_CSR_src
+  // csr.io.i_WriteData := io.i_CSR_WD
+  // csr.io.CSR_op := io.i_CSR_op
+  // io.o_CSR_dnpc := csr.io.o_CSR_dnpc
+  // val snpc = io.WB_snpc + 4.U
+  // io.WB_o_Result := MuxLookup(io.WB_Src, "h5".U(32.W))(
+  //   Seq(
+  //     0.U -> io.WB_ALU,
+  //     1.U -> snpc,
+  //     2.U -> csr.io.o_RD,
+  //     3.U -> io.WB_ReadData
+  //   )
+  // )
   /*
     00 -> alu
     01 -> snpc
