@@ -20,9 +20,7 @@ static bool g_print_step = false;
 void device_update();
 
 static void trace_and_difftest(vaddr_t pc) {
-  if(dut.io_tmp_difftest){
-    IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
-  }
+  IFDEF(CONFIG_DIFFTEST, difftest_step(pc)); 
   IFDEF(CONFIG_WATCHPOINT, wp_difftest()); // this line
 }
 
@@ -41,11 +39,10 @@ static void exec_once(void){
 }
 
 static void execute(uint64_t n) {
-  for (;n > 0; n --) {
-    if(dut.io_tmp_difftest){
+  for (;n > 0; n--) {
     exec_once();
     g_nr_guest_inst ++;
-    
+    if(dut.io_tmp_difftest){
       printf("Check at pc: 0x%8x\n", dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
       trace_and_difftest(dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
     }
