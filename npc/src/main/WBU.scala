@@ -32,7 +32,7 @@ class WBU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-  val next_state = WireDefault(m_state) // next state 声明的是wire类型
+
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
@@ -42,7 +42,8 @@ class WBU extends Module {
   when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0
+    /* 
+    将时序逻辑元件的写/读使能全部置为0
      */
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
