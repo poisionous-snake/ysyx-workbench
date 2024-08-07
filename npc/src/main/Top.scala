@@ -27,6 +27,7 @@ class Top extends Module {
   val dmem = Module(new SRAM)
 
   io.tmp_difftest := ifu.io.tmp_difftest
+  idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
   // ifu - idu - exu - lsu - wbu
   ifu.io.PCSrc_B <> exu.io.o_Branch // Branch 有条件跳转

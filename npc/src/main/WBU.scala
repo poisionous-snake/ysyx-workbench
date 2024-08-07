@@ -22,11 +22,13 @@ class WBU extends Module {
     val o_valid = Output(Bool()) // to ifu
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
+
+    val multi_rdwen = Output(Bool())
   })
   /*-----Multi-Cycle Processor-----*/
   val WB_o_Result = RegInit(0.U(32.W))
   // io.WB_o_Result := WB_o_Result
-
+  io.multi_rdwen := false.B
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
@@ -52,6 +54,7 @@ class WBU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
+    io.multi_rdwen := true.B
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
