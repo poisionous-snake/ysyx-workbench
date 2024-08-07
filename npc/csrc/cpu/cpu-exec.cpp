@@ -48,7 +48,7 @@ static void execute(uint64_t n) {
     if(v ){
       trace_and_difftest(dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
     }
-    v = true
+    v = true;
     if (npc_state.state != NPC_RUNNING) break;
     device_update();
   }
