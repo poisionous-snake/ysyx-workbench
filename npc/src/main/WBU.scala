@@ -22,10 +22,7 @@ class WBU extends Module {
     val o_valid = Output(Bool()) // to ifu
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
-
-    val tmp_difftest = Output(Bool())
   })
-  io.tmp_difftest := false.B
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
@@ -45,7 +42,7 @@ class WBU extends Module {
   when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0 
+    /* 将时序逻辑元件的写/读使能全部置为0
      */
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
