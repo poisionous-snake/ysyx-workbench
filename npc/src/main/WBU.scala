@@ -26,6 +26,14 @@ class WBU extends Module {
     val tmp_difftest = Output(Bool())
   })
   io.tmp_difftest := false.B
+  // io.tmp_difftest := false.B
+  val ready = RegInit(io.o_ready)
+  val valid = RegInit(io.i_valid)
+  io.o_ready := ready
+  io.o_valid := valid
+
+  ready := false.B
+  valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   val next_state = WireDefault(m_state) // next state 声明的是wire类型
