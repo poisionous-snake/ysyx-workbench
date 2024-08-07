@@ -252,7 +252,6 @@ VL_ATTR_COLD void VTop___024root___ctor_var_reset(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__wbu__DOT__valid = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__wbu__DOT__m_state = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__wbu__DOT___m_state_T_1 = VL_RAND_RESET_I(1);
-    vlSelf->Top__DOT__wbu__DOT__io_o_valid_0 = VL_RAND_RESET_I(1);
     vlSelf->Top__DOT__wbu__DOT__casez_tmp = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mstatus = VL_RAND_RESET_I(32);
     vlSelf->Top__DOT__wbu__DOT__csr__DOT__mcause = VL_RAND_RESET_I(32);
