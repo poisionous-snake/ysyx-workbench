@@ -190,9 +190,8 @@ VL_ATTR_COLD void VTop___024root__trace_init_sub__TOP__0(VTop___024root* vlSelf,
     tracep->declBit(c+52,"io_o_valid_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+90,"io_axi_rready_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBit(c+86,"io_axi_arvalid_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
-    tracep->declBit(c+93,"io_o_ready_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
-    tracep->declBit(c+118,"io_tmp_difftest_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBus(c+94,"m_state",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 1,0);
+    tracep->declBit(c+118,"io_tmp_difftest_0",-1, FST_VD_IMPLICIT,FST_VT_VCD_WIRE, false,-1);
     tracep->declBus(c+88,"araddr",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->declBus(c+41,"rdata",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 31,0);
     tracep->declBus(c+119,"casez_tmp",-1, FST_VD_IMPLICIT,FST_VT_SV_LOGIC, false,-1, 1,0);
@@ -737,11 +736,9 @@ VL_ATTR_COLD void VTop___024root__trace_full_sub_0(VTop___024root* vlSelf, Veril
     bufp->fullBit(oldp+90,(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0));
     bufp->fullIData(oldp+91,(vlSelf->Top__DOT__imem__DOT__rdata),32);
     bufp->fullBit(oldp+92,(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0));
-    bufp->fullBit(oldp+93,((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))));
+    bufp->fullBit(oldp+93,((1U & (~ (IData)((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))))));
     bufp->fullCData(oldp+94,(vlSelf->Top__DOT__ifu__DOT__m_state),2);
-    bufp->fullBit(oldp+95,((1U & ((~ ((2U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
-                                      & (IData)(vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0))) 
-                                  | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)))));
+    bufp->fullBit(oldp+95,((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))));
     bufp->fullIData(oldp+96,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 

@@ -32,8 +32,8 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__ifu__DOT__io_o_valid_0;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_rready_0;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_arvalid_0;
-        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*1:0*/ Top__DOT__ifu__DOT__m_state;
+        CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*1:0*/ Top__DOT__ifu__DOT__casez_tmp;
         CData/*0:0*/ Top__DOT__ifu__DOT___GEN;
         CData/*0:0*/ Top__DOT__ifu__DOT____VdfgTmp_he484fc68__0;
