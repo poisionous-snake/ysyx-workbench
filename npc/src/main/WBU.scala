@@ -31,8 +31,8 @@ class WBU extends Module {
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
-  val WB_Result = RegInit(0.U(32.W))
-  io.WB_o_Result := WB_Result
+  // val WB_Result = RegInit(0.U(32.W))
+  // io.WB_o_Result := WB_Result
   // val csr = Module(new CSR)
 
   // csr.io.i_pc := io.WB_snpc
