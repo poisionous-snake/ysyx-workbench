@@ -23,6 +23,10 @@ class WBU extends Module {
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
   })
+  /*-----Multi-Cycle Processor-----*/
+  val WB_o_Result = RegInit(0.U(32.W))
+  io.WB_o_Result := WB_o_Result
+
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
@@ -42,7 +46,7 @@ class WBU extends Module {
   when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
-    /* 
+    /*
     将时序逻辑元件的写/读使能全部置为0
      */
   }.elsewhen(m_state === s_BetweenSK12) {
@@ -62,14 +66,25 @@ class WBU extends Module {
   csr.io.CSR_op := io.i_CSR_op
   io.o_CSR_dnpc := csr.io.o_CSR_dnpc
   val snpc = io.WB_snpc + 4.U
-  io.WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(
-    Seq(
-      0.U -> io.WB_ALU,
-      1.U -> snpc,
-      2.U -> csr.io.o_RD,
-      3.U -> io.WB_ReadData
+  /* 问题在于只要WB_o_Result发生了变化，都会被写入寄存器堆 */
+  when(io.i_valid & io.o_ready) {
+    // io.WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(
+    //   Seq(
+    //     0.U -> io.WB_ALU,
+    //     1.U -> snpc,
+    //     2.U -> csr.io.o_RD,
+    //     3.U -> io.WB_ReadData
+    //   )
+    // )
+    WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(
+      Seq(
+        0.U -> io.WB_ALU,
+        1.U -> snpc,
+        2.U -> csr.io.o_RD,
+        3.U -> io.WB_ReadData
+      )
     )
-  )
+  }
   /*
     00 -> alu
     01 -> snpc
