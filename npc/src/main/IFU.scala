@@ -29,6 +29,7 @@ class IFU extends Module {
   io.tmp_difftest := false.B
   when(io.i_valid & io.o_ready ){
     io.tmp_difftest := true.B
+    pc.io.stall := false.B
   }
   val pc = Module(new PC)
   val dnpc =
@@ -102,7 +103,7 @@ class IFU extends Module {
   )
   when(m_state === s_BeforeSK1) {
     //io.tmp_difftest := true.B
-    pc.io.stall := false.B
+    //pc.io.stall := false.B
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
