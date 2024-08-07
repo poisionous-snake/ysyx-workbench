@@ -29,10 +29,10 @@ class IFU extends Module {
   io.tmp_difftest := false.B
 
   val pc = Module(new PC)
-  val tmp_difftest = RegInit(false.B)
-  io.tmp_difftest := tmp_difftest
+  // val tmp_difftest = RegInit(false.B)
+  // io.tmp_difftest := tmp_difftest
   when(io.i_valid & io.o_ready) {
-    tmp_difftest := true.B
+    io.tmp_difftest := true.B
   }
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
