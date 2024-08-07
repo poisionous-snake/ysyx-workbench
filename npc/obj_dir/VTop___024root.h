@@ -101,12 +101,12 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__lsu__DOT___GEN_0;
         CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_hb24b165a__0;
         CData/*0:0*/ Top__DOT__lsu__DOT____VdfgTmp_he3f271c3__0;
+        CData/*0:0*/ Top__DOT__wbu__DOT__io_o_ready_0;
         CData/*0:0*/ Top__DOT__wbu__DOT__ready;
         CData/*0:0*/ Top__DOT__wbu__DOT__valid;
         CData/*0:0*/ Top__DOT__wbu__DOT__m_state;
-        CData/*0:0*/ Top__DOT__wbu__DOT__io_o_ready_0;
-        CData/*0:0*/ Top__DOT__wbu__DOT__io_o_valid_0;
         CData/*0:0*/ Top__DOT__wbu__DOT___m_state_T_1;
+        CData/*0:0*/ Top__DOT__wbu__DOT__io_o_valid_0;
         CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
         CData/*2:0*/ Top__DOT__imem__DOT__state;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_13;
@@ -141,6 +141,7 @@ class VTop___024root final : public VerilatedModule {
         SData/*9:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_37;
         SData/*14:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_47;
         SData/*8:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_55;
+        IData/*31:0*/ Top__DOT___wbu_io_WB_o_Result;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT__ifu__DOT__out;
         IData/*31:0*/ Top__DOT__ifu__DOT__araddr;
@@ -148,9 +149,9 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
         IData/*31:0*/ Top__DOT__idu__DOT__RD1;
         IData/*31:0*/ Top__DOT__idu__DOT__RD2;
-        IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_24;
     };
     struct {
+        IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_24;
         IData/*31:0*/ Top__DOT__idu__DOT___output_andMatrixOutputs_T_58;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_0;
         IData/*31:0*/ Top__DOT__idu__DOT__regs__DOT__regOfVec_1;
@@ -177,6 +178,7 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT__lsu__DOT__wstrb;
         IData/*31:0*/ Top__DOT__wbu__DOT___csr_io_o_RD;
         IData/*31:0*/ Top__DOT__wbu__DOT__WB_o_Result;
+        IData/*31:0*/ Top__DOT__wbu__DOT__casez_tmp;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mstatus;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mcause;
         IData/*31:0*/ Top__DOT__wbu__DOT__csr__DOT__mtvec;
