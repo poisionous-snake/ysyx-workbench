@@ -38,7 +38,9 @@ class WBU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-
+when(io.o_valid & io.i_ready){
+  io.multi_rdwen := true.B
+}
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
@@ -54,7 +56,7 @@ class WBU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B /* TODO */
-    io.multi_rdwen := true.B
+    // io.multi_rdwen := true.B
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
