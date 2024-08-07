@@ -34,7 +34,7 @@ class IFU extends Module {
   val pc = Module(new PC)
   when(io.i_valid & io.o_ready ){
     io.tmp_difftest := true.B
-    pc.io.stall := false.B
+    // pc.io.stall := false.B
   }
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
@@ -123,6 +123,7 @@ class IFU extends Module {
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B
+    pc.io.stall := false.B
     //io.tmp_difftest := true.B   // 错开difftest
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
