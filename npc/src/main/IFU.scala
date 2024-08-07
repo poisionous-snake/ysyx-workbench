@@ -26,7 +26,7 @@ class IFU extends Module {
     val o_ready = Output(Bool()) // to wbu
     val tmp_difftest = Output(Bool())  // for difftest 
   })
-
+  io.tmp_difftest := false.B
   val pc = Module(new PC)
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
