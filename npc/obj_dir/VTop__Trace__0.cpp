@@ -408,9 +408,8 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
         bufp->chgBit(oldp+91,(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0));
         bufp->chgBit(oldp+92,((0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state))));
         bufp->chgCData(oldp+93,(vlSelf->Top__DOT__ifu__DOT__m_state),2);
-        bufp->chgBit(oldp+94,((1U & ((~ (IData)((3U 
-                                                 == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))) 
-                                     | (IData)(vlSelf->Top__DOT__ifu__DOT___GEN_0)))));
+        bufp->chgBit(oldp+94,((1U & ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
+                                     | (~ (IData)(vlSelf->Top__DOT__wbu__DOT__io_o_valid_0))))));
         bufp->chgIData(oldp+95,((((7U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                   | ((5U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
                                      | ((3U == (IData)(vlSelf->Top__DOT__ifu__DOT___dnpc_T_1)) 
