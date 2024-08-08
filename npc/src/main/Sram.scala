@@ -91,19 +91,20 @@ class SRAM extends Module {
     kernel.io.valid := true.B
     kernel.io.wen := true.B
 
-    kernel.io.addr := io.axi.awaddr
-    kernel.io.wdata := io.axi.wdata
-    kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
+    // kernel.io.addr := io.axi.awaddr
+    // kernel.io.wdata := io.axi.wdata
+    // kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
 
     io.axi.awready := true.B
     io.axi.wready := true.B
+    io.axi.bvalid := false.B
   }.elsewhen(state === sw_wait_ready) {
     kernel.io.valid := true.B
     kernel.io.wen := true.B
 
-    // kernel.io.addr := io.axi.awaddr
-    // kernel.io.wdata := io.axi.wdata
-    // kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
+    kernel.io.addr := io.axi.awaddr
+    kernel.io.wdata := io.axi.wdata
+    kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
 
     io.axi.awready := false.B
     io.axi.wready := false.B
@@ -112,14 +113,15 @@ class SRAM extends Module {
     kernel.io.valid := true.B
     kernel.io.wen := false.B
 
-    kernel.io.addr := io.axi.araddkernel.io.addr := io.axi.araddrr
+    kernel.io.addr := io.axi.araddr
 
     io.axi.arready := true.B
+    io.axi.rvalid := false.B
   }.elsewhen(state === sr_wait_ready) {
     kernel.io.valid := true.B
     kernel.io.wen := false.B
 
-    // kernel.io.addr := io.axi.araddr
+    kernel.io.addr := io.axi.araddr
 
     io.axi.arready := false.B
     io.axi.rvalid := true.B
