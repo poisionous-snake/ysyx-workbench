@@ -134,16 +134,29 @@ class LSU extends Module {
   io.axi.awaddr := awaddr
   io.axi.wdata := wdata
   io.axi.wstrb := wstrb
+  // io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
+  //   Seq(
+  //     "b000".U -> rdata,
+  //     "b001".U -> Cat(
+  //       Fill(16, rdata(15)),
+  //       rdata(15, 0)
+  //     ), // 读出的数据没做立即数扩展
+  //     "b010".U -> Cat(Fill(24, rdata(7)), rdata(7, 0)),
+  //     "b011".U -> Cat(Fill(16, 0.U), rdata(15, 0)),
+  //     "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
+  //   )
+  // )  
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
+
     Seq(
-      "b000".U -> rdata,
+      "b000".U -> io.axi.rdata,
       "b001".U -> Cat(
-        Fill(16, rdata(15)),
-        rdata(15, 0)
+        Fill(16, io.axi.rdata(15)),
+        io.axi.rdata(15, 0)
       ), // 读出的数据没做立即数扩展
-      "b010".U -> Cat(Fill(24, rdata(7)), rdata(7, 0)),
-      "b011".U -> Cat(Fill(16, 0.U), rdata(15, 0)),
-      "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
+      "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
+      "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
+      "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
     )
   )
 }
