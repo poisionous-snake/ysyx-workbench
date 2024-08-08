@@ -32,7 +32,7 @@ class SRAM extends Module {
   val rdata = RegInit(0.U(32.W))
 
   /*-----DPI-C-----*/
-  kernel.io.valid := false.B
+  kernel.io.valid := true.B
   kernel.io.wen := false.B
   kernel.io.addr := io.axi.awaddr
   kernel.io.wdata := io.axi.wdata
