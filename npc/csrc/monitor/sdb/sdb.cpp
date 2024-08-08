@@ -5,7 +5,7 @@
 #include <trace.h>
 #include "sdb.h"
 
-static int is_batch_mode = false;
+static int is_batch_mode = true;
 void cpu_reset(int);
 void init_regex();
 void init_wp_pool();
@@ -159,7 +159,7 @@ static int cmd_help(char *args) {
 }
 
 void sdb_set_batch_mode() {
-  is_batch_mode = false;
+  is_batch_mode = true;
 }
 
 void sdb_mainloop() {
