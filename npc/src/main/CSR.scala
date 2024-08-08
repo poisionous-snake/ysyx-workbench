@@ -11,6 +11,7 @@ class CSRIO extends Bundle {
   val o_RD = Output(UInt(32.W))
   val i_pc = Input(UInt(32.W))
   val o_CSR_dnpc = Output(UInt(32.W))
+  val wen = Input(Bool())  // Multi-cycle Processor
 }
 
 class CSR extends Module {

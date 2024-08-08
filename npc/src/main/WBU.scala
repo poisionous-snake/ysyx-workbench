@@ -23,23 +23,26 @@ class WBU extends Module {
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
 
-    val multi_rdwen = Output(Bool())
+    val multi_rdwen = Output(Bool())  //for reg in IDU 
+    //val multi_csr_wen = Output(Bool())
   })
   /*-----Multi-Cycle Processor-----*/
   val WB_o_Result = RegInit(0.U(32.W))
   // io.WB_o_Result := WB_o_Result
+  //io.multi_csr_wen := false.B
   io.multi_rdwen := false.B
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
   io.o_ready := ready
   io.o_valid := valid
-
+  val multi_csr_wen = Wire(Bool())
   ready := false.B
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
   when((io.i_valid & io.o_ready) | (io.o_valid & io.i_ready)) {
     io.multi_rdwen := true.B
+    multi_csr_wen := true.B
   }
   m_state := MuxLookup(m_state, s_BeforeSK1)(
     List(
@@ -63,6 +66,7 @@ class WBU extends Module {
      */
   }
   val csr = Module(new CSR)
+  csr.io.multi_csr_wen := multi_csr_wen
   csr.io.i_pc := io.WB_snpc
   csr.io.isECALL := io.isECALL
   csr.io.isMRET := io.isMRET
