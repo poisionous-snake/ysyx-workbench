@@ -86,19 +86,29 @@ class SRAM extends Module {
     //
   }.elsewhen(state === sw_prepare_data) {
     /*-----DPI-C-----*/
+    kernel.io.valid := true.B
+    kernel.io.wen := true.B
+
     kernel.io.addr := io.axi.awaddr
     kernel.io.wdata := io.axi.wdata
     kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
 
     io.axi.awready := true.B
     io.axi.wready := true.B
-  }.elsewhen(state === sw_wait_ready) {
+  }.elsewhen(state === sw_wait_ready) {   
+     kernel.io.valid := true.B
+    kernel.io.wen := true.B
+
     io.axi.awready := false.B
     io.axi.wready := false.B
     io.axi.bvalid := true.B
   }.elsewhen(state === sr_prepare_data) {
+    kernel.io.valid := true.B
+
     io.axi.arready := true.B
-  }.elsewhen(state === sr_wait_ready) {
+  }.elsewhen(state === sr_wait_ready) {  
+      kernel.io.valid := true.B
+
     io.axi.arready := false.B
     io.axi.rvalid := true.B
   }
