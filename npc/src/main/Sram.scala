@@ -91,9 +91,9 @@ class SRAM extends Module {
     kernel.io.valid := true.B
     kernel.io.wen := true.B
 
-    kernel.io.addr := io.axi.awaddr
-    kernel.io.wdata := io.axi.wdata
-    kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
+    // kernel.io.addr := io.axi.awaddr
+    // kernel.io.wdata := io.axi.wdata
+    // kernel.io.wmask := Cat(0.U(4.W), io.axi.wstrb)
 
     io.axi.awready := true.B
     io.axi.wready := true.B
@@ -112,7 +112,7 @@ class SRAM extends Module {
     kernel.io.valid := true.B
     kernel.io.wen := false.B
 
-    kernel.io.addr := io.axi.araddr
+    // kernel.io.addr := io.axi.araddr
 
     io.axi.arready := true.B
   }.elsewhen(state === sr_wait_ready) {
