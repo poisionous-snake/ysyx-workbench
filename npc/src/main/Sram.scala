@@ -88,7 +88,7 @@ class SRAM extends Module {
     //
   }.elsewhen(state === sw_prepare_data) {
     /*-----DPI-C-----*/
-    kernel.io.valid := true.B
+    kernel.io.valid := false.B
     kernel.io.wen := true.B
 
     // kernel.io.addr := io.axi.awaddr
