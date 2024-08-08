@@ -38,7 +38,7 @@ class WBU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
-when(io.o_valid & io.i_ready){
+when(io.i_valid & io.o_ready){
   io.multi_rdwen := true.B
 }
   m_state := MuxLookup(m_state, s_BeforeSK1)(
