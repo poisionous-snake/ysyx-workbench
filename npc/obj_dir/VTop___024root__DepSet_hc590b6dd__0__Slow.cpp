@@ -80,10 +80,8 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                    (vlSelf->Top__DOT__ifu__DOT__rdata 
                                                     >> 6U)))))))));
     vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr 
-        = ((1U & ((~ ((~ ((1U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-                          | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))) 
-                      | (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))) 
-                  | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state))))
+        = (((3U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+            | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
             ? vlSelf->Top__DOT__ifu__DOT__araddr : 0U);
     vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
@@ -92,10 +90,8 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                | ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
                                                   & (IData)(vlSelf->Top__DOT__idu__DOT__ready))));
     vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr 
-        = ((1U & ((~ ((~ ((1U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-                          | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))) 
-                      | (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))) 
-                  | (0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))))
+        = (((3U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+            | (0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))
             ? vlSelf->Top__DOT__lsu__DOT__araddr : vlSelf->Top__DOT__lsu__DOT__awaddr);
     vlSelf->Top__DOT__lsu__DOT__io_axi_arvalid_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__lsu__DOT__m_state)) 
