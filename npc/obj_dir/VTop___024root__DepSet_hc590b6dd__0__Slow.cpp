@@ -67,10 +67,6 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__imem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__1__Vfuncout;
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__4__Vfuncout);
     vlSelf->Top__DOT__dmem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__4__Vfuncout;
-    vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr 
-        = (((3U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-            | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
-            ? vlSelf->Top__DOT__ifu__DOT__araddr : 0U);
     vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14 
         = ((0x40U & (vlSelf->Top__DOT__ifu__DOT__rdata 
                      << 6U)) | ((0x20U & (vlSelf->Top__DOT__ifu__DOT__rdata 
@@ -87,19 +83,26 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                           | (1U & (~ 
                                                    (vlSelf->Top__DOT__ifu__DOT__rdata 
                                                     >> 6U)))))))));
+    vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr 
+        = (((3U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+            | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
+            ? vlSelf->Top__DOT__ifu__DOT__araddr : 0U);
     vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
          & (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
+    vlSelf->Top__DOT___idu_io_o_ready = (1U & ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
+                                               | ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
+                                                  & (IData)(vlSelf->Top__DOT__idu__DOT__ready))));
     vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr 
         = (((3U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
             | (0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))
             ? vlSelf->Top__DOT__lsu__DOT__araddr : vlSelf->Top__DOT__lsu__DOT__awaddr);
-    vlSelf->Top__DOT___idu_io_o_ready = (1U & ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
-                                               | ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
-                                                  & (IData)(vlSelf->Top__DOT__idu__DOT__ready))));
     vlSelf->Top__DOT__lsu__DOT__io_axi_arvalid_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__lsu__DOT__m_state)) 
          & (1U == (IData)(vlSelf->Top__DOT__lsu__DOT__m_state)));
+    vlSelf->Top__DOT__imem__DOT____VdfgTmp_h307e26ae__0 
+        = ((0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+           | (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
     vlSelf->Top__DOT__dmem__DOT__io_axi_wready_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
          & (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
@@ -116,16 +119,19 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                 & ((IData)(vlSelf->Top__DOT__wbu__DOT__m_state) 
                                    | (IData)(vlSelf->Top__DOT__wbu__DOT__valid))) 
                                & (0U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
-    vlSelf->Top__DOT__imem__DOT____VdfgTmp_h307e26ae__0 
-        = ((0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-           | (3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
+    vlSelf->Top__DOT__imem__DOT____VdfgTmp_hf800f856__0 
+        = ((3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+           | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
+    vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h307e26ae__0 
+        = ((0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+           | (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
+    vlSelf->Top__DOT__dmem__DOT____VdfgTmp_hf800f856__0 
+        = ((3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+           | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
     vlSelf->Top__DOT__wbu__DOT__io_o_ready_0 = (1U 
                                                 & ((~ (IData)(vlSelf->Top__DOT__wbu__DOT__m_state)) 
                                                    | ((~ (IData)(vlSelf->Top__DOT__wbu__DOT__m_state)) 
                                                       & (IData)(vlSelf->Top__DOT__wbu__DOT__ready))));
-    vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h307e26ae__0 
-        = ((0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-           | (3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h562311a4__0 
         = (IData)((0x1000U == (0x3000U & vlSelf->Top__DOT__ifu__DOT__rdata)));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h944b3323__0 
@@ -402,14 +408,6 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                   >> 0xeU))));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0 
         = (IData)((0U == (0xfe000000U & vlSelf->Top__DOT__ifu__DOT__rdata)));
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__2__Vfuncout);
-    vlSelf->Top__DOT__imem__DOT__kernel__DOT__rdata 
-        = vlSelf->__Vfunc_paddr_read__2__Vfuncout;
-    if (((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-         & ((3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-            | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state))))) {
-        VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, 0U, 0U);
-    }
     if ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14))) {
         vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1 = 0U;
         vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs2 = 0U;
@@ -421,16 +419,10 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
             = (0x1fU & (vlSelf->Top__DOT__ifu__DOT__rdata 
                         >> 0x14U));
     }
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__5__Vfuncout);
-    vlSelf->Top__DOT__dmem__DOT__kernel__DOT__rdata 
-        = vlSelf->__Vfunc_paddr_read__5__Vfuncout;
-    if (((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-         & ((3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-            | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))))) {
-        VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->Top__DOT__lsu__DOT__wdata, 
-                                                                (0xfU 
-                                                                 & vlSelf->Top__DOT__lsu__DOT__wstrb));
-    }
+    vlSelf->Top__DOT__imem__DOT__io_axi_arready_0 = 
+        ((~ ((IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_h307e26ae__0) 
+             | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))) 
+         & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
     vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0 = (
                                                    (~ (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)) 
                                                    & (2U 
@@ -441,15 +433,17 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                      == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)))) 
                                                 & (3U 
                                                    == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
-    vlSelf->Top__DOT__imem__DOT____VdfgTmp_h6ddc002e__0 
-        = ((IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_h307e26ae__0) 
-           | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
+    vlSelf->Top__DOT__imem__DOT___GEN = ((IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_hf800f856__0) 
+                                         | (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
     vlSelf->Top__DOT__dmem__DOT__io_axi_bvalid_0 = 
         ((~ (IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h307e26ae__0)) 
          & (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
-    vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h6ddc002e__0 
-        = ((IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h307e26ae__0) 
-           | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
+    vlSelf->Top__DOT__dmem__DOT__io_axi_arready_0 = 
+        ((~ ((IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h307e26ae__0) 
+             | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))) 
+         & (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
+    vlSelf->Top__DOT__dmem__DOT___GEN = ((IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_hf800f856__0) 
+                                         | (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_ha05a3d59__0 
         = ((~ (vlSelf->Top__DOT__ifu__DOT__rdata >> 0xcU)) 
            & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h574ea676__0));
@@ -776,19 +770,41 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_he22b0fa2__0 
         = (IData)(((0x1000U == (0x3040U & vlSelf->Top__DOT__ifu__DOT__rdata)) 
                    & (IData)(vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0)));
-    vlSelf->Top__DOT__imem__DOT__io_axi_arready_0 = 
-        ((~ (IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_h6ddc002e__0)) 
-         & (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
+    if (((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+         & ((IData)(vlSelf->Top__DOT__imem__DOT___GEN) 
+            | (2U == (IData)(vlSelf->Top__DOT__imem__DOT__state))))) {
+        VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__2__Vfuncout);
+        vlSelf->Top__DOT__imem__DOT__kernel__DOT__rdata 
+            = vlSelf->__Vfunc_paddr_read__2__Vfuncout;
+        if (((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+             & (IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_hf800f856__0))) {
+            VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, 0U, 0U);
+        }
+    } else {
+        vlSelf->Top__DOT__imem__DOT__kernel__DOT__rdata = 0U;
+    }
     vlSelf->Top__DOT__imem__DOT__io_axi_rvalid_0 = 
-        ((~ ((IData)(vlSelf->Top__DOT__imem__DOT____VdfgTmp_h6ddc002e__0) 
-             | (1U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))) 
+        ((~ ((0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+             | (IData)(vlSelf->Top__DOT__imem__DOT___GEN))) 
          & (2U == (IData)(vlSelf->Top__DOT__imem__DOT__state)));
-    vlSelf->Top__DOT__dmem__DOT__io_axi_arready_0 = 
-        ((~ (IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h6ddc002e__0)) 
-         & (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
+    if (((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+         & ((IData)(vlSelf->Top__DOT__dmem__DOT___GEN) 
+            | (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))))) {
+        VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__5__Vfuncout);
+        vlSelf->Top__DOT__dmem__DOT__kernel__DOT__rdata 
+            = vlSelf->__Vfunc_paddr_read__5__Vfuncout;
+        if (((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+             & (IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_hf800f856__0))) {
+            VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->Top__DOT__lsu__DOT__wdata, 
+                                                                    (0xfU 
+                                                                     & vlSelf->Top__DOT__lsu__DOT__wstrb));
+        }
+    } else {
+        vlSelf->Top__DOT__dmem__DOT__kernel__DOT__rdata = 0U;
+    }
     vlSelf->Top__DOT__dmem__DOT__io_axi_rvalid_0 = 
-        ((~ ((IData)(vlSelf->Top__DOT__dmem__DOT____VdfgTmp_h6ddc002e__0) 
-             | (1U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))) 
+        ((~ ((0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+             | (IData)(vlSelf->Top__DOT__dmem__DOT___GEN))) 
          & (2U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)));
     vlSelf->Top__DOT__lsu__DOT___GEN_0 = ((3U != (IData)(vlSelf->Top__DOT__lsu__DOT__m_state)) 
                                           | (IData)(vlSelf->Top__DOT__lsu__DOT___GEN));
