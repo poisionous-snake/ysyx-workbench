@@ -117,9 +117,9 @@ class IDU extends Module {
     RW -> 1
    */
   val table = TruthTable( //  PC->1 RS1->0| RS2->1 IMM->0
-    Map( // Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
-      // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
-      // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+    Map(//Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
+   // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
+  // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
       Inst.LUI -> BitPat(
         "b00 0 ?   1 0 0 0 0   ???  ??   111     ??     ?    0000   10000  1 1 "
       ),
@@ -151,19 +151,19 @@ class IDU extends Module {
         "b00 0 ?   0 0 0 0 1   ???  ??   011     ??     ?    0011   00100  0 1 "
       ),
       Inst.LB -> BitPat(
-        "b10 0 ?   0 0 0 0 0   010  ??   111     11     ?    0000   00001  1 1 "
+        "b10 0 ?   0 0 0 0 0   010  ??   111     00     ?    0000   00001  1 1 "
       ),
       Inst.LH -> BitPat(
-        "b10 0 ?   0 0 0 0 0   001  ??   111     11     ?    0000   00001  1 1 "
+        "b10 0 ?   0 0 0 0 0   001  ??   111     00     ?    0000   00001  1 1 "
       ),
       Inst.LW -> BitPat(
-        "b10 0 ?   0 0 0 0 0   000  ??   111     11     ?    0000   00001  1 1 "
+        "b10 0 ?   0 0 0 0 0   000  ??   111     00     ?    0000   00001  1 1 "
       ),
       Inst.LBU -> BitPat(
-        "b10 0 ?   0 0 0 0 0   100  ??   111     11     ?    0000   00001  1 1 "
+        "b10 0 ?   0 0 0 0 0   100  ??   111     00     ?    0000   00001  1 1 "
       ),
       Inst.LHU -> BitPat(
-        "b10 0 ?   0 0 0 0 0   011  ??   111     11     ?    0000   00001  1 1 "
+        "b10 0 ?   0 0 0 0 0   011  ??   111     00     ?    0000   00001  1 1 "
       ),
       Inst.SB -> BitPat(
         "b10 0 ?   0 0 0 0 0   ???  10   111     ??     1    0000   00010  0 1 "
