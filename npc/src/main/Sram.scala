@@ -98,8 +98,8 @@ class SRAM extends Module {
     io.axi.awready := true.B
     io.axi.wready := true.B
   }.elsewhen(state === sw_wait_ready) {
-    kernel.io.valid := true.B
-    kernel.io.wen := true.B
+    // kernel.io.valid := true.B
+    // kernel.io.wen := true.B
 
     io.axi.awready := false.B
     io.axi.wready := false.B
@@ -112,8 +112,8 @@ class SRAM extends Module {
 
     io.axi.arready := true.B
   }.elsewhen(state === sr_wait_ready) {
-    kernel.io.valid := true.B
-    kernel.io.wen := false.B
+    // kernel.io.valid := true.B
+    // kernel.io.wen := false.B
 
     io.axi.arready := false.B
     io.axi.rvalid := true.B
