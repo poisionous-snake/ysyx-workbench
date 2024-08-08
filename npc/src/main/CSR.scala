@@ -36,6 +36,7 @@ class CSR extends Module {
     )
   )
   io.o_RD := csr_choosen
+  when(io.wen){
   when(io.CSR_rs === "h341".U) {
     mepc := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
   }
@@ -73,6 +74,7 @@ class CSR extends Module {
       mstatus(2, 0)
     )
   }
+}
   io.o_CSR_dnpc := MuxLookup(Cat(io.isMRET, io.isECALL), 0.U)(
     Seq(
       "b10".U -> mepc,
