@@ -32,7 +32,7 @@ class SRAM extends Module {
   val rdata = RegInit(0.U(32.W))
 
   /*-----DPI-C-----*/
-  kernel.io.valid := true.B
+  kernel.io.valid := false.B
   kernel.io.wen := false.B
   kernel.io.addr := io.axi.awaddr
   kernel.io.wdata := io.axi.wdata
@@ -83,6 +83,7 @@ class SRAM extends Module {
     )
   )
   when(state === s_wait_valid) {
+    kernel.io.valid := false.B
     //
   }.elsewhen(state === sw_prepare_data) {
     /*-----DPI-C-----*/
@@ -95,8 +96,8 @@ class SRAM extends Module {
 
     io.axi.awready := true.B
     io.axi.wready := true.B
-  }.elsewhen(state === sw_wait_ready) {   
-     kernel.io.valid := true.B
+  }.elsewhen(state === sw_wait_ready) {
+    kernel.io.valid := true.B
     kernel.io.wen := true.B
 
     io.axi.awready := false.B
@@ -106,8 +107,8 @@ class SRAM extends Module {
     kernel.io.valid := true.B
 
     io.axi.arready := true.B
-  }.elsewhen(state === sr_wait_ready) {  
-      kernel.io.valid := true.B
+  }.elsewhen(state === sr_wait_ready) {
+    kernel.io.valid := true.B
 
     io.axi.arready := false.B
     io.axi.rvalid := true.B
