@@ -66,7 +66,7 @@ class WBU extends Module {
      */
   }
   val csr = Module(new CSR)
-  csr.io.multi_csr_wen := multi_csr_wen
+  csr.io.wen := multi_csr_wen
   csr.io.i_pc := io.WB_snpc
   csr.io.isECALL := io.isECALL
   csr.io.isMRET := io.isMRET
