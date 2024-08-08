@@ -111,6 +111,7 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__wbu__DOT__valid;
         CData/*0:0*/ Top__DOT__wbu__DOT__m_state;
         CData/*0:0*/ Top__DOT__wbu__DOT___m_state_T_1;
+        CData/*0:0*/ Top__DOT__wbu__DOT__csr_io_wen;
         CData/*1:0*/ Top__DOT__wbu__DOT__csr__DOT___io_o_CSR_dnpc_T;
         CData/*2:0*/ Top__DOT__imem__DOT__state;
         CData/*0:0*/ Top__DOT__imem__DOT___state_T_13;
@@ -148,9 +149,9 @@ class VTop___024root final : public VerilatedModule {
         IData/*31:0*/ Top__DOT___wbu_io_WB_o_Result;
         IData/*31:0*/ Top__DOT___idu_io_o_ImmExt;
         IData/*31:0*/ Top__DOT__ifu__DOT__out;
-        IData/*31:0*/ Top__DOT__ifu__DOT__araddr;
     };
     struct {
+        IData/*31:0*/ Top__DOT__ifu__DOT__araddr;
         IData/*31:0*/ Top__DOT__ifu__DOT__rdata;
         IData/*31:0*/ Top__DOT__ifu__DOT__pc__DOT__pcReg;
         IData/*31:0*/ Top__DOT__idu__DOT__RD1;
