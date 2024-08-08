@@ -39,7 +39,7 @@ class IDU extends Module {
     val o_valid = Output(Bool()) // to exu
     val i_ready = Input(Bool()) // from exu
     val o_ready = Output(Bool()) // to ifu
-    val multi_rdwen = Input(Bool())  // 多周期RegFile使能，需要与译码出的rewen相与
+    val multi_rdwen = Input(Bool()) // 多周期RegFile使能，需要与译码出的rewen相与
   })
   val regs = Module(new RegFile)
   val extend = Module(new Extend)
@@ -287,7 +287,7 @@ class IDU extends Module {
 
   // PCSrc -> inALU
   /* 调用DPI-C 机制 */ // 将isEbrak和isIllegal直接接到顶层模块
-  regs.io.rdwen := output(1) & io.multi_rdwen 
+  regs.io.rdwen := output(1) & io.multi_rdwen
   regs.io.WriteData := io.i_WriteData // Expexted from WBU
   extend.io.ImmSrc := output(6, 2)
   extend.io.Imm := io.i_inst(31, 7)

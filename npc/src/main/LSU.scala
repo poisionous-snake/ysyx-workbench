@@ -104,10 +104,12 @@ class LSU extends Module {
   when(m_state === s_BeforeSK1) {
     io.o_valid := false.B
     io.o_ready := true.B
+    // if(io.)
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === sr_wait_ready) {
     araddr := io.addr
     io.axi.arvalid := true.B
+    io.axi.araddr := io.addr
   }.elsewhen(m_state === sr_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
