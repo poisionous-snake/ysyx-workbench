@@ -26,6 +26,7 @@ VL_ATTR_COLD void VTop___024root___eval_triggers__stl(VTop___024root* vlSelf) {
 }
 
 void VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(IData/*31:0*/ raddr, IData/*31:0*/ &paddr_read__Vfuncrtn);
+void VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(IData/*31:0*/ waddr, IData/*31:0*/ wdata, CData/*7:0*/ wmask);
 void VTop___024unit____Vdpiimwrap_dpic_ebreak_TOP____024unit();
 
 VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
@@ -64,26 +65,12 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                             | (IData)(vlSelf->Top__DOT__idu__DOT__valid)));
     VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__ifu__DOT__araddr, vlSelf->__Vfunc_paddr_read__1__Vfuncout);
     vlSelf->Top__DOT__imem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__1__Vfuncout;
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__3__Vfuncout);
-    vlSelf->Top__DOT__dmem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__3__Vfuncout;
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(
-                                                           (((3U 
-                                                              != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
-                                                             | (0U 
-                                                                == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
-                                                             ? vlSelf->Top__DOT__ifu__DOT__araddr
-                                                             : 0U), vlSelf->__Vfunc_paddr_read__2__Vfuncout);
-    vlSelf->Top__DOT__imem__DOT__kernel__DOT__rdata 
-        = vlSelf->__Vfunc_paddr_read__2__Vfuncout;
-    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(
-                                                           (((3U 
-                                                              != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
-                                                             | (0U 
-                                                                == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))
-                                                             ? vlSelf->Top__DOT__lsu__DOT__araddr
-                                                             : vlSelf->Top__DOT__lsu__DOT__awaddr), vlSelf->__Vfunc_paddr_read__4__Vfuncout);
-    vlSelf->Top__DOT__dmem__DOT__kernel__DOT__rdata 
-        = vlSelf->__Vfunc_paddr_read__4__Vfuncout;
+    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__lsu__DOT__araddr, vlSelf->__Vfunc_paddr_read__4__Vfuncout);
+    vlSelf->Top__DOT__dmem__DOT___data_fetch_inst = vlSelf->__Vfunc_paddr_read__4__Vfuncout;
+    vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr 
+        = (((3U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+            | (0U == (IData)(vlSelf->Top__DOT__imem__DOT__state)))
+            ? vlSelf->Top__DOT__ifu__DOT__araddr : 0U);
     vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14 
         = ((0x40U & (vlSelf->Top__DOT__ifu__DOT__rdata 
                      << 6U)) | ((0x20U & (vlSelf->Top__DOT__ifu__DOT__rdata 
@@ -103,6 +90,10 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
     vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0 = 
         ((0U != (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)) 
          & (1U == (IData)(vlSelf->Top__DOT__ifu__DOT__m_state)));
+    vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr 
+        = (((3U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+            | (0U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)))
+            ? vlSelf->Top__DOT__lsu__DOT__araddr : vlSelf->Top__DOT__lsu__DOT__awaddr);
     vlSelf->Top__DOT___idu_io_o_ready = (1U & ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
                                                | ((~ (IData)(vlSelf->Top__DOT__idu__DOT__m_state)) 
                                                   & (IData)(vlSelf->Top__DOT__idu__DOT__ready))));
@@ -411,6 +402,14 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
                                                   >> 0xeU))));
     vlSelf->Top__DOT__idu__DOT____VdfgTmp_h19057e4a__0 
         = (IData)((0U == (0xfe000000U & vlSelf->Top__DOT__ifu__DOT__rdata)));
+    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__2__Vfuncout);
+    vlSelf->Top__DOT__imem__DOT__kernel__DOT__rdata 
+        = vlSelf->__Vfunc_paddr_read__2__Vfuncout;
+    if (((0U != (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+         & ((3U == (IData)(vlSelf->Top__DOT__imem__DOT__state)) 
+            | (4U == (IData)(vlSelf->Top__DOT__imem__DOT__state))))) {
+        VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__imem__DOT____Vcellinp__kernel__addr, 0U, 0U);
+    }
     if ((0x7fU == (IData)(vlSelf->Top__DOT__idu__DOT___output_andMatrixOutputs_T_14))) {
         vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs1 = 0U;
         vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs2 = 0U;
@@ -421,6 +420,16 @@ VL_ATTR_COLD void VTop___024root___stl_sequent__TOP__0(VTop___024root* vlSelf) {
         vlSelf->Top__DOT__idu__DOT____Vcellinp__regs__io_rs2 
             = (0x1fU & (vlSelf->Top__DOT__ifu__DOT__rdata 
                         >> 0x14U));
+    }
+    VTop___024unit____Vdpiimwrap_paddr_read_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->__Vfunc_paddr_read__5__Vfuncout);
+    vlSelf->Top__DOT__dmem__DOT__kernel__DOT__rdata 
+        = vlSelf->__Vfunc_paddr_read__5__Vfuncout;
+    if (((0U != (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+         & ((3U == (IData)(vlSelf->Top__DOT__dmem__DOT__state)) 
+            | (4U == (IData)(vlSelf->Top__DOT__dmem__DOT__state))))) {
+        VTop___024unit____Vdpiimwrap_paddr_write_TOP____024unit(vlSelf->Top__DOT__dmem__DOT____Vcellinp__kernel__addr, vlSelf->Top__DOT__lsu__DOT__wdata, 
+                                                                (0xfU 
+                                                                 & vlSelf->Top__DOT__lsu__DOT__wstrb));
     }
     vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0 = (
                                                    (~ (IData)(vlSelf->Top__DOT__ifu__DOT___GEN)) 
