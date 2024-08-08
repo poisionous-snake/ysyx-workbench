@@ -26,7 +26,7 @@ class SRAM extends Module {
   })
 
   /* Wrapped as DPI-C */
-  val data_fetch = Module(new Fetch)
+  // val data_fetch = Module(new Fetch)
   val kernel = Module(new V_LSU)
 
   val rdata = RegInit(0.U(32.W))
@@ -40,8 +40,8 @@ class SRAM extends Module {
   kernel.io.addr := io.axi.araddr
   rdata := kernel.io.r_data
 
-  data_fetch.io.pc := io.axi.araddr
-  rdata := data_fetch.io.inst
+  // data_fetch.io.pc := io.axi.araddr
+  // rdata := data_fetch.io.inst
 
   io.axi.arready := false.B
   io.axi.rvalid := false.B
