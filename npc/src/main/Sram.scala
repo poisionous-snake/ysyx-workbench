@@ -119,7 +119,7 @@ class SRAM extends Module {
     kernel.io.valid := true.B
     kernel.io.wen := false.B
 
- kernel.io.addr := io.axi.araddr
+    kernel.io.addr := io.axi.araddr
 
     io.axi.arready := false.B
     io.axi.rvalid := true.B

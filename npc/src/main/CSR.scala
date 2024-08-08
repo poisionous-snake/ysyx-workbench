@@ -11,7 +11,7 @@ class CSRIO extends Bundle {
   val o_RD = Output(UInt(32.W))
   val i_pc = Input(UInt(32.W))
   val o_CSR_dnpc = Output(UInt(32.W))
-  val wen = Input(Bool())  // Multi-cycle Processor
+  val wen = Input(Bool()) // Multi-cycle Processor
 }
 
 class CSR extends Module {
@@ -35,46 +35,47 @@ class CSR extends Module {
       "h305".U -> mtvec
     )
   )
+  
   io.o_RD := csr_choosen
-  when(io.wen){
-  when(io.CSR_rs === "h341".U) {
-    mepc := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
+  when(io.wen) {
+    when(io.CSR_rs === "h341".U) {
+      mepc := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
+    }
+    when(io.CSR_rs === "h342".U) {
+      mcause := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
+    }
+    when(io.CSR_rs === "h300".U) {
+      mstatus := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
+    }
+    when(io.CSR_rs === "h305".U) {
+      mtvec := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
+    }
+    when(io.isECALL) {
+      mstatus := Cat(
+        mstatus(31, 13),
+        "b11".U(2.W),
+        mstatus(10, 8),
+        mstatus(3),
+        mstatus(6, 4),
+        0.U(1.W),
+        mstatus(2, 0)
+      )
+      mcause := "hb".U
+      // store pc
+      mepc := io.i_pc
+    }
+    when(io.isMRET) {
+      mstatus := Cat(
+        mstatus(31, 13),
+        "b00".U(2.W),
+        mstatus(10, 8),
+        1.U(1.W),
+        mstatus(6, 4),
+        mstatus(7),
+        mstatus(2, 0)
+      )
+    }
   }
-  when(io.CSR_rs === "h342".U) {
-    mcause := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
-  }
-  when(io.CSR_rs === "h300".U) {
-    mstatus := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
-  }
-  when(io.CSR_rs === "h305".U) {
-    mtvec := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
-  }
-  when(io.isECALL) {
-    mstatus := Cat(
-      mstatus(31, 13),
-      "b11".U(2.W),
-      mstatus(10, 8),
-      mstatus(3),
-      mstatus(6, 4),
-      0.U(1.W),
-      mstatus(2, 0)
-    )
-    mcause := "hb".U
-    // store pc
-    mepc := io.i_pc
-  }
-  when(io.isMRET) {
-    mstatus := Cat(
-      mstatus(31, 13),
-      "b00".U(2.W),
-      mstatus(10, 8),
-      1.U(1.W),
-      mstatus(6, 4),
-      mstatus(7),
-      mstatus(2, 0)
-    )
-  }
-}
   io.o_CSR_dnpc := MuxLookup(Cat(io.isMRET, io.isECALL), 0.U)(
     Seq(
       "b10".U -> mepc,

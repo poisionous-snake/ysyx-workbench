@@ -23,13 +23,13 @@ class WBU extends Module {
     val i_ready = Input(Bool()) // from ifu
     val o_ready = Output(Bool()) // to lsu
 
-    val multi_rdwen = Output(Bool())  //for reg in IDU 
-    //val multi_csr_wen = Output(Bool())
+    val multi_rdwen = Output(Bool()) // for reg in IDU
+    // val multi_csr_wen = Output(Bool())
   })
   /*-----Multi-Cycle Processor-----*/
   val WB_o_Result = RegInit(0.U(32.W))
   // io.WB_o_Result := WB_o_Result
-  //io.multi_csr_wen := false.B
+  // io.multi_csr_wen := false.B
   io.multi_rdwen := false.B
   val ready = RegInit(io.o_ready)
   val valid = RegInit(io.i_valid)
