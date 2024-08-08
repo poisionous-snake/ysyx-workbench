@@ -40,6 +40,7 @@ class WBU extends Module {
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
   val m_state = RegInit(s_BeforeSK1)
+  multi_csr_wen := false.B
   when((io.i_valid & io.o_ready) | (io.o_valid & io.i_ready)) {
     io.multi_rdwen := true.B
     multi_csr_wen := true.B
