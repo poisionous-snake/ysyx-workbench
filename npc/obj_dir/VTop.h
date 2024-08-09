@@ -30,6 +30,7 @@ class VTop VL_NOT_FINAL : public VerilatedModel {
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clock,0,0);
     VL_IN8(&reset,0,0);
+    VL_OUT8(&io_tmp_difftest,0,0);
 
     // CELLS
     // Public to allow access to /* verilator public */ items.

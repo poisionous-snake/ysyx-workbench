@@ -14,6 +14,7 @@ VTop::VTop(VerilatedContext* _vcontextp__, const char* _vcname__)
     , vlSymsp{new VTop__Syms(contextp(), _vcname__, this)}
     , clock{vlSymsp->TOP.clock}
     , reset{vlSymsp->TOP.reset}
+    , io_tmp_difftest{vlSymsp->TOP.io_tmp_difftest}
     , __PVT____024unit{vlSymsp->TOP.__PVT____024unit}
     , rootp{&(vlSymsp->TOP)}
 {

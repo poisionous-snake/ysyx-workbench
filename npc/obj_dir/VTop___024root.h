@@ -21,6 +21,7 @@ class VTop___024root final : public VerilatedModule {
     struct {
         VL_IN8(clock,0,0);
         VL_IN8(reset,0,0);
+        VL_OUT8(io_tmp_difftest,0,0);
         CData/*0:0*/ Top__DOT___arb_io_out_arvalid;
         CData/*0:0*/ Top__DOT___arb_io_out_awvalid;
         CData/*2:0*/ Top__DOT___idu_io_out_Ld_T;
@@ -34,7 +35,6 @@ class VTop___024root final : public VerilatedModule {
         CData/*0:0*/ Top__DOT__ifu__DOT__io_o_valid_0;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_rready_0;
         CData/*0:0*/ Top__DOT__ifu__DOT__io_axi_arvalid_0;
-        CData/*0:0*/ Top__DOT__ifu__DOT___m_state_T;
         CData/*2:0*/ Top__DOT__ifu__DOT___dnpc_T_1;
         CData/*1:0*/ Top__DOT__ifu__DOT__m_state;
         CData/*1:0*/ Top__DOT__ifu__DOT__casez_tmp;
