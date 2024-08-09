@@ -32,6 +32,14 @@ class Arb extends Module {
   val awready = RegInit(io.out.awready )
   val wready  = RegInit(io.out.wready  )
   val bvalid  = RegInit(io.out.bvalid  )
+  io.ifu.arready := arready 
+  io.ifu.rvalid := rvalid
+  io.ifu.rdata := rdata 
+  io.ifu.awready := awready
+  io.ifu.wready := wready
+  io.ifu.bvalid := bvalid 
+
+
   when(state === s_ifu) {
     io.out <> io.ifu
     /*
