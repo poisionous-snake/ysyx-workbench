@@ -42,10 +42,10 @@ static void execute(uint64_t n) {
   for (;n > 0; n--) {
     exec_once();
     g_nr_guest_inst ++;
-    if(dut.io_tmp_difftest){
+    // if(dut.io_tmp_difftest){
       //printf("Check at pc: 0x%8x\n", dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
       trace_and_difftest(dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
-    }
+    // }
     if (npc_state.state != NPC_RUNNING) break;
     device_update();
   }
