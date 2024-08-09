@@ -66,18 +66,18 @@ class Arb extends Module {
     io.out.wstrb   := io.ifu.wstrb   
     io.out.bready  := io.ifu.bready  
 
-    io.ifu.arready := io.out.arready
-    io.ifu.rvalid  := io.out.rvalid
-    io.ifu.rdata   := io.out.rdata
-    io.ifu.awready := io.out.awready
-    io.ifu.wready  := io.out.wready
-    io.ifu.bvalid  := io.out.bvalid
-    io.ifu.arready := io.out.arready
-    io.ifu.rvalid  := io.out.rvalid
-    io.ifu.rdata   := io.out.rdata 
-    io.ifu.awready := io.out.awready
-    io.ifu.wready  := io.out.wready
-    io.ifu.bvalid  := io.out.bvalid
+    io.lsu.arready := io.out.arready
+    io.lsu.rvalid  := io.out.rvalid
+    io.lsu.rdata   := io.out.rdata
+    io.lsu.awready := io.out.awready
+    io.lsu.wready  := io.out.wready
+    io.lsu.bvalid  := io.out.bvalid
+    io.lsu.arready := io.out.arready
+    io.lsu.rvalid  := io.out.rvalid
+    io.lsu.rdata   := io.out.rdata 
+    io.lsu.awready := io.out.awready
+    io.lsu.wready  := io.out.wready
+    io.lsu.bvalid  := io.out.bvalid
   }.otherwise{
     io.out.arvalid := io.lsu.arvalid 
     io.out.araddr  := io.lsu.araddr 
