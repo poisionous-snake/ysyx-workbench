@@ -18,7 +18,7 @@ class Arb extends Module {
       s_lsu -> Mux(io.lsu.bready & io.lsu.bvalid, s_idle, s_lsu)
     )
   )
-  when(state === s_idle) {
+  when(state === s_ifu) {
   io.out.arvalid := io.ifu.arvalid 
   io.out.araddr  := io.ifu.araddr 
   io.out.rready  := io.ifu.rready 
@@ -48,7 +48,7 @@ class Arb extends Module {
   io.ifu.awready := io.out.awready
   io.ifu.wready  := io.out.wready
   io.ifu.bvalid  := io.out.bvalid
-  }.elsewhen(state === s_ifu){
+  }.elsewhen(state === s_lsu){
     io.out.arvalid := io.ifu.arvalid 
     io.out.araddr  := io.ifu.araddr 
     io.out.rready  := io.ifu.rready 
@@ -78,7 +78,7 @@ class Arb extends Module {
     io.ifu.awready := io.out.awready
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
-  }.elsewhen(state === s_lsu) {
+  }.otherwise{
     io.out.arvalid := io.lsu.arvalid 
     io.out.araddr  := io.lsu.araddr 
     io.out.rready  := io.lsu.rready 
