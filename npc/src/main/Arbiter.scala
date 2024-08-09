@@ -19,14 +19,23 @@ class Arb extends Module {
     )
   )
   when(state === s_idle) {
-    //
+  io.out.arvalid := false.B 
+  //io.out.arready := Input(Bool())
+  io.out.araddr  := 0.U(32.W)
+  //io.out.rvalid  := Input(Bool())
+  io.out.rready  := false.B
+  //io.out.rdata   := Input(UInt(32.W))
+  io.out.awvalid := false.B
+  //io.out.awready := Input(Bool())
+  io.out.awaddr  := 0.U(32.W)
+  io.out.wvalid  := false.B
+  //io.out.wready  :=0.U(32.)
+  io.out.wstrb   := 0.U(4.W)
+  //io.out.bvalid  := Input(Bool())
+  io.out.bready  := false.B
   }.elsewhen(state === s_ifu) {
-    //
     io.out <> io.ifu
-    // io.out :<= io.ifu
   }.elsewhen(state === s_lsu) {
-    //
     io.out <> io.lsu
-    // io.out :<= io.lsu
   }
 }
