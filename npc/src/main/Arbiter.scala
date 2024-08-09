@@ -39,7 +39,12 @@ class Arb extends Module {
   io.ifu.wready := wready
   io.ifu.bvalid := bvalid 
 
-
+  io.lsu.arready := arready 
+  io.lsu.rvalid := rvalid
+  io.lsu.rdata := rdata 
+  io.lsu.awready := awready
+  io.lsu.wready := wready
+  io.lsu.bvalid := bvalid 
   when(state === s_ifu) {
     io.out <> io.ifu
     /*
