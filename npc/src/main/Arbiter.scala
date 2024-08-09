@@ -19,7 +19,15 @@ class Arbiter extends Module {
       s_lsu -> Mux(io.lsu.bready & io.lsu.bvalid, s_idle, s_lsu)
     )
   )
-  when(state === s_idle) {}
-    .elsewhen(state === s_ifu) {}
-    .elsewhen(state === s_lsu) {}
+  when(state === s_idle) {
+    //
+  }.elsewhen(state === s_ifu) {
+    //
+    io.out :>= io.ifu
+    io.out :<= io.ifu
+  }.elsewhen(state === s_lsu) {
+    //
+    io.out :>= io.lsu
+    io.out :<= io.lsu
+  }
 }

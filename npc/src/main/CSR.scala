@@ -35,7 +35,7 @@ class CSR extends Module {
       "h305".U -> mtvec
     )
   )
-  
+
   io.o_RD := csr_choosen
   when(io.wen) {
     when(io.CSR_rs === "h341".U) {
