@@ -24,6 +24,7 @@ class Arb extends Module {
   val awvalid = RegInit(io.ifu.awvalid )
   val awaddr  = RegInit(io.ifu.awaddr  )
   val wvalid  = RegInit(io.ifu.wvalid  )
+  val wdata   = RegInit(io.ifu.wdata   )
   val wstrb   = RegInit(io.ifu.wstrb   )
   val bready  = RegInit(io.ifu.bready  )
   val arready = RegInit(io.out.arready )
@@ -143,6 +144,15 @@ class Arb extends Module {
     io.lsu.wready  := io.out.wready
     io.lsu.bvalid  := io.out.bvalid
     */
-    io.out <> io.ifu
+    io.out.arvalid := arvalid 
+    io.out.araddr  := araddr 
+    io.out.rready  := rready 
+    io.out.awvalid := awvalid
+    io.out.awaddr  := awaddr
+    io.out.wvalid  := wvalid
+    io.out.wdata   := wdata
+    io.out.wstrb   := wstrb
+    io.out.bready  := bready
+
   }
 }
