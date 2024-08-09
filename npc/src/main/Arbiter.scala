@@ -1,10 +1,9 @@
-package Arbiter
-
+package Arb
 import chisel3._
 import chisel3.util._
 
 import AXI.Signal
-class Arbiter extends Module {
+class Arb extends Module {
   val io = IO(new Bundle {
     val ifu = Flipped(new Signal.AXI)
     val lsu = Flipped(new Signal.AXI)
@@ -23,11 +22,11 @@ class Arbiter extends Module {
     //
   }.elsewhen(state === s_ifu) {
     //
-    io.out :>= io.ifu
-    io.out :<= io.ifu
+    io.out <> io.ifu
+    // io.out :<= io.ifu
   }.elsewhen(state === s_lsu) {
     //
-    io.out :>= io.lsu
-    io.out :<= io.lsu
+    io.out <> io.lsu
+    // io.out :<= io.lsu
   }
 }

@@ -8,12 +8,13 @@ import WBU._
 import IDU._
 import LSU._
 import IFU._
-
+import AXI.Signal
+import Arb._
 import Sram._
 
 class Top extends Module {
   val io = IO(new Bundle {
-    val tmp_difftest = Output(Bool())
+    // val tmp_difftest = Output(Bool())
   })
   val stub = Module(new DpicStub)
 
@@ -23,10 +24,17 @@ class Top extends Module {
   val lsu = Module(new LSU)
   val wbu = Module(new WBU)
 
-  val imem = Module(new SRAM)
-  val dmem = Module(new SRAM)
+  val arb = Module(new Arb)
+  val mem = Module(new SRAM)
+  arb.io.ifu <> ifu.io.axi
+  arb.io.lsu <> lsu.io.axi
+  arb.io.out <> mem.io.axi
 
-  io.tmp_difftest := ifu.io.tmp_difftest
+  /*-----WARNING-----*/
+  // val imem = Module(new SRAM)
+  // val dmem = Module(new SRAM)
+
+  // io.tmp_difftest := ifu.io.tmp_difftest
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
   // ifu - idu - exu - lsu - wbu
@@ -72,8 +80,8 @@ class Top extends Module {
   ifu.io.dnpc_CSR <> wbu.io.o_CSR_dnpc
 
   /* multi-cycle signals */
-  ifu.io.axi <> imem.io.axi
-  lsu.io.axi <> dmem.io.axi
+  // ifu.io.axi <> imem.io.axi
+  // lsu.io.axi <> dmem.io.axi
 
   ifu.io.o_valid <> idu.io.i_valid
   ifu.io.i_ready <> idu.io.o_ready
