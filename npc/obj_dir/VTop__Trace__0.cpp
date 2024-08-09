@@ -57,7 +57,23 @@ void VTop___024root__trace_chg_sub_0(VTop___024root* vlSelf, VerilatedFst::Buffe
         bufp->chgBit(oldp+23,(((IData)(vlSelf->Top__DOT__arb__DOT____VdfgTmp_h51b73e0d__0) 
                                & (IData)(vlSelf->Top__DOT__lsu__DOT__io_axi_bready_0))));
         bufp->chgCData(oldp+24,(vlSelf->Top__DOT__arb__DOT__state),2);
-        bufp->chgCData(oldp+25,(vlSelf->Top__DOT__arb__DOT__casez_tmp),2);
+        bufp->chgCData(oldp+25,(((0U == (IData)(vlSelf->Top__DOT__arb__DOT__state))
+                                  ? ((IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_arvalid_0)
+                                      ? 1U : (((IData)(vlSelf->Top__DOT__lsu__DOT__io_axi_wvalid_0) 
+                                               | (IData)(vlSelf->Top__DOT__lsu__DOT__io_axi_arvalid_0)) 
+                                              << 1U))
+                                  : ((1U == (IData)(vlSelf->Top__DOT__arb__DOT__state))
+                                      ? (1U & (~ ((IData)(vlSelf->Top__DOT__ifu__DOT__io_axi_rready_0) 
+                                                  & (IData)(vlSelf->Top__DOT__mem__DOT__io_axi_rvalid_0))))
+                                      : ((2U == (IData)(vlSelf->Top__DOT__arb__DOT__state))
+                                          ? (2U & (
+                                                   (~ 
+                                                    (((IData)(vlSelf->Top__DOT__lsu__DOT__io_axi_bready_0) 
+                                                      & (IData)(vlSelf->Top__DOT__mem__DOT__io_axi_bvalid_0)) 
+                                                     | ((IData)(vlSelf->Top__DOT__lsu__DOT__io_axi_rready_0) 
+                                                        & (IData)(vlSelf->Top__DOT__mem__DOT__io_axi_rvalid_0)))) 
+                                                   << 1U))
+                                          : 0U)))),2);
         bufp->chgBit(oldp+26,((1U & ((IData)((0x17U 
                                               == (0x7fU 
                                                   & vlSelf->Top__DOT__ifu__DOT__rdata))) 
