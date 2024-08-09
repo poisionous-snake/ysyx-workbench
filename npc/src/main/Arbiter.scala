@@ -15,7 +15,7 @@ class Arb extends Module {
     List(
       s_idle -> Mux(io.ifu.arvalid, s_ifu, Mux(io.lsu.awvalid | io.lsu.arvalid , s_lsu, s_idle)),
       s_ifu -> Mux(io.ifu.rready & io.ifu.rvalid, s_idle, s_ifu),
-      s_lsu -> Mux(io.lsu.bready & io.lsu.bvalid, s_idle, s_lsu)
+      s_lsu -> Mux((io.lsu.bready & io.lsu.bvalid )| (io.lsu.rready & io.lsu.rvalid), s_idle, s_lsu)
     )
   )
   val arvalid = RegInit(io.ifu.arvalid )
