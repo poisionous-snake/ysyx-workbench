@@ -14,7 +14,7 @@ import Sram._
 
 class Top extends Module {
   val io = IO(new Bundle {
-    // val tmp_difftest = Output(Bool())
+    val tmp_difftest = Output(Bool())
   })
   val stub = Module(new DpicStub)
 
@@ -34,7 +34,7 @@ class Top extends Module {
   // val imem = Module(new SRAM)
   // val dmem = Module(new SRAM)
 
-  // io.tmp_difftest := ifu.io.tmp_difftest
+  io.tmp_difftest := ifu.io.tmp_difftest
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
   // ifu - idu - exu - lsu - wbu
