@@ -93,42 +93,42 @@ static void checkregs(CPU_state *ref, vaddr_t pc) {
 void difftest_step(vaddr_t pc) {
   CPU_state ref_r;
   uint32_t npc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
-  if (skip_dut_nr_inst > 0) {
-    ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
-    if (ref_r.pc == npc) {
-      skip_dut_nr_inst = 0;
-      checkregs(&ref_r, npc);
-      return;
-    }
-    skip_dut_nr_inst --;
-    if (skip_dut_nr_inst == 0)
-      panic("can not catch up with ref.pc = " FMT_WORD " at pc = " FMT_WORD, ref_r.pc, pc);
-    return;
-  }
+  // if (skip_dut_nr_inst > 0) {
+  //   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
+  //   if (ref_r.pc == npc) {
+  //     skip_dut_nr_inst = 0;
+  //     checkregs(&ref_r, npc);
+  //     return;
+  //   }
+  //   skip_dut_nr_inst --;
+  //   if (skip_dut_nr_inst == 0)
+  //     panic("can not catch up with ref.pc = " FMT_WORD " at pc = " FMT_WORD, ref_r.pc, pc);
+  //   return;
+  // }
 
-  if (is_skip_ref) {
-    // to skip the checking of an instruction, just copy the reg state to reference design
-    cpu.gpr[ 0] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ;
-    cpu.gpr[ 1] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ;
-    cpu.gpr[ 2] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_2 ;
-    cpu.gpr[ 3] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_3 ;
-    cpu.gpr[ 4] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_4 ;
-    cpu.gpr[ 5] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_5 ;
-    cpu.gpr[ 6] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_6 ;
-    cpu.gpr[ 7] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_7 ;
-    cpu.gpr[ 8] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_8 ;
-    cpu.gpr[ 9] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_9 ;
-    cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
-    cpu.gpr[11] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_11;
-    cpu.gpr[12] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_12;
-    cpu.gpr[13] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
-    cpu.gpr[14] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
-    cpu.gpr[15] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
-    cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg ;
-    ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
-    is_skip_ref = false;
-    return;
-  }
+  // if (is_skip_ref) {
+  //   // to skip the checking of an instruction, just copy the reg state to reference design
+  //   cpu.gpr[ 0] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_0 ;
+  //   cpu.gpr[ 1] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_1 ;
+  //   cpu.gpr[ 2] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_2 ;
+  //   cpu.gpr[ 3] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_3 ;
+  //   cpu.gpr[ 4] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_4 ;
+  //   cpu.gpr[ 5] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_5 ;
+  //   cpu.gpr[ 6] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_6 ;
+  //   cpu.gpr[ 7] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_7 ;
+  //   cpu.gpr[ 8] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_8 ;
+  //   cpu.gpr[ 9] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_9 ;
+  //   cpu.gpr[10] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_10;
+  //   cpu.gpr[11] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_11;
+  //   cpu.gpr[12] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_12;
+  //   cpu.gpr[13] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
+  //   cpu.gpr[14] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
+  //   cpu.gpr[15] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
+  //   cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg ;
+  //   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
+  //   is_skip_ref = false;
+  //   return;
+  // }
   /*
   while (1) {
     cpu_exec(1);   
