@@ -28,10 +28,8 @@ clean:
 
 .PHONY: test verilog help reformat checkformat clean
 
-include ./scripts/sim.mk
+include ./scripts/sim.mk  
 
-ALL := $(value ALL)
-CSRCS += ./npc-main.cpp  
 VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 VSRCS += $(shell find $(abspath /home/yzy/ysyx-workbench/ysyxSoC/perip) -name "*.v")
 BIN = $(abspath $(BUILD_DIR)/VTop)
