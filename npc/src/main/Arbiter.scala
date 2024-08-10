@@ -33,12 +33,32 @@ class Arb extends Module {
   val awready = RegInit(io.out.awready )
   val wready  = RegInit(io.out.wready  )
   val bvalid  = RegInit(io.out.bvalid  )
+  val arid    = RegInit(io.out.arid    )
+  val arlen   = RegInit(io.out.arlen   )
+  val arsize  = RegInit(io.out.arsize  )  
+  val arburst = RegInit(io.out.arburst )  
+  val rresp   = RegInit(io.out.rresp   )  
+  val rlast   = RegInit(io.out.rlast   )  
+  val rid     = RegInit(io.out.rid     )
+  val awid    = RegInit(io.out.awid    )
+  val awlen   = RegInit(io.out.awlen   )
+  val awsize  = RegInit(io.out.awsize  )
+  val awburst = RegInit(io.out.awburst )
+  val wlast   = RegInit(io.out.wlast   )
+  val bresp   = RegInit(io.out.bresp   )
+  val bid     = RegInit(io.out.bid     ) 
+
   io.ifu.arready := arready 
   io.ifu.rvalid := rvalid
   io.ifu.rdata := rdata 
   io.ifu.awready := awready
   io.ifu.wready := wready
   io.ifu.bvalid := bvalid 
+  io.ifu.rresp := rresp 
+  io.ifu.rlast := rlast 
+  io.ifu.rid   := rid   
+  io.ifu.bresp := bresp 
+  io.ifu.bid   := bid   
 
   io.lsu.arready := arready 
   io.lsu.rvalid := rvalid
@@ -46,6 +66,11 @@ class Arb extends Module {
   io.lsu.awready := awready
   io.lsu.wready := wready
   io.lsu.bvalid := bvalid 
+  io.lsu.rresp := rresp 
+  io.lsu.rlast := rlast 
+  io.lsu.rid   := rid   
+  io.lsu.bresp := bresp 
+  io.lsu.bid   := bid  
   when(state === s_ifu) {
     io.out <> io.ifu
     /*
@@ -153,5 +178,14 @@ class Arb extends Module {
     io.out.wdata   := wdata
     io.out.wstrb   := wstrb
     io.out.bready  := bready
+    io.out.arid    := arid    
+    io.out.arlen   := arlen   
+    io.out.arsize  := arsize  
+    io.out.arburst := arburst 
+    io.out.awid    := awid    
+    io.out.awlen   := awlen   
+    io.out.awsize  := awsize  
+    io.out.awburst := awburst 
+    io.out.wlast   := wlast   
   }
 }
