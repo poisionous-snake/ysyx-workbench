@@ -8,7 +8,9 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
+	@echo "AAAAAAAAAAA"
 	mill -i $(PRJ).runMain Elaborate 
+	@echo "AAAAAAAAAAAAAA"
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
@@ -37,7 +39,7 @@ BIN = $(abspath $(BUILD_DIR)/VTop)
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
-    $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
+	$(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 
 
