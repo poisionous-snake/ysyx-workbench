@@ -22,7 +22,7 @@ class AXI extends Bundle {
 
   /* AW */
   val awvalid = Output(Bool())
-  val awready = Input(Bool())
+  val awready = Input(Bool() )
   val awaddr = Output(UInt(32.W))
   val awid = Output(UInt(4.W))    //Write Address ID 
   val awlen = Output(UInt(8.W))   //Burst length
