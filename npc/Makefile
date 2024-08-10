@@ -8,9 +8,9 @@ test:
 verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
-	@echo "AAAAAAAAAAA"
+	@echo "### Emiting Verilog ###"
 	mill -i $(PRJ).runMain Elaborate 
-	@echo "AAAAAAAAAAAAAA"
+	@echo "### Finished ###"
 
 help:
 	mill -i $(PRJ).runMain Elaborate --help
