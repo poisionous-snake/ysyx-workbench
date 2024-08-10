@@ -34,7 +34,7 @@ VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 VSRCS += $(shell find $(abspath /home/yzy/ysyx-workbench/ysyxSoC/perip) -name "*.v")
 BIN = $(abspath $(BUILD_DIR)/VTop)
  
-$(BIN):verilog $(VSRCS) $(CSRCS) 
+$(BIN): verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	verilator -sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
 	$(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
