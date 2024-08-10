@@ -12,7 +12,7 @@ import AXI.Signal
 import Arb._
 import Sram._
 
-class Top extends Module {
+class ysyx_23060217 extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
     val master = new Signal.AXI
