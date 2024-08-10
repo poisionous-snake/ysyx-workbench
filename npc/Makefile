@@ -36,7 +36,7 @@ BIN = $(abspath $(BUILD_DIR)/VTop)
  
 $(BIN):verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator -sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module Top $(addprefix -CFLAGS , $(CFLAGS)) \
+	verilator -sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
     $(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 
