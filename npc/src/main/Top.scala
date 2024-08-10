@@ -14,7 +14,7 @@ import Sram._
 
 class Top extends Module {
   val io = IO(new Bundle {
-    val interrupt = Intput(Bool())
+    val interrupt = Input(Bool())
     val master = new Signal.AXI
     // val tmp_difftest = Output(Bool())
   })
