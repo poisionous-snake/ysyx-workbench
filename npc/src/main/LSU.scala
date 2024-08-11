@@ -30,15 +30,15 @@ class LSU extends Module {
     )
   )
   /* Full AXI4 initialization */
-  io.axi.arid    := 0.U(4.W) 
-  io.axi.arlen   := 0.U(8.W) 
-  io.axi.arsize  := 0.U(3.W) 
-  io.axi.arburst := 0.U(2.W) 
-  io.axi.awid    := 0.U(4.W) 
-  io.axi.awlen   := 0.U(8.W) 
-  io.axi.awsize  := 0.U(2.W) 
-  io.axi.awburst := 0.U(2.W) 
-  io.axi.wlast   := false.B 
+  io.axi.arid := 0.U(4.W)
+  io.axi.arlen := 0.U(8.W)
+  io.axi.arsize := 0.U(3.W)
+  io.axi.arburst := 0.U(2.W)
+  io.axi.awid := 0.U(4.W)
+  io.axi.awlen := 0.U(8.W)
+  io.axi.awsize := 0.U(2.W)
+  io.axi.awburst := 0.U(2.W)
+  io.axi.wlast := false.B
   /* Initialization */
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
