@@ -9,7 +9,7 @@ verilog:
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
 	@echo "### Emiting Verilog ###"
-	mill --mill-version 0.11.10 -i $(PRJ).runMain Elaborate 
+	sudo mill --mill-version 0.11.10 -i $(PRJ).runMain Elaborate 
 	@echo "### Finished ###"
 
 help:
