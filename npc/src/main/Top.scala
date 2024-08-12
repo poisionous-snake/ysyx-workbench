@@ -1,4 +1,4 @@
-package ysyx_23060217
+package Top
 import chisel3._
 import chisel3.util._
 
@@ -12,29 +12,41 @@ import AXI.Signal
 import Arb._
 import Sram._
 
-class ysyx_23060217 extends Module {
+class Top extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
     val master = new Signal.AXI
     val slave = Flipped(new Signal.AXI)
   })
-  val stub = Module(new DpicStub)
+  io.slave.awready := false.B
+  io.slave.wready := false.B
+  io.slave.bvalid := false.B
+  io.slave.bresp := 0.U(2.W)
+  io.slave.bid := 0.U(4.W)
+  io.slave.arready := false.B
+  io.slave.rvalid := false.B
+  io.slave.rresp := 0.U(2.W)
+  io.slave.rdata := 0.U(32.W)
+  io.slave.rlast := false.B
+  io.slave.rid := 0.U(4.W)
 
+  val stub = Module(new DpicStub)
   val ifu = Module(new IFU)
   val idu = Module(new IDU)
   val exu = Module(new EXU)
   val lsu = Module(new LSU)
   val wbu = Module(new WBU)
-
   val arb = Module(new Arb)
+  
   /* SoC */
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
   arb.io.out <> io.master
 
+  /* Multi-Cycle Processor */
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
-  // ifu - idu - exu - lsu - wbu
+  /* ifu - idu - exu - lsu - wbu */
   ifu.io.PCSrc_B <> exu.io.o_Branch // Branch 有条件跳转
   ifu.io.PCSrc_J <> idu.io.out.pc_sel // Jal Jalr 无条件跳转
   ifu.io.dnpc_B <> exu.io.o_pc_taregt

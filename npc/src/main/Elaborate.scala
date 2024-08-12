@@ -1,4 +1,4 @@
-import ysyx_23060217._
+import Top._
 object Elaborate extends App {
   val firtoolOptions = Array(
     "--lowering-options=" + List(
@@ -10,7 +10,7 @@ object Elaborate extends App {
     ).reduce(_ + "," + _)
   )
   circt.stage.ChiselStage.emitSystemVerilogFile(
-    new ysyx_23060217.ysyx_23060217(),
+    new Top.Top(),
     args = Array(
       "--throw-on-first-error",
       "--split-verilog",
