@@ -78,7 +78,7 @@ void cpu_reset(int n){
   dut.trace(m_trace,5);
   m_trace -> open("waveform.fst");
   dut.reset = 1;
-  while(n--) exec_once();
+  while(n-- > 0 ) exec_once();
   dut.reset = 0;
 }
 
