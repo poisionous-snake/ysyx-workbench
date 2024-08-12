@@ -7,7 +7,7 @@ const char *regs[] = {
 };
 
 #define _gpr(i)  dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_##i
-#define _pc        dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg
+#define _pc        dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg
 void isa_reg_display() {
   printf("%3s:%08x  ",regs[0],_gpr(0) );
   printf("%3s:%08x  ",regs[1],_gpr(1) );

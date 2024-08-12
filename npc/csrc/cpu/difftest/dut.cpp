@@ -92,7 +92,7 @@ static void checkregs(CPU_state *ref, vaddr_t pc) {
 
 void difftest_step(vaddr_t pc) {
   CPU_state ref_r;
-  uint32_t npc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg;
+  uint32_t npc = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg;
   // if (skip_dut_nr_inst > 0) {
   //   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT);
   //   if (ref_r.pc == npc) {
@@ -124,7 +124,7 @@ void difftest_step(vaddr_t pc) {
   //   cpu.gpr[13] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_13;
   //   cpu.gpr[14] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_14;
   //   cpu.gpr[15] = dut.rootp->Top__DOT__idu__DOT__regs__DOT__regOfVec_15;
-  //   cpu.pc = dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg ;
+  //   cpu.pc = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg ;
   //   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
   //   is_skip_ref = false;
   //   return;

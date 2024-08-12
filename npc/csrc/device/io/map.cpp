@@ -20,11 +20,11 @@ uint8_t* new_space(int size) {
 
 static void check_bound(IOMap *map, paddr_t addr) {
   if (map == NULL) {
-    Assert(map != NULL, "map.cpp:23:address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD, addr, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
+    Assert(map != NULL, "map.cpp:23:address (" FMT_PADDR ") is out of bound at pc = " FMT_WORD, addr, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
   } else {
     Assert(addr <= map->high && addr >= map->low,
         "map.cpp:26:address (" FMT_PADDR ") is out of bound {%s} [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
-        addr, map->name, map->low, map->high, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
+        addr, map->name, map->low, map->high, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
   }
 }
 

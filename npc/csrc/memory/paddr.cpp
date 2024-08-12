@@ -26,7 +26,7 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
 
 static void out_of_bound(paddr_t addr) {
   panic("paddr.c:28:address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
-      addr, PMEM_LEFT, PMEM_RIGHT, dut.rootp->Top__DOT__ifu__DOT__pc__DOT__pcReg);
+      addr, PMEM_LEFT, PMEM_RIGHT, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
 }
 
 void init_mem() {
