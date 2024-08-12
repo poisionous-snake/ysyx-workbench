@@ -32,11 +32,14 @@ include ./scripts/sim.mk
 
 VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 VSRCS += $(shell find $(abspath /home/yzy/ysyx-workbench/ysyxSoC/perip) -name "*.v")
+VSRCS += /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v
 BIN = $(abspath $(BUILD_DIR)/VTop)
- 
+
+
 $(BIN): verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator -sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
+	verilator -I/home/yzy/ysyx-workbench/ysyxSoC/perip/uart16550/rtl -I/home/yzy/ysyx-workbench/ysyxSoC/perip/spi/rtl \
+	-sv $(VSRCS) --trace-fst --no-timing --timescale "1ns/1ns" -cc -O2 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
 	$(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 
