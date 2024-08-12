@@ -22,7 +22,7 @@
 #include <verilated_fst_c.h>
 #include <verilated_dpi.h>
 
-#include <VTop.h>
+#include <VysyxSoCFull.h>
 #include <VTop___024root.h>
 #include <VTop__Dpi.h>
 

@@ -3,7 +3,7 @@
 // #include <svdpi.h>
 // #include <verilated_fst_c.h>
 
-// #include <VTop.h>
+// #include <VysyxSoCFull.h>
 // #include <VTop__Dpi.h>
 
 #include <common.h>

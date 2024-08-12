@@ -1,7 +1,7 @@
 #ifndef __DUT_H__
 #define __DUT_H__
 
-#include <VTop.h>
+#include <VysyxSoCFull.h>
 extern VTop dut; 
 
 #endif

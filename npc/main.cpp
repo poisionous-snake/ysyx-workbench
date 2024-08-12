@@ -7,7 +7,7 @@
 #include <verilated_dpi.h>
 #include <verilated_fst_c.h>
 
-#include <VTop.h>
+#include <VysyxSoCFull.h>
 #include <VTop___024root.h>
 
 #define MAX_SIM_TIME 300
