@@ -37,7 +37,7 @@ class IFU extends Module {
   io.axi.awlen := 0.U(8.W)
   io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
-  io.axi.wlast := false.B
+  io.axi.wlast := true.B
 
   val pc = Module(new PC)
   val out = RegInit(0.U(32.W))
