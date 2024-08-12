@@ -16,6 +16,7 @@ class ysyx_23060217 extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
     val master = new Signal.AXI
+    val slave = Flipped(new Signal.AXI)
   })
   val stub = Module(new DpicStub)
 
