@@ -16,7 +16,6 @@ class ysyx_23060217 extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
     val master = new Signal.AXI
-    // val tmp_difftest = Output(Bool())
   })
   val stub = Module(new DpicStub)
 
@@ -28,18 +27,10 @@ class ysyx_23060217 extends Module {
 
   val arb = Module(new Arb)
   /* SoC */
-  // val mem = Module(new SRAM)
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
-  // arb.io.out <> mem.io.axi
-  /* SoC */
   arb.io.out <> io.master
 
-  /*-----WARNING-----*/
-  // val imem = Module(new SRAM)
-  // val dmem = Module(new SRAM)
-
-  // io.tmp_difftest := ifu.io.tmp_difftest
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
   // ifu - idu - exu - lsu - wbu
@@ -84,10 +75,7 @@ class ysyx_23060217 extends Module {
   idu.io.out.o_LSU_valid <> lsu.io.valid
   ifu.io.dnpc_CSR <> wbu.io.o_CSR_dnpc
 
-  /* multi-cycle signals */
-  // ifu.io.axi <> imem.io.axi
-  // lsu.io.axi <> dmem.io.axi
-
+  /* 模块间通信 */
   ifu.io.o_valid <> idu.io.i_valid
   ifu.io.i_ready <> idu.io.o_ready
 
@@ -105,13 +93,3 @@ class ysyx_23060217 extends Module {
 
 }
 
-// object StageConnect {
-//   def apply[T <: Data](left: DecoupledIO[T], right: DecoupledIO[T]) = {
-//     val arch = "single"
-//     // 为展示抽象的思想, 此处代码省略了若干细节
-//     if (arch == "single") { right.bits := left.bits }
-//     else if (arch == "multi") { right <> left }
-//     else if (arch == "pipeline") { right <> RegEnable(left, left.fire) }
-//     else if (arch == "ooo") { right <> Queue(left, 16) }
-//   }
-// }
