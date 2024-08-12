@@ -20,7 +20,7 @@ extern "C" {
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/perip/flash/flash.v:84:30
     extern void flash_read(int addr, int* data);
-    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:54026:30
+    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:4695:30
     extern void mrom_read(int raddr, int* rdata);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:2:29
     extern int paddr_read(int raddr);
