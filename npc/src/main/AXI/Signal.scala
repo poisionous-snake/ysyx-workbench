@@ -16,7 +16,7 @@ class AXI extends Bundle {
   val rvalid = Input(Bool())
   val rready = Output(Bool())
   val rdata = Input(UInt(32.W))
-  val rresp = Input(UInt(32.W)) //
+  val rresp = Input(UInt(2.W)) //
   val rlast = Input(Bool()) //
   val rid = Input(UInt(4.W)) //
 
@@ -26,7 +26,7 @@ class AXI extends Bundle {
   val awaddr = Output(UInt(32.W))
   val awid = Output(UInt(4.W)) // Write Address ID
   val awlen = Output(UInt(8.W)) // Burst length
-  val awsize = Output(UInt(2.W)) // Burst size
+  val awsize = Output(UInt(3.W)) // Burst size
   val awburst = Output(UInt(2.W)) // Burst type
 
   /* W */
