@@ -33,8 +33,8 @@ include ./scripts/sim.mk
 VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 VSRCS += $(shell find $(abspath /home/yzy/ysyx-workbench/ysyxSoC/perip) -name "*.v")
 VSRCS += /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v
-BIN = $(abspath $(BUILD_DIR)/VTop)
-
+BIN = $(abspath $(BUILD_DIR)/V$(TOP))
+TOP = ysyxSoCFull
 
 $(BIN): verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
@@ -51,17 +51,17 @@ sim: build
 	touch ./build/npc-log.txt
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
-	make -C obj_dir -f VTop.mk VTop
-	./obj_dir/VTop $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	make -C obj_dir -f V$(Top).mk V$(TOP)
+	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
 
 run:
-	./obj_dir/VTop $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
 
 AM_ARGS ?= 
 AM_IMG ?= 
 
 am_run: 
-	./obj_dir/VTop $(AM_ARGS) $(AM_IMG)	
+	./obj_dir/V$(TOP) $(AM_ARGS) $(AM_IMG)	
 
 wave: sim 
 	@echo "### WAVE ###"
