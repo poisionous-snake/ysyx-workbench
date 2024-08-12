@@ -121,7 +121,6 @@ class IFU extends Module {
   when(m_state === s_BeforeSK1) {
     when(io.i_valid & io.o_ready) {
       pc.io.stall := false.B
-      // out := pc.io.pc
     }
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
