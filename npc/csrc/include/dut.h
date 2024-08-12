@@ -2,6 +2,6 @@
 #define __DUT_H__
 
 #include <VysyxSoCFull.h>
-extern VTop dut; 
+extern VysyxSoCFull dut; 
 
 #endif

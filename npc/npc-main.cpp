@@ -4,7 +4,7 @@
 // #include <verilated_fst_c.h>
 
 // #include <VysyxSoCFull.h>
-// #include <VTop__Dpi.h>
+// #include <VysyxSoCFull__Dpi.h>
 
 #include <common.h>
 
@@ -14,7 +14,7 @@ void sdb_mainloop();
 int is_exit_status_bad();
 void display_iring();
 
-VTop dut;
+VysyxSoCFull dut;
 int main(int argc, char *argv[]){
     /* Initialize verilator. */
     Verilated::commandArgs(argc, argv);

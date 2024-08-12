@@ -8,19 +8,19 @@
 #include <verilated_fst_c.h>
 
 #include <VysyxSoCFull.h>
-#include <VTop___024root.h>
+#include <VysyxSoCFull___024root.h>
 
 #define MAX_SIM_TIME 300
 vluint64_t sim_time = 0;
 
-VTop * dut = NULL;
+VysyxSoCFull * dut = NULL;
 VerilatedFstC * m_trace = NULL;
 
 
 int main(int argc, char* argv[], char** env){
     srand(time(NULL));
     Verilated::commandArgs(argc, argv);
-    dut = new VTop;
+    dut = new VysyxSoCFull;
     m_trace = new VerilatedFstC;
     //load_Inst(argv[1]);
     Verilated::traceEverOn(true);

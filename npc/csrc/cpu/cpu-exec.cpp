@@ -24,7 +24,7 @@ static void trace_and_difftest(vaddr_t pc) {
   IFDEF(CONFIG_WATCHPOINT, wp_difftest()); 
 }
 
-extern VTop dut;
+extern VysyxSoCFull dut;
 static uint32_t sim_time = 0;
 
 static void exec_once(void){
