@@ -30,6 +30,7 @@ clean:
 
 include ./scripts/sim.mk  
 
+CSRCS += ./npc_main.cpp
 VSRCS = $(shell find $(abspath ./build) -name "*.sv")
 VSRCS += $(shell find $(abspath /home/yzy/ysyx-workbench/ysyxSoC/perip) -name "*.v")
 VSRCS += /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v
