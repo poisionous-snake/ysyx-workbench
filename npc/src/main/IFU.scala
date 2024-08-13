@@ -132,7 +132,7 @@ class IFU extends Module {
     out := pc.io.pc
   }.elsewhen(m_state === s_wait_valid) {
     rdata := io.axi.rdata
-    io.0_inst := rdata
+    io.o_inst := rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
