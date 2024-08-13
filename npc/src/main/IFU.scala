@@ -94,7 +94,8 @@ class IFU extends Module {
 
   val araddr = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
-
+  io.axi.araddr := araddr
+  io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_ready)(
     List(
       s_BeforeSK1 -> Mux(
@@ -127,12 +128,13 @@ class IFU extends Module {
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
+    // araddr := pc.io.pc 
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
     out := pc.io.pc
   }.elsewhen(m_state === s_wait_valid) {
-    rdata := io.axi.rdata
-    io.o_inst := rdata
+    // rdata := io.axi.rdata
+    io.o_inst := io.axi.rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
@@ -143,6 +145,6 @@ class IFU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
-  io.axi.araddr := araddr
-  io.o_inst := rdata
+  // io.axi.araddr := araddr
+  // io.o_inst := rdata
 }
