@@ -24,9 +24,9 @@ class IFU extends Module {
     val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
-    val tmp_difftest = Output(Bool()) // for difftest
+    // val tmp_difftest = Output(Bool()) // for difftest
   })
-  io.tmp_difftest := false.B
+  // io.tmp_difftest := false.B
 
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
@@ -40,11 +40,12 @@ class IFU extends Module {
   io.axi.wlast := false.B
 
   val pc = Module(new PC)
+  /* Multi-Cycle Processor */
   val out = RegInit(0.U(32.W))
   io.out := out
-  when(io.i_valid & io.o_ready) {
-    io.tmp_difftest := true.B
-  }
+  // when(io.i_valid & io.o_ready) {
+  //   io.tmp_difftest := true.B
+  // }
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -126,11 +127,12 @@ class IFU extends Module {
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
-    araddr := pc.io.pc
+    io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
     out := pc.io.pc
   }.elsewhen(m_state === s_wait_valid) {
     rdata := io.axi.rdata
+    io.0_inst := rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
