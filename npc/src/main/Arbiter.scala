@@ -16,7 +16,7 @@ class Arb extends Module {
       s_idle -> Mux(
         io.ifu.arvalid,
         s_ifu,
-        Mux(io.lsu.awvalid | io.lsu.arvalid, s_lsu, s_idle)
+        Mux( (io.lsu.awvalid & io.lsu.wvalid) | io.lsu.arvalid, s_lsu, s_idle)
       ),
       s_ifu -> Mux(io.ifu.rready & io.ifu.rvalid, s_idle, s_ifu),
       s_lsu -> Mux(
