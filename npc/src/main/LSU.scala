@@ -38,7 +38,7 @@ class LSU extends Module {
   io.axi.awlen := 0.U(8.W)
   io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
-  io.axi.wlast := true.B
+  io.axi.wlast := false.B
   /* Initialization */
   io.axi.awvalid := false.B
   io.axi.wvalid := false.B
