@@ -32,11 +32,11 @@ class LSU extends Module {
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
-  io.axi.arsize := 0.U(3.W)
+  io.axi.arsize := "h4".U
   io.axi.arburst := "b01".U
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
-  io.axi.awsize := 0.U(3.W)
+  io.axi.awsize := "h4".U
   io.axi.awburst := "b01".U
   io.axi.wlast := true.B
   /* Initialization */
