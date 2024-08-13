@@ -35,7 +35,7 @@ class IFU extends Module {
   io.axi.arburst := "b01".U
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
-  io.axi.awsize :="h3".U
+  io.axi.awsize :=0.U(3.W)
   io.axi.awburst := "b01".U
   io.axi.wlast := true.B
 
