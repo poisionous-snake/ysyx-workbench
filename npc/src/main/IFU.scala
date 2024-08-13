@@ -41,8 +41,8 @@ class IFU extends Module {
 
   val pc = Module(new PC)
   /* Multi-Cycle Processor */
-  val out = RegInit(0.U(32.W))
-  io.out := out
+  // val out = RegInit(0.U(32.W))
+  // io.out := out
   // when(io.i_valid & io.o_ready) {
   //   io.tmp_difftest := true.B
   // }
@@ -64,7 +64,7 @@ class IFU extends Module {
   /*
     May don't need
    */
-  // io.out := pc.io.pc
+   io.out := pc.io.pc
 
   /* write transaction signal */
   io.axi.awvalid := false.B
@@ -131,7 +131,8 @@ class IFU extends Module {
     // araddr := pc.io.pc 
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
-    out := pc.io.pc
+    // out := pc.io.pc
+    //io.out := pc.io.pc 
   }.elsewhen(m_state === s_wait_valid) {
     // rdata := io.axi.rdata
     io.o_inst := io.axi.rdata
