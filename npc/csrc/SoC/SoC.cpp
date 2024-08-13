@@ -13,7 +13,7 @@ uint64_t mrom[]= {
 0x00e78023 ,//sb	a4,0(a5)
 0x0000006f ,//j	100c0 <_start+0x2c>
 0x00100073  //ebreak              
-}
+};
 extern "C" void flash_read(int32_t addr, int32_t *data) { return; }
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
     static int i = 0 ;
