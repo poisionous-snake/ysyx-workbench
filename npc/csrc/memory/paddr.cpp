@@ -118,7 +118,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
 extern "C" void flash_read(int32_t addr, int32_t *data) { return; }
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  printf("mrom_read @ %08x\n",addr );
+  printf("mrom_read @ 0x%08x\n",addr );
   *data = paddr_read (addr);
   return; 
 }
