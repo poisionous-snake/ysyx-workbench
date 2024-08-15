@@ -12,8 +12,8 @@ static uint8_t *pmem = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 #endif
 
-uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
-paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MROM_BASE; }
+paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MROM_BASE; }
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -80,4 +80,10 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   }
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
   if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
+}
+
+extern "C" void flash_read(int32_t addr, int32_t *data) { return; }
+extern "C" void mrom_read(int32_t addr, int32_t *data) { 
+     *data = paddr_read (addr);
+    return; 
 }
