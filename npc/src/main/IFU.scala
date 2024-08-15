@@ -24,9 +24,7 @@ class IFU extends Module {
     val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
-    // val tmp_difftest = Output(Bool()) // for difftest
   })
-  // io.tmp_difftest := false.B
 
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
@@ -90,7 +88,7 @@ class IFU extends Module {
 
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_ready)
+  val m_state = RegInit(s_BeforeSK1)
 
   val araddr = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
