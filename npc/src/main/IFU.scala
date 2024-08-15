@@ -88,7 +88,7 @@ class IFU extends Module {
 
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_BeforeSK1)
+  val m_state = RegInit(s_wait_ready)
 
   val araddr = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
