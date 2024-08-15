@@ -74,7 +74,7 @@ class IFU extends Module {
   io.axi.awaddr := 0.U
 
   /* read transaction signal */
-  io.axi.arvalid := false.B
+  io.axi.arvalid := true.B
   io.axi.rready := false.B
 
   io.o_ready := false.B
@@ -125,6 +125,7 @@ class IFU extends Module {
     io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
+    io.axi.arvalid := false.B
   }.elsewhen(m_state === s_wait_ready) {
     // araddr := pc.io.pc 
     io.axi.araddr := pc.io.pc
@@ -134,10 +135,12 @@ class IFU extends Module {
   }.elsewhen(m_state === s_wait_valid) {
     // rdata := io.axi.rdata
     io.o_inst := io.axi.rdata
+    io.axi.arvalid := false.B
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
     io.o_valid := true.B
+    io.axi.arvalid := false.B
     /*
     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
