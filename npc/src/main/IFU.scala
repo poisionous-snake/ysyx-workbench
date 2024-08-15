@@ -62,7 +62,8 @@ class IFU extends Module {
   /*
     May don't need
    */
-   io.out := pc.io.pc
+  //io.out := pc.io.pc
+  out := pc.io.pc 
 
   /* write transaction signal */
   io.axi.awvalid := false.B
@@ -74,7 +75,7 @@ class IFU extends Module {
   io.axi.awaddr := 0.U
 
   /* read transaction signal */
-  io.axi.arvalid := true.B
+  io.axi.arvalid := false.B
   io.axi.rready := false.B
 
   io.o_ready := false.B
@@ -127,13 +128,13 @@ class IFU extends Module {
     /* 将时序逻辑元件的写/读使能全部置为0 */
     io.axi.arvalid := false.B
   }.elsewhen(m_state === s_wait_ready) {
-     araddr := pc.io.pc 
+    araddr := pc.io.pc 
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
-     out := pc.io.pc
-    io.out := pc.io.pc 
+    out := pc.io.pc
+    // io.out := pc.io.pc 
   }.elsewhen(m_state === s_wait_valid) {
-     rdata := io.axi.rdata
+    rdata := io.axi.rdata
     io.o_inst := io.axi.rdata
     io.axi.arvalid := false.B
     io.axi.rready := true.B
