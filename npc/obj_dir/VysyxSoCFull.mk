@@ -57,7 +57,6 @@ VM_USER_LDLIBS = \
 # User .cpp files (from .cpp's on Verilator command line)
 VM_USER_CLASSES = \
 	npc-main \
-	SoC \
 	cpu-exec \
 	dut \
 	alarm \
@@ -88,7 +87,6 @@ VM_USER_CLASSES = \
 # User .cpp directories (from .cpp's on Verilator command line)
 VM_USER_DIR = \
 	. \
-	/home/yzy/ysyx-workbench/npc/csrc/SoC \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu/difftest \
 	/home/yzy/ysyx-workbench/npc/csrc/device \
@@ -112,8 +110,6 @@ include $(VERILATOR_ROOT)/include/verilated.mk
 VPATH += $(VM_USER_DIR)
 
 npc-main.o: ./npc-main.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-SoC.o: /home/yzy/ysyx-workbench/npc/csrc/SoC/SoC.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 cpu-exec.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/cpu-exec.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
