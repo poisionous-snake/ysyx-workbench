@@ -53,10 +53,10 @@ sim: build
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	@echo "### RUN ###"
 	make -C obj_dir -f V$(TOP).mk V$(TOP)
-	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-ysyxSoC.bin
 
 run:
-	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-riscv32e-npc.bin
+	./obj_dir/V$(TOP) $(ARGS) /home/yzy/ysyx-workbench/am-kernels/tests/cpu-tests/build/$(ALL)-ysyxSoC.bin
 
 AM_ARGS ?= 
 AM_IMG ?= 

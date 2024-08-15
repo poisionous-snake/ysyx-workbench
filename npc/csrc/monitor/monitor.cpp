@@ -30,6 +30,12 @@ static char *img_file = NULL;
 static char *elf_file = NULL;
 static int difftest_port = 1234;
 
+static long mrom_load() {
+  Log("Loading image to mrom ...");
+  if(img_file == NULL){
+    Log("No image is given. Use")
+  }
+}
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
@@ -45,7 +51,9 @@ static long load_img() {
   Log("The image is %s, size = %ld", img_file, size);
 
   fseek(fp, 0, SEEK_SET);
-  int ret = fread(guest_to_host(RESET_VECTOR), size, 1, fp);
+  /* for mrom */
+  Log("Loading image to mrom ...\n");
+  int ret = fread(guest_to_host(0x20000000), size, 1, fp);
   assert(ret == 1);
 
   fclose(fp);
@@ -102,6 +110,10 @@ void init_monitor(int argc, char *argv[]){
 
     /* Initialize memory. */
     init_mem();
+
+    init_mrom();
+
+    init_sram();
 
     /* Initialize devices. */
     init_device();
