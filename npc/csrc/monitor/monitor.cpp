@@ -32,12 +32,12 @@ static char *img_file = NULL;
 static char *elf_file = NULL;
 static int difftest_port = 1234;
 
-static long mrom_load() {
-  Log("Loading image to mrom ...");
-  if(img_file == NULL){
-    Log("No image is given. Use")
-  }
-}
+// static long mrom_load() {
+//   Log("Loading image to mrom ...");
+//   if(img_file == NULL){
+//     Log("No image is given. Use")
+//   }
+// }
 static long load_img() {
   if (img_file == NULL) {
     Log("No image is given. Use the default build-in image.");
