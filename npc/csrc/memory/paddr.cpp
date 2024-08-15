@@ -23,7 +23,14 @@ static uint8_t psram[CONFIG_PSRAM_SIZE] PG_ALIGN = {};
 static uint8_t sdram[CONFIG_SDRAM_SIZE] PG_ALIGN = {};
 #endif
 
-uint8_t* guest_to_host(paddr_t paddr) { return pmem + paddr - CONFIG_MBASE; }
+uint8_t* guest_to_host(paddr_t paddr) { 
+  if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
+    return mrom + paddr - CONFIG_MROM_BASE;
+  }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
+    return sram + paddr - CONFIG_SRAM_BASE;
+  }
+  return pmem + paddr - CONFIG_MBASE; 
+}
 paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
 
 static word_t pmem_read(paddr_t addr, int len) {
@@ -109,9 +116,9 @@ extern "C" void paddr_write(int addr, int data, char mask) {
 }
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { return; }
+
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  /* */
-    // *data = paddr_read (addr);
-    *data = 0x00100073;
+     *data = paddr_read (addr);
+    //*data = 0x00100073;
     return; 
 }
