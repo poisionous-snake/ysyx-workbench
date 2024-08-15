@@ -48,7 +48,7 @@ void halt(int code){
 }
 
 void _trm_init(){
-  bootloader();
+  // bootloader();
   int ret = main(mainargs);
   halt(ret);
 }
