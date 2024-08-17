@@ -88,9 +88,8 @@ class IFU extends Module {
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
-  val araddr = RegInit(0.U(32.W))
-  val rdata = RegInit(0.U(32.W))
-  io.axi.araddr := araddr
+  // val araddr = RegInit(0.U(32.W))
+  val rdata = RegInit(0.U(32.W)) // rdata stores inst 
   io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_ready)(
     List(
