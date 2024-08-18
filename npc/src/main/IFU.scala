@@ -81,7 +81,7 @@ class IFU extends Module {
 
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_valid)
+  val m_state = RegInit(s_BeforeSK1)
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
