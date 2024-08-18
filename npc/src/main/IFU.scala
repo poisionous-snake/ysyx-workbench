@@ -87,6 +87,7 @@ class IFU extends Module {
    */
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst 
+  io.axi.araddr := pc.io.pc
   io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_ready)(
     List(
