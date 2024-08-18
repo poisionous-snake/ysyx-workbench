@@ -81,7 +81,7 @@ class IFU extends Module {
 
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_ready)
+  val m_state = RegInit(s_wait_valid)
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
@@ -89,7 +89,7 @@ class IFU extends Module {
   val rdata = RegInit(0.U(32.W)) // rdata stores inst 
   io.axi.araddr := pc.io.pc
   io.o_inst := rdata
-  m_state := MuxLookup(m_state, s_wait_ready)(
+  m_state := MuxLookup(m_state, s_wait_valid)(
     List(
       s_BeforeSK1 -> Mux(
         io.i_valid & io.o_ready,
@@ -125,8 +125,8 @@ class IFU extends Module {
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
   }.elsewhen(m_state === s_wait_valid) {
-    rdata := io.axi.rdata
-    io.o_inst := io.axi.rdata
+    rdata := io.axi.rdata      // 先将io.axi.rdata放到rdata中
+    io.o_inst := io.axi.rdata  // 直接将io.axi.rdata输出
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
