@@ -41,9 +41,6 @@ class IFU extends Module {
   /* Multi-Cycle Processor */
   val out = RegInit(0.U(32.W))
   io.out := out
-  // when(io.i_valid & io.o_ready) {
-  //   io.tmp_difftest := true.B
-  // }
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -76,10 +73,10 @@ class IFU extends Module {
   io.o_ready := false.B
   io.o_valid := false.B
   /*
-    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
-    在IFU的这个状态可以确保不被任何事务打扰，
-    WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
-    也就是IFU的arvalid信号始终可以置1，imem做完工作之后将rvalid置1
+   ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
+   在IFU的这个状态可以确保不被任何事务打扰，
+   WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
+   也就是IFU的arvalid信号始终可以置1，imem做完工作之后将rvalid置1
    */
 
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
@@ -88,7 +85,7 @@ class IFU extends Module {
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
-  // val araddr = RegInit(0.U(32.W))
+
   val rdata = RegInit(0.U(32.W)) // rdata stores inst 
   io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_ready)(
