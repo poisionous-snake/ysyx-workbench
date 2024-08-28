@@ -6,6 +6,9 @@
 #include <utils.h>
 #include <difftest-def.h>
 
+extern uint32_t * mrom;
+extern uint32_t * sram;
+extern uint32_t * flash;
 typedef void (*ref_difftest_memcpy_t)(paddr_t addr, void *buf, size_t n, bool direction);
 typedef void (*ref_difftest_regcpy_t)(void *dut, bool direction);
 typedef void (*ref_difftest_exec_t)(uint64_t n);
