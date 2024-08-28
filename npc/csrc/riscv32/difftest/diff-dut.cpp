@@ -45,11 +45,11 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   return true;
 }
 
-void diff_init(int img_size){
-  ref_difftest_memcpy(CONFIG_MROM_BASE, mrom, CONFIG_MROM_SIZE, DIFFTEST_TO_REF);
-  ref_difftest_memcpy(CONFIG_SRAM_BASE, sram, CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
-  ref_difftest_memcpy(CONFIG_FLASH_BASE, flash, CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
-}
+// void diff_init(int img_size){
+//   ref_difftest_memcpy(CONFIG_MROM_BASE, mrom, CONFIG_MROM_SIZE, DIFFTEST_TO_REF);
+//   ref_difftest_memcpy(CONFIG_SRAM_BASE, sram, CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
+//   ref_difftest_memcpy(CONFIG_FLASH_BASE, flash, CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
+// }
 
 void isa_difftest_attach() {
 }
