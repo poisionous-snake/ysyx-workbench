@@ -83,9 +83,9 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   ref_difftest_init(port);
   ref_difftest_memcpy(RESET_VECTOR, guest_to_host(RESET_VECTOR), img_size, DIFFTEST_TO_REF);
   /* For ysyxSoC*/
-  ref_difftest_memcpy(CONFIG_MROM_BASE, mrom, CONFIG_MROM_SIZE, DIFFTEST_TO_REF);
-  ref_difftest_memcpy(CONFIG_SRAM_BASE, sram, CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
-  ref_difftest_memcpy(CONFIG_FLASH_BASE, flash, CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
+  ref_difftest_memcpy(CONFIG_MROM_BASE,  guest_to_host(CONFIG_MROM_BASE), CONFIG_MROM_SIZE, DIFFTEST_TO_REF);
+  ref_difftest_memcpy(CONFIG_SRAM_BASE,  guest_to_host(CONFIG_SRAM_BASE), CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
+  ref_difftest_memcpy(CONFIG_FLASH_BASE, guest_to_host(CONFIG_FLASH_BASE), CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
   ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
 }
 
