@@ -49,6 +49,7 @@ class LSU extends Module {
   io.o_ready := false.B
   io.o_valid := false.B
 
+  /*     000              001                010            011              100               101     */
   val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(6)
   val m_state = RegInit(s_BeforeSK1)
