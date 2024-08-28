@@ -9,7 +9,7 @@ AM_SRCS := riscv/soc/start.S \
            platform/dummy/mpe.c
 
 CFLAGS    += -fdata-sections -ffunction-sections
-LDFLAGS   += -T $(AM_HOME)/scripts/linker_soc.ld \
+LDFLAGS   += --print-map -T $(AM_HOME)/scripts/linker_soc.ld \
 						 --defsym=_mrom_start=0x20000000 --defsym=_sram_start=0x0f000000
 
 LDFLAGS   += --gc-sections -e _start
