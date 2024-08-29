@@ -114,7 +114,7 @@ class IFU extends Module {
     )
   )
 
-  when(io.axi.rready & io.axi.rvalid){
+  when(io.axi.rvalid){
     rdata := io.axi.rdata
 
   }
