@@ -27,7 +27,7 @@ class Arb extends Module {
       )
     )
   )
-  state := next_state
+  
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
   val rready = RegInit(io.ifu.rready)
@@ -82,7 +82,7 @@ class Arb extends Module {
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
-  when(next_state === s_ifu) {
+  when(state === s_ifu) {
     io.out <> io.ifu
     /*
     io.out.arvalid := io.ifu.arvalid
@@ -115,7 +115,7 @@ class Arb extends Module {
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
      */
-  }.elsewhen(next_state === s_lsu) {
+  }.elsewhen(state === s_lsu) {
     io.out <> io.lsu
     /*
     io.out.arvalid := io.lsu.arvalid
@@ -199,4 +199,5 @@ class Arb extends Module {
     io.out.awburst := awburst
     io.out.wlast := wlast
   }
+  state := next_state
 }
