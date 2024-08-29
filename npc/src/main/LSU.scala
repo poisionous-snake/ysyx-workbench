@@ -44,7 +44,7 @@ class LSU extends Module {
   io.axi.wvalid := false.B
   io.axi.arvalid := false.B
   io.axi.rready := false.B
-  io.axi.bready := false.B
+  io.axi.bready := true.B
 
   io.o_ready := false.B
   io.o_valid := false.B
