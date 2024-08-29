@@ -44,7 +44,7 @@ class LSU extends Module {
   io.axi.wvalid := false.B
   io.axi.arvalid := false.B
   io.axi.rready := false.B
-  io.axi.bready := true.B
+  // io.axi.bready := true.B
 
   io.o_ready := false.B
   io.o_valid := false.B
@@ -53,7 +53,7 @@ class LSU extends Module {
   val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(6)
   val m_state = RegInit(s_BeforeSK1)
-
+  io.axi.bready := m_state === sw_wait_valid
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
