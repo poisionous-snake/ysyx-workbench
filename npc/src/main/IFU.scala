@@ -113,6 +113,11 @@ class IFU extends Module {
       ) // 和下一级握手
     )
   )
+
+  when(io.axi.rready & io.axi.rvalid){
+    rdata := io.axi.rdata
+
+  }
   when(m_state === s_BeforeSK1) {
     // when(io.i_valid & io.o_ready) { 
     //   pc.io.stall := false.B //与下一级模块握手之后，pc才会变 -> 造成的问题是
@@ -128,8 +133,8 @@ class IFU extends Module {
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
   }.elsewhen(m_state === s_wait_valid) {
-    rdata := io.axi.rdata      // 先将io.axi.rdata放到rdata中
-    io.o_inst := io.axi.rdata  // 直接将io.axi.rdata输出
+    // rdata := io.axi.rdata      // 先将io.axi.rdata放到rdata中
+    // io.o_inst := io.axi.rdata  // 直接将io.axi.rdata输出
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
