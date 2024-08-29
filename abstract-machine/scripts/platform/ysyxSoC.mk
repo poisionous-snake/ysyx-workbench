@@ -8,7 +8,10 @@ AM_SRCS := riscv/soc/start.S \
            platform/dummy/vme.c \
            platform/dummy/mpe.c
 
+COMMON_CFLAGS    += -march=rv32em_zicsr -mabi=ilp32e
+CFLAGS += $(COMMON_CFLAGS) -static
 CFLAGS    += -fdata-sections -ffunction-sections
+LDFLAGS += -melf32lriscv
 LDFLAGS   += --print-map -T $(AM_HOME)/scripts/linker_soc.ld \
 						 --defsym=_mrom_start=0x20000000 --defsym=_sram_start=0x0f000000
 
