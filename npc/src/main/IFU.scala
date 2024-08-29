@@ -71,8 +71,8 @@ class IFU extends Module {
   io.axi.arvalid := false.B
   io.axi.rready := true.B
 
-  io.o_ready := true.B
-  io.o_valid := m_state === s_BetweenSK12
+  // io.o_ready := true.B
+  // io.o_valid := m_state === s_BetweenSK12
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
    在IFU的这个状态可以确保不被任何事务打扰，
@@ -83,6 +83,8 @@ class IFU extends Module {
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
   val m_state = RegInit(s_BeforeSK1)
+  io.o_ready := true.B
+  io.o_valid := m_state === s_BetweenSK12
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
