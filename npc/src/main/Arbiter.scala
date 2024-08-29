@@ -11,7 +11,8 @@ class Arb extends Module {
   })
   val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
   val state = RegInit(s_ifu)
-  state := MuxLookup(state, s_ifu)(
+  val next_state = WireDefault(state)
+  next_state := MuxLookup(state, s_ifu)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid,
@@ -26,6 +27,7 @@ class Arb extends Module {
       )
     )
   )
+  state := next_state
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
   val rready = RegInit(io.ifu.rready)
@@ -80,7 +82,7 @@ class Arb extends Module {
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
-  when(state === s_ifu) {
+  when(next_state === s_ifu) {
     io.out <> io.ifu
     /*
     io.out.arvalid := io.ifu.arvalid
@@ -113,7 +115,7 @@ class Arb extends Module {
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
      */
-  }.elsewhen(state === s_lsu) {
+  }.elsewhen(next_state === s_lsu) {
     io.out <> io.lsu
     /*
     io.out.arvalid := io.lsu.arvalid
