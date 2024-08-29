@@ -39,8 +39,9 @@ class IFU extends Module {
 
   val pc = Module(new PC)
   /* Multi-Cycle Processor */
-  val out = RegInit(0.U(32.W))
-  io.out := out
+  // val out = RegInit(0.U(32.W))
+  // io.out := out
+  io.out := pc.io.pc 
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -68,10 +69,10 @@ class IFU extends Module {
 
   /* read transaction signal */
   io.axi.arvalid := false.B
-  io.axi.rready := false.B
+  io.axi.rready := true.B
 
-  io.o_ready := false.B
-  io.o_valid := false.B
+  io.o_ready := true.B
+  io.o_valid := m_state === s_BetweenSK12
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
    在IFU的这个状态可以确保不被任何事务打扰，
@@ -92,8 +93,8 @@ class IFU extends Module {
   m_state := MuxLookup(m_state, s_wait_valid)(
     List(
       s_BeforeSK1 -> Mux(
-        //io.i_valid & io.o_ready,
-        true.B,
+        io.i_valid & io.o_ready, //和上一级（WBU）握手
+        // true.B,
         s_wait_ready,
         s_BeforeSK1
       ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
@@ -109,8 +110,8 @@ class IFU extends Module {
       ),
       s_BetweenSK12 -> Mux(
         io.o_valid & io.i_ready,
-        //s_BeforeSK1,
-        s_wait_ready,
+        s_BeforeSK1,
+        // s_wait_ready,
         s_BetweenSK12
       ) // 和下一级握手
     )
