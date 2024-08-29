@@ -92,7 +92,8 @@ class IFU extends Module {
   m_state := MuxLookup(m_state, s_wait_valid)(
     List(
       s_BeforeSK1 -> Mux(
-        io.i_valid & io.o_ready,
+        //io.i_valid & io.o_ready,
+        true.B,
         s_wait_ready,
         s_BeforeSK1
       ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
@@ -108,7 +109,8 @@ class IFU extends Module {
       ),
       s_BetweenSK12 -> Mux(
         io.o_valid & io.i_ready,
-        s_BeforeSK1,
+        //s_BeforeSK1,
+        s_wait_ready,
         s_BetweenSK12
       ) // 和下一级握手
     )
@@ -116,8 +118,8 @@ class IFU extends Module {
 
   when(io.axi.rvalid){
     rdata := io.axi.rdata
-
   }
+  io.o_inst := rdata 
   when(m_state === s_BeforeSK1) {
     // when(io.i_valid & io.o_ready) { 
     //   pc.io.stall := false.B //与下一级模块握手之后，pc才会变 -> 造成的问题是
