@@ -82,7 +82,7 @@ class Arb extends Module {
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
-  when(state === s_ifu) {
+  when(next_state === s_ifu) {
     io.out <> io.ifu
     /*
     io.out.arvalid := io.ifu.arvalid
@@ -115,7 +115,7 @@ class Arb extends Module {
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
      */
-  }.elsewhen(state === s_lsu) {
+  }.elsewhen(next_state === s_lsu) {
     io.out <> io.lsu
     /*
     io.out.arvalid := io.lsu.arvalid
