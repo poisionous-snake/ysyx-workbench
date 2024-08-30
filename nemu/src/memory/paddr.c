@@ -34,6 +34,7 @@ static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
 
 uint8_t* guest_to_host(paddr_t paddr) {
   if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
+    printf("MROM");
     return mrom + paddr - CONFIG_MROM_BASE;
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return sram + paddr - CONFIG_SRAM_BASE;
