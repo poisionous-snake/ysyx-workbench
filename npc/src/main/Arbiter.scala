@@ -11,13 +11,12 @@ class Arb extends Module {
   })
   val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
   val state = RegInit(s_ifu)
-  val next_state = WireDefault(state)
-  next_state := MuxLookup(state, s_ifu)(
+  state := MuxLookup(state, s_ifu)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid,
         s_ifu,
-        Mux( (io.lsu.awvalid & io.lsu.wvalid) | io.lsu.arvalid, s_lsu, s_idle)
+        Mux((io.lsu.awvalid & io.lsu.wvalid) | io.lsu.arvalid, s_lsu, s_idle)
       ),
       s_ifu -> Mux(io.ifu.rready & io.ifu.rvalid, s_idle, s_ifu),
       s_lsu -> Mux(
@@ -27,7 +26,7 @@ class Arb extends Module {
       )
     )
   )
-  
+
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
   val rready = RegInit(io.ifu.rready)
@@ -82,7 +81,24 @@ class Arb extends Module {
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
-  when(next_state === s_ifu) {
+  //写通道全部分配给lsu
+  //   output          input 
+  io.out.awvalid := io.lsu.awvalid 
+  io.lsu.awready := io.out.awready 
+  io.out.wvalid := io.lsu.wvalid 
+  io.lsu.wready := io.out.wready 
+
+  io.out.awaddr := io.lsu.awaddr
+  io.out.wdata := io.lsu.wdata
+
+  io.lsu.bvalid := io.out.bvalid 
+  io.out.bready := io.lsu.bready 
+
+  io.lsu.bresp := io.out.bresp
+
+  //读通道视状态机决定
+  
+  when(state === s_ifu) {
     io.out <> io.ifu
     /*
     io.out.arvalid := io.ifu.arvalid
@@ -115,7 +131,7 @@ class Arb extends Module {
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
      */
-  }.elsewhen(next_state === s_lsu) {
+  }.elsewhen(state === s_lsu) {
     io.out <> io.lsu
     /*
     io.out.arvalid := io.lsu.arvalid

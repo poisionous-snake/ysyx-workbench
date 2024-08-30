@@ -33,7 +33,7 @@ class IFU extends Module {
   io.axi.arburst := 0.U(2.W)
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
-  io.axi.awsize :=0.U(3.W)
+  io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
   io.axi.wlast := false.B
 
@@ -41,7 +41,7 @@ class IFU extends Module {
   /* Multi-Cycle Processor */
   // val out = RegInit(0.U(32.W))
   // io.out := out
-  io.out := pc.io.pc 
+  io.out := pc.io.pc
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -89,13 +89,13 @@ class IFU extends Module {
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
 
-  val rdata = RegInit(0.U(32.W)) // rdata stores inst 
+  val rdata = RegInit(0.U(32.W)) // rdata stores inst
   io.axi.araddr := pc.io.pc
   io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_valid)(
     List(
       s_BeforeSK1 -> Mux(
-        io.i_valid & io.o_ready, //和上一级（WBU）握手
+        io.i_valid & io.o_ready, // 和上一级（WBU）握手
         // true.B,
         s_wait_ready,
         s_BeforeSK1
@@ -119,22 +119,22 @@ class IFU extends Module {
     )
   )
 
-  when(io.axi.rvalid){
+  when(io.axi.rvalid) {
     rdata := io.axi.rdata
   }
-  io.o_inst := rdata 
+  io.o_inst := rdata
   when(m_state === s_BeforeSK1) {
-    when(io.i_valid & io.o_ready) { 
-      pc.io.stall := false.B //与下一级模块握手之后，pc才会变 -> 造成的问题是
+    when(io.i_valid & io.o_ready) {
+      pc.io.stall := false.B // 与下一级模块握手之后，pc才会变 -> 造成的问题是
     }
     // io.o_valid := false.B
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
     io.axi.arvalid := false.B
   }.elsewhen(m_state === s_wait_ready) {
-    // when(io.i_valid & io.o_ready) { 
+    // when(io.i_valid & io.o_ready) {
     //  pc.io.stall := false.B //与下一级模块握手之后，pc才会变 -> 造成的问题是
-    // } 
+    // }
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
   }.elsewhen(m_state === s_wait_valid) {

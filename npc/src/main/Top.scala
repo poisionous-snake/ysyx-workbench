@@ -37,7 +37,7 @@ class Top extends Module {
   val lsu = Module(new LSU)
   val wbu = Module(new WBU)
   val arb = Module(new Arb)
-  
+
   /* SoC */
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
@@ -105,4 +105,3 @@ class Top extends Module {
   lsu.io.i_ready <> wbu.io.o_ready
 
 }
-
