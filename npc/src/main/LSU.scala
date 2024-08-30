@@ -113,9 +113,11 @@ class LSU extends Module {
     rdata := io.axi.rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
+    awaddr := io.addr
     io.axi.awaddr := io.addr
+    wdata := io.i_data
     io.axi.wdata := io.i_data
-    wstrb := wmask
+    io.axi.wstrb := wmask
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
   }.elsewhen(m_state === sw_wait_valid) {
