@@ -163,7 +163,7 @@ class Arb extends Module {
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
   io.out.araddr := Mux(io.ifu.arvalid , io.ifu.araddr, io.lsu.araddr)
-  
+  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid 
   //io.lsu.arvalid := Mux(m_state === )
   //io.lsu.arvalid := Mux()
 }
