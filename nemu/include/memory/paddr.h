@@ -21,13 +21,32 @@
 #define PMEM_LEFT  ((paddr_t)CONFIG_MBASE)
 #define PMEM_RIGHT ((paddr_t)CONFIG_MBASE + CONFIG_MSIZE - 1)
 #define RESET_VECTOR (PMEM_LEFT + CONFIG_PC_RESET_OFFSET)
+#define in_mem(addr, base, size) ((addr) >= (base)) && ((addr) <= (base + size))
+/* Prepared for ysyxSoC */
+#define CONFIG_MROM_BASE 0x20000000
+#define CONFIG_SRAM_BASE 0x0f000000
+#define CONFIG_FLASH_BASE 0x30000000
+#define CONFIG_PSRAM_BASE 0xa0000000
+#define CONFIG_SDRAM_BASE 0x80000000
 
+#define CONFIG_MROM_SIZE 0x1000
+#define CONFIG_SRAM_SIZE 0x8000
+#define CONFIG_FLASH_SIZE 0x0
+#define CONFIG_PSRAM_SIZE 0x0
+#define CONFIG_SDRAM_SIZE 0x0
 /* convert the guest physical address in the guest program to host virtual address in NEMU */
 uint8_t* guest_to_host(paddr_t paddr);
 /* convert the host virtual address in NEMU to guest physical address in the guest program */
 paddr_t host_to_guest(uint8_t *haddr);
 
 static inline bool in_pmem(paddr_t addr) {
+  if (in_mem(addr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
+    return true;
+  }else if (in_mem(addr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
+    return true;
+  }else{
+
+  }
   return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
