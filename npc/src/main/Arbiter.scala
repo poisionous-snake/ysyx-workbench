@@ -52,18 +52,18 @@ class Arb extends Module {
   val wready = RegInit(io.out.wready)
   val bvalid = RegInit(io.out.bvalid)
   /* Full AXI */
-  val arid = RegInit(io.ifu.arid)
-  val arlen = RegInit(io.ifu.arlen)
-  val arsize = RegInit(io.ifu.arsize)
-  val arburst = RegInit(io.ifu.arburst)
+  // val arid = RegInit(io.ifu.arid)
+  // val arlen = RegInit(io.ifu.arlen)
+  // val arsize = RegInit(io.ifu.arsize)
+  // val arburst = RegInit(io.ifu.arburst)
   val rresp = RegInit(io.out.rresp)
   val rlast = RegInit(io.out.rlast)
   val rid = RegInit(io.out.rid)
-  val awid = RegInit(io.ifu.awid)
-  val awlen = RegInit(io.ifu.awlen)
-  val awsize = RegInit(io.ifu.awsize)
-  val awburst = RegInit(io.ifu.awburst)
-  val wlast = RegInit(io.ifu.wlast)
+  // val awid = RegInit(io.ifu.awid)
+  // val awlen = RegInit(io.ifu.awlen)
+  // val awsize = RegInit(io.ifu.awsize)
+  // val awburst = RegInit(io.ifu.awburst)
+  // val wlast = RegInit(io.ifu.wlast)
   val bresp = RegInit(io.out.bresp)
   val bid = RegInit(io.out.bid)
 
@@ -211,14 +211,14 @@ class Arb extends Module {
     io.out.wdata := wdata
     io.out.wstrb := wstrb
     io.out.bready := bready
-    io.out.arid := arid
-    io.out.arlen := arlen
-    io.out.arsize := arsize
-    io.out.arburst := arburst
-    io.out.awid := awid
-    io.out.awlen := awlen
-    io.out.awsize := awsize
-    io.out.awburst := awburst
-    io.out.wlast := wlast
+    // io.out.arid := arid
+    // io.out.arlen := arlen
+    // io.out.arsize := arsize
+    // io.out.arburst := arburst
+    // io.out.awid := awid
+    // io.out.awlen := awlen
+    // io.out.awsize := awsize
+    // io.out.awburst := awburst
+    // io.out.wlast := wlast
   }
 }
