@@ -26,6 +26,14 @@ class Arb extends Module {
       )
     )
   )
+  io.out.arid := 0.U
+  io.out.arlen := 0.U
+  io.out.arsize := 0.U
+  io.out.arburst := 0.U
+  io.out.awid := 0.U
+  io.out.awlen := 0.U
+  io.out.awsize := 0.U
+  io.out.wlast := 0.U
 
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
@@ -81,86 +89,86 @@ class Arb extends Module {
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
-  //写通道全部分配给lsu
-  //   output          input 
-  io.out.awvalid := io.lsu.awvalid 
-  io.lsu.awready := io.out.awready 
-  io.out.wvalid := io.lsu.wvalid 
-  io.lsu.wready := io.out.wready 
+  // 写通道全部分配给lsu
+  //   output          input
+  io.out.awvalid := io.lsu.awvalid
+  io.lsu.awready := io.out.awready
+  io.out.wvalid := io.lsu.wvalid
+  io.lsu.wready := io.out.wready
 
   io.out.awaddr := io.lsu.awaddr
   io.out.wdata := io.lsu.wdata
   io.out.wstrb := io.lsu.wstrb
 
-  io.lsu.bvalid := io.out.bvalid 
-  io.out.bready := io.lsu.bready 
+  io.lsu.bvalid := io.out.bvalid
+  io.out.bready := io.lsu.bready
 
   io.lsu.bresp := io.out.bresp
 
-  //读通道视状态机决定
-  
+  // 读通道视状态机决定
+
   when(state === s_ifu) {
-    //io.out <> io.ifu
+    // io.out <> io.ifu
     io.out.arvalid := io.ifu.arvalid
-    io.out.araddr  := io.ifu.araddr
-    io.out.rready  := io.ifu.rready
+    io.out.araddr := io.ifu.araddr
+    io.out.rready := io.ifu.rready
     // io.out.awvalid := io.ifu.awvalid
     // io.out.awaddr  := io.ifu.awaddr
     // io.out.wvalid  := io.ifu.wvalid
     // io.out.wstrb   := io.ifu.wstrb
-    io.out.bready  := io.ifu.bready
+    io.out.bready := io.ifu.bready
     io.out.arvalid := io.ifu.arvalid
-    io.out.araddr  := io.ifu.araddr
-    io.out.rready  := io.ifu.rready
+    io.out.araddr := io.ifu.araddr
+    io.out.rready := io.ifu.rready
     // io.out.awvalid := io.ifu.awvalid
     // io.out.awaddr  := io.ifu.awaddr
     // io.out.wvalid  := io.ifu.wvalid
     // io.out.wstrb   := io.ifu.wstrb
-    io.out.bready  := io.ifu.bready
+    io.out.bready := io.ifu.bready
 
     io.ifu.arready := io.out.arready
-    io.ifu.rvalid  := io.out.rvalid
-    io.ifu.rdata   := io.out.rdata
+    io.ifu.rvalid := io.out.rvalid
+    io.ifu.rdata := io.out.rdata
     io.ifu.awready := io.out.awready
-    io.ifu.wready  := io.out.wready
-    io.ifu.bvalid  := io.out.bvalid
+    io.ifu.wready := io.out.wready
+    io.ifu.bvalid := io.out.bvalid
     io.ifu.arready := io.out.arready
-    io.ifu.rvalid  := io.out.rvalid
-    io.ifu.rdata   := io.out.rdata
+    io.ifu.rvalid := io.out.rvalid
+    io.ifu.rdata := io.out.rdata
     io.ifu.awready := io.out.awready
-    io.ifu.wready  := io.out.wready
-    io.ifu.bvalid  := io.out.bvalid
+    io.ifu.wready := io.out.wready
+    io.ifu.bvalid := io.out.bvalid
   }.elsewhen(state === s_lsu) {
-    //io.out <> io.lsu
+    // io.out <> io.lsu
     io.out.arvalid := io.lsu.arvalid
-    io.out.araddr  := io.lsu.araddr
-    io.out.rready  := io.lsu.rready
+    io.out.araddr := io.lsu.araddr
+    io.out.rready := io.lsu.rready
     // io.out.awvalid := io.lsu.awvalid
     // io.out.awaddr  := io.lsu.awaddr
     // io.out.wvalid  := io.lsu.wvalid
     // io.out.wstrb   := io.lsu.wstrb
-    io.out.bready  := io.lsu.bready
+    io.out.bready := io.lsu.bready
     io.out.arvalid := io.lsu.arvalid
-    io.out.araddr  := io.lsu.araddr
-    io.out.rready  := io.lsu.rready
+    io.out.araddr := io.lsu.araddr
+    io.out.rready := io.lsu.rready
     // io.out.awvalid := io.lsu.awvalid
     // io.out.awaddr  := io.lsu.awaddr
     // io.out.wvalid  := io.lsu.wvalid
     // io.out.wstrb   := io.lsu.wstrb
-    io.out.bready  := io.lsu.bready
+    io.out.bready := io.lsu.bready
 
     io.lsu.arready := io.out.arready
-    io.lsu.rvalid  := io.out.rvalid
-    io.lsu.rdata   := io.out.rdata
+    io.lsu.rvalid := io.out.rvalid
+    io.lsu.rdata := io.out.rdata
     io.lsu.awready := io.out.awready
-    io.lsu.wready  := io.out.wready
-    io.lsu.bvalid  := io.out.bvalid
+    io.lsu.wready := io.out.wready
+    io.lsu.bvalid := io.out.bvalid
     io.lsu.arready := io.out.arready
-    io.lsu.rvalid  := io.out.rvalid
-    io.lsu.rdata   := io.out.rdata
+    io.lsu.rvalid := io.out.rvalid
+    io.lsu.rdata := io.out.rdata
     io.lsu.awready := io.out.awready
-    io.lsu.wready  := io.out.wready
-    io.lsu.bvalid  := io.out.bvalid
+    io.lsu.wready := io.out.wready
+    io.lsu.bvalid := io.out.bvalid
   }.otherwise {
     /*
     io.out.arvalid := io.lsu.arvalid
