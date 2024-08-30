@@ -215,5 +215,4 @@ class Arb extends Module {
     io.out.awburst := awburst
     io.out.wlast := wlast
   }
-  state := next_state
 }
