@@ -90,6 +90,7 @@ class Arb extends Module {
 
   io.out.awaddr := io.lsu.awaddr
   io.out.wdata := io.lsu.wdata
+  io.out.wstrb := io.lsu.wstrb
 
   io.lsu.bvalid := io.out.bvalid 
   io.out.bready := io.lsu.bready 
@@ -99,23 +100,22 @@ class Arb extends Module {
   //读通道视状态机决定
   
   when(state === s_ifu) {
-    io.out <> io.ifu
-    /*
+    //io.out <> io.ifu
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr  := io.ifu.araddr
     io.out.rready  := io.ifu.rready
-    io.out.awvalid := io.ifu.awvalid
-    io.out.awaddr  := io.ifu.awaddr
-    io.out.wvalid  := io.ifu.wvalid
-    io.out.wstrb   := io.ifu.wstrb
+    // io.out.awvalid := io.ifu.awvalid
+    // io.out.awaddr  := io.ifu.awaddr
+    // io.out.wvalid  := io.ifu.wvalid
+    // io.out.wstrb   := io.ifu.wstrb
     io.out.bready  := io.ifu.bready
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr  := io.ifu.araddr
     io.out.rready  := io.ifu.rready
-    io.out.awvalid := io.ifu.awvalid
-    io.out.awaddr  := io.ifu.awaddr
-    io.out.wvalid  := io.ifu.wvalid
-    io.out.wstrb   := io.ifu.wstrb
+    // io.out.awvalid := io.ifu.awvalid
+    // io.out.awaddr  := io.ifu.awaddr
+    // io.out.wvalid  := io.ifu.wvalid
+    // io.out.wstrb   := io.ifu.wstrb
     io.out.bready  := io.ifu.bready
 
     io.ifu.arready := io.out.arready
@@ -130,25 +130,23 @@ class Arb extends Module {
     io.ifu.awready := io.out.awready
     io.ifu.wready  := io.out.wready
     io.ifu.bvalid  := io.out.bvalid
-     */
   }.elsewhen(state === s_lsu) {
-    io.out <> io.lsu
-    /*
+    //io.out <> io.lsu
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr  := io.lsu.araddr
     io.out.rready  := io.lsu.rready
-    io.out.awvalid := io.lsu.awvalid
-    io.out.awaddr  := io.lsu.awaddr
-    io.out.wvalid  := io.lsu.wvalid
-    io.out.wstrb   := io.lsu.wstrb
+    // io.out.awvalid := io.lsu.awvalid
+    // io.out.awaddr  := io.lsu.awaddr
+    // io.out.wvalid  := io.lsu.wvalid
+    // io.out.wstrb   := io.lsu.wstrb
     io.out.bready  := io.lsu.bready
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr  := io.lsu.araddr
     io.out.rready  := io.lsu.rready
-    io.out.awvalid := io.lsu.awvalid
-    io.out.awaddr  := io.lsu.awaddr
-    io.out.wvalid  := io.lsu.wvalid
-    io.out.wstrb   := io.lsu.wstrb
+    // io.out.awvalid := io.lsu.awvalid
+    // io.out.awaddr  := io.lsu.awaddr
+    // io.out.wvalid  := io.lsu.wvalid
+    // io.out.wstrb   := io.lsu.wstrb
     io.out.bready  := io.lsu.bready
 
     io.lsu.arready := io.out.arready
@@ -163,7 +161,6 @@ class Arb extends Module {
     io.lsu.awready := io.out.awready
     io.lsu.wready  := io.out.wready
     io.lsu.bvalid  := io.out.bvalid
-     */
   }.otherwise {
     /*
     io.out.arvalid := io.lsu.arvalid
