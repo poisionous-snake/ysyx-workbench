@@ -109,22 +109,13 @@ class Arb extends Module {
   // 读通道视状态机决定
 
   when(state === s_ifu) {
-    // io.out <> io.ifu
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
     io.out.rready := io.ifu.rready
-    // io.out.awvalid := io.ifu.awvalid
-    // io.out.awaddr  := io.ifu.awaddr
-    // io.out.wvalid  := io.ifu.wvalid
-    // io.out.wstrb   := io.ifu.wstrb
     io.out.bready := io.ifu.bready
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
     io.out.rready := io.ifu.rready
-    // io.out.awvalid := io.ifu.awvalid
-    // io.out.awaddr  := io.ifu.awaddr
-    // io.out.wvalid  := io.ifu.wvalid
-    // io.out.wstrb   := io.ifu.wstrb
     io.out.bready := io.ifu.bready
 
     io.ifu.arready := io.out.arready
@@ -140,22 +131,13 @@ class Arb extends Module {
     io.ifu.wready := io.out.wready
     io.ifu.bvalid := io.out.bvalid
   }.elsewhen(state === s_lsu) {
-    // io.out <> io.lsu
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.rready := io.lsu.rready
-    // io.out.awvalid := io.lsu.awvalid
-    // io.out.awaddr  := io.lsu.awaddr
-    // io.out.wvalid  := io.lsu.wvalid
-    // io.out.wstrb   := io.lsu.wstrb
     io.out.bready := io.lsu.bready
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.rready := io.lsu.rready
-    // io.out.awvalid := io.lsu.awvalid
-    // io.out.awaddr  := io.lsu.awaddr
-    // io.out.wvalid  := io.lsu.wvalid
-    // io.out.wstrb   := io.lsu.wstrb
     io.out.bready := io.lsu.bready
 
     io.lsu.arready := io.out.arready
@@ -171,54 +153,8 @@ class Arb extends Module {
     io.lsu.wready := io.out.wready
     io.lsu.bvalid := io.out.bvalid
   }.otherwise {
-    /*
-    io.out.arvalid := io.lsu.arvalid
-    io.out.araddr  := io.lsu.araddr
-    io.out.rready  := io.lsu.rready
-    io.out.awvalid := io.lsu.awvalid
-    io.out.awaddr  := io.lsu.awaddr
-    io.out.wvalid  := io.lsu.wvalid
-    io.out.wstrb   := io.lsu.wstrb
-    io.out.bready  := io.lsu.bready
-    io.out.arvalid := io.lsu.arvalid
-    io.out.araddr  := io.lsu.araddr
-    io.out.rready  := io.lsu.rready
-    io.out.awvalid := io.lsu.awvalid
-    io.out.awaddr  := io.lsu.awaddr
-    io.out.wvalid  := io.lsu.wvalid
-    io.out.wstrb   := io.lsu.wstrb
-    io.out.bready  := io.lsu.bready
-
-    io.lsu.arready := io.out.arready
-    io.lsu.rvalid  := io.out.rvalid
-    io.lsu.rdata   := io.out.rdata
-    io.lsu.awready := io.out.awready
-    io.lsu.wready  := io.out.wready
-    io.lsu.bvalid  := io.out.bvalid
-    io.lsu.arready := io.out.arready
-    io.lsu.rvalid  := io.out.rvalid
-    io.lsu.rdata   := io.out.rdata
-    io.lsu.awready := io.out.awready
-    io.lsu.wready  := io.out.wready
-    io.lsu.bvalid  := io.out.bvalid
-     */
     io.out.arvalid := arvalid
     io.out.araddr := araddr
     io.out.rready := rready
-    // io.out.awvalid := awvalid
-    // io.out.awaddr := awaddr
-    // io.out.wvalid := wvalid
-    // io.out.wdata := wdata
-    // io.out.wstrb := wstrb
-    // io.out.bready := bready
-    // io.out.arid := arid
-    // io.out.arlen := arlen
-    // io.out.arsize := arsize
-    // io.out.arburst := arburst
-    // io.out.awid := awid
-    // io.out.awlen := awlen
-    // io.out.awsize := awsize
-    // io.out.awburst := awburst
-    // io.out.wlast := wlast
   }
 }
