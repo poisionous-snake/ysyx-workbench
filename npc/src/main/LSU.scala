@@ -131,8 +131,8 @@ class LSU extends Module {
      */
   }
   io.axi.araddr := araddr
-  io.axi.awaddr := awaddr
-  io.axi.wdata := wdata
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
+  io.axi.wdata := Mux(m_state ===sw_wait_ready ,io.i_data ,  wdata)
   io.axi.wstrb := wstrb
   /*
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
