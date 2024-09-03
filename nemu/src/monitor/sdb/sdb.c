@@ -20,7 +20,7 @@
 #include <trace.h>
 #include "sdb.h"
 
-static int is_batch_mode = true;
+static int is_batch_mode = false;
 
 void init_regex();
 void init_wp_pool();
