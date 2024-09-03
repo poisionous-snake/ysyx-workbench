@@ -109,7 +109,7 @@ static int cmd_x(char *args){
 
 static int cmd_p(char *args){
 	if(args == NULL){
-    printf("No args\n");
+    printf("No args.\n");
     return 0;
   }
   bool flag;
