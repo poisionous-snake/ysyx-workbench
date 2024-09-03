@@ -35,11 +35,8 @@ static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
 
 uint8_t* guest_to_host(paddr_t paddr) {
   if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
-    printf("MROM\n");
-    printf("%08x %p\n", paddr , (mrom + paddr - CONFIG_MROM_BASE));
     return mrom + paddr - CONFIG_MROM_BASE;
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
-    printf("***SRAM***\n");
     return sram + paddr - CONFIG_SRAM_BASE;
   }
   return pmem + paddr - CONFIG_MBASE; 
@@ -88,7 +85,7 @@ void init_flash(){
 
 word_t paddr_read(paddr_t addr, int len) {
   IFDEF(CONFIG_MTRACE,display_pread(addr, len));
-  if (likely(in_pmem(addr))){ printf("READ:%08x\n", pmem_read(addr, len)); return pmem_read(addr, len);}
+  if (likely(in_pmem(addr))){ return pmem_read(addr, len);}
   IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   out_of_bound(addr);
   return 0;
@@ -96,7 +93,7 @@ word_t paddr_read(paddr_t addr, int len) {
 
 void paddr_write(paddr_t addr, int len, word_t data) {
   IFDEF(CONFIG_MTRACE,display_pwrite(addr, len, data));
-  if (likely(in_pmem(addr))) {printf("Write:\n") ;pmem_write(addr, len, data); return; }
+  if (likely(in_pmem(addr))) {pmem_write(addr, len, data); return; }
   IFDEF(CONFIG_DEVICE, mmio_write(addr, len, data); return);
   out_of_bound(addr);
 }

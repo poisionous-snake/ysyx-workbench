@@ -23,7 +23,9 @@ void bootloader(void){
   unsigned char *bss_src = &_bss_start;
   unsigned char *bss_end = &_bss_end;
   while (bss_src <= bss_end){
-    *(bss_src++) = 0;
+    *(bss_src) = 0;
+    bss_src ++ ;
+
   }
 }
 // extern char _pmem_start;
@@ -44,11 +46,11 @@ void halt(int code){
   asm volatile("mv a0, %0; ebreak" : : "r"(code));
   // should not reach here
   while (1)
-    ;
+  ;
 }
 
 void _trm_init(){
-  // bootloader();
+  bootloader();
   int ret = main(mainargs);
   halt(ret);
 }
