@@ -88,7 +88,7 @@ void init_flash(){
 
 word_t paddr_read(paddr_t addr, int len) {
   IFDEF(CONFIG_MTRACE,display_pread(addr, len));
-  if (likely(in_pmem(addr))){ printf("%x\n", pmem_read(addr, len)); return pmem_read(addr, len);}
+  if (likely(in_pmem(addr))){ printf("READ:%08x\n", pmem_read(addr, len)); return pmem_read(addr, len);}
   // IFDEF(CONFIG_DEVICE, return mmio_read(addr, len));
   out_of_bound(addr);
   return 0;
