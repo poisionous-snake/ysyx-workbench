@@ -30,12 +30,13 @@ static uint8_t *sram[CONFIG_SRAM_SIZE] = NULL;
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
+static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) {
   if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
     printf("MROM\n");
-    printf("%08x %p", paddr , (mrom + paddr - CONFIG_MROM_BASE));
+    printf("%08x %p\n", paddr , (mrom + paddr - CONFIG_MROM_BASE));
     return mrom + paddr - CONFIG_MROM_BASE;
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     printf("***SRAM***\n");
@@ -81,7 +82,8 @@ void init_sram() {
 }
 
 void init_flash(){
-
+  memset(flash, rand(), CONFIG_FLASH_SIZE);
+  Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE + CONFIG_FLASH_SIZE);
 }
 
 word_t paddr_read(paddr_t addr, int len) {

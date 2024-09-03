@@ -31,7 +31,7 @@
 
 #define CONFIG_MROM_SIZE 0x1000
 #define CONFIG_SRAM_SIZE 0x8000
-#define CONFIG_FLASH_SIZE 0x0
+#define CONFIG_FLASH_SIZE 0x1000
 #define CONFIG_PSRAM_SIZE 0x0
 #define CONFIG_SDRAM_SIZE 0x0
 /* convert the guest physical address in the guest program to host virtual address in NEMU */
