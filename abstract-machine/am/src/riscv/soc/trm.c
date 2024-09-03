@@ -10,9 +10,9 @@ extern unsigned char _data_section_start, _data_section_end, _data_section_src,
     _bss_start, _bss_end;
 
 void bootloader(void){
-  unsigned char *src = &_data_section_src;
-  unsigned char *dest = &_data_section_start;
-  unsigned char *end = &_data_section_end;
+  uint32_t *src  =(uint32_t * )&_data_section_src;
+  uint32_t *dest =(uint32_t * )&_data_section_start;
+  uint32_t *end  =(uint32_t * )&_data_section_end;
   /* 简单循环*/
   while (dest <= end){
     *dest = *src;
@@ -20,8 +20,8 @@ void bootloader(void){
     src++;
   }
   /* bss 段全部初始化为0*/
-  unsigned char *bss_src = &_bss_start;
-  unsigned char *bss_end = &_bss_end;
+  uint32_t *bss_src = (uint32_t*)&_bss_start;
+  uint32_t *bss_end = (uint32_t*)&_bss_end;
   while (bss_src <= bss_end){
     *(bss_src) = 0;
     bss_src ++ ;
