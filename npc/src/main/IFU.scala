@@ -28,7 +28,7 @@ class IFU extends Module {
   /* for multi-cycle processor */
   val difftest_checkpoint = RegInit(false.B)
   dontTouch(difftest_checkpoint)
-  difftest_checkpoint := io.i_valid & io.o_ready //good idea, but didn't work expectedly 
+  difftest_checkpoint := io.i_valid & io.o_ready // good idea, but didn't work expectedly
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
@@ -122,7 +122,7 @@ class IFU extends Module {
     )
   )
 
-  when(io.axi.rvalid) {
+  when(m_state === s_wait_valid) {
     rdata := io.axi.rdata
   }
   io.o_inst := rdata

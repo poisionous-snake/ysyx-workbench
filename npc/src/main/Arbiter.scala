@@ -33,7 +33,7 @@ class Arb extends Module {
   io.out.awid := 0.U
   io.out.awlen := 0.U
   io.out.awsize := 0.U
-  io.out.awburst := 0.U 
+  io.out.awburst := 0.U
   io.out.wlast := 0.U
 
   val arvalid = RegInit(io.ifu.arvalid)
@@ -157,13 +157,13 @@ class Arb extends Module {
     io.out.araddr := araddr
     io.out.rready := rready
   }
-  //io.out.araddr := Mux()
+  // io.out.araddr := Mux()
   io.lsu.rdata := io.out.rdata
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  io.out.araddr := Mux(io.ifu.arvalid , io.ifu.araddr, io.lsu.araddr)
-  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid 
-  //io.lsu.arvalid := Mux(m_state === )
-  //io.lsu.arvalid := Mux()
+  io.out.araddr := Mux(io.ifu.arvalid, io.ifu.araddr, io.lsu.araddr)
+  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
+  // io.lsu.arvalid := Mux(m_state === )
+  // io.lsu.arvalid := Mux()
 }

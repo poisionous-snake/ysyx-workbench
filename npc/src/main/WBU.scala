@@ -78,15 +78,15 @@ class WBU extends Module {
   val snpc = io.WB_snpc + 4.U
   /* 多周期处理器，问题在于只要WB_o_Result发生了变化，都会被写入寄存器堆 */
   // when(io.i_valid & io.o_ready) {
-    io.WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(
-      Seq(
-        0.U -> io.WB_ALU,
-        1.U -> snpc,
-        2.U -> csr.io.o_RD,
-        3.U -> io.WB_ReadData
-      )
+  io.WB_o_Result := MuxLookup(io.WB_Src, 0.U(32.W))(
+    Seq(
+      0.U -> io.WB_ALU,
+      1.U -> snpc,
+      2.U -> csr.io.o_RD,
+      3.U -> io.WB_ReadData
     )
-    WB_o_Result := io.WB_o_Result
+  )
+  WB_o_Result := io.WB_o_Result
   // }.otherwise {
   //   io.WB_o_Result := WB_o_Result
   // }

@@ -130,38 +130,38 @@ class LSU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
-  io.axi.araddr := Mux(m_state === sr_wait_ready ,io.addr, araddr)
+  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
-  io.axi.wdata :=  Mux(m_state ===sw_wait_ready ,io.i_data ,  wdata)
-  io.axi.wstrb := Mux(m_state === sw_wait_ready , wmask , wstrb)
-  //rdata := io.axi.rdata
-  when(m_state =/= sr_wait_valid){
+  io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
+  io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
+  // rdata := io.axi.rdata
+  when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
-  io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
-    Seq(
-      "b000".U -> rdata,
-      "b001".U -> Cat(
-        Fill(16, rdata(15)),
-        rdata(15, 0)
-      ), // 读出的数据没做立即数扩展
-      "b010".U -> Cat(Fill(24, rdata(7)), rdata(7, 0)),
-      "b011".U -> Cat(Fill(16, 0.U), rdata(15, 0)),
-      "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
+    io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
+      Seq(
+        "b000".U -> rdata,
+        "b001".U -> Cat(
+          Fill(16, rdata(15)),
+          rdata(15, 0)
+        ), // 读出的数据没做立即数扩展
+        "b010".U -> Cat(Fill(24, rdata(7)), rdata(7, 0)),
+        "b011".U -> Cat(Fill(16, 0.U), rdata(15, 0)),
+        "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
+      )
     )
-  )
-}.otherwise{
-  io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
-    Seq(
-      "b000".U -> io.axi.rdata,
-      "b001".U -> Cat(
-        Fill(16, io.axi.rdata(15)),
-        io.axi.rdata(15, 0)
-      ), // 读出的数据没做立即数扩展
-      "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
-      "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
-      "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
+  }.otherwise {
+    io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
+      Seq(
+        "b000".U -> io.axi.rdata,
+        "b001".U -> Cat(
+          Fill(16, io.axi.rdata(15)),
+          io.axi.rdata(15, 0)
+        ), // 读出的数据没做立即数扩展
+        "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
+        "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
+        "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
+      )
     )
-  )
-  rdata := io.axi.rdata
-}
+    rdata := io.axi.rdata
+  }
 }
