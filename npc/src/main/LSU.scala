@@ -135,6 +135,8 @@ class LSU extends Module {
   io.axi.wdata :=  Mux(m_state ===sw_wait_ready ,io.i_data ,  wdata)
   io.axi.wstrb := Mux(m_state === sw_wait_ready , wmask , wstrb)
   rdata := io.axi.rdata
+  when(m_state =/= sr_wait_valid){
+    /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> rdata,
@@ -147,7 +149,7 @@ class LSU extends Module {
       "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
     )
   )
-  
+}.otherwise{
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> io.axi.rdata,
@@ -160,4 +162,5 @@ class LSU extends Module {
       "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
     )
   )
+}
 }
