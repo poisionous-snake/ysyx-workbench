@@ -94,6 +94,6 @@ class WBU extends Module {
     00 -> alu
     01 -> snpc
     10 -> CSR
-    11 -> readdata
+    11 -> readdata from Mem
    */
 }

@@ -134,7 +134,7 @@ class LSU extends Module {
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
   io.axi.wdata :=  Mux(m_state ===sw_wait_ready ,io.i_data ,  wdata)
   io.axi.wstrb := Mux(m_state === sw_wait_ready , wmask , wstrb)
-  /*
+  rdata := io.axi.rdata
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> rdata,
@@ -147,7 +147,7 @@ class LSU extends Module {
       "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
     )
   )
-   */
+  
   io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
     Seq(
       "b000".U -> io.axi.rdata,
