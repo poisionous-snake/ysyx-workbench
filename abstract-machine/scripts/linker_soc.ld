@@ -15,11 +15,12 @@ SECTIONS {
     *(entry)
     *(.text*)
     . = ALIGN(0x4);
-  } > mrom : text
+  } > mrom AT> mrom  : text
   etext = .;
   _etext = .;
   /* rodata段是程序的数据段之一 */
   .rodata : {
+    _radata = .;
     *(.rodata*)
     *(.srodata*)
     . = ALIGN(0x10);
@@ -49,12 +50,12 @@ SECTIONS {
   . +=  _data_section_end - _bss_end; */
   _stack_top = ALIGN(0x10);
   /*将栈区域分派到SRAM，考虑到实际成本，只使用8KB */
-   . = _stack_top +  0x8000 ;
+   . = _stack_top +  0x800 ;
    /* _stack_top = .;  */
   /* . = _stack_top + 0x1000; */
   _stack_pointer = .;
   end = .;
   _end = .;  
-  _heap_start = ALIGN(0x400);
+  _heap_start = ALIGN(0x10);
   _heap_end = _heap_start + 0x400; 
 }
