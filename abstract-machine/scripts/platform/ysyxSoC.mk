@@ -8,14 +8,16 @@ AM_SRCS := riscv/soc/start.S \
            platform/dummy/vme.c \
            platform/dummy/mpe.c
 
-COMMON_CFLAGS    += -march=rv32em_zicsr -mabi=ilp32e
+COMMON_CFLAGS += -march=rv32e_zicsr -mabi=ilp32e  # overwrite
+LDFLAGS       += -melf32lriscv                     # overwrite
+
 CFLAGS += $(COMMON_CFLAGS) -static
 CFLAGS    += -fdata-sections -ffunction-sections
-LDFLAGS += -melf32lriscv
+CFLAGS += -DMAINARGS=\"$(mainargs)\"
 LDFLAGS   += --print-map -T $(AM_HOME)/scripts/linker_soc.ld \
 						 --defsym=_mrom_start=0x20000000 --defsym=_sram_start=0x0f000000
 
-LDFLAGS   += --gc-sections -e _start
+LDFLAGS   += --gc-sections -e _start 
 CFLAGS += -DMAINARGS=\"$(mainargs)\"
 
 .PHONY: $(AM_HOME)/am/src/riscv/npc/trm.c
@@ -25,7 +27,7 @@ image: $(IMAGE).elf
 	@echo + OBJCOPY "->" $(IMAGE_REL).bin
 	@$(OBJCOPY) -S --set-section-flags .bss=alloc,contents -O binary $(IMAGE).elf $(IMAGE).bin
 
-NPCFLAGS += --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so --elf=$(IMAGE).elf 
+NPCFLAGS += --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so --elf=$(IMAGE).elf -b 
 
 run: image
 	$(MAKE) -C $(NPC_HOME) AM_IMG=$(IMAGE).bin AM_ARGS="$(NPCFLAGS)" am_run
