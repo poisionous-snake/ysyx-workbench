@@ -57,12 +57,12 @@ void init_mem() {
 }
 
 void init_mrom(){
-  memset(mrom, rand(), CONFIG_MROM_SIZE);
+  // memset(mrom, rand(), CONFIG_MROM_SIZE);
   Log("mrom area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_MROM_BASE, CONFIG_MROM_BASE + CONFIG_MROM_SIZE); 
 }
 
 void init_sram(){
-  memset(sram, rand(), CONFIG_SRAM_SIZE);
+  // memset(sram, rand(), CONFIG_SRAM_SIZE);
   Log("sram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SRAM_BASE, CONFIG_SRAM_BASE + CONFIG_SRAM_SIZE); 
 }
 
