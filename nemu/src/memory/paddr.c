@@ -60,7 +60,7 @@ static void out_of_bound(paddr_t addr) {
 }
 
 void init_mrom() {
-	memset(mrom, rand(), CONFIG_MROM_SIZE);
+	// memset(mrom, rand(), CONFIG_MROM_SIZE);
 	Log("mrom area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_MROM_BASE, CONFIG_MROM_BASE + CONFIG_MROM_SIZE);
 }
 
