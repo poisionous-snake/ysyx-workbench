@@ -24,8 +24,8 @@ class LSU extends Module {
   val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h0".U)(
     Seq(
-      0.U -> 0x0f.U(8.W), // 0000 1111 
-      1.U -> 0x03.U(8.W), // 0000 
+      0.U -> 0x0f.U(8.W), // 0000 1111
+      1.U -> 0x03.U(8.W), // 0000
       2.U -> 0x01.U(8.W)
     )
   )
@@ -107,17 +107,17 @@ class LSU extends Module {
   }.elsewhen(m_state === sr_wait_ready) {
     araddr := io.addr
     io.axi.arvalid := true.B
-    io.axi.araddr := io.addr
+    // io.axi.araddr := io.addr
     rdata := io.axi.rdata
   }.elsewhen(m_state === sr_wait_valid) {
     rdata := io.axi.rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
     awaddr := io.addr
-    io.axi.awaddr := io.addr
+    // io.axi.awaddr := io.addr
     wdata := io.i_data
-    io.axi.wdata := io.i_data
-    io.axi.wstrb := wmask
+    // io.axi.wdata := io.i_data
+    // io.axi.wstrb := wmask
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
   }.elsewhen(m_state === sw_wait_valid) {
@@ -130,15 +130,6 @@ class LSU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
-  io.axi.awsize := MuxLookup(io.St_T, 0.U)(
-    (
-      Seq(
-        "b10".U -> "b000".U(3.W), // sb
-        "b01".U -> "b001".U(3.W), // sh
-        "b00".U -> "b010".U(3.W) // sw
-      )
-    )
-  )
   /*
     ld_type -> Word  000//无需扩展,但需要标记
                 Half   001
@@ -153,11 +144,24 @@ class LSU extends Module {
    */
   io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
-  io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data << (io.addr(1, 0 ) << 3 ), wdata << (io.addr(1, 0 ) << 3 ) )
+  io.axi.wdata := Mux(
+    m_state === sw_wait_ready,
+    io.i_data /*<< (io.addr(1, 0) << 3)*/,
+    wdata /*<< (io.addr(1, 0) << 3)*/
+  )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
-    wmask  << io.addr(1, 0 ),  // 00 01 10 11    -> 0011, 1000  , 1100  , 0001 0000 , 0001 0100 
-    wstrb  << io.addr(1, 0 )
+    wmask << io.addr(1, 0), // 00 01 10 11    -> 0011, 1000  , 1100  , 0001 0000 , 0001 0100
+    wstrb << io.addr(1, 0)
+  )
+  io.axi.awsize := MuxLookup(io.St_T, 0.U)(
+    (
+      Seq(
+        "b10".U -> "b000".U, // sb
+        "b01".U -> "b001".U, // sh
+        "b00".U -> "b010".U // sw
+      )
+    )
   )
   io.axi.arsize := MuxLookup(io.LD_t, 0.U)(
     Seq(
@@ -168,10 +172,9 @@ class LSU extends Module {
       "b100".U -> "b000".U
     )
   )
-  val temp = io.axi.rdata 
-  val temp2 = temp >> (io.addr & (0x3.U) << 3 )
+  val temp = io.axi.rdata
+  val temp2 = temp >> (io.addr & (0x3.U) << 3)
 
-  // rdata := io.axi.rdata
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
     io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
@@ -189,18 +192,16 @@ class LSU extends Module {
   }.otherwise {
     io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
       Seq(
-        "b000".U -> temp2,
+        "b000".U -> io.axi.rdata,
         "b001".U -> Cat(
-          Fill(16, temp2(15)),
-          temp2(15, 0)
+          Fill(16, io.axi.rdata(15)),
+          io.axi.rdata(15, 0)
         ), // 读出的数据没做立即数扩展
-        "b010".U -> Cat(Fill(24, temp2(7)), temp2(7, 0)),
-        "b011".U -> Cat(Fill(16, 0.U), temp2(15, 0)),
-        "b100".U -> Cat(Fill(24, 0.U), temp2(7, 0))
-        /*MOdified*/
+        "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
+        "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
+        "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
       )
     )
-    // rdata := io.axi.rdata
-    rdata := temp2
+    rdata := io.axi.rdata
   }
 }
