@@ -168,6 +168,7 @@ class LSU extends Module {
         "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
         "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
         "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(31, 24))
+        /*MOdified*/
       )
     )
     rdata := io.axi.rdata
