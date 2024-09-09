@@ -183,7 +183,7 @@ class LSU extends Module {
         ), // 读出的数据没做立即数扩展
         "b010".U -> Cat(Fill(24, rdata(7)), rdata(7, 0)),
         "b011".U -> Cat(Fill(16, 0.U), rdata(15, 0)),
-        "b100".U -> Cat(Fill(24, 0.U), rdata(31, 24))
+        "b100".U -> Cat(Fill(24, 0.U), rdata(7, 0))
       )
     )
   }.otherwise {
