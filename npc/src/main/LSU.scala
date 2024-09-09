@@ -24,8 +24,8 @@ class LSU extends Module {
   val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h0".U)(
     Seq(
-      0.U -> 0x0f.U(8.W),
-      1.U -> 0x03.U(8.W),
+      0.U -> 0x0f.U(8.W), // 0000 1111 
+      1.U -> 0x03.U(8.W), // 0000 
       2.U -> 0x01.U(8.W)
     )
   )
@@ -145,8 +145,8 @@ class LSU extends Module {
   io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
-    wmask << io.axi.awaddr(2,0),  // 04 08 0c 10  -> 0100, 1000  , 1100  , 0001 0000 , 0001 0100 
-     wstrb << io.axi.awaddr(2, 0)
+    wmask << io.addr(2,0),  // 04 08 0c 10  -> 0100, 1000  , 1100  , 0001 0000 , 0001 0100 
+    wstrb << io.addr(2, 0)
   )
   io.axi.arsize := MuxLookup(io.LD_t, 0.U)(
     Seq(
