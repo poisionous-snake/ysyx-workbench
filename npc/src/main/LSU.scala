@@ -22,7 +22,7 @@ class LSU extends Module {
 
   /*-----wmask-----*/
   val wmask = Wire(UInt(8.W))
-  wmask := MuxLookup(io.St_T, "h0".U)(
+  wmask := MuxLookup(io.St_T, "hf".U)(
     Seq(
       0.U -> 0x0f.U(8.W),
       1.U -> 0x03.U(8.W),
