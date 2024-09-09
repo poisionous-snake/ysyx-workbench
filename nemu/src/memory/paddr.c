@@ -39,6 +39,8 @@ uint8_t* guest_to_host(paddr_t paddr) {
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return sram + paddr - CONFIG_SRAM_BASE;
   }
+  Log("Out of bound");
+  assert(0);
   return pmem + paddr - CONFIG_MBASE; 
 }
 
