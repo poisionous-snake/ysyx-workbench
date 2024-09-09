@@ -153,11 +153,11 @@ class LSU extends Module {
    */
   io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
-  io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data << (io.addr(1, 0 ) << 3 ), wdata )
+  io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data << (io.addr(1, 0 ) << 3 ), wdata << (io.addr(1, 0 ) << 3 ) )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
     wmask  << io.addr(1, 0 ),  // 00 01 10 11    -> 0011, 1000  , 1100  , 0001 0000 , 0001 0100 
-    wstrb  
+    wstrb  << io.addr(1, 0 )
   )
   io.axi.arsize := MuxLookup(io.LD_t, 0.U)(
     Seq(
