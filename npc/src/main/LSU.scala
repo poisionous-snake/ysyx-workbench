@@ -141,14 +141,14 @@ class LSU extends Module {
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
   io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
   io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
-  io.axi.arsize := MuxLookup(io.LD_t, "h0".U)(      Seq(
-        "b000".U -> "h4".U,
-        "b001".U -> "h2".U, // 读出的数据没做立即数扩展 // half 
-        "b010".U -> "h1".U,
-        "b011".U -> "h2".U, //half 
-        "b100".U -> "h1".U 
-      )
-  )
+// /  io.axi.arsize := MuxLookup(io.LD_t, "h0".U)(      Seq(
+//         "b000".U -> "h4".U,
+//         "b001".U -> "h2".U, // 读出的数据没做立即数扩展 // half 
+//         "b010".U -> "h1".U,
+//         "b011".U -> "h2".U, //half 
+//         "b100".U -> "h1".U 
+//       )
+//   )
   // rdata := io.axi.rdata
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
