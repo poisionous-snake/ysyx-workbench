@@ -130,6 +130,13 @@ class LSU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
+  io.axi.awsize := MuxLookup(io.St_T, 0.U)((
+    Seq(
+     "b10".U -> "b000".U(3.W),
+      "b01".U-> "b001".U(3.W),
+     "b00".U -> "b010".U(3.W)
+    )
+  ))
   io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
   io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
