@@ -169,7 +169,7 @@ class LSU extends Module {
     )
   )
   val temp = io.axi.rdata 
-  val temp2 = tmp >> (io.addr & (0x3.U) << 3 )
+  val temp2 = temp >> (io.addr & (0x3.U) << 3 )
 
   // rdata := io.axi.rdata
   when(m_state =/= sr_wait_valid) {
