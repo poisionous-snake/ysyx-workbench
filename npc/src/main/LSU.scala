@@ -168,6 +168,8 @@ class LSU extends Module {
       "b100".U -> "b000".U
     )
   )
+  val temp = io.axi.rdata 
+  val temp2 = tmp >> (io.addr & (0x3.U) << 3 )
 
   // rdata := io.axi.rdata
   when(m_state =/= sr_wait_valid) {
@@ -187,17 +189,18 @@ class LSU extends Module {
   }.otherwise {
     io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
       Seq(
-        "b000".U -> io.axi.rdata,
+        "b000".U -> temp2,
         "b001".U -> Cat(
-          Fill(16, io.axi.rdata(15)),
-          io.axi.rdata(15, 0)
+          Fill(16, temp2(15)),
+          temp2(15, 0)
         ), // 读出的数据没做立即数扩展
-        "b010".U -> Cat(Fill(24, io.axi.rdata(7)), io.axi.rdata(7, 0)),
-        "b011".U -> Cat(Fill(16, 0.U), io.axi.rdata(15, 0)),
-        "b100".U -> Cat(Fill(24, 0.U), io.axi.rdata(7, 0))
+        "b010".U -> Cat(Fill(24, temp2(7)), temp2(7, 0)),
+        "b011".U -> Cat(Fill(16, 0.U), temp2(15, 0)),
+        "b100".U -> Cat(Fill(24, 0.U), temp2(7, 0))
         /*MOdified*/
       )
     )
     rdata := io.axi.rdata
+    rdata := temp2
   }
 }
