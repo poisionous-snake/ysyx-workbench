@@ -14,7 +14,7 @@ SECTIONS {
   .text : {
     *(entry)
     *(.text*)
-    . = ALIGN(0x4);
+    . = ALIGN(0x8);
   } > mrom AT> mrom : text
   etext = .;
   _etext = .;
@@ -23,7 +23,7 @@ SECTIONS {
     _radata = .;
     *(.rodata*)
     *(.srodata*)
-    . = ALIGN(0x4);
+    . = ALIGN(0x8);
 
   }> mrom
   _erodata = . ;
@@ -45,7 +45,7 @@ SECTIONS {
     *(.sbss*)
     *(.scommon)
 	  _bss_end = .;
-    . = ALIGN(0x4);
+    . = ALIGN(0x8);
   }> sram AT> mrom : bss
 
   /* . = ORIGIN(sram);
