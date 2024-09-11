@@ -30,11 +30,11 @@ class Arb extends Module {
   io.out.arlen := 0.U
   io.out.arsize := 0.U
   io.out.arburst := 0.U
-  io.out.awid := 0.U
-  io.out.awlen := 0.U
-  io.out.awsize := 0.U
-  io.out.awburst := 0.U
-  io.out.wlast := 0.U
+  io.out.awid := io.lsu.awid 
+  io.out.awlen := io.lsu.awlen 
+  io.out.awsize := io.lsu.awsize
+  io.out.awburst := io.lsu.awburst 
+  io.out.wlast := io.lsu.wlast 
 
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
