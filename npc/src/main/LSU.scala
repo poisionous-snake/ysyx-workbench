@@ -199,6 +199,6 @@ class LSU extends Module {
         "b100".U -> Cat(Fill(24, 0.U), temp2(7, 0))
       )
     )
-    rdata := io.axi.rdata
+    rdata := temp2
   }
 }
