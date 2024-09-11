@@ -151,8 +151,8 @@ class LSU extends Module {
   )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
-    wmask << io.addr(1, 0), //0 , 4 , c ,  10 
-    wstrb << io.addr(1, 0)
+    wmask , //0 , 4 , c ,  10 
+    wstrb 
   )
   io.axi.awsize := MuxLookup(io.St_T, 0.U)(
     (

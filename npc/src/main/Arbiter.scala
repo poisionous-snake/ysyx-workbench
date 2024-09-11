@@ -30,6 +30,7 @@ class Arb extends Module {
   io.out.arlen := 0.U
   io.out.arsize := 0.U
   io.out.arburst := 0.U
+  /* Write transection */
   io.out.awid := io.lsu.awid 
   io.out.awlen := io.lsu.awlen 
   io.out.awsize := io.lsu.awsize
