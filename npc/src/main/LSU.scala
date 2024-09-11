@@ -143,8 +143,8 @@ class LSU extends Module {
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr /*& ~(3.U(32.W))*/, awaddr/* & ~(3.U(32.W) )*/ )
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
-    io.i_data /*<< (io.addr(1, 0) << 3)*/,
-    wdata /*<< (io.addr(1, 0) << 3)*/
+    io.i_data << (io.addr(1, 0) << 3),
+    wdata << (io.addr(1, 0) << 3)
   )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
