@@ -146,8 +146,8 @@ class LSU extends Module {
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
-    io.i_data /*<< (io.addr(1, 0) << 3)*/,
-    wdata /*<< (io.addr(1, 0) << 3)*/
+    io.i_data << (io.addr(1, 0) << 3),
+    wdata << (io.addr(1, 0) << 3)
   )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
@@ -167,13 +167,13 @@ class LSU extends Module {
     Seq(
       "b000".U -> "b010".U, // word
       "b001".U -> "b001".U, // half
-      "b010".U -> "b000".U,
-      "b011".U -> "b001".U, // half
-      "b100".U -> "b000".U
+      "b010".U -> "b000".U, // byte 
+      "b011".U -> "b001".U, // unsigned half
+      "b100".U -> "b000".U   //unsigned  byte 
     )
   )
-  val temp = io.axi.rdata
-  val temp2 = temp >> (io.addr & (0x3.U) << 3)
+  // val temp = io.axi.rdata
+  // val temp2 = temp >> (io.addr & (0x3.U) << 3)
 
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
