@@ -170,7 +170,7 @@ class LSU extends Module {
     )
   )
   val temp = io.axi.rdata
-  val temp2 = temp << (io.addr & (0x3.U) << 3)
+  val temp2 = temp >> (io.addr & (0x3.U) << 3)
 
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
