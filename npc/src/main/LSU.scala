@@ -131,19 +131,19 @@ class LSU extends Module {
      */
   }
   /*
-    ld_type -> Word  000//无需扩展,但需要标记
+    ld_type ->  Word  000//无需扩展,但需要标记
                 Half   001
                 Byte   010
                 Half Unsigned 011
                 Byte Unsigned  100
    */
   /*
-    st_type -> Word  00
+    st_type ->  Word  00
                 Half  01
                 Byte  10
    */
-  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr  , araddr )
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr  , awaddr  )
+  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr & 0.U(2.W)  , araddr & 0.U(2.W) )
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr & 0.U(2.W) , awaddr  & 0.U(2.W))
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data /*<< (io.addr(1, 0) << 3)*/,
