@@ -140,7 +140,7 @@ class LSU extends Module {
                 Byte  10
    */
   io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr/* & ~(3.U(32.W))*/, araddr/* & ~(3.U(32.W))*/)
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr & ~(3.U(32.W)), awaddr & ~(3.U(32.W) ) )
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr/* & ~(3.U(32.W))*/, awaddr/* & ~(3.U(32.W))*/)
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data << (io.addr(1, 0) << 3),
@@ -170,7 +170,7 @@ class LSU extends Module {
     )
   )
   val temp = io.axi.rdata
-  val temp2 = temp >> (io.addr & (0x3.U) << 3)
+  val temp2 = temp >> (io.addr(1,0) << 3)
 
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
