@@ -25,8 +25,8 @@ class LSU extends Module {
   wmask := MuxLookup(io.St_T, "h0".U)(
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
-      1.U -> 0x03.U(8.W), // 0000
-      2.U -> 0x01.U(8.W)
+      1.U -> 0x03.U(8.W), // 0000 0011 
+      2.U -> 0x01.U(8.W)  // 0000 0001 
     )
   )
   /* Full AXI4 initialization */
@@ -107,17 +107,14 @@ class LSU extends Module {
   }.elsewhen(m_state === sr_wait_ready) {
     araddr := io.addr
     io.axi.arvalid := true.B
-    // io.axi.araddr := io.addr
     rdata := io.axi.rdata
   }.elsewhen(m_state === sr_wait_valid) {
     rdata := io.axi.rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
     awaddr := io.addr
-    // io.axi.awaddr := io.addr
     wdata := io.i_data
-    // io.axi.wdata := io.i_data
-    // io.axi.wstrb := wmask
+    wstrb := wmask  
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
   }.elsewhen(m_state === sw_wait_valid) {
@@ -142,8 +139,8 @@ class LSU extends Module {
                 Half  01
                 Byte  10
    */
-  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr   , araddr )
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr & ~(3.U(32.W) ), awaddr  & ~(3.U(32.W) ) )
+  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr & ~(3.U(32.W)), araddr & ~(3.U(32.W)) )
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr & ~(3.U(32.W)), awaddr & ~(3.U(32.W) ) )
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data /*<< (io.addr(1, 0) << 3)*/,
@@ -151,8 +148,8 @@ class LSU extends Module {
   )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
-    wmask , //0 , 4 , c ,  10 
-    wstrb 
+    wmask << io.addr(1,0) , //0 , 4 , c ,  10 
+    wstrb << io.addr(1,0)
   )
   io.axi.awsize := MuxLookup(io.St_T, 0.U)(
     (
