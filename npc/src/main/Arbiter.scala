@@ -31,11 +31,11 @@ class Arb extends Module {
   io.out.arsize := 0.U
   io.out.arburst := 0.U
   /* Write transection */
-  io.out.awid := io.lsu.awid 
-  io.out.awlen := io.lsu.awlen 
+  io.out.awid := io.lsu.awid
+  io.out.awlen := io.lsu.awlen
   io.out.awsize := io.lsu.awsize
-  io.out.awburst := io.lsu.awburst 
-  io.out.wlast := io.lsu.wlast 
+  io.out.awburst := io.lsu.awburst
+  io.out.wlast := io.lsu.wlast
 
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
