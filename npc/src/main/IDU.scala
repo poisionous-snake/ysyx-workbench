@@ -117,9 +117,9 @@ class IDU extends Module {
     RW -> 1
    */
   val table = TruthTable( //  PC->1 RS1->0| RS2->1 IMM->0
-    Map( // Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
-      // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
-      // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+    Map(//Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
+   // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
+  // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
       Inst.LUI -> BitPat(
         "b00 0 ?   1 0 0 0 0   ???  ??   111     ??     ?    0000   10000  1 1 "
       ),
@@ -255,8 +255,6 @@ class IDU extends Module {
   regs.io.rs1 := io.i_inst(19, 15)
   regs.io.rs2 := io.i_inst(24, 20)
   regs.io.rd := io.i_inst(11, 7)
-  // regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
-  // regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
   val output = Wire(UInt(31.W))
 
   output := decoder(io.i_inst, table)
