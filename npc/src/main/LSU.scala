@@ -107,7 +107,7 @@ class LSU extends Module {
   }.elsewhen(m_state === sr_wait_ready) {
     araddr := io.addr
     io.axi.arvalid := true.B
-    rdata := io.axi.rdata
+    // rdata := io.axi.rdata
   }.elsewhen(m_state === sr_wait_valid) {
     // rdata := io.axi.rdata
     io.axi.rready := true.B
