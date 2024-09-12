@@ -26,10 +26,10 @@ class Arb extends Module {
       )
     )
   )
-  io.out.arid := 0.U
-  io.out.arlen := 0.U
-  io.out.arsize := 0.U
-  io.out.arburst := 0.U
+  io.out.arid := io.lsu.arid 
+  io.out.arlen := io.lsu.arlen 
+  io.out.arsize := io.lsu.arsize 
+  io.out.arburst := io.lsu.arburst 
   /* Write transection */
   io.out.awid := io.lsu.awid
   io.out.awlen := io.lsu.awlen
@@ -158,13 +158,10 @@ class Arb extends Module {
     io.out.araddr := araddr
     io.out.rready := rready
   }
-  // io.out.araddr := Mux()
   io.lsu.rdata := io.out.rdata
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
   io.out.araddr := Mux(io.ifu.arvalid, io.ifu.araddr, io.lsu.araddr)
   io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
-  // io.lsu.arvalid := Mux(m_state === )
-  // io.lsu.arvalid := Mux()
 }
