@@ -29,7 +29,7 @@ uint8_t* guest_to_host(paddr_t paddr) {
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return sram + paddr - CONFIG_SRAM_BASE;
   }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
-    return flash + paddr - CONFIG_FALSH_BASE;
+    return flash + paddr - CONFIG_FLASH_BASE;
   }
   return pmem + paddr - CONFIG_MBASE; 
 }
