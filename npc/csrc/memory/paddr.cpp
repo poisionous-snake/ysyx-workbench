@@ -28,6 +28,8 @@ uint8_t* guest_to_host(paddr_t paddr) {
     return mrom + paddr - CONFIG_MROM_BASE;
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return sram + paddr - CONFIG_SRAM_BASE;
+  }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
+    return flash + paddr - CONFIG_FALSH_BASE;
   }
   return pmem + paddr - CONFIG_MBASE; 
 }
@@ -67,8 +69,8 @@ void init_mrom(){
 // }
 
 void init_flash(){
-  memset(flash, rand(), CONFIG_SRAM_SIZE);
-  Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SRAM_BASE, CONFIG_SRAM_BASE + CONFIG_SRAM_SIZE); 
+  memset(flash, rand(), CONFIG_FLASH_SIZE);
+  Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_BASE + CONFIG_FLASH_SIZE); 
 }
 
 
@@ -116,7 +118,10 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
 }
 
-extern "C" void flash_read(int32_t addr, int32_t *data) { return; }
+extern "C" void flash_read(int32_t addr, int32_t *data) { 
+  *data = paddr_read(addr);
+  return; 
+}
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   //printf("mrom_read @ 0x%08x\n",addr );
