@@ -26,10 +26,10 @@ class Arb extends Module {
       )
     )
   )
-  io.out.arid := io.lsu.arid 
-  io.out.arlen := io.lsu.arlen 
-  io.out.arsize := io.lsu.arsize 
-  io.out.arburst := io.lsu.arburst 
+  io.out.arid := io.lsu.arid
+  io.out.arlen := io.lsu.arlen
+  io.out.arsize := io.lsu.arsize
+  io.out.arburst := io.lsu.arburst
   /* Write transection */
   io.out.awid := io.lsu.awid
   io.out.awlen := io.lsu.awlen
