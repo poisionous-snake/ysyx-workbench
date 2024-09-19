@@ -23,6 +23,8 @@ typedef struct {
   vaddr_t mepc;   //存放触发异常的PC
   word_t mstatus; //存放处理器的状态
   word_t mtvec;   //Machine Trap-Vector Base-Address Register
+  word_t mvendorid; 
+  word_t marchid; 
 }CSRs;
 
 typedef struct {
