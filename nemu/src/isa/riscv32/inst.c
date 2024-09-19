@@ -38,7 +38,7 @@ enum {
 
 //CTE
 static vaddr_t *csr_register(word_t imm) {
-  printf("%d", imm);
+  printf("***%d***\n", imm);
   switch (imm)
   {
   case 0x341: return &(cpu.csr.mepc);
