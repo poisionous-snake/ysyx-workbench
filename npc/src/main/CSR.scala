@@ -20,11 +20,14 @@ class CSR extends Module {
   val mcause = RegInit(0.U(32.W))
   val mtvec = RegInit(0.U(32.W))
   val mepc = RegInit(0.U(32.W))
-
+  val mvendorid = RegInit("h79737978".U(32.W))//mvendorid - 从中读出ysyx的ASCII码, 即0x79737978
+  val marchid = RegInit("h15FDEF9".U(32.W)) // 23060217 - 0x15fdef9 
   dontTouch(mstatus)
   dontTouch(mcause)
   dontTouch(mtvec)
   dontTouch(mepc)
+  dontTouch(mvendorid)
+  dontTouch(marchid)
 
   val csr_choosen = Wire(UInt(32.W))
   csr_choosen := MuxLookup(io.CSR_rs, "h0".U)(
@@ -32,7 +35,9 @@ class CSR extends Module {
       "h341".U -> mepc,
       "h342".U -> mcause,
       "h300".U -> mstatus,
-      "h305".U -> mtvec
+      "h305".U -> mtvec,
+      "hF11".U -> mvendorid,
+      "hF12".U -> marchid 
     )
   )
 

@@ -49,8 +49,34 @@ void halt(int code){
   ;
 }
 
+void welcome(){
+  uint32_t ysyx, id;
+  __asm__(
+      "csrrs %0, mvendorid, x0"     // 复制ysyx
+      : "=r"(ysyx)       
+      :
+      : "x0"             // 被修改的寄存器
+  );
+  __asm__(
+      "csrrs %0, marchid, x0"     // 复制学号
+      : "=r"(id)       
+      :
+      : "x0"             // 被修改的寄存器
+  );
+  printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
+}
+
+void init_uart(){
+  outb(SERIAL_PORT+3,0x80);
+  outb(SERIAL_PORT,0x10);   //写入Divisor Latch
+  outb(SERIAL_PORT+1,0x00); 
+  outb(SERIAL_PORT+3,0x03);
+}
+
 void _trm_init(){
+  init_uart();
   bootloader();
+  welcome();
   int ret = main(mainargs);
   halt(ret);
 }
