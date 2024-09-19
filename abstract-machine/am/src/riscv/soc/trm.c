@@ -2,6 +2,7 @@
 #include "../riscv.h"
 #include <klib-macros.h>
 #include "soc.h"
+#include "klib.h"
 
 extern char _heap_start;
 int main(const char *args);
