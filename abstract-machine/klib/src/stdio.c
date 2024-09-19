@@ -79,8 +79,8 @@ int vsprintf(char *str, const char *format, va_list args) {
                     break;
                 }
                 case 'c': {
-                   // char value = va_arg(args, int);
-                    
+                    char value = va_arg(args, int);
+                    str[count++] = value;
                     break;
                 }
                 // 其他格式指令的处理...
