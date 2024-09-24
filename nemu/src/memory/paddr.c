@@ -38,9 +38,10 @@ uint8_t* guest_to_host(paddr_t paddr) {
     return mrom + paddr - CONFIG_MROM_BASE;
   }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return sram + paddr - CONFIG_SRAM_BASE;
+  }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
+    return flash + paddr - CONFIG_FLASH_BASE;
   }
-  Log("Out of bound");
-  assert(0);
+  panic("Out of bound");
   return pmem + paddr - CONFIG_MBASE; 
 }
 

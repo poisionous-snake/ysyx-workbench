@@ -48,7 +48,9 @@ static long load_img() {
 
   fseek(fp, 0, SEEK_SET);
   /* for mrom */
-  Log("Loading image to mrom ...");
+  // Log("Loading image to mrom ...");
+  /* for flash */
+  Log("Loading image to flash ...");
   int ret = fread(guest_to_host(0x30000000), size, 1, fp);
   assert(ret == 1);
 
