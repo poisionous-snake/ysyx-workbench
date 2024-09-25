@@ -23,14 +23,16 @@
 static uint8_t *pmem[CONFIG_MSIZE] = NULL;
 static uint8_t *mrom[CONFIG_MROM_SIZE] = NULL;
 static uint8_t *sram[CONFIG_SRAM_SIZE] = NULL;
-
-
-
+static uint8_t *flash[CONFIG_FLASH_SIZE] = NULL;
+static uint8_t *psram[CONFIG_PSRAM_BASE] = NULL;
+static uint8_t *sdram[CONFIG_SDRAM_BASE] = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
 static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
+// static uint8_t psram[CONFIG_PSRAM_BASE] PG_ALIGN = {};
+// static uint8_t sdram[CONFIG_SDRAM_BASE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) {
@@ -40,12 +42,18 @@ uint8_t* guest_to_host(paddr_t paddr) {
     return sram + paddr - CONFIG_SRAM_BASE;
   }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
     return flash + paddr - CONFIG_FLASH_BASE;
-  }
+  }/*else if (in_mem(paddr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
+    return psram + paddr - CONFIG_PSRAM_BASE;
+  }else if (in_mem(paddr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
+    return sdram + paddr - CONFIG_SDRAM_BASE;
+  }*/
   panic("Out of bound");
   return pmem + paddr - CONFIG_MBASE; 
 }
 
-paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+paddr_t host_to_guest(uint8_t *haddr) { //return haddr - pmem + CONFIG_MBASE;
+ return haddr - mrom + CONFIG_MROM_BASE;
+}
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -57,7 +65,7 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
 }
 
 static void out_of_bound(paddr_t addr) {
-  return ;
+  return ; /*MODIFIED to solve problems in difftest*/
   panic("address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
 }
@@ -73,8 +81,18 @@ void init_sram() {
 }
 
 void init_flash(){
-   memset(flash, rand(), CONFIG_FLASH_SIZE);
+  // memset(flash, rand(), CONFIG_FLASH_SIZE);
   Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE + CONFIG_FLASH_SIZE);
+}
+
+void init_psram(){
+  // memset(flash, rand(), CONFIG_FLASH_SIZE);
+  //Log("psram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE + CONFIG_PSRAM_SIZE);
+}
+
+void init_sdram(){
+  // memset(flash, rand(), CONFIG_FLASH_SIZE);
+ // Log("sdram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE + CONFIG_SDRAM_SIZE);
 }
 
 void init_mem() {
@@ -87,6 +105,9 @@ void init_mem() {
   /* for ysyxSoC */
   init_mrom();
   init_sram();
+  init_flash();
+  init_psram();
+  init_sdram();
 }
 
 word_t paddr_read(paddr_t addr, int len) {

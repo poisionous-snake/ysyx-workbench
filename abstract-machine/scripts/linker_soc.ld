@@ -10,7 +10,7 @@ MEMORY {
 }
 
 SECTIONS {
-  . = ORIGIN(mrom);
+  . = ORIGIN(flash);
   .text : {
     *(entry)
     *(.text*)
@@ -51,7 +51,7 @@ SECTIONS {
   . +=  _data_section_end - _bss_end; */
   _stack_top = ALIGN(0x400);
   /*将栈区域分派到SRAM，考虑到实际成本，只使用8KB */
-  . = _stack_top +  0x1000 ;
+  . = _stack_top +  0x1000 ; // 8KB 
   _stack_pointer = .;
   end = .;
   _end = .;  
