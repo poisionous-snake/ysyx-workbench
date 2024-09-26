@@ -121,6 +121,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
   printf("flash_read @ : %x ,data: %x  \n", addr, (*data));
   *data = paddr_read(addr);
+  printf("data%x", *data);
   return; 
 }
 
