@@ -126,6 +126,6 @@ extern "C" void flash_read(int32_t addr, int32_t *data) {
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
   printf("mrom read @ 0x%08x, data %08x\n", addr, *data);
-  *data = mrom(addr);
+  *data = mrom[addr];
   return; 
 }
