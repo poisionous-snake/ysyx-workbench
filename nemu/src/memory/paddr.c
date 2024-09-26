@@ -47,7 +47,7 @@ uint8_t* guest_to_host(paddr_t paddr) {
   }else if (in_mem(paddr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
     return sdram + paddr - CONFIG_SDRAM_BASE;
   }*/
-  //panic("Address 0x%08x is out of bound.", paddr);
+  panic("Address 0x%08x is out of bound.", paddr);
   return pmem + paddr - CONFIG_MBASE; 
 }
 
