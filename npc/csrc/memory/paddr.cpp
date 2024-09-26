@@ -94,7 +94,7 @@ extern "C" int paddr_read(int raddr) {
   if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
   if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
   else {
-    printf("Not in \n")
+    printf("Not in \n");
     difftest_skip_ref();
   }
   
