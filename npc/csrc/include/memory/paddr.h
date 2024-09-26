@@ -17,8 +17,6 @@ static inline bool in_pmem(paddr_t addr){
     return true;
   }else if (in_mem(addr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
     return true;
-  }else{
-
   }
   return 0;
   // return addr - CONFIG_MBASE < CONFIG_MSIZE;
