@@ -33,7 +33,9 @@ uint8_t* guest_to_host(paddr_t paddr) {
   }
   return pmem + paddr - CONFIG_MBASE; 
 }
-paddr_t host_to_guest(uint8_t *haddr) { return haddr - pmem + CONFIG_MBASE; }
+paddr_t host_to_guest(uint8_t *haddr) {
+  return haddr - pmem + CONFIG_MBASE; 
+}
 
 static word_t pmem_read(paddr_t addr, int len) {
   word_t ret = host_read(guest_to_host(addr), len);
@@ -123,7 +125,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     printf("NOt \n ");
     difftest_skip_ref();
   }
-  if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
+  //if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
 }
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 

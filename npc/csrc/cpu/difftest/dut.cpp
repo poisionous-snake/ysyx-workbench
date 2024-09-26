@@ -87,7 +87,7 @@ void init_difftest(char *ref_so_file, long img_size, int port) {
   
   ref_difftest_memcpy(CONFIG_SRAM_BASE,  guest_to_host(CONFIG_SRAM_BASE), CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
   ref_difftest_memcpy(CONFIG_FLASH_BASE, guest_to_host(CONFIG_FLASH_BASE), CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
-  ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
+  ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF); //给ref同步状态
 }
 
 static void checkregs(CPU_state *ref, vaddr_t pc) {
