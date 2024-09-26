@@ -106,7 +106,7 @@ void init_mem() {
   init_mrom();
   init_sram();
   init_flash();
-  init_psram();
+  init_psram();//这里的写法与npc中testbench的写法不一致，为了不给自己埋坑，修改一下为好
   init_sdram();
 }
 

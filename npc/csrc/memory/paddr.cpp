@@ -93,6 +93,10 @@ extern "C" int paddr_read(int raddr) {
   uint64_t current_time;
   if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
   if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
+  else {
+    difftest_skip_ref();
+  }
+  
   if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
     difftest_skip_ref();
     if(raddr == CONFIG_RTC_MMIO + 4){
@@ -114,7 +118,9 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
   }
-  if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }
+  if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }else{
+    difftest_skip_ref();
+  }
   if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
 }
 
