@@ -119,15 +119,13 @@ extern "C" void paddr_write(int addr, int data, char mask) {
 }
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
-  printf("flash_read @ : %x ,data: %x  \n", addr, (*data));
-  *data = paddr_read(addr + 0x30000000);
-  //*data = 0x12121212;
-  printf("data%x\n", *data);
+  printf("flash read @ 0x%08x, data %08x\n", addr, *data);
+  *data = flash[addr];
   return; 
 }
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  //printf("mrom_read @ 0x%08x\n",addr );
-  *data = paddr_read(addr);
+  printf("mrom read @ 0x%08x, data %08x\n", addr, *data);
+  *data = mrom(addr);
   return; 
 }
