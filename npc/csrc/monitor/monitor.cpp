@@ -111,7 +111,7 @@ void init_monitor(int argc, char *argv[]){
 
     init_mrom();
 
-    // init_sram();
+     init_flash();
 
     /* Initialize devices. */
     init_device();
