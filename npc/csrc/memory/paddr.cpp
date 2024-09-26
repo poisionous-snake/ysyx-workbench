@@ -94,6 +94,7 @@ extern "C" int paddr_read(int raddr) {
   if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
   if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
   else {
+    printf("Not in \n")
     difftest_skip_ref();
   }
   
@@ -119,6 +120,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     default: panic("paddr_write wrong mask: %02x", mask);
   }
   if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }else{
+    printf("NOt \n ");
     difftest_skip_ref();
   }
   if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
