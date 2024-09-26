@@ -20,7 +20,8 @@ static inline bool in_pmem(paddr_t addr){
   }else{
 
   }
-  return addr - CONFIG_MBASE < CONFIG_MSIZE;
+  return 0;
+  // return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
 word_t paddr_read(paddr_t addr, int len);
