@@ -137,6 +137,7 @@ void difftest_step(vaddr_t pc) {
     is_skip_ref = false;
     return;
   }else{
+  printf("LogQQQQQQQQQQQQQ\n");
 ref_difftest_exec(1);
   }
 
