@@ -2090,7 +2090,7 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___0
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__7\n"); );
     // Init
-    VlWide<8>/*255:0*/ __Vtemp_h1dd80804__0;
+    VlWide<8>/*255:0*/ __Vtemp_h9ad5d46f__0;
     // Body
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_write_data_w 
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__accept_write)
@@ -2330,14 +2330,14 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___0
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__reg_re 
         = ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__is_write)) 
            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT____VdfgTmp_hc1925006__0));
-    __Vtemp_h1dd80804__0[0U] = (0x3fffffffU & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w);
-    __Vtemp_h1dd80804__0[1U] = 0x10001010U;
-    __Vtemp_h1dd80804__0[2U] = 0x10001014U;
-    __Vtemp_h1dd80804__0[3U] = 0x10001018U;
-    __Vtemp_h1dd80804__0[4U] = 0x10001004U;
-    __Vtemp_h1dd80804__0[5U] = 0x10001010U;
-    __Vtemp_h1dd80804__0[6U] = 0x10001000U;
-    __Vtemp_h1dd80804__0[7U] = (0x3fffffffU & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w);
+    __Vtemp_h9ad5d46f__0[0U] = (0x3fffffffU & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w);
+    __Vtemp_h9ad5d46f__0[1U] = 0x10001010U;
+    __Vtemp_h9ad5d46f__0[2U] = 0x10001014U;
+    __Vtemp_h9ad5d46f__0[3U] = 0x10001018U;
+    __Vtemp_h9ad5d46f__0[4U] = 0x10001004U;
+    __Vtemp_h9ad5d46f__0[5U] = 0x10001010U;
+    __Vtemp_h9ad5d46f__0[6U] = 0U;
+    __Vtemp_h9ad5d46f__0[7U] = (0x3fffffffU & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w);
     if (vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flash_req) {
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT____Vcellinp__mspi__in_pwdata 
             = (((0U == (0x1fU & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state) 
@@ -2364,7 +2364,7 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___0
                   & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__is_write)));
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT____Vcellinp__mspi__in_paddr 
             = (((0U == (0x1fU & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state) 
-                                 << 5U))) ? 0U : (__Vtemp_h1dd80804__0[
+                                 << 5U))) ? 0U : (__Vtemp_h9ad5d46f__0[
                                                   (((IData)(0x1fU) 
                                                     + 
                                                     (0xffU 
@@ -2377,7 +2377,7 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___0
                                                    (0x1fU 
                                                     & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state) 
                                                        << 5U))))) 
-               | (__Vtemp_h1dd80804__0[(7U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state))] 
+               | (__Vtemp_h9ad5d46f__0[(7U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state))] 
                   >> (0x1fU & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__state) 
                                << 5U))));
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT___GEN_2 
