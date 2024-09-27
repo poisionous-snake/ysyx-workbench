@@ -16,7 +16,7 @@ void VysyxSoCFull___024root__trace_chg_top_0(void* voidSelf, VerilatedFst::Buffe
     VysyxSoCFull___024root__trace_chg_sub_0((&vlSymsp->TOP), bufp);
 }
 
-extern const VlWide<8>/*255:0*/ VysyxSoCFull__ConstPool__CONST_h35dc8910_0;
+extern const VlWide<8>/*255:0*/ VysyxSoCFull__ConstPool__CONST_h45dd7910_0;
 
 void VysyxSoCFull___024root__trace_chg_sub_0(VysyxSoCFull___024root* vlSelf, VerilatedFst::Buffer* bufp) {
     if (false && vlSelf) {}  // Prevent unused
@@ -892,7 +892,7 @@ void VysyxSoCFull___024root__trace_chg_sub_0(VysyxSoCFull___024root* vlSelf, Ver
         bufp->chgIData(oldp+451,((((0U == (0x1fU & 
                                            ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state) 
                                             << 5U)))
-                                    ? 0U : (VysyxSoCFull__ConstPool__CONST_h35dc8910_0[
+                                    ? 0U : (VysyxSoCFull__ConstPool__CONST_h45dd7910_0[
                                             (((IData)(0x1fU) 
                                               + (0xffU 
                                                  & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state) 
@@ -902,7 +902,7 @@ void VysyxSoCFull___024root__trace_chg_sub_0(VysyxSoCFull___024root* vlSelf, Ver
                                                 - (0x1fU 
                                                    & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state) 
                                                       << 5U))))) 
-                                  | (VysyxSoCFull__ConstPool__CONST_h35dc8910_0[
+                                  | (VysyxSoCFull__ConstPool__CONST_h45dd7910_0[
                                      (7U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state))] 
                                      >> (0x1fU & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state) 
                                                   << 5U))))),32);
