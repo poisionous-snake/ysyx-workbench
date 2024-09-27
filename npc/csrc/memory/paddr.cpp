@@ -7,6 +7,8 @@
 #include "svdpi.h"
 #include "VysyxSoCFull.h"
 
+void difftest_skip_ref(void);
+
 #if defined(CONFIG_PMEM_MALLOC)
 static uint8_t *pmem[CONFIG_MSIZE] = NULL;
 static uint8_t *mrom[CONFIG_MROM_SIZE] = NULL;
