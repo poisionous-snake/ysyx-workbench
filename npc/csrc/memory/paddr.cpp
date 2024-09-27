@@ -135,7 +135,8 @@ extern "C" void flash_read(int32_t addr, int32_t *data) {
 }
 
 extern "C" void mrom_read(int32_t addr, int32_t *data) { 
-  *data = mrom[addr] | mrom[addr + 1] << 8 | mrom[addr + 2] << 16 | mrom[addr + 3] << 24;
+  //*data = mrom[addr] | mrom[addr + 1] << 8 | mrom[addr + 2] << 16 | mrom[addr + 3] << 24;
+  *data = paddr_read(addr);
   //printf("mrom_read at 0x%08x, data %08x\n", addr + CONFIG_MROM_BASE, *data);
   return; 
 }
