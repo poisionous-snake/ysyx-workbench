@@ -51,7 +51,7 @@ static long load_img() {
   // Log("Loading image to mrom ...");
   /* for flash */
   Log("Loading image to flash ...");
-  int ret = fread(guest_to_host(0x30000000), size, 1, fp);
+  int ret = fread(guest_to_host(0x20000000), size, 1, fp); /* */
   assert(ret == 1);
 
   fclose(fp);
