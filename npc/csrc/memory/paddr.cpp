@@ -97,7 +97,8 @@ void paddr_write(paddr_t addr, int len, word_t data) {
  
 extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
-  uint64_t current_time;
+  printf("%x\n", raddr);
+  // uint64_t current_time;
   // if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
   if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
   else {
