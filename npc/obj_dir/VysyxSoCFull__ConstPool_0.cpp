@@ -4,9 +4,9 @@
 
 #include "verilated.h"
 
-extern const VlWide<8>/*255:0*/ VysyxSoCFull__ConstPool__CONST_h45dd7910_0 = {{
+extern const VlWide<8>/*255:0*/ VysyxSoCFull__ConstPool__CONST_h35dc8910_0 = {{
     0x00000000, 0x10001010, 0x10001004, 0x10001014,
-    0x10001018, 0x10001010, 0x00000000, 0x00000000
+    0x10001018, 0x10001010, 0x00000000, 0x10001000
 }};
 
 extern const VlUnpacked<CData/*1:0*/, 128> VysyxSoCFull__ConstPool__TABLE_h00cce6e5_0 = {{
