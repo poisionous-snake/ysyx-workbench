@@ -51,7 +51,8 @@ static inline bool in_pmem(paddr_t addr) {
   }else if (in_mem(addr, CONFIG_SDRAM_SIZE, CONFIG_SDRAM_SIZE)){
     return true;
   }*/
-  return addr - CONFIG_MBASE < CONFIG_MSIZE;
+ return false;
+  //return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
 
 word_t paddr_read(paddr_t addr, int len);
