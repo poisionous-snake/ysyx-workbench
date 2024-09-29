@@ -15,7 +15,7 @@ SECTIONS {
     *(entry)
     *(.text*)
     . = ALIGN(0x4);
-  } > mrom AT> mrom : text
+  } > flash AT> flash : text
   etext = .;
   _etext = .;
   /* rodata段是程序的数据段之一 */
@@ -24,7 +24,7 @@ SECTIONS {
     *(.rodata*)
     *(.srodata*)
     . = ALIGN(0x4);
-  }> mrom
+  }> flash
   _erodata = . ;
   _data_section_src = LOADADDR(.data);
   .data : {
@@ -35,7 +35,7 @@ SECTIONS {
     *(.sdata.*)
     _data_section_end = .;
     . = ALIGN(0x4);
-  }> sram AT> mrom : data
+  }> sram AT> flash : data
   edata = .;
   _data = .; 
   .bss : {
@@ -45,7 +45,7 @@ SECTIONS {
     *(.scommon)
 	  _bss_end = .;
     . = ALIGN(0x4);
-  }> sram AT> mrom : bss
+  }> sram AT> flash : bss
 
   /* . = ORIGIN(sram);
   . +=  _data_section_end - _bss_end; */
