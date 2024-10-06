@@ -73,7 +73,7 @@ void init_mrom(){
 // }
 
 void init_flash(){
-  memset(flash, rand(), CONFIG_FLASH_SIZE);
+  //memset(flash, rand(), CONFIG_FLASH_SIZE);
   Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_BASE + CONFIG_FLASH_SIZE); 
 }
 
