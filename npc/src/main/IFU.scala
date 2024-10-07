@@ -124,14 +124,13 @@ class IFU extends Module {
     rdata := io.axi.rdata
   }
   io.o_inst := rdata
-  
+
   when(m_state === s_BeforeSK1) {
     when(io.i_valid & io.o_ready) {
       pc.io.stall := false.B // 与下一级模块握手之后，pc才会变 -> 造成的问题是
     }
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
-    io.axi.arvalid := true.B
   }.elsewhen(m_state === s_wait_ready) {
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B

@@ -47,14 +47,17 @@ SECTIONS {
     . = ALIGN(0x4);
   }> sram AT> flash : bss
 
-  /* . = ORIGIN(sram);
-  . +=  _data_section_end - _bss_end; */
-  _stack_top = ALIGN(0x400);
-  /*将栈区域分派到SRAM，考虑到实际成本，只使用8KB */
-  . = _stack_top + 0x1000; /*8KB*/ 
+  . = ORIGIN(sram);
+  . +=  _data_section_end - _bss_end;
+  _stack_top = ALIGN(0x4);
+  . = ORIGIN(sram) + LENGTH(sram);
+  /* . = _stack_top + 0x1500; */
   _stack_pointer = .;
-  end = .;
-  _end = .;  
-  _heap_start = ALIGN(0x400);
-  /* _heap_end = _heap_start + 0x400;  */
+  /* end = .; */
+  /* _end = .; */
+  /* _heap_start = ALIGN(0x10);
+  _pmem_start = .;
+  _entry_offset = 0; */
+
+  /* _heap_start = .; */
 }
