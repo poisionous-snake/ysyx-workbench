@@ -2,11 +2,11 @@ package IFU
 import chisel3._
 import chisel3.util._
 
-import DpicStub._
+// import DpicStub._
 import AXI.Signal
 import PC._
-import Fetch._
-import Sram._
+// import Fetch._
+// import Sram._
 
 class IFU extends Module {
   val io = IO(new Bundle {
@@ -41,9 +41,7 @@ class IFU extends Module {
   io.axi.wlast := false.B
 
   val pc = Module(new PC)
-  /* Multi-Cycle Processor */
-  // val out = RegInit(0.U(32.W))
-  // io.out := out
+
   io.out := pc.io.pc
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
