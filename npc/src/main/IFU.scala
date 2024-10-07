@@ -39,7 +39,7 @@ class IFU extends Module {
   io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
   io.axi.wlast := false.B
-
+   //io.axi.arvalid := true.B /*TODO*/
   val pc = Module(new PC)
 
   io.out := pc.io.pc
@@ -69,7 +69,7 @@ class IFU extends Module {
   io.axi.awaddr := 0.U
 
   /* read transaction signal */
-  io.axi.arvalid := false.B
+  io.axi.arvalid := true.B
   io.axi.rready := true.B
 
   // io.o_ready := true.B
