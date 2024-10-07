@@ -130,6 +130,7 @@ class IFU extends Module {
   }.elsewhen(m_state === s_wait_ready) {
     io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
+    io.axi.rready := true.B
   }.elsewhen(m_state === s_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
