@@ -137,7 +137,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
   *data = flash[addr] | flash[addr + 1] << 8 | flash[addr + 2] << 16 | flash[addr + 3] << 24;
-  //printf("flash_read at 0x%08x, data %08x\n", addr + CONFIG_FLASH_BASE, *data);
+  printf("flash_read at 0x%08x, data %08x\n", addr + CONFIG_FLASH_BASE, *data);
   return; 
 }
 
