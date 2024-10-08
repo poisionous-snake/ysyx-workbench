@@ -26,15 +26,16 @@ class Arb extends Module {
       )
     )
   )
-  io.out.arid := io.lsu.arid
-  io.out.arlen := io.lsu.arlen
-  io.out.arsize := io.lsu.arsize
-  io.out.arburst := "b01".U  //INCR 
+  /* Read transection */
+  io.out.arid := 0.U
+  io.out.arlen := 0.U
+  //io.out.arsize := io.lsu.arsize // arsize lsu / ifu ? /* TODO */
+  io.out.arburst := "b01".U  // INCR 
   /* Write transection */
-  io.out.awid := io.lsu.awid
-  io.out.awlen := io.lsu.awlen
-  io.out.awsize := io.lsu.awsize
-  io.out.awburst := "b01".U
+  io.out.awid := 0.U
+  io.out.awlen := 0.U
+  //io.out.awsize := io.lsu.awsize // only lsu /* TODO */
+  io.out.awburst := "b01".U  // INCR increase  
   io.out.wlast := true.B
 
   val arvalid = RegInit(io.ifu.arvalid)
@@ -80,7 +81,7 @@ class Arb extends Module {
   io.ifu.bresp := bresp
   io.ifu.bid := bid
 
-  io.lsu.arready := arready
+  io.lsu.arready := arready  // full initialization 
   io.lsu.rvalid := rvalid
   io.lsu.rdata := rdata
   io.lsu.awready := awready
@@ -112,52 +113,55 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
+    io.out.arsize := io.ifu.arsize /*TODO*/
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
-    io.out.arvalid := io.ifu.arvalid
-    io.out.araddr := io.ifu.araddr
+    // io.out.arvalid := io.ifu.arvalid
+    // io.out.araddr := io.ifu.araddr
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
 
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-    io.ifu.rdata := io.out.rdata
+    // io.ifu.rdata := io.out.rdata
     io.ifu.awready := io.out.awready
     io.ifu.wready := io.out.wready
     io.ifu.bvalid := io.out.bvalid
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-    io.ifu.rdata := io.out.rdata
+    // io.ifu.rdata := io.out.rdata
     io.ifu.awready := io.out.awready
     io.ifu.wready := io.out.wready
     io.ifu.bvalid := io.out.bvalid
   }.elsewhen(state === s_lsu) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
+    io.out.arsize := io.lsu.arsize/*TODO*/
     io.out.rready := io.lsu.rready
     io.out.bready := io.lsu.bready
-    io.out.arvalid := io.lsu.arvalid
-    io.out.araddr := io.lsu.araddr
+    // io.out.arvalid := io.lsu.arvalid
+    // io.out.araddr := io.lsu.araddr
     io.out.rready := io.lsu.rready
     io.out.bready := io.lsu.bready
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    io.lsu.rdata := io.out.rdata
+    // io.lsu.rdata := io.out.rdata
     io.lsu.awready := io.out.awready
     io.lsu.wready := io.out.wready
     io.lsu.bvalid := io.out.bvalid
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    io.lsu.rdata := io.out.rdata
+    // io.lsu.rdata := io.out.rdata
     io.lsu.awready := io.out.awready
     io.lsu.wready := io.out.wready
     io.lsu.bvalid := io.out.bvalid
   }.otherwise {
-    io.out.arvalid := arvalid
-    io.out.araddr := araddr
+    // io.out.arvalid := arvalid
+    // io.out.araddr := araddr
     io.out.rready := rready
   }
+  /* duplicate single input to multiple outputs */
   io.lsu.rdata := io.out.rdata
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
