@@ -29,7 +29,7 @@ class Arb extends Module {
   io.out.arid := io.lsu.arid
   io.out.arlen := io.lsu.arlen
   io.out.arsize := io.lsu.arsize
-  io.out.arburst := "b01".U
+  io.out.arburst := "b01".U  //INCR 
   /* Write transection */
   io.out.awid := io.lsu.awid
   io.out.awlen := io.lsu.awlen
@@ -75,7 +75,7 @@ class Arb extends Module {
   io.ifu.wready := wready
   io.ifu.bvalid := bvalid
   io.ifu.rresp := rresp
-  io.ifu.rlast := rlast
+  io.ifu.rlast := true.B
   io.ifu.rid := rid
   io.ifu.bresp := bresp
   io.ifu.bid := bid
@@ -87,7 +87,7 @@ class Arb extends Module {
   io.lsu.wready := wready
   io.lsu.bvalid := bvalid
   io.lsu.rresp := rresp
-  io.lsu.rlast := rlast
+  io.lsu.rlast := true.B
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
