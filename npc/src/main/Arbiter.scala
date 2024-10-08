@@ -29,13 +29,13 @@ class Arb extends Module {
   io.out.arid := io.lsu.arid
   io.out.arlen := io.lsu.arlen
   io.out.arsize := io.lsu.arsize
-  io.out.arburst := io.lsu.arburst
+  io.out.arburst := "b01".U
   /* Write transection */
   io.out.awid := io.lsu.awid
   io.out.awlen := io.lsu.awlen
   io.out.awsize := io.lsu.awsize
-  io.out.awburst := io.lsu.awburst
-  io.out.wlast := io.lsu.wlast
+  io.out.awburst := "b01".U
+  io.out.wlast := true.B
 
   val arvalid = RegInit(io.ifu.arvalid)
   val araddr = RegInit(io.ifu.araddr)
