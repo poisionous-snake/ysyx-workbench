@@ -53,11 +53,11 @@ class Arb extends Module {
   val awready = RegInit(io.out.awready)
   val wready = RegInit(io.out.wready)
   val bvalid = RegInit(io.out.bvalid)
-  /* Full AXI */
-  // val arid = RegInit(io.ifu.arid)
-  // val arlen = RegInit(io.ifu.arlen)
-  // val arsize = RegInit(io.ifu.arsize)
-  // val arburst = RegInit(io.ifu.arburst)
+  // /* Full AXI */
+  // // val arid = RegInit(io.ifu.arid)
+  // // val arlen = RegInit(io.ifu.arlen)
+  // // val arsize = RegInit(io.ifu.arsize)
+  // // val arburst = RegInit(io.ifu.arburst)
   val rresp = RegInit(io.out.rresp)
   val rlast = RegInit(io.out.rlast)
   val rid = RegInit(io.out.rid)
@@ -116,10 +116,6 @@ class Arb extends Module {
     io.out.arsize := io.ifu.arsize /*TODO*/
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
-    // io.out.arvalid := io.ifu.arvalid
-    // io.out.araddr := io.ifu.araddr
-    io.out.rready := io.ifu.rready
-    io.out.bready := io.ifu.bready
 
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
@@ -152,13 +148,7 @@ class Arb extends Module {
     io.lsu.bvalid := io.out.bvalid
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    // io.lsu.rdata := io.out.rdata
-    io.lsu.awready := io.out.awready
-    io.lsu.wready := io.out.wready
-    io.lsu.bvalid := io.out.bvalid
   }.otherwise {
-    // io.out.arvalid := arvalid
-    // io.out.araddr := araddr
     io.out.rready := rready
   }
   /* duplicate single input to multiple outputs */
@@ -166,6 +156,6 @@ class Arb extends Module {
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  io.out.araddr := Mux(io.ifu.arvalid, io.ifu.araddr, io.lsu.araddr)
+  io.out.araddr := Mux(io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
   io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
 }

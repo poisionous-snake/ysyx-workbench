@@ -55,8 +55,8 @@ SECTIONS {
   _stack_pointer = .;
   /* end = .; */
   /* _end = .; */
-  /* _heap_start = ALIGN(0x10);
-  _pmem_start = .;
+  _heap_start = ALIGN(0x4);
+  /* _pmem_start = .;
   _entry_offset = 0; */
 
   /* _heap_start = .; */
