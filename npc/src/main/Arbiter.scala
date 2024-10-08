@@ -29,12 +29,12 @@ class Arb extends Module {
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
-  //io.out.arsize := io.lsu.arsize // arsize lsu / ifu ? /* TODO */
+  io.out.arsize := 0.U //io.lsu.arsize // arsize lsu / ifu ? /* TODO */
   io.out.arburst := "b01".U  // INCR 
   /* Write transection */
   io.out.awid := 0.U
   io.out.awlen := 0.U
-  //io.out.awsize := io.lsu.awsize // only lsu /* TODO */
+  io.out.awsize := 0.U //io.lsu.awsize // only lsu /* TODO */
   io.out.awburst := "b01".U  // INCR increase  
   io.out.wlast := true.B
 
