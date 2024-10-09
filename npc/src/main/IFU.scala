@@ -67,8 +67,7 @@ class IFU extends Module {
 
   /* read transaction signal */
   io.axi.arvalid := false.B
-  io.axi.rready := false.B
-
+  io.axi.rready := false.B //false   ???????
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
    在IFU的这个状态可以确保不被任何事务打扰，
@@ -125,9 +124,9 @@ class IFU extends Module {
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
-    io.axi.araddr := pc.io.pc
+    //io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
-    io.axi.rready := true.B
+    // io.axi.rready := true.B
   }.elsewhen(m_state === s_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
