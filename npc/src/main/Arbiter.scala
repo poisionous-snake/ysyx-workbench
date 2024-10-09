@@ -18,7 +18,7 @@ class Arb extends Module {
         s_ifu,
         Mux((io.lsu.awvalid & io.lsu.wvalid) | io.lsu.arvalid, s_lsu, s_idle)
       ),
-      s_ifu -> Mux(io.ifu.rready & io.ifu.rvalid, s_idle, s_ifu),
+      s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
       s_lsu -> Mux(
         (io.lsu.bready & io.lsu.bvalid) | (io.lsu.rready & io.lsu.rvalid),
         s_idle,
@@ -29,13 +29,13 @@ class Arb extends Module {
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
-  io.out.arsize := 0.U // Initialization //io.lsu.arsize // arsize lsu / ifu ? /* TODO */
-  io.out.arburst := "b01".U // INCR
+  io.out.arsize := 0.U 
+  io.out.arburst := "b01".U 
   /* Write transection */
   io.out.awid := 0.U
   io.out.awlen := 0.U
-  io.out.awsize := 0.U // io.lsu.awsize // only lsu /* TODO */
-  io.out.awburst := "b01".U // INCR increase
+  io.out.awsize := 0.U 
+  io.out.awburst := "b01".U 
   io.out.wlast := true.B
 
   val arvalid = RegInit(io.ifu.arvalid)
@@ -53,19 +53,10 @@ class Arb extends Module {
   val awready = RegInit(io.out.awready)
   val wready = RegInit(io.out.wready)
   val bvalid = RegInit(io.out.bvalid)
-  // /* Full AXI */
-  // // val arid = RegInit(io.ifu.arid)
-  // // val arlen = RegInit(io.ifu.arlen)
-  // // val arsize = RegInit(io.ifu.arsize)
-  // // val arburst = RegInit(io.ifu.arburst)
+  /* Full AXI */
   val rresp = RegInit(io.out.rresp)
   val rlast = RegInit(io.out.rlast)
   val rid = RegInit(io.out.rid)
-  // val awid = RegInit(io.ifu.awid)
-  // val awlen = RegInit(io.ifu.awlen)
-  // val awsize = RegInit(io.ifu.awsize)
-  // val awburst = RegInit(io.ifu.awburst)
-  // val wlast = RegInit(io.ifu.wlast)
   val bresp = RegInit(io.out.bresp)
   val bid = RegInit(io.out.bid)
 
@@ -130,14 +121,11 @@ class Arb extends Module {
     io.out.arsize := io.lsu.arsize /*TODO*/
     io.out.rready := io.lsu.rready
     io.out.bready := io.lsu.bready
-    // io.out.arvalid := io.lsu.arvalid
-    // io.out.araddr := io.lsu.araddr
     io.out.rready := io.lsu.rready
     io.out.bready := io.lsu.bready
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    // io.lsu.rdata := io.out.rdata
     io.lsu.awready := io.out.awready
     io.lsu.wready := io.out.wready
     io.lsu.bvalid := io.out.bvalid

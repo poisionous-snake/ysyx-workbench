@@ -22,15 +22,18 @@ class IFU extends Module {
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
   })
+  
   /* for multi-cycle processor */
   val difftest_checkpoint = RegInit(false.B)
   dontTouch(difftest_checkpoint)
   difftest_checkpoint := io.i_valid & io.o_ready // good idea, but didn't work expectedly
+
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
   io.axi.arsize := 0.U(3.W)
-  io.axi.arburst := 0.U(2.W)
+  io.axi.arburst := "b01".U // INCR 
+
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
   io.axi.awsize := 0.U(3.W)
