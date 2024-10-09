@@ -74,7 +74,7 @@ class IFU extends Module {
    WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
    也就是IFU的arvalid信号始终可以置1，imem做完工作之后将rvalid置1
    */
-
+  /*      00           01               10                11      */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
   val m_state = RegInit(s_wait_ready)
@@ -100,7 +100,7 @@ class IFU extends Module {
         s_wait_ready
       ),
       s_wait_valid -> Mux(
-        io.axi.rready,
+        io.axi.rvalid ,
         s_BetweenSK12,
         s_wait_valid
       ),
