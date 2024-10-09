@@ -67,7 +67,7 @@ class IFU extends Module {
 
   /* read transaction signal */
   io.axi.arvalid := false.B
-  io.axi.rready := true.B
+  io.axi.rready := false.B
 
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
