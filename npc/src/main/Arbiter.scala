@@ -10,8 +10,8 @@ class Arb extends Module {
     val out = new Signal.AXI
   })
   val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
-  val state = RegInit(s_ifu)
-  state := MuxLookup(state, s_ifu)(
+  val state = RegInit(s_idle)
+  state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid,
