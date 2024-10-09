@@ -2,11 +2,8 @@ package IFU
 import chisel3._
 import chisel3.util._
 
-// import DpicStub._
 import AXI.Signal
 import PC._
-// import Fetch._
-// import Sram._
 
 class IFU extends Module {
   val io = IO(new Bundle {
@@ -39,7 +36,7 @@ class IFU extends Module {
   io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
   io.axi.wlast := false.B
-   //io.axi.arvalid := true.B /*TODO*/
+
   val pc = Module(new PC)
 
   io.out := pc.io.pc
@@ -70,7 +67,7 @@ class IFU extends Module {
 
   /* read transaction signal */
   io.axi.arvalid := false.B
-  io.axi.rready := false.B
+  io.axi.rready := true.B
 
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
