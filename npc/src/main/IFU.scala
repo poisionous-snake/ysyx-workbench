@@ -137,5 +137,5 @@ class IFU extends Module {
     io.o_ready := false.B
   }
   io.axi.arvalid := m_state === s_wait_ready
-  io.axi.arready := true.B 
+  io.axi.rready := true.B 
 }
