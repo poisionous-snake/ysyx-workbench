@@ -22,7 +22,7 @@ class IFU extends Module {
     val i_ready = Input(Bool()) // from idu
     val o_ready = Output(Bool()) // to wbu
   })
-  
+
   /* for multi-cycle processor */
   val difftest_checkpoint = RegInit(false.B)
   dontTouch(difftest_checkpoint)
@@ -32,7 +32,7 @@ class IFU extends Module {
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
   io.axi.arsize := 0.U(3.W)
-  io.axi.arburst := "b01".U // INCR 
+  io.axi.arburst := "b01".U  //INCR 
 
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
@@ -73,9 +73,6 @@ class IFU extends Module {
   val m_state = RegInit(s_wait_ready)
   io.o_ready := m_state === s_BeforeSK1
   io.o_valid := m_state === s_BetweenSK12
-  /*
-   araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
-   */
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
   io.axi.araddr := Mux((m_state === s_wait_ready), pc.io.pc, 0.U)
@@ -88,7 +85,7 @@ class IFU extends Module {
         s_BeforeSK1
       ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
       s_wait_ready -> Mux(
-        io.axi.arvalid & io.axi.arready,
+        io.axi.arready,
         s_wait_valid,
         s_wait_ready
       ),
