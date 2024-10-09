@@ -76,7 +76,7 @@ class Arb extends Module {
   io.ifu.wready := wready
   io.ifu.bvalid := bvalid
   io.ifu.rresp := rresp
-  io.ifu.rlast := true.B
+  io.ifu.rlast := false.B
   io.ifu.rid := rid
   io.ifu.bresp := bresp
   io.ifu.bid := bid
