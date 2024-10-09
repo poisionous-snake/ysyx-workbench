@@ -129,11 +129,13 @@ class IFU extends Module {
     io.o_ready := true.B // ready to pre module
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
-    io.axi.arvalid := true.B
+    // io.axi.arvalid := true.B
     // io.axi.rready := true.B
   }.elsewhen(m_state === s_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
   }
+  io.axi.arvalid := m_state === s_wait_ready
+  io.axi.arready := true.B 
 }
