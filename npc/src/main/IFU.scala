@@ -51,7 +51,6 @@ class IFU extends Module {
         "b111".U -> io.dnpc_CSR
       )
     )
-  pc.io.stall := true.B // pc 一直阻塞
   pc.io.PCSrc := io.PCSrc_J | io.PCSrc_B | io.isECALL | io.isMRET
   pc.io.dnpc := dnpc
   io.out := pc.io.pc
@@ -65,15 +64,6 @@ class IFU extends Module {
   io.axi.wstrb := 0.U
   io.axi.awaddr := 0.U
 
-  /* read transaction signal */-> 
-  /// io.axi.arvalid := false.B
-  /// io.axi.rready := false.B // false   ???????
-  /*
-   ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
-   在IFU的这个状态可以确保不被任何事务打扰，
-   WBU 和 其他模块的输入不变， 并对IDU的valid信号为0
-   也就是IFU的arvalid信号始终可以置1，imem做完工作之后将rvalid置1
-   */
   /*      00           01               10                11      */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
@@ -117,7 +107,7 @@ class IFU extends Module {
   }
   io.o_inst := rdata
 
-  pc.io.stall := ((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
+  pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
 
   io.axi.arvalid := m_state === s_wait_ready
   io.axi.rready := true.B
