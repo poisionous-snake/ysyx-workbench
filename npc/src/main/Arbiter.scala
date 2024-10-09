@@ -29,13 +29,13 @@ class Arb extends Module {
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
-  io.out.arsize := 0.U //io.lsu.arsize // arsize lsu / ifu ? /* TODO */
-  io.out.arburst := 0.U  // INCR 
+  io.out.arsize := 0.U // Initialization //io.lsu.arsize // arsize lsu / ifu ? /* TODO */
+  io.out.arburst := "b01".U  // INCR 
   /* Write transection */
   io.out.awid := 0.U
   io.out.awlen := 0.U
   io.out.awsize := 0.U //io.lsu.awsize // only lsu /* TODO */
-  io.out.awburst := 0.U  // INCR increase  
+  io.out.awburst := "b01".U  // INCR increase  
   io.out.wlast := true.B
 
   val arvalid = RegInit(io.ifu.arvalid)
@@ -113,7 +113,7 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := io.ifu.arsize /*TODO*/
+    io.out.arsize := "b010".U//io.ifu.arsize /*TODO*/
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
 
