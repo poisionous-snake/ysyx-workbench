@@ -113,7 +113,7 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U//io.ifu.arsize /*TODO*/  // the length of a instruction is always 32  // 区分transfer 和 transection
+    io.out.arsize := "b010".U//io.ifu.arsize /*TODO*/  // the length of a instruction is always 32 4-byte  // 区分transfer 和 transection
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
 
