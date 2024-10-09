@@ -100,7 +100,7 @@ class IFU extends Module {
         s_wait_ready
       ),
       s_wait_valid -> Mux(
-        io.axi.rvalid & io.axi.rready,
+        io.axi.rready,
         s_BetweenSK12,
         s_wait_valid
       ),
