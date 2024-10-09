@@ -65,9 +65,9 @@ class IFU extends Module {
   io.axi.wstrb := 0.U
   io.axi.awaddr := 0.U
 
-  /* read transaction signal */
-  io.axi.arvalid := false.B
-  io.axi.rready := false.B //false   ???????
+  /* read transaction signal */-> 
+  /// io.axi.arvalid := false.B
+  /// io.axi.rready := false.B // false   ???????
   /*
    ifu与内部模块的两次握手发生在IFU的工作周期，也就是betweenSK12期间
    在IFU的这个状态可以确保不被任何事务打扰，
@@ -78,14 +78,14 @@ class IFU extends Module {
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
   val m_state = RegInit(s_wait_ready)
-  io.o_ready := false.B
+  io.o_ready := m_state === s_BeforeSK1
   io.o_valid := m_state === s_BetweenSK12
   /*
    araddr不需要通过 再次通过 araddr输出 因为数据已经被存在了PC寄存器之中
    */
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
-  io.axi.araddr := Mux((m_state ===s_wait_ready),  pc.io.pc, 0.U)
+  io.axi.araddr := Mux((m_state === s_wait_ready), pc.io.pc, 0.U)
   io.o_inst := rdata
   m_state := MuxLookup(m_state, s_wait_valid)(
     List(
@@ -100,7 +100,7 @@ class IFU extends Module {
         s_wait_ready
       ),
       s_wait_valid -> Mux(
-        io.axi.rvalid ,
+        io.axi.rvalid,
         s_BetweenSK12,
         s_wait_valid
       ),
@@ -117,25 +117,8 @@ class IFU extends Module {
   }
   io.o_inst := rdata
 
+  pc.io.stall := ((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
 
-// /  when(io.axi.arvalid && io.axi.arready){
-//     io.axi.ar
-//   }
-  val rready = RegInit(false.B)
-  when(m_state === s_BeforeSK1) {
-    when(io.i_valid & io.o_ready) {
-      pc.io.stall := false.B // 与下一级模块握手之后，pc才会变 -> 造成的问题是
-    }
-    io.o_ready := true.B // ready to pre module
-    /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === s_wait_ready) {
-    // io.axi.arvalid := true.B
-    // io.axi.rready := true.B
-  }.elsewhen(m_state === s_wait_valid) {
-    io.axi.rready := true.B
-  }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
-  }
   io.axi.arvalid := m_state === s_wait_ready
-  io.axi.rready := true.B 
+  io.axi.rready := true.B
 }

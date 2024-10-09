@@ -30,12 +30,12 @@ class Arb extends Module {
   io.out.arid := 0.U
   io.out.arlen := 0.U
   io.out.arsize := 0.U // Initialization //io.lsu.arsize // arsize lsu / ifu ? /* TODO */
-  io.out.arburst := "b01".U  // INCR 
+  io.out.arburst := "b01".U // INCR
   /* Write transection */
   io.out.awid := 0.U
   io.out.awlen := 0.U
-  io.out.awsize := 0.U //io.lsu.awsize // only lsu /* TODO */
-  io.out.awburst := "b01".U  // INCR increase  
+  io.out.awsize := 0.U // io.lsu.awsize // only lsu /* TODO */
+  io.out.awburst := "b01".U // INCR increase
   io.out.wlast := true.B
 
   val arvalid = RegInit(io.ifu.arvalid)
@@ -81,7 +81,7 @@ class Arb extends Module {
   io.ifu.bresp := bresp
   io.ifu.bid := bid
 
-  io.lsu.arready := arready  // full initialization 
+  io.lsu.arready := arready // full initialization
   io.lsu.rvalid := rvalid
   io.lsu.rdata := rdata
   io.lsu.awready := awready
@@ -113,7 +113,7 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U//io.ifu.arsize /*TODO*/  // the length of a instruction is always 32 4-byte  // 区分transfer 和 transection
+    io.out.arsize := "b010".U // io.ifu.arsize /*TODO*/  // the length of a instruction is always 32 4-byte  // 区分transfer 和 transection
     io.out.rready := io.ifu.rready
     io.out.bready := io.ifu.bready
 
@@ -127,7 +127,7 @@ class Arb extends Module {
   }.elsewhen(state === s_lsu) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
-    io.out.arsize := io.lsu.arsize/*TODO*/
+    io.out.arsize := io.lsu.arsize /*TODO*/
     io.out.rready := io.lsu.rready
     io.out.bready := io.lsu.bready
     // io.out.arvalid := io.lsu.arvalid
