@@ -130,7 +130,7 @@ class IFU extends Module {
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_wait_ready) {
     io.axi.arvalid := true.B
-    io.axi.rready := true.B
+    // io.axi.rready := true.B
   }.elsewhen(m_state === s_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
