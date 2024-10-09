@@ -117,6 +117,11 @@ class IFU extends Module {
   }
   io.o_inst := rdata
 
+
+// /  when(io.axi.arvalid && io.axi.arready){
+//     io.axi.ar
+//   }
+  val rready = RegInit(false.B)
   when(m_state === s_BeforeSK1) {
     when(io.i_valid & io.o_ready) {
       pc.io.stall := false.B // 与下一级模块握手之后，pc才会变 -> 造成的问题是
@@ -126,7 +131,7 @@ class IFU extends Module {
   }.elsewhen(m_state === s_wait_ready) {
     //io.axi.araddr := pc.io.pc
     io.axi.arvalid := true.B
-    // io.axi.rready := true.B
+    rready := true.B
   }.elsewhen(m_state === s_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
