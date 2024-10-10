@@ -42,7 +42,7 @@ class Top extends Module {
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
   arb.io.out <> io.master
-
+  io.master.arsize := "b010".U
   /* Multi-Cycle Processor */
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
 
