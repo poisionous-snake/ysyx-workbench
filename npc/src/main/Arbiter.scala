@@ -134,6 +134,9 @@ class Arb extends Module {
   }.otherwise {
     io.out.rready := rready
     io.ifu.arready := false.B
+    io.ifu.rvalid := false.B
+    io.lsu.awready := false.B 
+    io.lsu.wready := false.B
   }
   /* duplicate single input to multiple outputs */
   io.lsu.rdata := io.out.rdata
