@@ -133,7 +133,7 @@ class Arb extends Module {
     io.lsu.rvalid := io.out.rvalid
   }.otherwise {
     io.out.rready := rready
-    io.lsu.arready := false.B
+    io.ifu.arready := false.B
   }
   /* duplicate single input to multiple outputs */
   io.lsu.rdata := io.out.rdata
