@@ -109,6 +109,6 @@ class IFU extends Module {
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
 
-  io.axi.arvalid := m_state === s_wait_ready
+  io.axi.arvalid := m_state === s_wait_ready 
   io.axi.rready := true.B
 }
