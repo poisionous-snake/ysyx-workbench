@@ -667,7 +667,7 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         CData/*7:0*/ ysyxSoCFull__DOT__bitrev__DOT__data;
         CData/*2:0*/ ysyxSoCFull__DOT__bitrev__DOT__cnt;
         CData/*0:0*/ ysyxSoCFull__DOT__bitrev__DOT__out;
-        CData/*3:0*/ __VdfgTmp_h952e481b__0;
+        CData/*3:0*/ __VdfgTmp_h48026f80__0;
         CData/*2:0*/ __VdfgTmp_ha17ae98a__0;
         CData/*6:0*/ __Vtableidx1;
         CData/*1:0*/ __Vtableidx3;
