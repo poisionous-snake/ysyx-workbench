@@ -27,7 +27,7 @@ class Top extends Module {
   io.slave.rvalid := false.B
   io.slave.rresp := 0.U(2.W)
   io.slave.rdata := 0.U(32.W)
-  io.slave.rlast := false.B
+  io.slave.rlast := true.B
   io.slave.rid := 0.U(4.W)
 
   val stub = Module(new DpicStub)

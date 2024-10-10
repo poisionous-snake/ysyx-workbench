@@ -79,7 +79,7 @@ class Arb extends Module {
   io.lsu.wready := wready
   io.lsu.bvalid := bvalid
   io.lsu.rresp := rresp
-  io.lsu.rlast := false.B
+  io.lsu.rlast := true.B
   io.lsu.rid := rid
   io.lsu.bresp := bresp
   io.lsu.bid := bid
