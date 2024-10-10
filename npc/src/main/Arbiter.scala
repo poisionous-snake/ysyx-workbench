@@ -67,7 +67,7 @@ class Arb extends Module {
   io.ifu.wready := wready
   io.ifu.bvalid := bvalid
   io.ifu.rresp := rresp
-  io.ifu.rlast := false.B
+  io.ifu.rlast := true.B
   io.ifu.rid := rid
   io.ifu.bresp := bresp
   io.ifu.bid := bid
@@ -85,7 +85,6 @@ class Arb extends Module {
   io.lsu.bid := bid
   // 写通道全部分配给lsu
   //   output          input
-  io.out.arvalid := false.B 
   io.out.awvalid := io.lsu.awvalid
   io.lsu.awready := io.out.awready
   io.out.wvalid := io.lsu.wvalid
@@ -116,8 +115,6 @@ class Arb extends Module {
     io.ifu.bvalid := io.out.bvalid
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-
-    io.out.arvalid := io.ifu.arvalid
   }.elsewhen(state === s_lsu) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
@@ -134,8 +131,6 @@ class Arb extends Module {
     io.lsu.bvalid := io.out.bvalid
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-
-    io.out.arvalid := io.lsu.arvalid
   }.otherwise {
     io.out.rready := rready
   }
@@ -145,5 +140,5 @@ class Arb extends Module {
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
   io.out.araddr := Mux(io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
-  // io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
+  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
 }
