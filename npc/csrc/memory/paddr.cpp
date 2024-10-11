@@ -128,7 +128,10 @@ extern "C" void paddr_write(int addr, int data, char mask) {
     case 0x00: return;
     default: panic("paddr_write wrong mask: %02x", mask);
   }
-  if (likely(in_pmem(addr))) { host_write(guest_to_host(addr), len, data); return; }else{
+  if (likely(in_pmem(addr))) {
+    host_write(guest_to_host(addr), len, data);
+    return;
+  }else {
     printf("NOt \n ");
     difftest_skip_ref();
   }

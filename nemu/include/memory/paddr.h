@@ -46,9 +46,10 @@ static inline bool in_pmem(paddr_t addr) {
     return true;
   }else if (in_mem(addr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
     return true;
-  }/*else if (in_mem(addr, CONFIG_PSRAM_SIZE, CONFIG_PSRAM_SIZE)){
+  }
+  /*else if (in_mem(addr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
     return true;
-  }else if (in_mem(addr, CONFIG_SDRAM_SIZE, CONFIG_SDRAM_SIZE)){
+  }else if (in_mem(addr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
     return true;
   }*/
  return false;
