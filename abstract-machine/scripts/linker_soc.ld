@@ -14,8 +14,8 @@ SECTIONS {
   .text : {
     *(entry)
     *(.text*)
-    . = ALIGN(0x4);
-  } > flash AT> flash : text
+    . = ALIGN(0x10);
+  }> flash/* : text */
   etext = .;
   _etext = .;
   /* rodata段是程序的数据段之一 */
@@ -23,11 +23,12 @@ SECTIONS {
     _radata = .;
     *(.rodata*)
     *(.srodata*)
-    . = ALIGN(0x4);
+    . = ALIGN(0x10);
   }> flash
   _erodata = . ;
-  _data_section_src = LOADADDR(.data);
+  /*_data_section_src = LOADADDR(.data);*/
   .data : {
+    _data_section_src = LOADADDR(.data);
     _data_section_start = .;
     *(.data)
     *(.data.*)
@@ -44,7 +45,7 @@ SECTIONS {
     *(.sbss*)
     *(.scommon)
 	  _bss_end = .;
-    . = ALIGN(0x4);
+    . = ALIGN(0x10);
   }> sram AT> flash : bss
 
   . = ORIGIN(sram);
@@ -55,7 +56,7 @@ SECTIONS {
   _stack_pointer = .;
   /* end = .; */
   /* _end = .; */
-  _heap_start = ALIGN(0x4);
+  /* _heap_start = ALIGN(0x4); */
   /* _pmem_start = .;
   _entry_offset = 0; */
 
