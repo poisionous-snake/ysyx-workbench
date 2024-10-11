@@ -113,10 +113,4 @@ class IFU extends Module {
   io.axi.arvalid := m_state === s_wait_ready 
 
   io.axi.rready := true.B
-  // io.axi.rready := ((m_state === s_wait_ready) || (m_state === s_wait_valid))
-  // val rready = RegInit(false.B)
-  // when(m_state === s_wait_ready){
-  //   rready :=  io.axi.arready && io.axi.arvalid
-  // }
-  // io.axi.rready := rready
 }

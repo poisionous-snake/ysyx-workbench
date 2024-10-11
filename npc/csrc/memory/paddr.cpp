@@ -97,24 +97,9 @@ void paddr_write(paddr_t addr, int len, word_t data) {
  
 extern void difftest_skip_ref(void);
 extern "C" int paddr_read(int raddr) {
-  printf("%x\n", raddr);
-  // uint64_t current_time;
-  // if(raddr == CONFIG_SERIAL_MMIO) {return 0; }
-  if(likely(in_pmem(raddr))) {return host_read(guest_to_host(raddr), 4); }
-  else {
-    printf("Not in \n");
-    difftest_skip_ref();
+  if(likely(in_pmem(raddr))) {
+    return host_read(guest_to_host(raddr), 4); 
   }
-  
-  // if(raddr == CONFIG_RTC_MMIO || raddr == CONFIG_RTC_MMIO + 4 ){
-  //   difftest_skip_ref();
-  //   if(raddr == CONFIG_RTC_MMIO + 4){
-  //     return current_time >> 32; 
-  //   }else{
-  //     current_time = get_time();
-  //     return current_time;
-  //   }
-  // }
   return 0;
 }
 
@@ -131,11 +116,7 @@ extern "C" void paddr_write(int addr, int data, char mask) {
   if (likely(in_pmem(addr))) {
     host_write(guest_to_host(addr), len, data);
     return;
-  }else {
-    printf("NOt \n ");
-    difftest_skip_ref();
   }
-  //if(addr == CONFIG_SERIAL_MMIO) {difftest_skip_ref(); putc(data, stderr); return;}
 }
 
 extern "C" void flash_read(int32_t addr, int32_t *data) { 
