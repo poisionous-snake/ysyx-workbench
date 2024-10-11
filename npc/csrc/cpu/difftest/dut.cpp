@@ -133,7 +133,7 @@ void difftest_step(vaddr_t pc) {
     cpu.gpr[14] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14;
     cpu.gpr[15] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15;
     cpu.pc = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg + 4  ;
-    ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
+    // ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
     is_skip_ref = false;
     printf("000000000000000000\n");
     return;
