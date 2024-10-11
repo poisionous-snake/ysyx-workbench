@@ -37,7 +37,7 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   if(ref_r->gpr[13] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_13) { Log("a3:REF %0x, NPC %0x",ref_r->gpr[13],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_13); return false;}
   if(ref_r->gpr[14] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14) { Log("a4:REF %0x, NPC %0x",ref_r->gpr[14],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14); return false;}
   if(ref_r->gpr[15] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15) { Log("a5:REF %0x, NPC %0x",ref_r->gpr[15],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15); return false;}
-  // CHECKPC;
+  CHECKPC;
   // CHECKDIFF(mstatus);
   // CHECKDIFF(mcause);
   // CHECKDIFF(mepc);
