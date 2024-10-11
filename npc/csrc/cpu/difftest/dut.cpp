@@ -139,7 +139,7 @@ void difftest_step(vaddr_t pc) {
   //   return;
   // }else{
   //   printf("LogQQQQQQQQQQQQQ\n");
-  //   ref_difftest_exec(1);
+  ref_difftest_exec(1);
   // }
 
   /* while (1) {
