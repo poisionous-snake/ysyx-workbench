@@ -18,7 +18,7 @@
 }
 
 bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
-  //CHECKPC;
+  CHECKPC;
   //MUTLTI_CYCLE_CHECKPC;
   //printf("pc ref: %8x, pc dut: %8x\n", ref_r->pc, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
   if(ref_r->gpr[ 0] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_0 ) { Log("$0:REF %0x, NPC %0x",ref_r->gpr[ 0],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_0 ); return false;}
