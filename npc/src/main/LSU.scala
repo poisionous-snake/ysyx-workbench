@@ -117,6 +117,7 @@ class LSU extends Module {
     wstrb := wmask
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
+    io.axi.bready := true.B
   }.elsewhen(m_state === sw_wait_valid) {
     io.axi.bready := true.B
   }.elsewhen(m_state === s_BetweenSK12) {
@@ -178,6 +179,7 @@ class LSU extends Module {
     )
   )
   io.axi.rready := true.B
+  
   val temp = io.axi.rdata
   val temp2 =
     temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
