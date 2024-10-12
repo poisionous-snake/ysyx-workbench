@@ -9,20 +9,27 @@ class Arb extends Module {
     val lsu = Flipped(new Signal.AXI)
     val out = new Signal.AXI
   })
-  val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
+  /*   00         01     10      */
+  // val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
+  val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid,
         s_ifu,
-        Mux((io.lsu.awvalid & io.lsu.wvalid) | io.lsu.arvalid, s_lsu, s_idle)
+        Mux(io.lsu.awvalid & io.lsu.wvalid, s_lsu_write, Mux(io.lsu.arvalid, s_lsu_read, s_idle))
       ),
       s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
-      s_lsu -> Mux(
-        io.lsu.bvalid | io.lsu.rvalid,
+      s_lsu_write -> Mux(
+        io.lsu.bvalid,
         s_idle,
-        s_lsu
+        s_lsu_write
+      ),
+      s_lsu_read -> Mux(
+        io.lsu.rvalid,
+        s_idle,
+        s_lsu_read
       )
     )
   )
