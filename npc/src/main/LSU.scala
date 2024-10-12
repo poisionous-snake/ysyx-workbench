@@ -177,6 +177,7 @@ class LSU extends Module {
       "b100".U -> "b000".U // unsigned  byte
     )
   )
+  io.axi.rready := true.B
   val temp = io.axi.rdata
   val temp2 =
     temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
