@@ -11,6 +11,7 @@ class Arb extends Module {
   })
   /*   00         01     10      */
   // val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
+  /*   00         01        10            11     */
   val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
@@ -22,7 +23,7 @@ class Arb extends Module {
       ),
       s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
       s_lsu_write -> Mux(
-        io.lsu.bvalid,
+        io.lsu.bvalid & io.lsu.bready,
         s_idle,
         s_lsu_write
       ),
