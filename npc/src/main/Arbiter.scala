@@ -122,7 +122,7 @@ class Arb extends Module {
     io.ifu.bvalid := io.out.bvalid
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-  }.elsewhen(state === s_lsu) {
+  }.elsewhen((state === s_lsu_read) || (state === s_lsu_write)) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.arsize := io.lsu.arsize /*TODO*/
