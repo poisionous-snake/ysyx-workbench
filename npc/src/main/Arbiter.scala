@@ -152,7 +152,7 @@ class Arb extends Module {
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  io.out.araddr := Mux((state === s_lsu)|| io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
+  io.out.araddr := Mux((state === s_lsu_write)|| (state === s_lsu_read)|| io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
   io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid  // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1 
   // when(io.lsu.arvalid )
 }
