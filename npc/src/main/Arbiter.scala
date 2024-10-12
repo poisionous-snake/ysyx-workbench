@@ -20,7 +20,7 @@ class Arb extends Module {
       ),
       s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
       s_lsu -> Mux(
-        (io.lsu.bready & io.lsu.bvalid) | (io.lsu.rready & io.lsu.rvalid),
+        io.lsu.bvalid | io.lsu.rvalid,
         s_idle,
         s_lsu
       )
@@ -135,6 +135,8 @@ class Arb extends Module {
     io.out.rready := rready
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
+    io.lsu.arready  := false.B 
+    io.lsu.rvalid := false.B
     io.lsu.awready := false.B 
     io.lsu.wready := false.B
   }
@@ -144,5 +146,6 @@ class Arb extends Module {
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
   io.out.araddr := Mux((state === s_lsu)|| io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
-  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid
+  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid  // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1 
+  when(io.lsu.arvalid )
 }
