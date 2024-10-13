@@ -14,8 +14,8 @@ class Arb extends Module {
   /*   00         01        10            11     */
   val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
-  val next_state = WireDefault(state)
-  next_state := MuxLookup(state, s_idle)(
+  // val next_state = WireDefault(state)
+  state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid ,
@@ -92,7 +92,7 @@ class Arb extends Module {
 
   io.lsu.bresp := io.out.bresp
 
-  when(next_state === s_ifu) {
+  when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
     io.out.arsize := "b010".U
@@ -101,7 +101,7 @@ class Arb extends Module {
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
     // state := s_ifu
-  }.elsewhen((next_state === s_lsu_read) || (next_state === s_lsu_write)) {
+  }.elsewhen((state === s_lsu_read) || (state === s_lsu_write)) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.arsize := io.lsu.arsize
@@ -111,6 +111,8 @@ class Arb extends Module {
     io.lsu.rvalid := io.out.rvalid
     // state := s_lsu_read
   }.otherwise {
+    io.out.araddr := 0.U 
+    io.out.arvalid := false.B 
     io.out.rready := false.B
     io.out.bready := false.B
     io.ifu.arready := false.B
@@ -126,11 +128,11 @@ class Arb extends Module {
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  io.out.araddr := Mux(
-    (state === s_lsu_write) || (state === s_lsu_read) || io.lsu.arvalid,
-    io.lsu.araddr,
-    io.ifu.araddr
-  )
-  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1
-  io.out.awvalid := io.lsu.awvalid
+  // io.out.araddr := Mux(
+  //   (state === s_lsu_write) || (state === s_lsu_read) || io.lsu.arvalid,
+  //   io.lsu.araddr,
+  //   io.ifu.araddr
+  // )
+  // io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1
+  // io.out.awvalid := io.lsu.awvalid
 }
