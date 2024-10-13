@@ -44,13 +44,12 @@ class LSU extends Module {
   io.axi.wvalid := false.B
   io.axi.arvalid := false.B
   io.axi.rready := false.B
-  io.axi.bready := true.B
+  io.axi.bready := false.B
 
   /*     000              001                010            011              100               101     */
   val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(6)
   val m_state = RegInit(s_BeforeSK1)
-  io.axi.bready := m_state === sw_wait_valid
   val awaddr = RegInit(0.U(32.W))
   val araddr = RegInit(0.U(32.W))
   val rdata = RegInit(0.U(32.W))
@@ -166,7 +165,7 @@ class LSU extends Module {
       "b001".U -> "b001".U, // half
       "b010".U -> "b000".U, // byte
       "b011".U -> "b001".U, // unsigned half
-      "b100".U -> "b000".U // unsigned  byte
+      "b100".U -> "b000".U  // unsigned byte
     )
   )
 
