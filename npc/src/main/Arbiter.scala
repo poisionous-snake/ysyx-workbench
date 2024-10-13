@@ -100,7 +100,7 @@ class Arb extends Module {
 
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-    state := s_ifu
+    // state := s_ifu
   }.elsewhen((next_state === s_lsu_read) || (next_state === s_lsu_write)) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
@@ -109,7 +109,7 @@ class Arb extends Module {
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    state := s_lsu_read
+    // state := s_lsu_read
   }.otherwise {
     io.out.rready := false.B
     io.out.bready := false.B
@@ -119,7 +119,7 @@ class Arb extends Module {
     io.lsu.rvalid := false.B
     io.lsu.awready := false.B
     io.lsu.wready := false.B
-    state := s_idle
+    // state := s_idle
   }
   /* duplicate single input to multiple outputs */
   io.lsu.rdata := io.out.rdata
