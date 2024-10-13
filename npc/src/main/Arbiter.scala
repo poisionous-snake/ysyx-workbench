@@ -46,51 +46,29 @@ class Arb extends Module {
   io.out.awburst := "b01".U 
   io.out.wlast := true.B
 
-  val arvalid = RegInit(io.ifu.arvalid)
-  val araddr = RegInit(io.ifu.araddr)
-  val rready = RegInit(io.ifu.rready)
-  val awvalid = RegInit(io.ifu.awvalid)
-  val awaddr = RegInit(io.ifu.awaddr)
-  val wvalid = RegInit(io.ifu.wvalid)
-  val wdata = RegInit(io.ifu.wdata)
-  val wstrb = RegInit(io.ifu.wstrb)
-  val bready = RegInit(io.ifu.bready)
-  val arready = RegInit(io.out.arready)
-  val rvalid = RegInit(io.out.rvalid)
-  val rdata = RegInit(io.out.rdata)
-  val awready = RegInit(io.out.awready)
-  val wready = RegInit(io.out.wready)
-  val bvalid = RegInit(io.out.bvalid)
-  /* Full AXI */
-  val rresp = RegInit(io.out.rresp)
-  val rlast = RegInit(io.out.rlast)
-  val rid = RegInit(io.out.rid)
-  val bresp = RegInit(io.out.bresp)
-  val bid = RegInit(io.out.bid)
+  io.ifu.arready := 0.U
+  io.ifu.rvalid  := 0.U
+  io.ifu.rdata   := 0.U
+  io.ifu.awready := 0.U
+  io.ifu.wready  := 0.U
+  io.ifu.bvalid  := 0.U
+  io.ifu.rresp   := 0.U
+  io.ifu.rlast   := true.B
+  io.ifu.rid     := 0.U
+  io.ifu.bresp   := 0.U
+  io.ifu.bid     := 0.U
 
-  io.ifu.arready := arready
-  io.ifu.rvalid := rvalid
-  io.ifu.rdata := rdata
-  io.ifu.awready := awready
-  io.ifu.wready := wready
-  io.ifu.bvalid := bvalid
-  io.ifu.rresp := rresp
-  io.ifu.rlast := true.B
-  io.ifu.rid := rid
-  io.ifu.bresp := bresp
-  io.ifu.bid := bid
-
-  io.lsu.arready := arready // full initialization
-  io.lsu.rvalid := rvalid
-  io.lsu.rdata := rdata
-  io.lsu.awready := awready
-  io.lsu.wready := wready
-  io.lsu.bvalid := bvalid
-  io.lsu.rresp := rresp
-  io.lsu.rlast := true.B
-  io.lsu.rid := rid
-  io.lsu.bresp := bresp
-  io.lsu.bid := bid
+  io.lsu.arready := 0.U
+  io.lsu.rvalid  := 0.U
+  io.lsu.rdata   := 0.U
+  io.lsu.awready := 0.U
+  io.lsu.wready  := 0.U
+  io.lsu.bvalid  := 0.U
+  io.lsu.rresp   := 0.U
+  io.lsu.rlast   := true.B
+  io.lsu.rid     := 0.U
+  io.lsu.bresp   := 0.U
+  io.lsu.bid     := 0.U
   // 写通道全部分配给lsu
   //   output          input
   io.out.awvalid := io.lsu.awvalid
@@ -140,7 +118,7 @@ class Arb extends Module {
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
   }.otherwise {
-    io.out.rready := rready
+    io.out.rready := false.B
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
     io.lsu.arready  := false.B 
