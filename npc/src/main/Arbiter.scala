@@ -109,7 +109,7 @@ class Arb extends Module {
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    state := Mux(next_state === s_lsu_read, s_lsu_read, s_lsu_read)
+    state := s_lsu_read
   }.otherwise {
     io.out.rready := false.B
     io.out.bready := false.B
