@@ -19,7 +19,11 @@ class Arb extends Module {
       s_idle -> Mux(
         io.ifu.arvalid,
         s_ifu,
-        Mux(io.lsu.awvalid & io.lsu.wvalid, s_lsu_write, Mux(io.lsu.arvalid, s_lsu_read, s_idle))
+        Mux(
+          io.lsu.awvalid & io.lsu.wvalid,
+          s_lsu_write,
+          Mux(io.lsu.arvalid, s_lsu_read, s_idle)
+        )
       ),
       s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
       s_lsu_write -> Mux(
@@ -37,39 +41,38 @@ class Arb extends Module {
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
-  io.out.arsize := 0.U 
-  io.out.arburst := "b01".U 
+  io.out.arsize := 0.U
+  io.out.arburst := "b01".U
   /* Write transection */
   io.out.awid := 0.U
   io.out.awlen := 0.U
-  io.out.awsize := 0.U 
-  io.out.awburst := "b01".U 
+  io.out.awsize := 0.U
+  io.out.awburst := "b01".U
   io.out.wlast := true.B
 
   io.ifu.arready := 0.U
-  io.ifu.rvalid  := 0.U
-  io.ifu.rdata   := 0.U
-  io.ifu.rresp   := 0.U 
-  io.ifu.rlast   := true.B 
-  
-  io.ifu.awready := 0.U
-  io.ifu.wready  := 0.U
-  io.ifu.bvalid  := 0.U
+  io.ifu.rvalid := 0.U
+  io.ifu.rdata := 0.U
+  io.ifu.rresp := 0.U
+  io.ifu.rlast := true.B
 
-  io.ifu.rid     := 0.U
-  io.ifu.bresp   := 0.U
-  io.ifu.bid     := 0.U
+  io.ifu.awready := 0.U
+  io.ifu.wready := 0.U
+  io.ifu.bvalid := 0.U
+
+  io.ifu.rid := 0.U
+  io.ifu.bresp := 0.U
+  io.ifu.bid := 0.U
 
   io.lsu.arready := 0.U
-  io.lsu.rvalid  := 0.U
-  io.lsu.rdata   := 0.U
+  io.lsu.rvalid := 0.U
+  io.lsu.rdata := 0.U
 
+  io.lsu.rresp := 0.U
+  io.lsu.rlast := true.B
+  io.lsu.rid := 0.U
 
-  io.lsu.rresp   := 0.U
-  io.lsu.rlast   := true.B
-  io.lsu.rid     := 0.U
-  
-  io.lsu.bid     := 0.U
+  io.lsu.bid := 0.U
 
   // 写通道全部分配给lsu
   //   output          input
@@ -87,12 +90,10 @@ class Arb extends Module {
 
   io.lsu.bresp := io.out.bresp
 
-  // 读通道视状态机决定
-
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U 
+    io.out.arsize := "b010".U
     io.out.rready := io.ifu.rready
 
     io.ifu.arready := io.out.arready
@@ -100,7 +101,7 @@ class Arb extends Module {
   }.elsewhen((state === s_lsu_read) || (state === s_lsu_write)) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
-    io.out.arsize := io.lsu.arsize 
+    io.out.arsize := io.lsu.arsize
     io.out.rready := io.lsu.rready
 
     io.lsu.arready := io.out.arready
@@ -110,9 +111,9 @@ class Arb extends Module {
     io.out.bready := true.B
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
-    io.lsu.arready  := false.B 
+    io.lsu.arready := false.B
     io.lsu.rvalid := false.B
-    io.lsu.awready := false.B 
+    io.lsu.awready := false.B
     io.lsu.wready := false.B
   }
   /* duplicate single input to multiple outputs */
@@ -120,7 +121,11 @@ class Arb extends Module {
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  io.out.araddr := Mux((state === s_lsu_write)|| (state === s_lsu_read)|| io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
-  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid  // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1 
-  io.out.awvalid := io.lsu.awvalid 
+  io.out.araddr := Mux(
+    (state === s_lsu_write) || (state === s_lsu_read) || io.lsu.arvalid,
+    io.lsu.araddr,
+    io.ifu.araddr
+  )
+  io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1
+  io.out.awvalid := io.lsu.awvalid
 }

@@ -165,7 +165,7 @@ class LSU extends Module {
       "b001".U -> "b001".U, // half
       "b010".U -> "b000".U, // byte
       "b011".U -> "b001".U, // unsigned half
-      "b100".U -> "b000".U  // unsigned byte
+      "b100".U -> "b000".U // unsigned byte
     )
   )
 

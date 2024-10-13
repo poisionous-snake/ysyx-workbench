@@ -32,7 +32,7 @@ class IFU extends Module {
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
   io.axi.arsize := 0.U(3.W)
-  io.axi.arburst := "b01".U  //INCR 
+  io.axi.arburst := "b01".U // INCR
 
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
@@ -105,10 +105,10 @@ class IFU extends Module {
   }
   io.o_inst := rdata
 
-  pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
+  pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
 
   io.axi.araddr := pc.io.pc
-  io.axi.arvalid := m_state === s_wait_ready 
+  io.axi.arvalid := m_state === s_wait_ready
 
   io.axi.rready := true.B
 }
