@@ -28,7 +28,7 @@ class Arb extends Module {
         s_lsu_write
       ),
       s_lsu_read -> Mux(
-        io.lsu.rvalid,
+        io.lsu.rvalid & io.lsu.rready,
         s_idle,
         s_lsu_read
       )
