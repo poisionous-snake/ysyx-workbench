@@ -14,7 +14,8 @@ class Arb extends Module {
   /*   00         01        10            11     */
   val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
-  state := MuxLookup(state, s_idle)(
+  val next_state = WireDefault(state)
+  next_state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.ifu.arvalid ,
@@ -38,6 +39,7 @@ class Arb extends Module {
       )
     )
   )
+  state := next_state
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
@@ -90,7 +92,7 @@ class Arb extends Module {
 
   io.lsu.bresp := io.out.bresp
 
-  when(state === s_ifu) {
+  when(next_state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
     io.out.arsize := "b010".U
@@ -98,7 +100,7 @@ class Arb extends Module {
 
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-  }.elsewhen((state === s_lsu_read) || (state === s_lsu_write)) {
+  }.elsewhen((next_state === s_lsu_read) || (next_state === s_lsu_write)) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.arsize := io.lsu.arsize
