@@ -107,8 +107,8 @@ class Arb extends Module {
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
   }.otherwise {
-    io.out.rready := true.B
-    io.out.bready := true.B
+    io.out.rready := false.B
+    io.out.bready := false.B
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
     io.lsu.arready := false.B
