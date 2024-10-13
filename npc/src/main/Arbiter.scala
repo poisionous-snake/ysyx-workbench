@@ -69,6 +69,7 @@ class Arb extends Module {
   io.lsu.rid     := 0.U
   io.lsu.bresp   := 0.U
   io.lsu.bid     := 0.U
+  
   // 写通道全部分配给lsu
   //   output          input
   io.out.awvalid := io.lsu.awvalid
@@ -118,7 +119,8 @@ class Arb extends Module {
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
   }.otherwise {
-    io.out.rready := false.B
+    io.out.rready := true.B
+    io.out.bready := true.B
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
     io.lsu.arready  := false.B 
@@ -133,5 +135,6 @@ class Arb extends Module {
   io.ifu.rresp := io.out.rresp
   io.out.araddr := Mux((state === s_lsu_write)|| (state === s_lsu_read)|| io.lsu.arvalid, io.lsu.araddr, io.ifu.araddr)
   io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid  // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1 
+  io.out.awvalid := io.lsu.awvalid 
   // when(io.lsu.arvalid )
 }

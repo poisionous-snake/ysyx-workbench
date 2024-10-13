@@ -42,7 +42,6 @@ class IFU extends Module {
 
   val pc = Module(new PC)
 
-  io.out := pc.io.pc
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -75,9 +74,7 @@ class IFU extends Module {
   io.o_valid := m_state === s_BetweenSK12
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
-  // io.axi.araddr := Mux((m_state === s_wait_ready), pc.io.pc, 0.U)
-  io.axi.araddr := pc.io.pc 
-  io.o_inst := rdata
+
   m_state := MuxLookup(m_state, s_wait_valid)(
     List(
       s_BeforeSK1 -> Mux(
@@ -110,6 +107,7 @@ class IFU extends Module {
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1))  // 和WBU握手之后pc才发生变化
 
+  io.axi.araddr := pc.io.pc
   io.axi.arvalid := m_state === s_wait_ready 
 
   io.axi.rready := true.B

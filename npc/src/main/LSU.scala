@@ -46,9 +46,6 @@ class LSU extends Module {
   io.axi.rready := false.B
   io.axi.bready := true.B
 
-  io.o_ready := false.B
-  io.o_valid := false.B
-
   /*     000              001                010            011              100               101     */
   val s_BeforeSK1 :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(6)
@@ -100,16 +97,14 @@ class LSU extends Module {
       ) // 和下一级握手
     )
   )
-  when(m_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === sr_wait_ready) {
+
+  io.o_ready := m_state === s_BeforeSK1
+  io.o_valid := m_state === s_BetweenSK12
+
+  when(m_state === sr_wait_ready) {
     araddr := io.addr
     io.axi.arvalid := true.B
-    // rdata := io.axi.rdata
   }.elsewhen(m_state === sr_wait_valid) {
-    // rdata := io.axi.rdata
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
     awaddr := io.addr
@@ -120,26 +115,22 @@ class LSU extends Module {
     io.axi.bready := true.B
   }.elsewhen(m_state === sw_wait_valid) {
     io.axi.bready := true.B
-  }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
-    io.o_valid := true.B
-    /*
-    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
-    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
-     */
   }
+
   /*
-    ld_type ->  Word  000//无需扩展,但需要标记
+    ld_type ->  Word  000    (无需再次操作,但需要标记)
                 Half   001
                 Byte   010
                 Half Unsigned 011
                 Byte Unsigned  100
    */
+
   /*
     st_type ->  Word  00
                 Half  01
                 Byte  10
    */
+
   io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
   io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
   io.axi.wdata := Mux(
@@ -178,8 +169,7 @@ class LSU extends Module {
       "b100".U -> "b000".U // unsigned  byte
     )
   )
-  io.axi.rready := true.B
-  
+
   val temp = io.axi.rdata
   val temp2 =
     temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
