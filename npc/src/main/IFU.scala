@@ -83,12 +83,12 @@ class IFU extends Module {
         s_BeforeSK1
       ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
       s_wait_ready -> Mux(
-        io.axi.arready,
+        io.axi.arvalid & io.axi.arready,
         s_wait_valid,
         s_wait_ready
       ),
       s_wait_valid -> Mux(
-        io.axi.rvalid,
+        io.axi.rvalid & io.axi.rready,
         s_BetweenSK12,
         s_wait_valid
       ),

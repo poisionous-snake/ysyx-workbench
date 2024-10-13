@@ -17,7 +17,7 @@ class Arb extends Module {
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
-        io.ifu.arvalid,
+        io.ifu.arvalid ,
         s_ifu,
         Mux(
           io.lsu.awvalid & io.lsu.wvalid,
