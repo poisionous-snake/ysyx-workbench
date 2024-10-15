@@ -63,147 +63,149 @@ void VysyxSoCFull___024root___eval_act(VysyxSoCFull___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___eval_act\n"); );
 }
 
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__2(VysyxSoCFull___024root* vlSelf) {
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__2\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__0\n"); );
     // Body
-    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cmd 
-        = vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd;
-    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__addr 
-        = vlSelf->ysyxSoCFull__DOT__psram__DOT__addr;
-    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cnt 
-        = vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt;
-    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__state 
-        = vlSelf->ysyxSoCFull__DOT__psram__DOT__state;
-    if (vlSelf->ysyxSoCFull__DOT___asic_psram_ce_n) {
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cmd = 0U;
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__addr = 0U;
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cnt = 0U;
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__state = 0U;
-    } else {
-        if ((0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))) {
-            vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cmd 
-                = ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_mode_is_qpi)
-                    ? ((0xf0U & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd) 
-                                 << 4U)) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din))
-                    : ((0xfeU & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd) 
-                                 << 1U)) | (1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din))));
-        }
-        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__cmd_last_cycle 
-            = ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_mode_is_qpi)
-                ? (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))
-                : (7U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt)));
-        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__addr_last_cycle 
-            = (5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt));
-        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__wait_last_cycle 
-            = (6U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt));
-        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___addr_T_8 
-            = (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
-        if (vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_8) {
-            if ((1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))) {
-                vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__addr 
-                    = (0xffffffU & ((IData)(1U) + vlSelf->ysyxSoCFull__DOT__psram__DOT__addr));
-            }
-        } else if (vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___addr_T_8) {
-            vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__addr 
-                = ((0xfffff0U & (vlSelf->ysyxSoCFull__DOT__psram__DOT__addr 
-                                 << 4U)) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din));
-        }
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cnt 
-            = (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_8)
-                 ? (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))
-                 : ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_1)
-                     ? (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__wait_last_cycle)
-                     : ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___addr_T_8)
-                         ? (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__addr_last_cycle)
-                         : ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___enter_qpi_T_4) 
-                            & (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__cmd_last_cycle)))))
-                ? 0U : (7U & ((IData)(1U) + (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))));
-        vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__state 
-            = ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__d_en)
-                ? ((7U != (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt)) 
-                   << 2U) : ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_1)
-                              ? ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__wait_last_cycle)
-                                  ? 4U : 2U) : ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_8)
-                                                 ? 3U
-                                                 : 
-                                                ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___addr_T_8)
-                                                  ? 
-                                                 ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__addr_last_cycle)
-                                                   ? 
-                                                  (2U 
-                                                   | (0x38U 
-                                                      == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd)))
-                                                   : 1U)
-                                                  : 
-                                                 ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___enter_qpi_T_4) 
-                                                  & (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT__cmd_last_cycle))))));
-    }
+    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__qpi_mode 
+        = vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode;
+    vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__qpi_mode 
+        = ((~ (IData)(vlSelf->ysyxSoCFull__DOT___asic_psram_ce_n)) 
+           & ((2U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)) 
+              | (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode)));
 }
 
-void VysyxSoCFull___024root____Vdpiimwrap_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read_TOP(IData/*31:0*/ addr, IData/*31:0*/ &rdata);
-void VysyxSoCFull___024root____Vdpiimwrap_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_write_TOP(IData/*31:0*/ addr, CData/*7:0*/ wdata);
-
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__3(VysyxSoCFull___024root* vlSelf) {
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__4(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__3\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__4\n"); );
     // Init
-    IData/*31:0*/ __Vtask_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read__3__rdata;
-    __Vtask_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read__3__rdata = 0;
-    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__data;
-    __Vdly__ysyxSoCFull__DOT__psram__DOT__data = 0;
+    CData/*7:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code = 0;
+    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count = 0;
+    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__state;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__state = 0;
+    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__addr;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__addr = 0;
+    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer = 0;
     // Body
-    __Vdly__ysyxSoCFull__DOT__psram__DOT__data = vlSelf->ysyxSoCFull__DOT__psram__DOT__data;
-    vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_mode_is_qpi 
-        = ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_mode_is_qpi) 
-           | ((0x35U == ((0xfeU & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd) 
-                                   << 1U)) | (1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din)))) 
-              & ((0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)) 
-                 & (7U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt)))));
-    if ((((0xebU == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd)) 
-          & ((2U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)) 
-             & (6U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt)))) 
-         | ((0x38U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd)) 
-            & ((3U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)) 
-               & (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt)))))) {
-        if ((0xebU == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd))) {
-            VysyxSoCFull___024root____Vdpiimwrap_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read_TOP(vlSelf->ysyxSoCFull__DOT__psram__DOT__addr, __Vtask_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read__3__rdata);
-            vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                = __Vtask_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_read__3__rdata;
-        } else if (VL_LIKELY((0x38U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd)))) {
-            VysyxSoCFull___024root____Vdpiimwrap_ysyxSoCFull__DOT__psram__DOT__psram_cmd__DOT__psram_write_TOP(vlSelf->ysyxSoCFull__DOT__psram__DOT__addr, 
-                                                                                ((0xf0U 
-                                                                                & (vlSelf->ysyxSoCFull__DOT__psram__DOT__data 
-                                                                                << 4U)) 
-                                                                                | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din)));
-        } else {
-            VL_WRITEF("Unsupport command: %xh\n\n",
-                      8,vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd);
-            Verilated::runFlushCallbacks();
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer 
+        = vlSelf->ysyxSoCFull__DOT__psram__DOT__data_buffer;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__addr = vlSelf->ysyxSoCFull__DOT__psram__DOT__addr;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count 
+        = vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code 
+        = vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code;
+    __Vdly__ysyxSoCFull__DOT__psram__DOT__state = vlSelf->ysyxSoCFull__DOT__psram__DOT__state;
+    if (vlSelf->ysyxSoCFull__DOT___asic_psram_ce_n) {
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer = 0U;
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code = 0U;
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count = 0U;
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__state = 0U;
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__addr = 0U;
+    } else {
+        if ((5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))) {
+            __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                = (vlSelf->ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                   << 4U);
+        } else if ((3U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))) {
+            __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                = ((vlSelf->ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                    << 4U) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din));
+        } else if (((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)) 
+                    & (3U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count)))) {
+            __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                = ((vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_rdata 
+                    << 0x18U) | ((0xff0000U & (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_rdata 
+                                               << 8U)) 
+                                 | ((0xff00U & (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_rdata 
+                                                >> 8U)) 
+                                    | (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_rdata 
+                                       >> 0x18U))));
+        }
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_22 
+            = (0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_3 
+            = (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_24 
+            = (1U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_16 
+            = (6U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_12 
+            = (5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_20 
+            = (7U != (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_23 
+            = (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_22) 
+                & (((7U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count)) 
+                    & (~ (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode))) 
+                   | ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_3) 
+                      & (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode))))
+                ? ((0x35U == ((0xfeU & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code) 
+                                        << 1U)) | (1U 
+                                                   & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din))))
+                    ? 2U : 1U) : 0U);
+        if (vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_22) {
+            __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code 
+                = ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode)
+                    ? ((0xf0U & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code) 
+                                 << 4U)) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din))
+                    : ((0xfeU & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code) 
+                                 << 1U)) | (1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din))));
+        }
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count 
+            = (7U & (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode) 
+                      & (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_22))
+                      ? (1U & (~ (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_3)))
+                      : ((((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_24) 
+                           | (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___state_T_28)) 
+                          & ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT___state_T_28)
+                              ? (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_16)
+                              : (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_12)))
+                          ? 0U : ((IData)(1U) + (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count)))));
+        vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___GEN 
+            = (0x4080U | (((0xfc0000U & (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_23) 
+                                          << 0x15U) 
+                                         | ((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_23) 
+                                            << 0x12U))) 
+                           | (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_20)
+                                ? 5U : 0U) << 0xfU)) 
+                          | (((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_16) 
+                              << 0xcU) | ((((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_20)
+                                             ? 3U : 0U) 
+                                           << 9U) | 
+                                          ((((IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_12)
+                                              ? ((0xebU 
+                                                  == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code))
+                                                  ? 4U
+                                                  : 3U)
+                                              : 1U) 
+                                            << 3U) 
+                                           | (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_23))))));
+        __Vdly__ysyxSoCFull__DOT__psram__DOT__state 
+            = ((0x17U >= (0x1fU & ((IData)(3U) * (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))))
+                ? (7U & (vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___GEN 
+                         >> (0x1fU & ((IData)(3U) * (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state)))))
+                : 0U);
+        if (vlSelf->ysyxSoCFull__DOT__psram__DOT__unnamedblk1__DOT___state_T_24) {
+            __Vdly__ysyxSoCFull__DOT__psram__DOT__addr 
+                = ((vlSelf->ysyxSoCFull__DOT__psram__DOT__addr 
+                    << 4U) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din));
         }
     }
-    if ((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))) {
-        __Vdly__ysyxSoCFull__DOT__psram__DOT__data 
-            = (((0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))
-                 ? ((0xf000000U & (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                                   << 0x18U)) | ((0xff0000U 
-                                                  & (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                                                     << 8U)) 
-                                                 | ((0xff00U 
-                                                     & (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                                                        >> 8U)) 
-                                                    | (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                                                       >> 0x18U))))
-                 : vlSelf->ysyxSoCFull__DOT__psram__DOT__data) 
-               << 4U);
-    } else if ((3U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))) {
-        __Vdly__ysyxSoCFull__DOT__psram__DOT__data 
-            = ((vlSelf->ysyxSoCFull__DOT__psram__DOT__data 
-                << 4U) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__din));
-    }
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__data = __Vdly__ysyxSoCFull__DOT__psram__DOT__data;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__data_buffer 
+        = __Vdly__ysyxSoCFull__DOT__psram__DOT__data_buffer;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__control_code 
+        = __Vdly__ysyxSoCFull__DOT__psram__DOT__control_code;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__addr = __Vdly__ysyxSoCFull__DOT__psram__DOT__addr;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__data_count 
+        = __Vdly__ysyxSoCFull__DOT__psram__DOT__data_count;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__state = __Vdly__ysyxSoCFull__DOT__psram__DOT__state;
+    vlSelf->ysyxSoCFull__DOT__psram__DOT___state_T_28 
+        = (4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
 }
 
 extern const VlUnpacked<CData/*0:0*/, 2048> VysyxSoCFull__ConstPool__TABLE_h10c88e1c_0;
@@ -213,10 +215,10 @@ extern const VlUnpacked<VlWide<3>/*79:0*/, 16> VysyxSoCFull__ConstPool__TABLE_h1
 extern const VlUnpacked<CData/*7:0*/, 256> VysyxSoCFull__ConstPool__TABLE_hccb3c341_0;
 extern const VlUnpacked<SData/*9:0*/, 256> VysyxSoCFull__ConstPool__TABLE_he38796ec_0;
 
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__5(VysyxSoCFull___024root* vlSelf) {
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__6(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__5\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__6\n"); );
     // Init
     SData/*10:0*/ __Vtableidx4;
     __Vtableidx4 = 0;
@@ -2164,10 +2166,10 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__5(VysyxSoCFull___0
             : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__srx_pad));
 }
 
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__6(VysyxSoCFull___024root* vlSelf) {
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__6\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__7\n"); );
     // Body
     vlSelf->ysyxSoCFull__DOT__flash__DOT__addr = vlSelf->__Vdly__ysyxSoCFull__DOT__flash__DOT__addr;
     vlSelf->ysyxSoCFull__DOT__flash__DOT__cmd = vlSelf->__Vdly__ysyxSoCFull__DOT__flash__DOT__cmd;
@@ -2176,29 +2178,19 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__6(VysyxSoCFull___0
     vlSelf->ysyxSoCFull__DOT__flash__DOT__state = vlSelf->__Vdly__ysyxSoCFull__DOT__flash__DOT__state;
 }
 
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__7(VysyxSoCFull___024root* vlSelf) {
-    if (false && vlSelf) {}  // Prevent unused
-    VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__7\n"); );
-    // Body
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__addr = vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__addr;
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__cmd = vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cmd;
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt = vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__cnt;
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__state = vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__psram__DOT___enter_qpi_T_4 
-        = (0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
-    vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_8 
-        = (3U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
-    vlSelf->ysyxSoCFull__DOT__psram__DOT___valid_T_1 
-        = (2U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
-    vlSelf->ysyxSoCFull__DOT__psram__DOT__d_en = (4U 
-                                                  == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
-}
-
 VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__8(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__8\n"); );
+    // Body
+    vlSelf->ysyxSoCFull__DOT__psram__DOT__qpi_mode 
+        = vlSelf->__Vdly__ysyxSoCFull__DOT__psram__DOT__qpi_mode;
+}
+
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__9(VysyxSoCFull___024root* vlSelf) {
+    if (false && vlSelf) {}  // Prevent unused
+    VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__9\n"); );
     // Body
     vlSelf->ysyxSoCFull__DOT__bitrev__DOT__out = vlSelf->__Vdly__ysyxSoCFull__DOT__bitrev__DOT__out;
     vlSelf->ysyxSoCFull__DOT__bitrev__DOT__data = vlSelf->__Vdly__ysyxSoCFull__DOT__bitrev__DOT__data;
@@ -2229,10 +2221,10 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_comb__TOP__0(VysyxSoCFull___024r
 
 extern const VlWide<8>/*255:0*/ VysyxSoCFull__ConstPool__CONST_h45dd7910_0;
 
-VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__9(VysyxSoCFull___024root* vlSelf) {
+VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__10(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
-    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__9\n"); );
+    VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___nba_sequent__TOP__10\n"); );
     // Init
     VlWide<8>/*255:0*/ __Vtemp_h019fa24e__0;
     // Body
@@ -3471,75 +3463,74 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_comb__TOP__2(VysyxSoCFull___024r
               & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__qspi_dio__en0)) 
              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__qspi_dio__en0)) 
             & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__qspi_dio__en0)) 
-           | ((((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
-                 ? 0xfU : 0U) & (((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
-                                   ? ((0U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__cnt))
-                                       ? (vlSelf->ysyxSoCFull__DOT__psram__DOT___psram_cmd_rdata 
-                                          >> 4U) : 
-                                      (vlSelf->ysyxSoCFull__DOT__psram__DOT__data 
-                                       >> 0x1cU)) : 0U) 
-                                 & ((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
+           | ((((5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
+                 ? 0xfU : 0U) & (((5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
+                                   ? (vlSelf->ysyxSoCFull__DOT__psram__DOT__data_buffer 
+                                      >> 0x1cU) : 0U) 
+                                 & ((5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
                                      ? 0xfU : 0U))) 
-              & ((4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
+              & ((5U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state))
                   ? 0xfU : 0U)));
 }
 
-void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___024root* vlSelf);
 void VysyxSoCFull___024root___nba_sequent__TOP__1(VysyxSoCFull___024root* vlSelf);
-void VysyxSoCFull___024root___nba_sequent__TOP__4(VysyxSoCFull___024root* vlSelf);
+void VysyxSoCFull___024root___nba_sequent__TOP__2(VysyxSoCFull___024root* vlSelf);
+void VysyxSoCFull___024root___nba_sequent__TOP__3(VysyxSoCFull___024root* vlSelf);
+void VysyxSoCFull___024root___nba_sequent__TOP__5(VysyxSoCFull___024root* vlSelf);
 
 void VysyxSoCFull___024root___eval_nba(VysyxSoCFull___024root* vlSelf) {
     if (false && vlSelf) {}  // Prevent unused
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___eval_nba\n"); );
     // Body
-    if (vlSelf->__VnbaTriggered.at(2U)) {
+    if (vlSelf->__VnbaTriggered.at(4U)) {
         VysyxSoCFull___024root___nba_sequent__TOP__0(vlSelf);
     }
-    if (vlSelf->__VnbaTriggered.at(3U)) {
+    if (vlSelf->__VnbaTriggered.at(2U)) {
         VysyxSoCFull___024root___nba_sequent__TOP__1(vlSelf);
     }
-    if (vlSelf->__VnbaTriggered.at(4U)) {
+    if (vlSelf->__VnbaTriggered.at(3U)) {
         VysyxSoCFull___024root___nba_sequent__TOP__2(vlSelf);
-        vlSelf->__Vm_traceActivity[2U] = 1U;
+    }
+    if (vlSelf->__VnbaTriggered.at(6U)) {
+        VysyxSoCFull___024root___nba_sequent__TOP__3(vlSelf);
     }
     if (vlSelf->__VnbaTriggered.at(5U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__3(vlSelf);
-        vlSelf->__Vm_traceActivity[3U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__4(vlSelf);
+        vlSelf->__Vm_traceActivity[2U] = 1U;
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__4(vlSelf);
-        vlSelf->__Vm_traceActivity[4U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__5(vlSelf);
+        vlSelf->__Vm_traceActivity[3U] = 1U;
     }
     if (vlSelf->__VnbaTriggered.at(1U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__5(vlSelf);
-        vlSelf->__Vm_traceActivity[5U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__6(vlSelf);
+        vlSelf->__Vm_traceActivity[4U] = 1U;
     }
     if (vlSelf->__VnbaTriggered.at(2U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__6(vlSelf);
-        vlSelf->__Vm_traceActivity[6U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__7(vlSelf);
+        vlSelf->__Vm_traceActivity[5U] = 1U;
     }
     if (vlSelf->__VnbaTriggered.at(4U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__7(vlSelf);
-        vlSelf->__Vm_traceActivity[7U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__8(vlSelf);
     }
     if (vlSelf->__VnbaTriggered.at(3U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__8(vlSelf);
-        vlSelf->__Vm_traceActivity[8U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__9(vlSelf);
+        vlSelf->__Vm_traceActivity[6U] = 1U;
     }
     if ((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U))) {
         VysyxSoCFull___024root___nba_comb__TOP__0(vlSelf);
     }
     if (vlSelf->__VnbaTriggered.at(0U)) {
-        VysyxSoCFull___024root___nba_sequent__TOP__9(vlSelf);
-        vlSelf->__Vm_traceActivity[9U] = 1U;
+        VysyxSoCFull___024root___nba_sequent__TOP__10(vlSelf);
+        vlSelf->__Vm_traceActivity[7U] = 1U;
     }
     if ((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U))) {
         VysyxSoCFull___024root___nba_comb__TOP__1(vlSelf);
-        vlSelf->__Vm_traceActivity[0xaU] = 1U;
+        vlSelf->__Vm_traceActivity[8U] = 1U;
     }
-    if ((((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U)) 
-          | vlSelf->__VnbaTriggered.at(4U)) | vlSelf->__VnbaTriggered.at(5U))) {
+    if (((vlSelf->__VnbaTriggered.at(0U) | vlSelf->__VnbaTriggered.at(1U)) 
+         | vlSelf->__VnbaTriggered.at(5U))) {
         VysyxSoCFull___024root___nba_comb__TOP__2(vlSelf);
     }
 }
@@ -3562,7 +3553,7 @@ void VysyxSoCFull___024root___eval(VysyxSoCFull___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___eval\n"); );
     // Init
     CData/*0:0*/ __VicoContinue;
-    VlTriggerVec<6> __VpreTriggered;
+    VlTriggerVec<7> __VpreTriggered;
     IData/*31:0*/ __VnbaIterCount;
     CData/*0:0*/ __VnbaContinue;
     // Body
@@ -3577,7 +3568,7 @@ void VysyxSoCFull___024root___eval(VysyxSoCFull___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VysyxSoCFull___024root___dump_triggers__ico(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4848, "", "Input combinational region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4854, "", "Input combinational region did not converge.");
             }
             vlSelf->__VicoIterCount = ((IData)(1U) 
                                        + vlSelf->__VicoIterCount);
@@ -3600,7 +3591,7 @@ void VysyxSoCFull___024root___eval(VysyxSoCFull___024root* vlSelf) {
 #ifdef VL_DEBUG
                     VysyxSoCFull___024root___dump_triggers__act(vlSelf);
 #endif
-                    VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4848, "", "Active region did not converge.");
+                    VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4854, "", "Active region did not converge.");
                 }
                 vlSelf->__VactIterCount = ((IData)(1U) 
                                            + vlSelf->__VactIterCount);
@@ -3615,7 +3606,7 @@ void VysyxSoCFull___024root___eval(VysyxSoCFull___024root* vlSelf) {
 #ifdef VL_DEBUG
                 VysyxSoCFull___024root___dump_triggers__nba(vlSelf);
 #endif
-                VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4848, "", "NBA region did not converge.");
+                VL_FATAL_MT("/home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v", 4854, "", "NBA region did not converge.");
             }
             __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
             VysyxSoCFull___024root___eval_nba(vlSelf);

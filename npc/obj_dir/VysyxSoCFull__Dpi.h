@@ -20,16 +20,16 @@ extern "C" {
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/perip/flash/flash.v:84:30
     extern void flash_read(int addr, int* data);
-    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5002:30
+    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5008:30
     extern void mrom_read(int raddr, int* rdata);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:2:29
     extern int paddr_read(int raddr);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:6:30
     extern void paddr_write(int waddr, int wdata, char wmask);
-    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5052:34
-    extern void psram_read(int addr, int* rdata);
-    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5053:34
-    extern void psram_write(int addr, char wdata);
+    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5049:30
+    extern void psram_read(int addr, int* data);
+    // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5033:30
+    extern void psram_write(int addr, int data);
 
 #ifdef __cplusplus
 }
