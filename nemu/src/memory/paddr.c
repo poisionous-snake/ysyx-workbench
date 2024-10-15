@@ -31,8 +31,8 @@ static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
 static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
 static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
-// static uint8_t psram[CONFIG_PSRAM_BASE] PG_ALIGN = {};
-// static uint8_t sdram[CONFIG_SDRAM_BASE] PG_ALIGN = {};
+static uint8_t psram[CONFIG_PSRAM_SIZE] PG_ALIGN = {};
+static uint8_t sdram[CONFIG_SDRAM_SIZE] PG_ALIGN = {};
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) {
@@ -42,11 +42,11 @@ uint8_t* guest_to_host(paddr_t paddr) {
     return sram + paddr - CONFIG_SRAM_BASE;
   }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
     return flash + paddr - CONFIG_FLASH_BASE;
-  }/*else if (in_mem(paddr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
+  }else if (in_mem(paddr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
     return psram + paddr - CONFIG_PSRAM_BASE;
   }else if (in_mem(paddr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
     return sdram + paddr - CONFIG_SDRAM_BASE;
-  }*/
+  }
   panic("Address 0x%08x is out of bound.", paddr);
   return pmem + paddr - CONFIG_MBASE; 
 }

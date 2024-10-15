@@ -31,9 +31,9 @@
 
 #define CONFIG_MROM_SIZE 0x2000
 #define CONFIG_SRAM_SIZE 0x100000
-#define CONFIG_FLASH_SIZE 0x10000000   //16M
-// #define CONFIG_PSRAM_SIZE 0x1000000     //4M
-// #define CONFIG_SDRAM_SIZE 0x2000000    // 32M//TODO
+#define CONFIG_FLASH_SIZE 0x10000000    //16M
+#define CONFIG_PSRAM_SIZE 0x4000000     //4M
+#define CONFIG_SDRAM_SIZE 0x20000000    // 32M//TODO
 /* convert the guest physical address in the guest program to host virtual address in NEMU */
 uint8_t* guest_to_host(paddr_t paddr);
 /* convert the host virtual address in NEMU to guest physical address in the guest program */
@@ -46,12 +46,11 @@ static inline bool in_pmem(paddr_t addr) {
     return true;
   }else if (in_mem(addr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
     return true;
-  }
-  /*else if (in_mem(addr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
+  }else if (in_mem(addr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
     return true;
   }else if (in_mem(addr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
     return true;
-  }*/
+  }
  return false;
   //return addr - CONFIG_MBASE < CONFIG_MSIZE;
 }
