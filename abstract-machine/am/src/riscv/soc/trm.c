@@ -7,17 +7,18 @@
 extern char _heap_start;
 int main(const char *args);
 
-extern unsigned char _data_section_start, _data_section_end, _data_section_src,
+// extern unsigned char _data_section_start, _data_section_end, _data_section_src,
+//     _bss_start, _bss_end;
+extern unsigned char _text_section_start, _data_section_end, _text_section_src,
     _bss_start, _bss_end;
 
-// extern char _pmem_start;
-// #define PMEM_SIZE (128 * 1024 * 1024)
-// #define PMEM_END  ((uintptr_t)&_pmem_start + PMEM_SIZE)
-
-void bootloader(void){
-  uint32_t *src  =(uint32_t * )&_data_section_src;
-  uint32_t *dest =(uint32_t * )&_data_section_start;
-  uint32_t *end  =(uint32_t * )&_data_section_end;
+void _bootloader(void){
+  // uint32_t *src  =(uint32_t * )&_data_section_src;
+  // uint32_t *dest =(uint32_t * )&_data_section_start;
+  // uint32_t *end  =(uint32_t * )&_data_section_end;
+  uint32_t *src = (uint32_t *)&_text_section_src;
+  uint32_t *dest = (uint32_t *)&_text_section_start;
+  uint32_t *end = (uint32_t *)&_data_section_end;
   /* 简单循环*/
   while (dest <= end){
     *dest = *src;
@@ -31,6 +32,20 @@ void bootloader(void){
     *(bss_src) = 0;
     bss_src ++ ;
   }
+}
+
+extern unsigned char _ssbl_section_start ,
+_ssbl_section_end,_ssbl_section_src;
+void _fbooterloader(void){
+    unsigned char *src = &_ssbl_section_src;
+  unsigned char *dest = &_ssbl_section_start;
+  unsigned char *end = &_ssbl_section_end;
+  while (dest <= end) {
+    *dest = *src;
+    dest++;
+    src++;
+  }
+  _sbootloader();
 }
 
 Area heap = RANGE(&_heap_start, PMEM_END);
