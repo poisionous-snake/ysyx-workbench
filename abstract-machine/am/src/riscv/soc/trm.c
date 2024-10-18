@@ -5,14 +5,16 @@
 #include "klib.h"
 
 extern char _heap_start;
+extern char _heap_end;
 int main(const char *args);
+void _trm_init();
 
 // extern unsigned char _data_section_start, _data_section_end, _data_section_src,
 //     _bss_start, _bss_end;
 extern unsigned char _text_section_start, _data_section_end, _text_section_src,
     _bss_start, _bss_end;
 
-void _bootloader(void){
+void __attribute__((section(".ssbl"))) _sbootloader(void){
   // uint32_t *src  =(uint32_t * )&_data_section_src;
   // uint32_t *dest =(uint32_t * )&_data_section_start;
   // uint32_t *end  =(uint32_t * )&_data_section_end;
@@ -32,11 +34,12 @@ void _bootloader(void){
     *(bss_src) = 0;
     bss_src ++ ;
   }
+  _trm_init();
 }
 
 extern unsigned char _ssbl_section_start ,
 _ssbl_section_end,_ssbl_section_src;
-void _fbooterloader(void){
+void __attribute__((section(".fsbl"))) _fbooterloader(void){
     unsigned char *src = &_ssbl_section_src;
   unsigned char *dest = &_ssbl_section_start;
   unsigned char *end = &_ssbl_section_end;
@@ -48,13 +51,14 @@ void _fbooterloader(void){
   _sbootloader();
 }
 
-Area heap = RANGE(&_heap_start, PMEM_END);
+Area heap = RANGE(&_heap_start, &_heap_end);
 #ifndef MAINARGS
 #define MAINARGS ""
 #endif
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
+  while((inb(SERIAL_PORT+5)&0x20) == 0); //轮询
   outb(SERIAL_PORT, ch);
 }
 
@@ -89,9 +93,9 @@ void init_uart(){
 }
 
 void _trm_init(){
-  //init_uart();
-  bootloader();
-  //welcome();
+  // init_uart();
+  // bootloader();
+  // welcome();
   int ret = main(mainargs);
   halt(ret);
 }
