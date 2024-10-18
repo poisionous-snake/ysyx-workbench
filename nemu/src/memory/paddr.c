@@ -24,8 +24,8 @@ static uint8_t *pmem[CONFIG_MSIZE] = NULL;
 static uint8_t *mrom[CONFIG_MROM_SIZE] = NULL;
 static uint8_t *sram[CONFIG_SRAM_SIZE] = NULL;
 static uint8_t *flash[CONFIG_FLASH_SIZE] = NULL;
-static uint8_t *psram[CONFIG_PSRAM_BASE] = NULL;
-static uint8_t *sdram[CONFIG_SDRAM_BASE] = NULL;
+static uint8_t *psram[CONFIG_PSRAM_SIZE] = NULL;
+static uint8_t *sdram[CONFIG_SDRAM_SIZE] = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
