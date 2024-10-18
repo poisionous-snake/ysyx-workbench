@@ -53,6 +53,10 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                                                       >> 8U)) 
                                                   | (vlSelf->ysyxSoCFull__DOT__flash__DOT__rdata 
                                                      >> 0x18U))));
+    vlSelf->ysyxSoCFull__DOT__sdram__DOT__out_en = 
+        (1U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state));
+    vlSelf->ysyxSoCFull__DOT__sdram__DOT___state_T_8 
+        = (2U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__transmitter__DOT__fifo_tx__DOT__top_plus_1 
         = (0xfU & ((IData)(1U) + (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__transmitter__DOT__fifo_tx__DOT__top)));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__rcounter16_eq_7 
@@ -72,6 +76,9 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
         = (1U & ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__m_state)) 
                  | ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__m_state)) 
                     & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__ready))));
+    vlSelf->ysyxSoCFull__DOT__sdram__DOT____Vcellinp__mem11__we 
+        = ((~ ((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__col) 
+               >> 9U)) & (2U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state)));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT___idu_io_o_valid 
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__m_state) 
            & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__m_state) 
@@ -157,6 +164,18 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                       | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr2r) 
                          | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr3r) 
                             | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr4r)))));
+    vlSelf->ysyxSoCFull__DOT__sdram__DOT___GEN_0 = 
+        ((0x33U >= (0x3fU & ((IData)(0xdU) * (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__bankid))))
+          ? (0x1fffU & (IData)(((((QData)((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__row_3)) 
+                                  << 0x27U) | (((QData)((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__row_2)) 
+                                                << 0x1aU) 
+                                               | (QData)((IData)(
+                                                                 (((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__row_1) 
+                                                                   << 0xdU) 
+                                                                  | (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__row_0)))))) 
+                                >> (0x3fU & ((IData)(0xdU) 
+                                             * (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__bankid))))))
+          : 0U);
     vlSelf->ysyxSoCFull__DOT___asic_spi_ss = (0xffU 
                                               & (~ 
                                                  ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__mspi__DOT__u0_spi_top__DOT__ss) 
@@ -178,6 +197,36 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr5 
         = ((~ (IData)((0U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__block_cnt)))) 
            & (0U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__tf_count)));
+    vlSelf->ysyxSoCFull__DOT__sdram__DOT___dq_buf_din 
+        = (((((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_rd_en_q)
+               ? 0U : 0xffffffffU) & ((((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_rd_en_q)
+                                         ? 0U : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_q)) 
+                                       & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_rd_en_q)
+                                           ? 0U : 0xffffffffU)) 
+                                      & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_rd_en_q)
+                                          ? 0U : 0xffffffffU))) 
+            & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__data_rd_en_q)
+                ? 0U : 0xffffffffU)) | ((((1U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state))
+                                           ? 0xffffffffU
+                                           : 0U) & 
+                                         (((1U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state))
+                                            ? ((0x200U 
+                                                & (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__col))
+                                                ? (
+                                                   ((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT___mem11_data_out) 
+                                                    << 0x10U) 
+                                                   | (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT___mem12_data_out))
+                                                : (
+                                                   ((IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT___mem1_data_out) 
+                                                    << 0x10U) 
+                                                   | (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT___mem2_data_out)))
+                                            : 0U) & 
+                                          ((1U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state))
+                                            ? 0xffffffffU
+                                            : 0U))) 
+                                        & ((1U == (IData)(vlSelf->ysyxSoCFull__DOT__sdram__DOT__state))
+                                            ? 0xffffffffU
+                                            : 0U)));
     vlSelf->__Vtableidx2 = vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__fcr;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__trigger_level 
         = VysyxSoCFull__ConstPool__TABLE_h05f4911a_0
