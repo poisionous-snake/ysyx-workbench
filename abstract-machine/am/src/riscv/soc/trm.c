@@ -94,9 +94,9 @@ void init_uart(){
 }
 
 void _trm_init(){
-  init_uart();
-  // bootloader();
-  welcome();
+  // init_uart();
+  // // bootloader();
+  // welcome();
   int ret = main(mainargs);
   halt(ret);
 }
