@@ -9,12 +9,11 @@ class Arb extends Module {
     val lsu = Flipped(new Signal.AXI)
     val out = new Signal.AXI
   })
-  /*   00         01     10      */
-  // val s_idle :: s_ifu :: s_lsu :: Nil = Enum(3)
+
   /*   00         01        10            11     */
   val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
-  // val next_state = WireDefault(state)
+ 
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
@@ -39,7 +38,7 @@ class Arb extends Module {
       )
     )
   )
-  // state := next_state
+
   /* Read transection */
   io.out.arid := 0.U
   io.out.arlen := 0.U
@@ -76,21 +75,21 @@ class Arb extends Module {
 
   io.lsu.bid := 0.U
 
-  // 写通道全部分配给lsu
-  //   output          input
-  io.out.awvalid := io.lsu.awvalid
-  io.lsu.awready := io.out.awready
-  io.out.wvalid := io.lsu.wvalid
-  io.lsu.wready := io.out.wready
+  // // 写通道全部分配给lsu
+  // //   output          input
+  // io.out.awvalid := io.lsu.awvalid
+  // io.lsu.awready := io.out.awready
+  // io.out.wvalid := io.lsu.wvalid
+  // io.lsu.wready := io.out.wready
 
-  io.out.awaddr := io.lsu.awaddr
-  io.out.wdata := io.lsu.wdata
-  io.out.wstrb := io.lsu.wstrb
+  // io.out.awaddr := io.lsu.awaddr
+  // io.out.wdata := io.lsu.wdata
+  // io.out.wstrb := io.lsu.wstrb
 
-  io.lsu.bvalid := io.out.bvalid
-  io.out.bready := io.lsu.bready
+  // io.lsu.bvalid := io.out.bvalid
+  // io.out.bready := io.lsu.bready
 
-  io.lsu.bresp := io.out.bresp
+  // io.lsu.bresp := io.out.bresp
 
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
@@ -100,8 +99,8 @@ class Arb extends Module {
 
     io.ifu.arready := io.out.arready
     io.ifu.rvalid := io.out.rvalid
-    // state := s_ifu
-  }.elsewhen((state === s_lsu_read) || (state === s_lsu_write)) {
+    io.ifu.rlast := io.out.rlast
+  }.elsewhen(state === s_lsu_read) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
     io.out.arsize := io.lsu.arsize
@@ -109,30 +108,38 @@ class Arb extends Module {
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-    // state := s_lsu_read
+  }.elsewhen(state === s_lsu_write){
+    io.out.awvalid := io.lsu.awvalid
+    io.out.wvalid := io.lsu.wvalid
+    io.out.awaddr := io.lsu.awaddr
+    io.out.wdata := io.lsu.wdata
+    io.out.wstrb := io.lsu.wstrb
+    io.out.bready := io.lsu.bready
+
+    io.lsu.awready := io.out.awready
+    io.lsu.wready := io.out.wready
+    io.lsu.bvalid := io.out.bvalid 
+    io.lsu.bresp := io.out.bresp
   }.otherwise {
     io.out.araddr := 0.U 
     io.out.arvalid := false.B 
     io.out.rready := false.B
     io.out.bready := false.B
+
+    io.out.awvalid := false.B
+    io.out.wvalid := false.B
+
+
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B
     io.lsu.arready := false.B
     io.lsu.rvalid := false.B
     io.lsu.awready := false.B
     io.lsu.wready := false.B
-    // state := s_idle
   }
   /* duplicate single input to multiple outputs */
   io.lsu.rdata := io.out.rdata
   io.lsu.rresp := io.out.rresp
   io.ifu.rdata := io.out.rdata
   io.ifu.rresp := io.out.rresp
-  // io.out.araddr := Mux(
-  //   (state === s_lsu_write) || (state === s_lsu_read) || io.lsu.arvalid,
-  //   io.lsu.araddr,
-  //   io.ifu.araddr
-  // )
-  // io.out.arvalid := io.ifu.arvalid | io.lsu.arvalid // io.ifu.arvalid -> s_ifu io.lsu.arvalid -> s_lsu out的arvalid都应该置为1
-  // io.out.awvalid := io.lsu.awvalid
 }
