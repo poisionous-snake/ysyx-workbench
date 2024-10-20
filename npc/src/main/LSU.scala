@@ -139,7 +139,7 @@ class LSU extends Module {
       io.addr(1, 0),
       awaddr(1, 0)
     ) << 3),                                          // TODO
-    wdata << (Mux(m_state === sw_wait_ready, io.addr(1, 0) << 3, awaddr(1, 0)) << 3)
+    wdata << (Mux(m_state === sw_wait_ready, io.addr(1, 0), awaddr(1, 0)) << 3)
   )
   io.axi.wstrb := Mux(
     m_state === sw_wait_ready,
@@ -171,7 +171,7 @@ class LSU extends Module {
 
   val temp = io.axi.rdata
   val temp2 =
-       temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0) << 3, araddr(1, 0)) << 3)
+       temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
 
   // val temp2 = temp
   when(m_state =/= sr_wait_valid) {
