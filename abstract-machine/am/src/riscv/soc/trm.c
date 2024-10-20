@@ -83,6 +83,7 @@ void welcome(){
       : "x0"             // 被修改的寄存器
   );
   printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
+  outl(0x10002008L, id);
 }
 
 void init_uart(){
@@ -93,9 +94,9 @@ void init_uart(){
 }
 
 void _trm_init(){
-  // init_uart();
+  init_uart();
   // bootloader();
-  // welcome();
+  welcome();
   int ret = main(mainargs);
   halt(ret);
 }
