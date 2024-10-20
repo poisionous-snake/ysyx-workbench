@@ -171,7 +171,7 @@ class LSU extends Module {
 
   val temp = io.axi.rdata
   val temp2 =
-       temp >> (Mux(m_state === sr_wait_ready, Mux(io.addr(31,24)=== "h3".U, 0.U, io.addr(1, 0)), Mux(araddr(31, 24) === "h3".U, 0.U, araddr(1, 0))) << 3)
+       temp >> (Mux(m_state === sr_wait_ready, Mux(io.addr(31,24) === "h3".U, 0.U, io.addr(1, 0)), Mux(araddr(31, 24) === "h3".U, 0.U, araddr(1, 0))) << 3)
 
   // val temp2 = temp
   when(m_state =/= sr_wait_valid) {
