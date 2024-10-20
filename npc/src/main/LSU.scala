@@ -101,12 +101,12 @@ class LSU extends Module {
   io.o_valid := m_state === s_BetweenSK12
 
   when(m_state === sr_wait_ready) {
-    araddr := io.addr
+    araddr := Cat(io.addr(31, 2), "b00".U(2.W))
     io.axi.arvalid := true.B
   }.elsewhen(m_state === sr_wait_valid) {
     io.axi.rready := true.B
   }.elsewhen(m_state === sw_wait_ready) {
-    awaddr := io.addr
+    awaddr := Cat(io.addr(31, 2), "b00".U(2.W))
     wdata := io.i_data
     wstrb := wmask
     io.axi.awvalid := true.B
@@ -130,8 +130,8 @@ class LSU extends Module {
                 Byte  10
    */
 
-  io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr, araddr)
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr, awaddr)
+  io.axi.araddr := Mux(m_state === sr_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W), araddr)
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W), awaddr)
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data << (Mux(
@@ -170,10 +170,10 @@ class LSU extends Module {
   )
 
   val temp = io.axi.rdata
-  // val temp2 =
-  //      temp >> (Mux(m_state === sr_wait_ready, Mux(io.addr(31,24) === "h3".U, 0.U, io.addr(1, 0)), Mux(araddr(31, 24) === "h3".U, 0.U, araddr(1, 0))) << 3)
+  val temp2 =
+       temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
 
-  val temp2 = temp
+  // val temp2 = temp
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
     io.o_rdata := MuxLookup(io.LD_t, "h0".U)(
