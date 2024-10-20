@@ -75,21 +75,20 @@ class Arb extends Module {
 
   io.lsu.bid := 0.U
 
-  // // 写通道全部分配给lsu
-  // //   output          input
-  // io.out.awvalid := io.lsu.awvalid
-  // io.lsu.awready := io.out.awready
-  // io.out.wvalid := io.lsu.wvalid
-  // io.lsu.wready := io.out.wready
-
-  // io.out.awaddr := io.lsu.awaddr
-  // io.out.wdata := io.lsu.wdata
-  // io.out.wstrb := io.lsu.wstrb
-
-  // io.lsu.bvalid := io.out.bvalid
-  // io.out.bready := io.lsu.bready
-
-  // io.lsu.bresp := io.out.bresp
+  io.lsu.awready := 0.U
+  io.lsu.wready := 0.U
+  io.lsu.bvalid := 0.U
+  io.lsu.bresp := 0.U
+  io.out.arvalid := 0.U
+  io.out.araddr := 0.U 
+  io.out.rready := 0.U 
+  io.out.awvalid := 0.U
+  io.out.awaddr := 0.U
+  io.out.wvalid := 0.U
+  io.out.wdata := 0.U
+  io.out.wstrb := 0.U
+  io.out.bready := 0.U
+  
 
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
