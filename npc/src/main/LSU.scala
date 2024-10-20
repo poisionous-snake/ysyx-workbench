@@ -130,8 +130,8 @@ class LSU extends Module {
                 Byte  10
    */
 
-  io.axi.araddr := Mux(m_state === sr_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W), araddr)
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W), awaddr)
+  io.axi.araddr := Mux(m_state === sr_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), araddr)
+  io.axi.awaddr := Mux(m_state === sw_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), awaddr)
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data << (Mux(
