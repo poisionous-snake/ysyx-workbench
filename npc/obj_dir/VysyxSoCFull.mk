@@ -54,11 +54,11 @@ VM_USER_LDLIBS = \
 	-lSDL2_ttf \
 	-lreadline \
 	-lLLVM-14 \
+	-L/home/yzy/ysyx-workbench/nvboard/build/ \
+	/home/yzy/ysyx-workbench/nvboard/build/nvboard.a \
 	-lSDL2 \
 	-lSDL2_image \
 	-lSDL2_ttf \
-	-L/home/yzy/ysyx-workbench/nvboard/build/ \
-	/home/yzy/ysyx-workbench/nvboard/build/nvboard.a \
 	-ldl \
 	-pie \
 
