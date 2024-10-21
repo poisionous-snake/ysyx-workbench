@@ -12,6 +12,8 @@
  */
 #define MAX_INST_TO_PRINT 10
 
+nvboard_bind_all_pins(VysyxSoCFull* top);
+
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
 uint64_t g_nr_guest_inst = 0;
@@ -38,7 +40,7 @@ static void exec_once(void){
   dut.eval();
   m_trace -> dump(sim_time);
   //NV //TODO
-  nvboard_updata();
+  nvboard_update();
 }
 
 static void execute(uint64_t n) {
