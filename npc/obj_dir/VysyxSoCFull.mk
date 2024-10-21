@@ -37,6 +37,7 @@ VM_MODPREFIX = VysyxSoCFull
 VM_USER_CFLAGS = \
 	-I/home/yzy/ysyx-workbench/npc/csrc/include \
 	-I/home/yzy/ysyx-workbench/npc/csrc/riscv32/include \
+	-I/home/yzy/ysyx-workbench/nvboard/usr/include \
 	-I/usr/lib/llvm-14/include \
 	-std=c++14 \
 	-fno-exceptions \
@@ -48,9 +49,16 @@ VM_USER_CFLAGS = \
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
 	-lz \
+	-lSDL2 \
+	-lSDL2_image \
+	-lSDL2_ttf \
 	-lreadline \
 	-lLLVM-14 \
 	-lSDL2 \
+	-lSDL2_image \
+	-lSDL2_ttf \
+	-L/home/yzy/ysyx-workbench/nvboard/build/ \
+	/home/yzy/ysyx-workbench/nvboard/build/nvboard.a \
 	-ldl \
 	-pie \
 
@@ -75,6 +83,7 @@ VM_USER_CLASSES = \
 	expr \
 	sdb \
 	watchpoint \
+	bind \
 	diff-dut \
 	init \
 	reg \
@@ -95,6 +104,7 @@ VM_USER_DIR = \
 	/home/yzy/ysyx-workbench/npc/csrc/memory \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor/sdb \
+	/home/yzy/ysyx-workbench/npc/csrc/nvboard \
 	/home/yzy/ysyx-workbench/npc/csrc/riscv32 \
 	/home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest \
 	/home/yzy/ysyx-workbench/npc/csrc/utils \
@@ -146,6 +156,8 @@ expr.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/expr.cpp
 sdb.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/sdb.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 watchpoint.o: /home/yzy/ysyx-workbench/npc/csrc/monitor/sdb/watchpoint.cpp
+	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
+bind.o: /home/yzy/ysyx-workbench/npc/csrc/nvboard/bind.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 diff-dut.o: /home/yzy/ysyx-workbench/npc/csrc/riscv32/difftest/diff-dut.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
