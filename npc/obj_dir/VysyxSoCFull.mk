@@ -45,12 +45,6 @@ VM_USER_CFLAGS = \
 	-D__STDC_CONSTANT_MACROS \
 	-D__STDC_LIMIT_MACROS \
 	-fPIE \
-	-D_REENTRANT \
-	-I/usr/include/SDL2 \
-	-D_REENTRANT \
-	-I/usr/include/SDL2 \
-	-D_REENTRANT \
-	-I/usr/include/SDL2 \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
