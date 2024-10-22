@@ -34,6 +34,7 @@ static void exec_once(void){
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
+  nvboard_update();
   m_trace -> dump(sim_time);
   sim_time++;
   dut.clock ^= 1;
