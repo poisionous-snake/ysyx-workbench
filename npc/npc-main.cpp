@@ -7,7 +7,7 @@
 // #include <VysyxSoCFull__Dpi.h>
 
 #include <common.h>
-
+#include <nvboard.h>
 void init_monitor(int, char *[]);
 // void engine_start();
 void sdb_mainloop();
@@ -29,6 +29,7 @@ int main(int argc, char *argv[]){
     IFDEF(CONFIG_ITARCE, display_iring());
 
     m_trace->close();
+    nvboard_quit();
     
     return is_exit_status_bad();
 }
