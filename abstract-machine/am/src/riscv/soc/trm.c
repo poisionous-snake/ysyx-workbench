@@ -24,12 +24,13 @@ void __attribute__((section(".ssbl"))) _sbootloader(void){
     dest++;
     src++;
   }
+  /*TODO*/
   /* bss 段全部初始化为0*/
-  uint32_t *bss_src = (uint32_t*)&_bss_start;
-  uint32_t *bss_end = (uint32_t*)&_bss_end;
-  while (bss_src <= bss_end){
-    *(bss_src++) = 0;
-  }
+  // uint32_t *bss_src = (uint32_t*)&_bss_start;
+  // uint32_t *bss_end = (uint32_t*)&_bss_end;
+  // while (bss_src <= bss_end){
+  //   *(bss_src++) = 0;
+  // }
   _trm_init();
 }
 
@@ -54,7 +55,7 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
-  while((inb(SERIAL_PORT+5)&0x20) == 0); //轮询
+  // while((inb(SERIAL_PORT+5)&0x20) == 0); //轮询
   outb(SERIAL_PORT, ch);
 }
 
