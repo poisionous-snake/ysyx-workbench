@@ -45,6 +45,7 @@ VM_USER_CFLAGS = \
 	-D__STDC_CONSTANT_MACROS \
 	-D__STDC_LIMIT_MACROS \
 	-fPIE \
+	-fsanitize=address \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
@@ -54,6 +55,7 @@ VM_USER_LDLIBS = \
 	-lSDL2_ttf \
 	-lreadline \
 	-lLLVM-14 \
+	-fsanitize=address \
 	-L/home/yzy/ysyx-workbench/nvboard/build/ \
 	/home/yzy/ysyx-workbench/nvboard/build/nvboard.a \
 	-lSDL2 \
