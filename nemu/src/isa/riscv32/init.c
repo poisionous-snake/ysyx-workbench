@@ -31,6 +31,8 @@ static void restart() {
   cpu.pc = RESET_VECTOR;
   
   cpu.csr.mstatus = 0x00001800;
+  cpu.csr.mvendorid = 0x79737978;
+  cpu.csr.marchid = 23060217;
   /* The zero register is always 0. */
   cpu.gpr[0] = 0;
 }
