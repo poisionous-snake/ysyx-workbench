@@ -55,6 +55,7 @@ VM_USER_LDLIBS = \
 	-lSDL2_ttf \
 	-lreadline \
 	-lLLVM-14 \
+	-fsanitize=address \
 	-L/home/yzy/ysyx-workbench/nvboard/build/ \
 	/home/yzy/ysyx-workbench/nvboard/build/nvboard.a \
 	-lSDL2 \
