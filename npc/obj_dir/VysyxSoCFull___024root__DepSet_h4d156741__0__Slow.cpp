@@ -39,12 +39,485 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
     VysyxSoCFull__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     VL_DEBUG_IF(VL_DBG_MSGF("+    VysyxSoCFull___024root___stl_sequent__TOP__0\n"); );
     // Init
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__0;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__1;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__2;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__3;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__4;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__5;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__6;
+    VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__7;
     VlWide<8>/*255:0*/ __Vtemp_h019fa24e__0;
     // Body
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__mr_done 
         = (0x1cU == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__MR__DOT__counter));
     vlSelf->ysyxSoCFull__DOT__psram__DOT___state_T_28 
         = (4U == (IData)(vlSelf->ysyxSoCFull__DOT__psram__DOT__state));
+    vlSelf->externalPins_gpio_out = vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__led_state;
+    __Vtemp_h2cdb77e8__0[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__0[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__0[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__0[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_0 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__0[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display)))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display)))))) 
+                                                     | (__Vtemp_h2cdb77e8__0[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display)) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__1[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__1[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__1[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__1[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_1 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 4U)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 4U)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__1[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 4U))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 4U))))))) 
+                                                     | (__Vtemp_h2cdb77e8__1[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 4U))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 4U)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__2[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__2[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__2[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__2[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_2 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 8U)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 8U)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__2[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 8U))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 8U))))))) 
+                                                     | (__Vtemp_h2cdb77e8__2[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 8U))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 8U)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__3[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__3[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__3[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__3[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_3 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 0xcU)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 0xcU)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__3[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0xcU))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0xcU))))))) 
+                                                     | (__Vtemp_h2cdb77e8__3[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0xcU))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0xcU)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__4[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__4[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__4[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__4[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_4 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 0x10U)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 0x10U)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__4[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x10U))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x10U))))))) 
+                                                     | (__Vtemp_h2cdb77e8__4[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x10U))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x10U)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__5[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__5[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__5[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__5[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_5 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 0x14U)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 0x14U)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__5[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x14U))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x14U))))))) 
+                                                     | (__Vtemp_h2cdb77e8__5[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x14U))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x14U)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__6[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__6[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__6[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__6[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_6 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (0xfU 
+                                                       & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                          >> 0x18U)))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (0xfU 
+                                                            & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                               >> 0x18U)))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__6[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x18U))))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x18U))))))) 
+                                                     | (__Vtemp_h2cdb77e8__6[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (0xfU 
+                                                              & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                 >> 0x18U))) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (0xfU 
+                                                             & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                                >> 0x18U)))))))
+                                               : 0U) 
+                                             << 1U));
+    __Vtemp_h2cdb77e8__7[0U] = 0xc0c4a781U;
+    __Vtemp_h2cdb77e8__7[1U] = 0x1e8124U;
+    __Vtemp_h2cdb77e8__7[2U] = 0x131c0202U;
+    __Vtemp_h2cdb77e8__7[3U] = 0x70c2U;
+    vlSelf->externalPins_gpio_seg_7 = (1U | (((0x6fU 
+                                               >= (0x7fU 
+                                                   & ((IData)(7U) 
+                                                      * 
+                                                      (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                       >> 0x1cU))))
+                                               ? (0x7fU 
+                                                  & (((0U 
+                                                       == 
+                                                       (0x1fU 
+                                                        & ((IData)(7U) 
+                                                           * 
+                                                           (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                            >> 0x1cU))))
+                                                       ? 0U
+                                                       : 
+                                                      (__Vtemp_h2cdb77e8__7[
+                                                       (((IData)(6U) 
+                                                         + 
+                                                         (0x7fU 
+                                                          & ((IData)(7U) 
+                                                             * 
+                                                             (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                              >> 0x1cU)))) 
+                                                        >> 5U)] 
+                                                       << 
+                                                       ((IData)(0x20U) 
+                                                        - 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                             >> 0x1cU)))))) 
+                                                     | (__Vtemp_h2cdb77e8__7[
+                                                        (3U 
+                                                         & (((IData)(7U) 
+                                                             * 
+                                                             (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                              >> 0x1cU)) 
+                                                            >> 5U))] 
+                                                        >> 
+                                                        (0x1fU 
+                                                         & ((IData)(7U) 
+                                                            * 
+                                                            (vlSelf->ysyxSoCFull__DOT__asic__DOT__lgpio__DOT__mgpio__DOT__segment_display 
+                                                             >> 0x1cU))))))
+                                               : 0U) 
+                                             << 1U));
+    vlSelf->externalPins_vga_r = (0xffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT___vram_data_out 
+                                           >> 0x10U));
+    vlSelf->externalPins_vga_g = (0xffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT___vram_data_out 
+                                           >> 8U));
+    vlSelf->externalPins_vga_b = (0xffU & vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT___vram_data_out);
+    vlSelf->externalPins_vga_hsync = (3U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state));
+    vlSelf->externalPins_vga_vsync = (1U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state));
+    vlSelf->externalPins_vga_valid = (5U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT___io_vga_vsync_T 
+        = (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT___io_vga_hsync_T 
+        = (3U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state));
     vlSelf->ysyxSoCFull__DOT__flash__DOT__data_bswap 
         = ((vlSelf->ysyxSoCFull__DOT__flash__DOT__rdata 
             << 0x18U) | ((0xff0000U & (vlSelf->ysyxSoCFull__DOT__flash__DOT__rdata 
@@ -446,6 +919,68 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                                                                                 >> 0x1fU))))))))))))))))))))))))))))))))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT____VdfgTmp_h19057e4a__0 
         = (IData)((0U == (0xfe000000U & vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__rdata)));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[0U] 
+        = (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_1) 
+            << 0x10U) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_0));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[1U] 
+        = (((0xffffU & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_2)) 
+            | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_1) 
+               >> 0x10U)) | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_3) 
+                             << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[2U] 
+        = (((0xffffU & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_4)) 
+            | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_3) 
+               >> 0x10U)) | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_5) 
+                             << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[3U] 
+        = (((0xffffU & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_6)) 
+            | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_5) 
+               >> 0x10U)) | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_7) 
+                             << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[4U] 
+        = (((0xffffU & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_8)) 
+            | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_7) 
+               >> 0x10U)) | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_9) 
+                             << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[5U] 
+        = (((0xffffU & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_10)) 
+            | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_9) 
+               >> 0x10U)) | ((IData)((((QData)((IData)(
+                                                       (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_14) 
+                                                         << 0x10U) 
+                                                        | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_13)))) 
+                                       << 0x20U) | (QData)((IData)(
+                                                                   (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_12) 
+                                                                     << 0x10U) 
+                                                                    | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_11)))))) 
+                             << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[6U] 
+        = (((IData)((((QData)((IData)((((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_14) 
+                                        << 0x10U) | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_13)))) 
+                      << 0x20U) | (QData)((IData)((
+                                                   ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_12) 
+                                                    << 0x10U) 
+                                                   | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_11)))))) 
+            >> 0x10U) | ((IData)(((((QData)((IData)(
+                                                    (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_14) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_13)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_12) 
+                                                                  << 0x10U) 
+                                                                 | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_11))))) 
+                                  >> 0x20U)) << 0x10U));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[7U] 
+        = (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_15) 
+            << 0x10U) | ((IData)(((((QData)((IData)(
+                                                    (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_14) 
+                                                      << 0x10U) 
+                                                     | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_13)))) 
+                                    << 0x20U) | (QData)((IData)(
+                                                                (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_12) 
+                                                                  << 0x10U) 
+                                                                 | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__data_fifo_11))))) 
+                                  >> 0x20U)) >> 0x10U));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT____VdfgTmp_h2eb53989__0 
         = (IData)((0x5000U == (0x7000U & vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__rdata)));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu__DOT__io_axi_rready_0 
@@ -1424,6 +1959,10 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
             : ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__accept_read)
                 ? vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4frag_auto_out_araddr
                 : vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__araddr_reg_r));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_5 
+        = (0U == ((4U & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
+                         >> 0x1dU)) | (3U & (2U ^ (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
+                                                   >> 0x1cU)))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__reg_dat8_w 
         = (0xffU & ((2U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
                      ? ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
@@ -1440,43 +1979,6 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
     vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT____VdfgTmp_h4267b00d__0 
         = ((~ ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr) 
                >> 7U)) & (0U == (7U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)));
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__reg_dat8_r 
-        = (0xffU & ((4U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                     ? ((2U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                         ? ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                             ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__scratch)
-                             : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__msr))
-                         : ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                             ? (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr7r) 
-                                 << 7U) | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr6r) 
-                                            << 6U) 
-                                           | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr5r) 
-                                               << 5U) 
-                                              | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr4r) 
-                                                  << 4U) 
-                                                 | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr3r) 
-                                                     << 3U) 
-                                                    | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr2r) 
-                                                        << 2U) 
-                                                       | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr1r) 
-                                                           << 1U) 
-                                                          | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr0r))))))))
-                             : 0U)) : ((2U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                                        ? ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                                            ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr)
-                                            : (0xc0U 
-                                               | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__iir)))
-                                        : ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
-                                            ? ((0x80U 
-                                                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr))
-                                                ? ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__dl) 
-                                                   >> 8U)
-                                                : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__ier))
-                                            : ((0x80U 
-                                                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr))
-                                                ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__dl)
-                                                : vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__rfifo__DOT__ram
-                                               [vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__bottom])))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_3 
         = (0U == ((0x20U & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
                             >> 0x1aU)) | ((0x10U & 
@@ -1516,10 +2018,43 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                                                       ^ 
                                                       (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
                                                        >> 0xcU))))))));
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_5 
-        = (0U == ((4U & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
-                         >> 0x1dU)) | (3U & (2U ^ (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
-                                                   >> 0x1cU)))));
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__reg_dat8_r 
+        = (0xffU & ((4U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                     ? ((2U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                         ? ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                             ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__scratch)
+                             : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__msr))
+                         : ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                             ? (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr7r) 
+                                 << 7U) | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr6r) 
+                                            << 6U) 
+                                           | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr5r) 
+                                               << 5U) 
+                                              | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr4r) 
+                                                  << 4U) 
+                                                 | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr3r) 
+                                                     << 3U) 
+                                                    | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr2r) 
+                                                        << 2U) 
+                                                       | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr1r) 
+                                                           << 1U) 
+                                                          | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lsr0r))))))))
+                             : 0U)) : ((2U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                                        ? ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                                            ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr)
+                                            : (0xc0U 
+                                               | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__iir)))
+                                        : ((1U & vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w)
+                                            ? ((0x80U 
+                                                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr))
+                                                ? ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__dl) 
+                                                   >> 8U)
+                                                : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__ier))
+                                            : ((0x80U 
+                                                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__lcr))
+                                                ? (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__dl)
+                                                : vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__rfifo__DOT__ram
+                                               [vlSelf->ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__bottom])))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6 
         = (0U == ((4U & (4U ^ (4U & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ram_addr_w 
                                      >> 0x1dU)))) | 
@@ -1595,13 +2130,6 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
            == ((IData)(1U) + (0xffU & ((IData)(0xdU) 
                                        + ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__size) 
                                           << 1U)))));
-    vlSelf->ysyxSoCFull__DOT__asic__DOT___apbdelay_delayer_in_pslverr 
-        = (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_3) 
-            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lgpio_auto_in_pslverr)) 
-           | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_4) 
-               & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lkeyboard_auto_in_pslverr)) 
-              | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_5) 
-                 & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lvga_auto_in_pslverr))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT____VdfgTmp_hfb738304__0 
         = (((~ ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6) 
                 & (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__state)))) 
@@ -1897,17 +2425,47 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                                                       [0U])))
                                              : 0U) 
                                            | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_3)
-                                                ? vlSelf->ysyxSoCFull__DOT__asic__DOT___lgpio_auto_in_prdata
+                                                ? (IData)(vlSelf->externalPins_gpio_in)
                                                 : 0U) 
                                               | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_4)
-                                                   ? vlSelf->ysyxSoCFull__DOT__asic__DOT___lkeyboard_auto_in_prdata
+                                                   ? 
+                                                  (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_e) 
+                                                    == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s))
+                                                    ? 0U
+                                                    : 
+                                                   (0xffffU 
+                                                    & (((0U 
+                                                         == 
+                                                         (0x1fU 
+                                                          & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s) 
+                                                             << 4U)))
+                                                         ? 0U
+                                                         : 
+                                                        (vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[
+                                                         (((IData)(0xfU) 
+                                                           + 
+                                                           (0xffU 
+                                                            & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s) 
+                                                               << 4U))) 
+                                                          >> 5U)] 
+                                                         << 
+                                                         ((IData)(0x20U) 
+                                                          - 
+                                                          (0x1fU 
+                                                           & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s) 
+                                                              << 4U))))) 
+                                                       | (vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT___GEN[
+                                                          (7U 
+                                                           & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s) 
+                                                              >> 1U))] 
+                                                          >> 
+                                                          (0x1fU 
+                                                           & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__fifo_s) 
+                                                              << 4U))))))
                                                    : 0U) 
-                                                 | (((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_5)
-                                                      ? vlSelf->ysyxSoCFull__DOT__asic__DOT___lvga_auto_in_prdata
-                                                      : 0U) 
-                                                    | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6)
-                                                        ? vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__sample_data_q
-                                                        : 0U)))))));
+                                                 | ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6)
+                                                     ? vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__sample_data_q
+                                                     : 0U))))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT____Vcellinp__flashXPI__io_apb_out_pready 
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flash_req) 
            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT___mspi_in_pready));
@@ -1995,14 +2553,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
                                  : (0x1cU == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__MR__DOT__counter))) 
                                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___apbxbar_auto_out_2_psel))) 
                            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_2)) 
-                          | (((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lgpio_auto_in_pready)) 
-                              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_3)) 
-                             | (((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lkeyboard_auto_in_pready)) 
-                                 & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_4)) 
-                                | (((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lvga_auto_in_pready)) 
-                                    & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_5)) 
-                                   | ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ack_q)) 
-                                      & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6))))))))));
+                          | ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__ack_q)) 
+                             & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbxbar__DOT__sel_6)))))));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__next_state_r 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__state_q;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__u_sdram_ctrl__DOT__target_state_r 
