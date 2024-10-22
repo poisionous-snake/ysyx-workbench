@@ -14,7 +14,7 @@ PHDRS {
 MEMORY {
   mrom  : ORIGIN = 0x20000000, LENGTH = 4K 
   sram  : ORIGIN = 0x0f000000, LENGTH = 8K
-  flash : ORIGIN = 0x30000000, LENGTH = 120M
+  flash : ORIGIN = 0x30000000, LENGTH = 12M
   psram : ORIGIN = 0x80000000, LENGTH = 4M
   sdram : ORIGIN = 0xa0000000, LENGTH = 32M 
 }
@@ -36,7 +36,7 @@ SECTIONS {
     *(.ssbl)
     _ssbl_section_end = .;
     . = ALIGN(8);
-  }> sram AT> flash : ssbl
+  }> sram AT > flash : ssbl
   /* text段，ssbl复制的起点 */
   _text_section_src = LOADADDR(.text);
   .text : {
@@ -47,19 +47,15 @@ SECTIONS {
     *(.text.*)
     . = ALIGN(8);
   } > sdram AT > flash : text
-  /* etext = .; */
   _etext = .;
-
   .rodata : {
     . = ALIGN(8);
-    /* _radata = .; */
     *(.rodata*)
     *(.rodata.*)
     *(.srodata.*)
     . = ALIGN(8);
-   } > sdram AT > flash : rodata /*: text
+   } > sdram AT > flash : rodata  
 
-  /* FOR RTT*/
   .data.extra : {
        /* section information for finsh shell */
     __fsymtab_start = .;
@@ -88,7 +84,7 @@ SECTIONS {
     *(__am_apps.sdata*)
     __am_apps_data_end = .;
     . = ALIGN(8);
-  }> sdram AT> flash : data_ext
+  }> sdram AT > flash : data_ext
   _data_section_src = LOADADDR(.data);
   .data : {
   . = ALIGN(8);
@@ -99,7 +95,7 @@ SECTIONS {
     *(.sdata.*)
   . = ALIGN(8);
     _data_section_end = .;
-  }> sdram AT> flash : data
+  }> sdram AT > flash : data
   .bss.extra : {
 	_bss_start = .;
     . = ALIGN(8);
@@ -109,7 +105,7 @@ SECTIONS {
     *(__am_apps.scommon*)
     __am_apps_bss_end = .;
     . = ALIGN(8);
-  }> sdram AT> flash : bss_ext
+  }> sdram AT > flash : bss_ext
   .bss : {
   . = ALIGN(8);
     *(.bss*)
@@ -118,7 +114,7 @@ SECTIONS {
     *(.scommon)
   . = ALIGN(8);
 	_bss_end = .;
-  }> sdram AT> flash : bss
+  }> sdram AT > flash : bss
   /* ssbl复制的终点 */
 
   /* 栈顶指针 */
