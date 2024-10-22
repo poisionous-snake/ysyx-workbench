@@ -1,7 +1,7 @@
 #include <am.h>
-#include "../riscv.h"
+// #include "../riscv.h"
 #include <klib-macros.h>
-#include "soc.h"
+#include "../soc.h"
 #include "klib.h"
 
 extern char _heap_start;
@@ -15,9 +15,6 @@ extern unsigned char _text_section_start, _data_section_end, _text_section_src,
     _bss_start, _bss_end;
 
 void __attribute__((section(".ssbl"))) _sbootloader(void){
-  // uint32_t *src  =(uint32_t * )&_data_section_src;
-  // uint32_t *dest =(uint32_t * )&_data_section_start;
-  // uint32_t *end  =(uint32_t * )&_data_section_end;
   uint32_t *src = (uint32_t *)&_text_section_src;
   uint32_t *dest = (uint32_t *)&_text_section_start;
   uint32_t *end = (uint32_t *)&_data_section_end;
@@ -31,8 +28,7 @@ void __attribute__((section(".ssbl"))) _sbootloader(void){
   uint32_t *bss_src = (uint32_t*)&_bss_start;
   uint32_t *bss_end = (uint32_t*)&_bss_end;
   while (bss_src <= bss_end){
-    *(bss_src) = 0;
-    bss_src ++ ;
+    *(bss_src++) = 0;
   }
   _trm_init();
 }
@@ -40,9 +36,9 @@ void __attribute__((section(".ssbl"))) _sbootloader(void){
 extern unsigned char _ssbl_section_start ,
 _ssbl_section_end,_ssbl_section_src;
 void __attribute__((section(".fsbl"))) _fbooterloader(void){
-    unsigned char *src = &_ssbl_section_src;
-  unsigned char *dest = &_ssbl_section_start;
-  unsigned char *end = &_ssbl_section_end;
+  uint32_t *src = (uint32_t *)&_ssbl_section_src;
+  uint32_t *dest = (uint32_t*)&_ssbl_section_start;
+  uint32_t *end  = (uint32_t*)&_ssbl_section_end;
   while (dest <= end) {
     *dest = *src;
     dest++;
@@ -83,20 +79,19 @@ void welcome(){
       : "x0"             // 被修改的寄存器
   );
   printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
-  // outl(0x10002008L, id);
+  outl(0x10002008L, id); //7段数码管显示学号
 }
 
 void init_uart(){
   outb(SERIAL_PORT+3,0x80);
-  outb(SERIAL_PORT,0x10);   //写入Divisor Latch
+  outb(SERIAL_PORT,0x08);   //写入Divisor Latch
   outb(SERIAL_PORT+1,0x00); 
   outb(SERIAL_PORT+3,0x03);
 }
 
 void _trm_init(){
-  // init_uart();
-  // // bootloader();
-  // welcome();
+  init_uart();
+  welcome();
   int ret = main(mainargs);
   halt(ret);
 }
