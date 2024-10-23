@@ -56,7 +56,9 @@ static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
   // while ((inb(SERIAL_PORT + 0x5) & (0x1 << 5)) == 0x0); // 轮询
-  outb(SERIAL_PORT, ch);
+  // outb(SERIAL_PORT, ch);
+  while(*((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x00);
+  *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
 }
 
 void halt(int code){
@@ -79,7 +81,7 @@ void welcome(){
       :
       : "x0"             // 被修改的寄存器
   );
-  printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
+  printf("AAAAAAA%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
   outl(0x10002008L, id); //7段数码管显示学号
 }
 
