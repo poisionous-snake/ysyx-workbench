@@ -55,7 +55,7 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
-  // while((inb(SERIAL_PORT+5)&0x20) == 0); //轮询
+  while ((inb(SERIAL_PORT + 5) & (0x1 << 5)) == 0); // 轮询
   outb(SERIAL_PORT, ch);
 }
 
@@ -85,13 +85,14 @@ void welcome(){
 
 void init_uart(){
   outb(SERIAL_PORT+3,0x80);
-  outb(SERIAL_PORT,0x08);   //写入Divisor Latch
-  outb(SERIAL_PORT+1,0x00); 
+  outb(SERIAL_PORT+1,0);   //写入Divisor Latch
+  outb(SERIAL_PORT,1); 
   outb(SERIAL_PORT+3,0x03);
 }
 
 void _trm_init(){
   init_uart();
+  ioe_init();
   welcome();
   int ret = main(mainargs);
   halt(ret);
