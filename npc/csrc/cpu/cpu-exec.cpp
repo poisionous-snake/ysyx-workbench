@@ -34,13 +34,12 @@ static void exec_once(void){
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
-  nvboard_update();
   m_trace -> dump(sim_time);
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
   m_trace -> dump(sim_time);
-  //NV //TODO
+  // for NVBoard
   nvboard_update();
 }
 
@@ -50,7 +49,7 @@ static void execute(uint64_t n) {
     g_nr_guest_inst ++;
 
     // if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
-    //   // printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg - 4);
+    //   printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg - 4);
     //   trace_and_difftest(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
     // }
 
