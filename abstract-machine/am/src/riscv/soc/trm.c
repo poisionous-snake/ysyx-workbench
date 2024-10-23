@@ -81,15 +81,16 @@ void welcome(){
       :
       : "x0"             // 被修改的寄存器
   );
-  printf("AAAAAAA%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
+  printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
+  putch('\n');
   outl(0x10002008L, id); //7段数码管显示学号
 }
 
 void init_uart(){
-  outb(SERIAL_PORT+3,0x80);
-  outb(SERIAL_PORT+1,0);   //写入Divisor Latch
-  outb(SERIAL_PORT,   20); 
-  outb(SERIAL_PORT+3,0x03);
+  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x80;
+  *((volatile uint8_t *)(SERIAL_PORT+0x1)) = 0x00;   
+  *((volatile uint8_t *)(SERIAL_PORT  )) = 0x01; 
+  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x03;
 }
 
 void _trm_init(){
