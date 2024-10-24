@@ -39,8 +39,9 @@ static void exec_once(void){
   dut.clock ^= 1;
   dut.eval();
   m_trace -> dump(sim_time);
-  // for NVBoard
+// #ifdef NVBOARD
   nvboard_update();
+// #endif
 }
 
 static void execute(uint64_t n) {
