@@ -37,11 +37,17 @@ class Top extends Module {
   val lsu = Module(new LSU)
   val wbu = Module(new WBU)
   val arb = Module(new Arb)
-
+  val xbar = Module(new XBAR)
+  val clint = Module(new CLINT)
   /* SoC */
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
-  arb.io.out <> io.master
+
+  arb.io.out <> xbar.io.in 
+  // arb.io.out <> io.master
+  
+  xabr.io.out1 <> io.master
+  xbar.io.out2 <> clint.io.axi
 
   /* Multi-Cycle Processor */
   idu.io.multi_rdwen <> wbu.io.multi_rdwen

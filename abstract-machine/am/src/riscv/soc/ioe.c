@@ -18,10 +18,10 @@ static void __am_uart_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = false;  }
 /*TODO*/
 
 void __am_uart_rx(AM_UART_RX_T *uart) {
-  bool have_code = *((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x01;
-  // *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
-  // bool have_code = (inb(SERIAL_PORT + 5) & 0x1) == 1;
-  uart->data = have_code ? inb(SERIAL_PORT) : 0xff;
+  // bool have_code = *((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x01;
+  // // *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
+  // // bool have_code = (inb(SERIAL_PORT + 5) & 0x1) == 1;
+  // uart->data = have_code ? inb(SERIAL_PORT) : 0xff;
 }
 
 typedef void (*handler_t)(void *buf);
