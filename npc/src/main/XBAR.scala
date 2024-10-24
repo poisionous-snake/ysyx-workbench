@@ -14,7 +14,7 @@ class XBAR extends Module{
     // 但是如何知道这次传输已经完成 -> rready & rvalid  
     //                             bready & bresp 
     
-    val isCLINT = RegInit(Bool())
+    val isCLINT = RegInit(false.B)
     isCLINT := (io.in.arvalid && io.in.araddr(31, 29) === "b001".U) ||(io.in.awvalid && io.in.wvalid &&  io.in.awaddr(31, 29) === "b001".U)
     
     
