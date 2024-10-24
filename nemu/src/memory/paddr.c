@@ -65,33 +65,27 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
 }
 
 static void out_of_bound(paddr_t addr) {
-  return ; /*MODIFIED to solve problems in difftest*/
   panic("address = " FMT_PADDR " is out of bound of pmem [" FMT_PADDR ", " FMT_PADDR "] at pc = " FMT_WORD,
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc);
 }
 
 void init_mrom() {
-	// memset(mrom, rand(), CONFIG_MROM_SIZE);
 	Log("mrom area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_MROM_BASE, CONFIG_MROM_BASE + CONFIG_MROM_SIZE);
 }
 
 void init_sram() {
-	// memset(sram, rand(), CONFIG_SRAM_SIZE);
 	Log("sram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SRAM_BASE, CONFIG_SRAM_BASE + CONFIG_SRAM_SIZE);
 }
 
 void init_flash(){
-  // memset(flash, rand(), CONFIG_FLASH_SIZE);
   Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE + CONFIG_FLASH_SIZE);
 }
 
 void init_psram(){
-  // memset(flash, rand(), CONFIG_FLASH_SIZE);
   Log("psram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE + CONFIG_PSRAM_SIZE);
 }
 
 void init_sdram(){
-  // memset(flash, rand(), CONFIG_FLASH_SIZE);
   Log("sdram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE + CONFIG_SDRAM_SIZE);
 }
 
