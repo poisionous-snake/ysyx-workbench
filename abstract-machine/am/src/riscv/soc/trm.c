@@ -55,8 +55,6 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
-  // while ((inb(SERIAL_PORT + 0x5) & (0x1 << 5)) == 0x0); // 轮询
-  // outb(SERIAL_PORT, ch);
   while(*((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x00);
   *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
 }
