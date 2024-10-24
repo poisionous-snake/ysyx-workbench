@@ -36,11 +36,15 @@ static void exec_once(void){
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
+#ifndef VCD
   m_trace -> dump(sim_time);
+#endif
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
+#ifndef VCD
   m_trace -> dump(sim_time);
+#endif 
 #ifndef NVBOARD
   nvboard_update();
 #endif
@@ -86,7 +90,9 @@ extern "C" void dpic_ebreak(void) {
 /* Reset npc. */
 void cpu_reset(int n) {
   dut.trace(m_trace,5);
+#ifndef VCD
   m_trace -> open("waveform.fst");
+#endif 
 #ifndef NVBOARD
   nvboard_bind_all_pins(&dut);//TODO
   nvboard_init();

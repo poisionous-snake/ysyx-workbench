@@ -5,6 +5,7 @@
  * Used as a menu 
  *
  */
+#define VCD
 #define NVBOARD 
 #define CONFIG_AUDIO_CTL_MMIO 0xa0000200
 #define CONFIG_DIFFTEST_REF_NAME "spike"
