@@ -67,14 +67,6 @@ VM_USER_CLASSES = \
 	npc-main \
 	cpu-exec \
 	dut \
-	alarm \
-	device \
-	intr \
-	map \
-	mmio \
-	port-io \
-	serial \
-	timer \
 	hostcall \
 	init \
 	paddr \
@@ -98,8 +90,6 @@ VM_USER_DIR = \
 	. \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu/difftest \
-	/home/yzy/ysyx-workbench/npc/csrc/device \
-	/home/yzy/ysyx-workbench/npc/csrc/device/io \
 	/home/yzy/ysyx-workbench/npc/csrc/engine/interpreter \
 	/home/yzy/ysyx-workbench/npc/csrc/memory \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor \
@@ -124,22 +114,6 @@ npc-main.o: ./npc-main.cpp
 cpu-exec.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/cpu-exec.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 dut.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-alarm.o: /home/yzy/ysyx-workbench/npc/csrc/device/alarm.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-device.o: /home/yzy/ysyx-workbench/npc/csrc/device/device.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-intr.o: /home/yzy/ysyx-workbench/npc/csrc/device/intr.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-map.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/map.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-mmio.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/mmio.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-port-io.o: /home/yzy/ysyx-workbench/npc/csrc/device/io/port-io.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-serial.o: /home/yzy/ysyx-workbench/npc/csrc/device/serial.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-timer.o: /home/yzy/ysyx-workbench/npc/csrc/device/timer.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 hostcall.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/hostcall.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
