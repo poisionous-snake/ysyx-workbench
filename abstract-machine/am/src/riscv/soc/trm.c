@@ -87,10 +87,10 @@ void welcome(){
 }
 
 void init_uart(){
-  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x80;
-  *((volatile uint8_t *)(SERIAL_PORT+0x1)) = 0x00;   
-  *((volatile uint8_t *)(SERIAL_PORT  )) = 0x01; 
-  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x03;
+  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x80; // 1000 0000 // Line control 
+  *((volatile uint8_t *)(SERIAL_PORT+0x1)) = 0x00; // divisor  
+  *((volatile uint8_t *)(SERIAL_PORT    )) = 0x01; 
+  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x03; // 0000 0011 // line control 
 }
 
 void _trm_init(){
