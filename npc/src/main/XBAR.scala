@@ -29,7 +29,16 @@ class XBAR extends Module{
     io.out1.wdata := 0.U
     io.out1.wstrb := 0.U
     io.out1.bready := 0.U
-
+  io.out.arid := 0.U
+  io.out.arlen := 0.U
+  io.out.arsize := 0.U
+  io.out.arburst := "b01".U
+  /* Write transection */
+  io.out.awid := 0.U
+  io.out.awlen := 0.U
+  io.out.awsize := 0.U
+  io.out.awburst := "b01".U
+  io.out.wlast := true.B
     io.out2.arvalid := 0.U
     io.out2.araddr := 0.U 
     io.out2.rready := 0.U 
@@ -39,6 +48,16 @@ class XBAR extends Module{
     io.out2.wdata := 0.U
     io.out2.wstrb := 0.U
     io.out2.bready := 0.U
+  io.out.arid := 0.U
+  io.out.arlen := 0.U
+  io.out.arsize := 0.U
+  io.out.arburst := "b01".U
+  /* Write transection */
+  io.out.awid := 0.U
+  io.out.awlen := 0.U
+  io.out.awsize := 0.U
+  io.out.awburst := "b01".U
+  io.out.wlast := true.B
 
     when(isCLINT){
         io.in <> io.out2
