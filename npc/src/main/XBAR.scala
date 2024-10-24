@@ -16,7 +16,7 @@ class XBAR extends Module{
     
     val isCLINT = RegInit(false.B)//31 -4 = 27 
     // isCLINT := (io.in.arvalid && io.in.araddr(23, 21) === "b010".U) ||(io.in.awvalid && io.in.wvalid &&  io.in.awaddr(23, 21) === "b001".U)
-    isCLINT := ( io.in.araddr(27, 25) === "b010".U) ||( io.in.awaddr(27, 25) === "b001".U)
+    isCLINT := ( io.in.araddr(27, 25) === "b001".U) ||( io.in.awaddr(27, 25) === "b001".U)
     
     
     // initialization
