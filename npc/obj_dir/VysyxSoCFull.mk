@@ -67,8 +67,6 @@ VM_USER_CLASSES = \
 	npc-main \
 	cpu-exec \
 	dut \
-	hostcall \
-	init \
 	paddr \
 	vaddr \
 	monitor \
@@ -90,7 +88,6 @@ VM_USER_DIR = \
 	. \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu \
 	/home/yzy/ysyx-workbench/npc/csrc/cpu/difftest \
-	/home/yzy/ysyx-workbench/npc/csrc/engine/interpreter \
 	/home/yzy/ysyx-workbench/npc/csrc/memory \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor \
 	/home/yzy/ysyx-workbench/npc/csrc/monitor/sdb \
@@ -114,10 +111,6 @@ npc-main.o: ./npc-main.cpp
 cpu-exec.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/cpu-exec.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 dut.o: /home/yzy/ysyx-workbench/npc/csrc/cpu/difftest/dut.cpp
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-hostcall.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/hostcall.c
-	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
-init.o: /home/yzy/ysyx-workbench/npc/csrc/engine/interpreter/init.c
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
 paddr.o: /home/yzy/ysyx-workbench/npc/csrc/memory/paddr.cpp
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST) -c -o $@ $<
