@@ -15,8 +15,7 @@ class XBAR extends Module{
     //                             bready & bresp 
     
     val isCLINT = RegInit(Bool())
-    isCLINT := (io.in.arvalid && io.in.araddr(31, 29) === "b001".U) 
-        ||(io.in.awvalid && io.in.wvalid &&  io.in.awaddr(31, 29) === "b001".U)
+    isCLINT := (io.in.arvalid && io.in.araddr(31, 29) === "b001".U) ||(io.in.awvalid && io.in.wvalid &&  io.in.awaddr(31, 29) === "b001".U)
     
     
     // initialization
