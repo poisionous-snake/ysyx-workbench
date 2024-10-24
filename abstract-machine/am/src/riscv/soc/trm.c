@@ -9,8 +9,6 @@ extern char _heap_end;
 int main(const char *args);
 void _trm_init();
 
-// extern unsigned char _data_section_start, _data_section_end, _data_section_src,
-//     _bss_start, _bss_end;
 extern unsigned char _text_section_start, _data_section_end, _text_section_src,
     _bss_start, _bss_end;
 
@@ -24,13 +22,12 @@ void __attribute__((section(".ssbl"))) _sbootloader(void){
     dest++;
     src++;
   }
-  /*TODO*/
   /* bss 段全部初始化为0*/
-  // uint32_t *bss_src = (uint32_t*)&_bss_start;
-  // uint32_t *bss_end = (uint32_t*)&_bss_end;
-  // while (bss_src <= bss_end){
-  //   *(bss_src++) = 0;
-  // }
+  uint32_t *bss_src = (uint32_t*)&_bss_start;
+  uint32_t *bss_end = (uint32_t*)&_bss_end;
+  while (bss_src <= bss_end){
+    *(bss_src++) = 0;
+  }
   _trm_init();
 }
 
@@ -80,20 +77,18 @@ void welcome(){
       : "x0"             // 被修改的寄存器
   );
   printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
-  putch('\n');
   outl(0x10002008L, id); //7段数码管显示学号
 }
 
 void init_uart(){
-  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x80; // 1000 0000 // Line control 
-  *((volatile uint8_t *)(SERIAL_PORT+0x1)) = 0x00; // divisor  
-  *((volatile uint8_t *)(SERIAL_PORT    )) = 0x01;  
-  *((volatile uint8_t *)(SERIAL_PORT+0x3)) = 0x03; // 0000 0011 // line control 
+  outb(SERIAL_PORT+0x3, 0x80); // 1000 0000 // Line control 
+  outb(SERIAL_PORT+0x1,     0x00); // divisor  
+  outb(SERIAL_PORT, 0x00);  
+  outb(SERIAL_PORT+0x3, 0x03); // 0000 0011 // line control 
 }
 
 void _trm_init(){
   init_uart();
-  ioe_init();
   welcome();
   int ret = main(mainargs);
   halt(ret);
