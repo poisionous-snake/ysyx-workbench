@@ -48,7 +48,7 @@ class Top extends Module {
   arb.io.out <> xbar.io.in 
   // arb.io.out <> io.master
 
-  xabr.io.out1 <> io.master
+  xbar.io.out1 <> io.master
   xbar.io.out2 <> clint.io.axi
 
   /* Multi-Cycle Processor */
