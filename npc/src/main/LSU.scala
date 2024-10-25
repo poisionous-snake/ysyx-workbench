@@ -129,7 +129,10 @@ class LSU extends Module {
                 Half  01
                 Byte  10
    */
+  //1000_0 fff
+  // when(io.axi.araddr(31, 11) === "b0001_0000_0000_0000_0000".U  ){
 
+  // }
   io.axi.araddr := Mux(m_state === sr_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), Cat(araddr(31, 2), "b00".U(2.W)))
   io.axi.awaddr := Mux(m_state === sw_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), Cat(awaddr(31, 2), "b00".U(2.W)))
   io.axi.wdata := Mux(
@@ -138,7 +141,7 @@ class LSU extends Module {
       m_state === sw_wait_ready,
       io.addr(1, 0),
       awaddr(1, 0)
-    ) << 3),                                          // TODO
+    ) << 3),                                    
     wdata << (Mux(m_state === sw_wait_ready, io.addr(1, 0), awaddr(1, 0)) << 3)
   )
   io.axi.wstrb := Mux(
@@ -201,5 +204,11 @@ class LSU extends Module {
       )
     )
     rdata := temp2
+  }
+  when(io.axi.araddr(31, 11) === "b0001_0000_0000_0000_0000".U  ){
+    io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
+    io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
+    io.axi.wdata := Mux(m_state === sw_wait_ready,io.i_data,wdata)
+    io.axi.wstrb := Mux(m_state === sw_wait_ready,wmask , wstrb )
   }
 }
