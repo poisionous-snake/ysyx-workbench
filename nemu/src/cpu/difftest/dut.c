@@ -33,6 +33,10 @@ static int skip_dut_nr_inst = 0;
 
 // this is used to let ref skip instructions which
 // can not produce consistent behavior with NEMU
+
+// extern "C" void skip_ref(void){
+//   difftest_skip_ref();
+// }
 void difftest_skip_ref() {
   is_skip_ref = true;
   // If such an instruction is one of the instruction packing in QEMU
@@ -44,7 +48,9 @@ void difftest_skip_ref() {
   // situation is infrequent.
   skip_dut_nr_inst = 0;
 }
-
+extern "C" void skip_ref(void){
+  difftest_skip_ref();
+}
 // this is used to deal with instruction packing in QEMU.
 // Sometimes letting QEMU step once will execute multiple instructions.
 // We should skip checking until NEMU's pc catches up with QEMU's pc.
