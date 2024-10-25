@@ -48,10 +48,10 @@ void difftest_skip_ref() {
   // situation is infrequent.
   skip_dut_nr_inst = 0;
 }
-extern "C" void skip_ref(void);
-extern "C" void skip_ref(void){
-  difftest_skip_ref();
-}
+// extern "C" void skip_ref(void);
+// extern "C" void skip_ref(void){
+//   difftest_skip_ref();
+// }
 // this is used to deal with instruction packing in QEMU.
 // Sometimes letting QEMU step once will execute multiple instructions.
 // We should skip checking until NEMU's pc catches up with QEMU's pc.
