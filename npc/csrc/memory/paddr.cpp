@@ -142,6 +142,6 @@ extern "C" void psram_read(int32_t addr, int32_t *data) {
 }
 
 extern "C" void psram_write(int32_t addr, int32_t data) {
-  ((uint8_t *)psram)[addr - CONFIG_PSRAM_BASE] = data;
+   ((uint8_t *)psram)[addr - CONFIG_PSRAM_BASE] = data;
   return;
 }

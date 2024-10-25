@@ -16,13 +16,23 @@ static void __am_timer_config(AM_TIMER_CONFIG_T *cfg) { cfg->present = true; cfg
 static void __am_input_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = true;  }
 static void __am_uart_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = false;  }
 /*TODO*/
-
-void __am_uart_rx(AM_UART_RX_T *uart) {
-  // bool have_code = *((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x01;
-  // // *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
-  // // bool have_code = (inb(SERIAL_PORT + 5) & 0x1) == 1;
-  // uart->data = have_code ? inb(SERIAL_PORT) : 0xff;
+static void __am_uart_tx(AM_UART_TX_T *send)
+{
+    while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0)
+        ;
+    outb(SERIAL_PORT, send->data);
 }
+
+static void __am_uart_rx(AM_UART_RX_T *recv)
+{
+    recv->data = (inb(SERIAL_PORT+0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : -1;
+}
+// void __am_uart_rx(AM_UART_RX_T *uart) {
+//   // bool have_code = *((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x01;
+//   // // *(volatile uint8_t *)SERIAL_PORT =(uint8_t)ch;
+//   // // bool have_code = (inb(SERIAL_PORT + 5) & 0x1) == 1;
+//   // uart->data = have_code ? inb(SERIAL_PORT) : 0xff;
+// }
 
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
@@ -32,6 +42,7 @@ static void *lut[128] = {
   [AM_INPUT_CONFIG] = __am_input_config,
   [AM_INPUT_KEYBRD] = __am_input_keybrd,
   [AM_UART_CONFIG]  = __am_uart_config,
+  [AM_UART_TX] = __am_uart_tx,
   [AM_UART_RX] = __am_uart_rx,
   [AM_GPU_CONFIG] = __am_gpu_config,
   [AM_GPU_FBDRAW] = __am_gpu_fbdraw,

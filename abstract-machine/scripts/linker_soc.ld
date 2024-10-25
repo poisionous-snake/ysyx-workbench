@@ -121,9 +121,8 @@ SECTIONS {
   _stack_top = ORIGIN(sram);
   _stack_pointer = _stack_top + LENGTH(sram);
 
-  /* 堆区 */
+  /* 堆区*/
   . = ORIGIN(psram);
   _heap_start = . ;
   . = ORIGIN(psram) + LENGTH(psram);
-  _heap_end = . ;
-}
+  _heap_end = . ; 
