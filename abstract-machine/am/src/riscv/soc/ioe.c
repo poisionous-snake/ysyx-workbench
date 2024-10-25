@@ -18,8 +18,7 @@ static void __am_uart_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = false;  }
 /*TODO*/
 static void __am_uart_tx(AM_UART_TX_T *send)
 {
-    while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0)
-        ;
+    while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0);
     outb(SERIAL_PORT, send->data);
 }
 
