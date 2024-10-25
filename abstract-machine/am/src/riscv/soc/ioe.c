@@ -25,7 +25,7 @@ static void __am_uart_tx(AM_UART_TX_T *send)
 
 static void __am_uart_rx(AM_UART_RX_T *recv)
 {
-    recv->data = (inb(SERIAL_PORT+0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : -1;
+    recv->data = (inb(SERIAL_PORT+0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : 0xff;
 }
 // void __am_uart_rx(AM_UART_RX_T *uart) {
 //   // bool have_code = *((volatile uint8_t*)(SERIAL_PORT+0x5))&&0x20==0x01;
@@ -42,8 +42,10 @@ static void *lut[128] = {
   [AM_INPUT_CONFIG] = __am_input_config,
   [AM_INPUT_KEYBRD] = __am_input_keybrd,
   [AM_UART_CONFIG]  = __am_uart_config,
+
   [AM_UART_TX] = __am_uart_tx,
   [AM_UART_RX] = __am_uart_rx,
+
   [AM_GPU_CONFIG] = __am_gpu_config,
   [AM_GPU_FBDRAW] = __am_gpu_fbdraw,
   [AM_GPU_STATUS] = __am_gpu_status,
