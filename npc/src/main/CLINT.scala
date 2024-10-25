@@ -27,7 +27,6 @@ class CLINT extends Module {
   io.axi.rlast := true.B 
 
   //写通道 的 初始化
-
   io.axi.awready := 0.U
   io.axi.wready := 0.U
   io.axi.bvalid := 0.U
@@ -35,5 +34,4 @@ class CLINT extends Module {
   io.axi.rid := 0.U
   io.axi.bresp := 0.U
   io.axi.bid := 0.U
-
 }
