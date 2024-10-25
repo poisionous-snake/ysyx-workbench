@@ -46,6 +46,7 @@ SECTIONS {
     *(.text*)
     *(.text.*)
     . = ALIGN(8);
+    /* . = ALIGN(1)/; */
   } > sdram AT > flash : text
   _etext = .;
   .rodata : {
