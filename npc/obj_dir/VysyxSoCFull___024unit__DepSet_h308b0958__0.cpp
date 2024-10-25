@@ -42,6 +42,14 @@ VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_dpic_ebreak_TOP____024un
     dpic_ebreak();
 }
 
+extern "C" void skip_ref();
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_skip_ref_TOP____024unit() {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_skip_ref_TOP____024unit\n"); );
+    // Body
+    skip_ref();
+}
+
 extern "C" void flash_read(int addr, int* data);
 
 VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_flash_read_TOP____024unit(IData/*31:0*/ addr, IData/*31:0*/ &data) {
