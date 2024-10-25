@@ -3,7 +3,7 @@ import chisel3._
 import chisel3.util._
 
 import AXI.Signal
-
+import Skip._
 class LSU extends Module {
   val io = IO(new Bundle {
     val LD_t = Input(UInt(3.W)) // 用来给读出的数据作立即数扩展
@@ -205,11 +205,15 @@ class LSU extends Module {
     )
     rdata := temp2
   }
+  
   when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31,12 ) === "b1000".U || io.addr(31,12 ) === "b1001".U){ //组合回环问题
-    skip_ref();
+    
     io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
     io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
     io.axi.wdata := Mux(m_state === sw_wait_ready,io.i_data,wdata)
     io.axi.wstrb := Mux(m_state === sw_wait_ready,wmask , wstrb )
   }
+  val skip = Module(new Skip)
+  skip.io.isSkip = io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U 
+
 }
