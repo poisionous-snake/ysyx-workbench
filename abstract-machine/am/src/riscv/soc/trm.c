@@ -78,7 +78,6 @@ void welcome(){
   );
   printf("%c%c%c%c_%d\n",(ysyx>>24)&0xff,(ysyx>>16)&0xff,(ysyx>>8)&0xff,(ysyx)&0xff,id);
   outl(0x10002008L, id); //7段数码管显示学号
-  // while(1);
 }
 
 void init_uart(){
