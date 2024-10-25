@@ -30,7 +30,7 @@ extern "C" {
     extern void psram_read(int addr, int* data);
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:5588:30
     extern void psram_write(int addr, int data);
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:14:31
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:14:30
     extern void skip_ref();
 
 #ifdef __cplusplus
