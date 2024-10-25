@@ -214,6 +214,6 @@ class LSU extends Module {
     io.axi.wstrb := Mux(m_state === sw_wait_ready,wmask , wstrb )
   }
   val skip = Module(new Skip)
-  skip.io.isSkip = io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U 
+  skip.io.isSkip := io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U 
 
 }
