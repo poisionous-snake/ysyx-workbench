@@ -88,9 +88,9 @@ void init_uart(){
 }
 
 void _trm_init(){
-  init_uart();
-  ioe_init();
-  welcome();
+  // init_uart();
+  // ioe_init();
+  // welcome();
   int ret = main(mainargs);
   halt(ret);
 }
