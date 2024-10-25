@@ -125,4 +125,5 @@ SECTIONS {
   . = ORIGIN(psram);
   _heap_start = . ;
   . = ORIGIN(psram) + LENGTH(psram);
-  _heap_end = . ; 
+  _heap_end = . ;
+}
