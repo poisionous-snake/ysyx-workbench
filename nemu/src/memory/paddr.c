@@ -69,25 +69,25 @@ static void out_of_bound(paddr_t addr) {
       addr, PMEM_LEFT, PMEM_RIGHT, cpu.pc); //TODO
 }
 
-void init_mrom() {
-	Log("mrom area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_MROM_BASE, CONFIG_MROM_BASE + CONFIG_MROM_SIZE);
-}
+// void init_mrom() {
+// 	Log("mrom area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_MROM_BASE, CONFIG_MROM_BASE + CONFIG_MROM_SIZE);
+// }
 
-void init_sram() {
-	Log("sram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SRAM_BASE, CONFIG_SRAM_BASE + CONFIG_SRAM_SIZE);
-}
+// void init_sram() {
+// 	Log("sram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SRAM_BASE, CONFIG_SRAM_BASE + CONFIG_SRAM_SIZE);
+// }
 
-void init_flash(){
-  Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE + CONFIG_FLASH_SIZE);
-}
+// void init_flash(){
+//   Log("flash area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE + CONFIG_FLASH_SIZE);
+// }
 
-void init_psram(){
-  Log("psram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE + CONFIG_PSRAM_SIZE);
-}
+// void init_psram(){
+//   Log("psram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE + CONFIG_PSRAM_SIZE);
+// }
 
-void init_sdram(){
-  Log("sdram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE + CONFIG_SDRAM_SIZE);
-}
+// void init_sdram(){
+//   Log("sdram area[" FMT_PADDR ", " FMT_PADDR "]", CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE + CONFIG_SDRAM_SIZE);
+// }
 
 void init_mem() {
 #if   defined(CONFIG_PMEM_MALLOC)
@@ -97,11 +97,11 @@ void init_mem() {
   IFDEF(CONFIG_MEM_RANDOM, memset(pmem, rand(), CONFIG_MSIZE));
   Log("physical memory area [" FMT_PADDR ", " FMT_PADDR "]", PMEM_LEFT, PMEM_RIGHT);
   /* for ysyxSoC */
-  init_mrom();
-  init_sram();
-  init_flash();
-  init_psram();//这里的写法与npc中testbench的写法不一致，为了不给自己埋坑，修改一下为好
-  init_sdram();
+  // init_mrom();
+  // init_sram();
+  // init_flash();
+  // init_psram();//这里的写法与npc中testbench的写法不一致，为了不给自己埋坑，修改一下为好
+  // init_sdram();
 }
 
 word_t paddr_read(paddr_t addr, int len) {
