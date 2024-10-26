@@ -52,7 +52,7 @@ uint8_t* guest_to_host(paddr_t paddr) {//TODO
 }
 
 paddr_t host_to_guest(uint8_t *haddr) { //return haddr - pmem + CONFIG_MBASE;
- return haddr - pmem + CONFIG_MROM_BASE;
+ return haddr - pmem + CONFIG_MBASE;
 }
 
 static word_t pmem_read(paddr_t addr, int len) {
