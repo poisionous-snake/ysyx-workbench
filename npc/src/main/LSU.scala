@@ -205,8 +205,8 @@ class LSU extends Module {
     )
     rdata := temp2
   }
-  
-  when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
+                                                                         // 0x8                                  0x9  
+when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
     
     io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
     io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
