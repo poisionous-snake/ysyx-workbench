@@ -14,21 +14,21 @@ PHDRS {
 MEMORY {
   mrom  : ORIGIN = 0x20000000, LENGTH = 4K 
   sram  : ORIGIN = 0x0f000000, LENGTH = 8K
-  flash : ORIGIN = 0x30000000, LENGTH = 16M
+  flash : ORIGIN = 0x30000000, LENGTH = 120M
   psram : ORIGIN = 0x80000000, LENGTH = 4M
   sdram : ORIGIN = 0xa0000000, LENGTH = 32M 
 }
 
 SECTIONS {
   . = ORIGIN(flash);
-  /*First Stage Bootloader  */
+  /* First Stage Bootloader */
   .fsbl : {
     . = ALIGN(8);
     *(entry)
     *(.fsbl)
     . = ALIGN(8);
   }> flash : fsbl 
-  /* */
+  /* Second Stage Bootloader */
   _ssbl_section_src = LOADADDR(.ssbl);
   .ssbl : {
     _ssbl_section_start = .;
@@ -40,7 +40,6 @@ SECTIONS {
   /* text段，ssbl复制的起点 */
   _text_section_src = LOADADDR(.text);
   .text : {
-    /* *(entry) */
     . = ALIGN(8);
     _text_section_start = .;
     *(.text*)
@@ -119,12 +118,19 @@ SECTIONS {
   /* ssbl复制的终点 */
 
   /* 栈顶指针 */
-  _stack_top = ORIGIN(sram);
-  _stack_pointer = _stack_top + LENGTH(sram);
+  /* _stack_top = ORIGIN(sram);
+  _stack_pointer = _stack_top + LENGTH(sram); */
 
   /* 堆区*/
-  . = ORIGIN(psram);
+  /* . = ORIGIN(psram);
   _heap_start = . ;
   . = ORIGIN(psram) + LENGTH(psram);
-  _heap_end = . ;
+  _heap_end = . ; */
+  _stack_top = ALIGN(0x1000);
+  . = _stack_top + 0x8000;
+  _stack_pointer = .;
+  end = .;
+  _end = .;
+  _heap_start = ALIGN(0x1000);
+  _heap_end = ORIGIN(psram) + LENGTH(psram);
 }
