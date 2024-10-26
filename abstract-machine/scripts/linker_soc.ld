@@ -118,19 +118,12 @@ SECTIONS {
   /* ssbl复制的终点 */
 
   /* 栈顶指针 */
-  /* _stack_top = ORIGIN(sram);
-  _stack_pointer = _stack_top + LENGTH(sram); */
+  _stack_top = ORIGIN(sram);
+  _stack_pointer = _stack_top + LENGTH(sram);
 
   /* 堆区*/
-  /* . = ORIGIN(psram);
+  . = ORIGIN(psram);
   _heap_start = . ;
   . = ORIGIN(psram) + LENGTH(psram);
-  _heap_end = . ; */
-  _stack_top = ALIGN(0x1000);
-  . = _stack_top + 0x8000;
-  _stack_pointer = .;
-  end = .;
-  _end = .;
-  _heap_start = ALIGN(0x1000);
-  _heap_end = ORIGIN(psram) + LENGTH(psram);
+  _heap_end = . ;
 }
