@@ -13,14 +13,12 @@ COMMON_CFLAGS += -march=rv32e_zicsr -mabi=ilp32e  # overwrite
 LDFLAGS       += -melf32lriscv                     # overwrite
 
 CFLAGS += $(COMMON_CFLAGS) -static
-# CFLAGS += -fsanitize=address -shared
 CFLAGS    += -fdata-sections -ffunction-sections
 CFLAGS += -DMAINARGS=\"$(mainargs)\"
 LDFLAGS   += -T $(AM_HOME)/scripts/linker_soc.ld \
 						#  --defsym=_mrom_start=0x20000000 --defsym=_sram_start=0x0f000000
-# LDFLAGS += -fsanitize=address -shared
 LDFLAGS += --gc-sections -e _start
-CFLAGS += -DMAINARGS=\"$(mainargs)\"
+
 
 # .PHONY: $(AM_HOME)/am/src/riscv/npc/trm.c
 
