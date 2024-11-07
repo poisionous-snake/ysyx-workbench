@@ -28,27 +28,33 @@ static uint8_t *psram[CONFIG_PSRAM_SIZE] = NULL;
 static uint8_t *sdram[CONFIG_SDRAM_SIZE] = NULL;
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};//TODO
-// static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
-// static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
-// static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
-// static uint8_t psram[CONFIG_PSRAM_SIZE] PG_ALIGN = {};
-// static uint8_t sdram[CONFIG_SDRAM_SIZE] PG_ALIGN = {};
+#ifndef SOC
+static uint8_t mrom[CONFIG_MROM_SIZE] PG_ALIGN = {};
+static uint8_t sram[CONFIG_SRAM_SIZE] PG_ALIGN = {};
+static uint8_t flash[CONFIG_FLASH_SIZE] PG_ALIGN = {};
+static uint8_t psram[CONFIG_PSRAM_SIZE] PG_ALIGN = {};
+static uint8_t sdram[CONFIG_SDRAM_SIZE] PG_ALIGN = {};
+#endif
 #endif
 
 uint8_t* guest_to_host(paddr_t paddr) {//TODO
-  // if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
-  //   return mrom + paddr - CONFIG_MROM_BASE;
-  // }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
-  //   return sram + paddr - CONFIG_SRAM_BASE;
-  // }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
-  //   return flash + paddr - CONFIG_FLASH_BASE;
-  // }else if (in_mem(paddr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
-  //   return psram + paddr - CONFIG_PSRAM_BASE;
-  // }else if (in_mem(paddr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
-  //   return sdram + paddr - CONFIG_SDRAM_BASE;
-  // }
+#ifndef SOC 
+  if (in_mem(paddr, CONFIG_MROM_BASE, CONFIG_MROM_SIZE)){
+    return mrom + paddr - CONFIG_MROM_BASE;
+  }else if (in_mem(paddr, CONFIG_SRAM_BASE, CONFIG_SRAM_SIZE)){
+    return sram + paddr - CONFIG_SRAM_BASE;
+  }else if (in_mem(paddr, CONFIG_FLASH_BASE, CONFIG_FLASH_SIZE)){
+    return flash + paddr - CONFIG_FLASH_BASE;
+  }else if (in_mem(paddr, CONFIG_PSRAM_BASE, CONFIG_PSRAM_SIZE)){
+    return psram + paddr - CONFIG_PSRAM_BASE;
+  }else if (in_mem(paddr, CONFIG_SDRAM_BASE, CONFIG_SDRAM_SIZE)){
+    return sdram + paddr - CONFIG_SDRAM_BASE;
+  }
+  return pmem + paddr - CONFIG_PSRAM_BASE;
+#else
   // panic("Address 0x%08x is out of bound.", paddr);
   return pmem + paddr - CONFIG_MBASE; 
+#endif
 }
 
 paddr_t host_to_guest(uint8_t *haddr) { //return haddr - pmem + CONFIG_MBASE;
