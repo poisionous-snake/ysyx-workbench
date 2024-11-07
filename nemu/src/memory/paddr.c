@@ -21,11 +21,13 @@
 
 #if defined(CONFIG_PMEM_MALLOC)
 static uint8_t *pmem[CONFIG_MSIZE] = NULL;
+#ifndef SOC 
 static uint8_t *mrom[CONFIG_MROM_SIZE] = NULL;
 static uint8_t *sram[CONFIG_SRAM_SIZE] = NULL;
 static uint8_t *flash[CONFIG_FLASH_SIZE] = NULL;
 static uint8_t *psram[CONFIG_PSRAM_SIZE] = NULL;
 static uint8_t *sdram[CONFIG_SDRAM_SIZE] = NULL;
+#endif
 #else // CONFIG_PMEM_GARRAY
 static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};//TODO
 #ifndef SOC
