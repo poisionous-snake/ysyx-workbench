@@ -214,6 +214,6 @@ when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b
     io.axi.wstrb := Mux(m_state === sw_wait_ready,wmask , wstrb )
   }
   val skip = Module(new Skip)
-  skip.io.isSkip := (io.addr(31,12) === "b0001_0000_0000_0000_0000".U  | io.addr(31, 12) === "b0001_0000_0000_0000_0001".U )// 0x1000_1
+  skip.io.isSkip := (io.addr(31,12) === "b0001_0000_0000_0000_0000".U  | io.addr(31, 12) === "b0001_0000_0000_0000_0001".U )// 0x1000_1??? SPI_MASTER
   // skip.io.isSkip := false.B 
 }
