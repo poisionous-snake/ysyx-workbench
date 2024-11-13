@@ -141,5 +141,5 @@ extern "C" void psram_read(int32_t addr, int32_t *data) {
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
   printf("waddr=%x,data=%x\n",addr,data);
-  ((uint32_t*)psram)[addr - 0x80000000] = data;
+  ((uint8_t*)psram)[addr - 0x80000000] = data;
 }
