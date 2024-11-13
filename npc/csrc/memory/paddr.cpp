@@ -138,9 +138,9 @@ extern "C" void psram_read(int32_t addr, int32_t *data) {
   uint8_t data0 = psram[(addr - 0x80000000) + 0];
   uint8_t data1 = psram[(addr - 0x80000000) + 1];
   uint8_t data2 = psram[(addr - 0x80000000) + 2];
-  uint8_t data3 = psram[(addr - 0x80000000) + 4];
+  uint8_t data3 = psram[(addr - 0x80000000) + 3];
   *data = 0x12345678;
-  //*data = data0 << 24 || data1 << 18 || data2 << 8 || data3 ;
+  //*data = data0 >> 24 || data1 >> 18 || data2 >> 8 || data3 ;
   printf("raddr=%x,data=%x data0=%x data1=%x data2=%x data3=%x \n", addr, *data ,data0, data1, data2, data3);
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
