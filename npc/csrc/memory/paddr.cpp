@@ -140,7 +140,7 @@ extern "C" void psram_read(int32_t addr, int32_t *data) {
   uint8_t data2 = psram[(addr - 0x80000000) + 2];
   uint8_t data3 = psram[(addr - 0x80000000) + 3];
   //*data = 0x12345678;
-  *data = data3 << 24 | data2 << 16 | data1 >> 8 | data0 ;
+  *data = data3 << 24 | data2 << 16 | data1 << 8 | data0 ;
   printf("raddr=%x,data=%x data0=%x data1=%x data2=%x data3=%x \n", addr, *data ,data0, data1, data2, data3);
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
