@@ -133,13 +133,23 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
   return; 
 }
 
-extern "C" void psram_read(int32_t addr, int32_t *data) {
-   //*data = psram[addr - CONFIG_PSRAM_BASE];
-  *data = psram[addr - CONFIG_PSRAM_BASE] | psram[addr + 1-CONFIG_PSRAM_BASE] << 8 | psram[addr + 2-CONFIG_PSRAM_BASE] << 16 | psram[addr + 3-CONFIG_PSRAM_BASE] << 24;
-  return;
-}
+// extern "C" void psram_read(int32_t addr, int32_t *data) {
+//    //*data = psram[addr - CONFIG_PSRAM_BASE];
+//   *data = psram[addr - CONFIG_PSRAM_BASE] | psram[addr + 1-CONFIG_PSRAM_BASE] << 8 | psram[addr + 2-CONFIG_PSRAM_BASE] << 16 | psram[addr + 3-CONFIG_PSRAM_BASE] << 24;
+//   return;
+// }
 
+// extern "C" void psram_write(int32_t addr, int32_t data) {
+//    ((uint32_t *)psram)[addr - CONFIG_PSRAM_BASE] = data;
+//   return;
+// }
+extern "C" void psram_read(int32_t addr, int32_t *data) {
+  // printf("raddr=%x,data=%x\n", addr, psram[(addr - 0x80000000) / 4]);
+  *data = psram[(addr - 0x80000000) / 4];
+  // *data = 0x12345678;
+}
 extern "C" void psram_write(int32_t addr, int32_t data) {
-   ((uint32_t *)psram)[addr - CONFIG_PSRAM_BASE] = data;
-  return;
+  // printf("waddr=%x,data=%x\n",addr,data);
+  // psram[(addr - 0x80000000) / 4] = data;
+  ((uint8_t *)psram)[addr - 0x80000000] = data;
 }
