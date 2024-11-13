@@ -135,7 +135,7 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
 
 extern "C" void psram_read(int32_t addr, int32_t *data) {
    //*data = psram[addr - CONFIG_PSRAM_BASE];
-  *data = psram[addr] | psram[addr + 1] << 8 | psram[addr + 2] << 16 | psram[addr + 3] << 24;
+  *data = psram[addr - CONFIG_PSRAM_BASE] | psram[addr + 1-CONFIG_PSRAM_BASE] << 8 | psram[addr + 2-CONFIG_PSRAM_BASE] << 16 | psram[addr + 3-CONFIG_PSRAM_BASE] << 24;
   return;
 }
 
