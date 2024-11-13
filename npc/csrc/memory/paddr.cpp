@@ -134,10 +134,14 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
 }
 
 extern "C" void psram_read(int32_t addr, int32_t *data) {
-  *data = psram[(addr - 0x80000000)];
-  uint8_t data2 = psram[(addr - 0x80000000) + 1];
-  uint8_t data3 = psram[(addr - 0x80000000) + 2];
-  printf("raddr=%x,data=%x data=%x  data=%x \n", addr, *data , data2, data3);
+  //*data = psram[(addr - 0x80000000)];
+  uint8_t data0 = psram[(addr - 0x80000000) + 0];
+  uint8_t data1 = psram[(addr - 0x80000000) + 1];
+  uint8_t data2 = psram[(addr - 0x80000000) + 2];
+  uint8_t data3 = psram[(addr - 0x80000000) + 4];
+  *data = 0x12345678;
+  //*data = data0 << 24 || data1 << 18 || data2 << 8 || data3 ;
+  printf("raddr=%x,data=%x data0=%x data1=%x data2=%x data3=%x \n", addr, *data ,data0, data1, data2, data3);
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
   printf("waddr=%x,data=%x\n",addr,data);
