@@ -145,8 +145,8 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
 // }
 extern "C" void psram_read(int32_t addr, int32_t *data) {
   printf("raddr=%x,data=%x\n", addr, psram[(addr - 0x80000000) / 4]);
-  *data = psram[(addr - 0x80000000) / 4];
-  // *data = 0x12345678;
+  //*data = flash[addr] | flash[addr + 1] << 8 | flash[addr + 2] << 16 | flash[addr + 3] << 24;
+  *data = 0x12345678;
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
   printf("waddr=%x,data=%x\n",addr,data);
