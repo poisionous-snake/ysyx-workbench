@@ -171,7 +171,7 @@ class LSU extends Module {
 
   val temp = io.axi.rdata
   val temp2 =
-      temp >> (Mux(m_state === sr_wait_ready, Mux(/*io.addr(31,28) =/= "b1000".U*/true.B, io.addr(1, 0),0.U), Mux(/*araddr(31,28)=/="b1000".U*/true.B, araddr(1, 0),0.U)) << 3)
+      temp >> (Mux(m_state === sr_wait_ready, Mux(io.addr(31,28) =/= "b1000".U, io.addr(1, 0),0.U), Mux(araddr(31,28)=/="b1000".U, araddr(1, 0),0.U)) << 3)
   // 都移位
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
@@ -203,7 +203,7 @@ class LSU extends Module {
     rdata := temp2
   }
                                                                          // 0x8                                  0x9  
-  when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U /*|| io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U*/){ //组合回环问题
+  when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
     io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
     io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
     io.axi.wdata := Mux(m_state === sw_wait_ready,io.i_data,wdata)
