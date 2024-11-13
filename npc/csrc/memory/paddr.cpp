@@ -134,7 +134,7 @@ extern "C" void mrom_read(int32_t addr, int32_t *data) {
 }
 
 extern "C" void psram_read(int32_t addr, int32_t *data) {
-  *data = psram[(addr - 0x80000000) / 4];
+  *data = psram[(addr - 0x80000000)];
 }
 extern "C" void psram_write(int32_t addr, int32_t data) {
   psram[addr - 0x80000000] = data;
