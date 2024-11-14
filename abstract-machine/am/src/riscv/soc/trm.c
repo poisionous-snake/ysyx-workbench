@@ -83,9 +83,7 @@ void welcome(){
 void init_uart(){
   outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
   outb(SERIAL_PORT + 0x1, 0x0); // divisor
-  outb(SERIAL_PORT, 0xff);
-  // outb(SERIAL_PORT,0x08);   //写入Divisor Latch
-  // outb(SERIAL_PORT+1,0x00);
+  outb(SERIAL_PORT, 0x1);
   outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
 }
 
