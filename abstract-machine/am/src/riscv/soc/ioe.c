@@ -22,7 +22,7 @@ static void __am_uart_tx(AM_UART_TX_T *send) {
 }
 
 static void __am_uart_rx(AM_UART_RX_T *recv) {
-    recv->data = (inb(SERIAL_PORT+0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : 0xff;
+    recv->data = (inb(SERIAL_PORT+0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : 0xf1;
 }
 
 
