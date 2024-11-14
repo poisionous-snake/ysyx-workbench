@@ -212,5 +212,10 @@ class LSU extends Module {
     io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
   }
   val skip = Module(new Skip)
-  skip.io.isSkip := (io.addr(31,12) === "b0001_0000_0000_0000_0000".U  || io.addr(31, 12) === "b0001_0000_0000_0000_0001".U )// 0x1000_1??? SPI_MASTER
+  skip.io.isSkip := (io.addr(31,12) === "b0001_0000_0000_0000_0000".U  || 
+                     io.addr(31, 12) === "b0001_0000_0000_0000_0001".U || 
+                     io.addr(31, 4) === "b0001_0000_0000_0000_0010_0000_0000".U || //GPIO 0x1000_2000~0x1000_200f
+                      io.addr(31, 24) === "b0010_0001".U  //VGA
+
+                      )// 0x1000_1??? SPI_MASTER
 }
