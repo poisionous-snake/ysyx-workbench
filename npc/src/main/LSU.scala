@@ -14,9 +14,9 @@ class LSU extends Module {
     val o_rdata = Output(UInt(32.W))
     val valid = Input(Bool()) // both Load  & store from IDU
     val axi = new Signal.AXI
-    val i_valid = Input(Bool()) // from exu
+    val i_valid = Input(Bool())  // from exu
     val o_valid = Output(Bool()) // to wbu
-    val i_ready = Input(Bool()) // from wbu
+    val i_ready = Input(Bool())  // from wbu
     val o_ready = Output(Bool()) // to exu
   })
 
@@ -26,7 +26,7 @@ class LSU extends Module {
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
       1.U -> 0x03.U(8.W), // 0000 0011
-      2.U -> 0x01.U(8.W) // 0000 0001
+      2.U -> 0x01.U(8.W)  // 0000 0001
     )
   )
   /* Full AXI4 initialization */
@@ -212,10 +212,10 @@ class LSU extends Module {
     io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
   }
   val skip = Module(new Skip)
-  skip.io.isSkip := (io.addr(31, 12) === "b0001_0000_0000_0000_0000".U  ||          // 0x1000_1??? SPI master
-                     io.addr(31, 12) === "b0001_0000_0000_0000_0001".U ||           //
+  skip.io.isSkip := (io.addr(31, 12) === "b0001_0000_0000_0000_0000".U  ||          //UART6550 0x1000_0000~0x1000_0fff
+                     io.addr(31, 12) === "b0001_0000_0000_0000_0001".U ||           //SPI master 0x1000_1000~0x1000_1fff
                      io.addr(31,  4) === "b0001_0000_0000_0000_0010_0000_0000".U || //GPIO 0x1000_2000~0x1000_200f
-                     io.addr(31, 24) === "b0010_0001".U ||                          //VGA  0x2100_0000~0x211f_ffff 
-                     io.addr(31, 12) === "b0001_0000_0000_0001_0001".U              //PS2  0x1001_1000~0x1001_1007
+                     io.addr(31, 24) === "b0010_0001".U ||                          //VGA 0x2100_0000~0x211f_ffff 
+                     io.addr(31, 12) === "b0001_0000_0000_0001_0001".U              //PS2 0x1001_1000~0x1001_1007
                     )
 }
