@@ -29,6 +29,7 @@
 extern VysyxSoCFull dut;
 extern VerilatedFstC * m_trace;
 #define VCD
+#define NVBOARD
 #if CONFIG_MBASE + CONFIG_MSIZE > 0x100000000ul
 #define PMEM64 1
 #endif
