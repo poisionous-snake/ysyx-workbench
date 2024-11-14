@@ -5,9 +5,9 @@ PHDRS {
   ssbl PT_LOAD;
   text PT_LOAD;
   rodata PT_LOAD;
-  /* data_ext PT_LOAD; */
+  data_ext PT_LOAD;
   data PT_LOAD;
-  /* bss_ext PT_LOAD; */
+  bss_ext PT_LOAD;
   bss PT_LOAD;  
 }
 
@@ -56,19 +56,19 @@ SECTIONS {
     . = ALIGN(8);
    } > sdram AT > flash : rodata  
 
-  /* .data.extra : { */
+  .data.extra : {
        /* section information for finsh shell */
-    /* __fsymtab_start = .;
+    __fsymtab_start = .;
     KEEP(*(FSymTab))
     __fsymtab_end = .;
     . = ALIGN(8);
     __vsymtab_start = .;
     KEEP(*(VSymTab))
     __vsymtab_end = .;
-    . = ALIGN(8); */
+    . = ALIGN(8);
 
     /* section information for initial. */
-    /* . = ALIGN(8);
+    . = ALIGN(8);
     __rt_init_start = .;
     KEEP(*(SORT(.rti_fn*)))
     __rt_init_end = .;
@@ -84,7 +84,7 @@ SECTIONS {
     *(__am_apps.sdata*)
     __am_apps_data_end = .;
     . = ALIGN(8);
-  }> sdram AT > flash : data_ext */
+  }> sdram AT > flash : data_ext
   _data_section_src = LOADADDR(.data);
   .data : {
   . = ALIGN(8);
@@ -96,7 +96,7 @@ SECTIONS {
   . = ALIGN(8);
     _data_section_end = .;
   }> sdram AT > flash : data
-  /* .bss.extra : {
+  .bss.extra : {
 	_bss_start = .;
     . = ALIGN(8);
     __am_apps_bss_start = .;
@@ -105,9 +105,8 @@ SECTIONS {
     *(__am_apps.scommon*)
     __am_apps_bss_end = .;
     . = ALIGN(8);
-  }> sdram AT > flash : bss_ext */
+  }> sdram AT > flash : bss_ext
   .bss : {
-    _bss_start = .;/*TODO*/
   . = ALIGN(8);
     *(.bss*)
     *(.bss.*)
