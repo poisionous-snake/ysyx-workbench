@@ -12,9 +12,8 @@
  */
 #define MAX_INST_TO_PRINT 10
 
-#ifndef NVBOARD
+/*TODO*/
 void nvboard_bind_all_pins(VysyxSoCFull* top);
-#endif 
 
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
@@ -45,9 +44,8 @@ static void exec_once(void){
 #ifndef VCD
   m_trace -> dump(sim_time);
 #endif 
-#ifndef NVBOARD
+/*TODO*/
   nvboard_update();
-#endif
 }
 
 static void execute(uint64_t n) {
@@ -92,10 +90,9 @@ void cpu_reset(int n) {
 #ifndef VCD
   m_trace -> open("waveform.fst");
 #endif 
-#ifndef NVBOARD
-  nvboard_bind_all_pins(&dut);//TODO
+/*TODO*/
+  nvboard_bind_all_pins(&dut);
   nvboard_init();
-#endif
   dut.reset = 1;
   while( n-- > 0 ) exec_once();
   dut.reset = 0;

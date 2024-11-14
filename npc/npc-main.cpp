@@ -29,9 +29,9 @@ int main(int argc, char *argv[]){
     IFDEF(CONFIG_ITARCE, display_iring());
 
     m_trace->close();
-#ifndef NVBOARD
+    /*TODO*/
     nvboard_quit();
-#endif
+
     
     return is_exit_status_bad();
 }
