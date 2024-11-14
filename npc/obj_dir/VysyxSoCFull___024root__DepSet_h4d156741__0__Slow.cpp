@@ -51,8 +51,14 @@ VL_ATTR_COLD void VysyxSoCFull___024root___stl_sequent__TOP__0(VysyxSoCFull___02
     VlWide<8>/*255:0*/ __Vtemp_h019fa24e__0;
     // Body
     if (((0x10000U == (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__alu_result 
-                       >> 0xcU)) | (0x10001U == (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__alu_result 
-                                                 >> 0xcU)))) {
+                       >> 0xcU)) | ((0x10001U == (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__alu_result 
+                                                  >> 0xcU)) 
+                                    | ((0x1000200U 
+                                        == (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__alu_result 
+                                            >> 4U)) 
+                                       | (0x21U == 
+                                          (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__alu_result 
+                                           >> 0x18U)))))) {
         VysyxSoCFull___024unit____Vdpiimwrap_skip_ref_TOP____024unit();
     }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__mr_done 
