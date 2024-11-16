@@ -17,19 +17,6 @@ void __am_gpu_config(AM_GPU_CONFIG_T *cfg) {
                            .vmemsz = 1};
 }
 
-// void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
-//   int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
-//   uint32_t *pixels = ctl->pixels;
-//   int H = sh;
-//   int W = sw;
-//   uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
-//   for (int j = 0; j < h && y + j < H; j++) {
-//       for (int i = 0; i < w && x + i < W; i++) {
-//           fb[((x + i) << 9) + (y + j)] = pixels[i];
-//       }
-//       pixels += w;
-//   }
-// }
 void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
   uint32_t *fb = (uint32_t *)(uintptr_t)FB_ADDR;
   int x = ctl->x, y = ctl->y, w = ctl->w, h = ctl->h;
@@ -37,7 +24,4 @@ void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl) {
     for (int j = 0; j < w; j++) {
       fb[sw * (y + i) + (x + j)] = ((uint32_t *)(ctl->pixels))[w * i + j];
     }
-//   if (ctl->sync) {
-//     outl(SYNC_ADDR, 1);
-//   }
 }

@@ -16,13 +16,13 @@ void __attribute__((section(".ssbl"))) _sbootloader(void){
   uint32_t *src = (uint32_t *)&_text_section_src;
   uint32_t *dest = (uint32_t *)&_text_section_start;
   uint32_t *end = (uint32_t *)&_data_section_end;
-  /* 简单循环*/
+  /*简单循环*/
   while (dest <= end){
     *dest = *src;
     dest++;
     src++;
   }
-  /* bss 段全部初始化为0*/
+  /*bss段全部初始化为0*/
   uint32_t *bss_src = (uint32_t*)&_bss_start;
   uint32_t *bss_end = (uint32_t*)&_bss_end;
   while (bss_src <= bss_end){
