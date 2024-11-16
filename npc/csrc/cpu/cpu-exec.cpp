@@ -32,12 +32,13 @@ extern VysyxSoCFull dut;
 static uint32_t sim_time = 0;
 
 static void exec_once(void){
+   nvboard_update();
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
 
   m_trace -> dump(sim_time);
- nvboard_update();
+ //nvboard_update();
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
@@ -45,7 +46,7 @@ static void exec_once(void){
   m_trace -> dump(sim_time);
 
 /*TODO*/
-  nvboard_update();
+  //nvboard_update();
 }
 
 static void execute(uint64_t n) {
