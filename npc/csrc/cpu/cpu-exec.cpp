@@ -11,9 +11,8 @@
  * You can modify this value as you want.
  */
 #define MAX_INST_TO_PRINT 10
-
-/*TODO*/
-void nvboard_bind_all_pins(VysyxSoCFull* top);
+ 
+// void nvboard_bind_all_pins(VysyxSoCFull* top);
 
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
@@ -32,21 +31,17 @@ extern VysyxSoCFull dut;
 static uint32_t sim_time = 0;
 
 static void exec_once(void){
-   nvboard_update();
+  // nvboard_update();
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
-
   m_trace -> dump(sim_time);
- //nvboard_update();
+  // nvboard_update();
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
-
   m_trace -> dump(sim_time);
-
-/*TODO*/
-  //nvboard_update();
+  // nvboard_update();
 }
 
 static void execute(uint64_t n) {
@@ -91,9 +86,9 @@ void cpu_reset(int n) {
 
   m_trace -> open("waveform.fst");
 
-/*TODO*/
-  nvboard_bind_all_pins(&dut);
-  nvboard_init();
+  // nvboard_bind_all_pins(&dut);
+  // nvboard_init();
+
   dut.reset = 1;
   while( n-- > 0 ) exec_once();
   dut.reset = 0;
