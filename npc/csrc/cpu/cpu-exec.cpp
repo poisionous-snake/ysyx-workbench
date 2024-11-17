@@ -12,7 +12,7 @@
  */
 #define MAX_INST_TO_PRINT 10
  
-void nvboard_bind_all_pins(VysyxSoCFull* top);
+// void nvboard_bind_all_pins(VysyxSoCFull* top);
 
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
@@ -84,10 +84,6 @@ extern "C" void dpic_ebreak(void) {
 
 /* Reset npc. */
 void cpu_reset(int n) {
-  // dut.trace(m_trace,5);
-
-  // m_trace -> open("waveform.fst");
-
   dut.reset = 1;
   while( n-- > 0 ) exec_once();
   dut.reset = 0;
