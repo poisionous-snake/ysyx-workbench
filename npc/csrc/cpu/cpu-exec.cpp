@@ -47,7 +47,7 @@ static void exec_once(void){
 static void execute(uint64_t n) {
   for (;n > 0; n--) {
     if (!dut.reset)
-      npboard_update();
+      nvboard_update();
     exec_once();
     g_nr_guest_inst ++;
 
