@@ -20,6 +20,9 @@ int main(int argc, char *argv[]){
     Verilated::commandArgs(argc, argv);
     Verilated::traceEverOn(true);
 
+    nvboard_bind_all_pins(&dut);
+    nvboard_init();
+    
     /* Initialize the monitor. */
     init_monitor(argc, argv);
     
