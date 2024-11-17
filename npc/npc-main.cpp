@@ -8,6 +8,7 @@
 
 #include <common.h>
 #include <nvboard.h>
+void nvboard_bind_all_pins(VysyxSoCFull* top);
 void init_monitor(int, char *[]);
 // void engine_start();
 void sdb_mainloop();
@@ -22,7 +23,7 @@ int main(int argc, char *argv[]){
 
     nvboard_bind_all_pins(&dut);
     nvboard_init();
-    
+
     /* Initialize the monitor. */
     init_monitor(argc, argv);
     
