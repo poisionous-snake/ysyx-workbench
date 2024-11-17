@@ -32,6 +32,5 @@ int main(int argc, char *argv[]){
 
     //nvboard_quit();
 
-    
     return is_exit_status_bad();
 }

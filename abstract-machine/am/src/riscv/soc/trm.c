@@ -1,5 +1,4 @@
 #include <am.h>
-// #include "../riscv.h"
 #include <klib-macros.h>
 #include "../soc.h"
 #include "klib.h"
