@@ -24,9 +24,9 @@ int main(int argc, char *argv[]){
     dut.trace(m_trace,5);
 
     m_trace -> open("waveform.fst");
-    
-    nvboard_bind_all_pins(&dut);
-    nvboard_init();
+
+    // nvboard_bind_all_pins(&dut);
+    // nvboard_init();
 
     /* Initialize the monitor. */
     init_monitor(argc, argv);
@@ -38,7 +38,7 @@ int main(int argc, char *argv[]){
 
     m_trace->close();
 
-    nvboard_quit();
+    // nvboard_quit();
 
     return is_exit_status_bad();
 }
