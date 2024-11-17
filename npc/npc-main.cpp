@@ -1,11 +1,3 @@
-// #include <verilated.h>
-// #include <verilated_vcd_c.h>
-// #include <svdpi.h>
-// #include <verilated_fst_c.h>
-
-// #include <VysyxSoCFull.h>
-// #include <VysyxSoCFull__Dpi.h>
-
 #include <common.h>
 #include <nvboard.h>
 // void nvboard_bind_all_pins(VysyxSoCFull* top);
