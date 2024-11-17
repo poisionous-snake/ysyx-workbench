@@ -30,7 +30,7 @@ int main(int argc, char *argv[]){
 
     m_trace->close();
 
-    //nvboard_quit();
+    nvboard_quit();
 
     return is_exit_status_bad();
 }
