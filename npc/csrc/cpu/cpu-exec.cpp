@@ -31,7 +31,7 @@ extern VysyxSoCFull dut;
 static uint32_t sim_time = 0;
 
 static void exec_once(void){
-  // nvboard_update();
+  nvboard_update();
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
@@ -86,8 +86,8 @@ void cpu_reset(int n) {
 
   m_trace -> open("waveform.fst");
 
-  // nvboard_bind_all_pins(&dut);
-  // nvboard_init();
+  nvboard_bind_all_pins(&dut);
+  nvboard_init();
 
   dut.reset = 1;
   while( n-- > 0 ) exec_once();
