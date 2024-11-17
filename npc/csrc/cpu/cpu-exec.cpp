@@ -84,12 +84,9 @@ extern "C" void dpic_ebreak(void) {
 
 /* Reset npc. */
 void cpu_reset(int n) {
-  dut.trace(m_trace,5);
+  // dut.trace(m_trace,5);
 
-  m_trace -> open("waveform.fst");
-
-  // nvboard_bind_all_pins(&dut);
-  // nvboard_init();
+  // m_trace -> open("waveform.fst");
 
   dut.reset = 1;
   while( n-- > 0 ) exec_once();

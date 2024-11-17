@@ -21,6 +21,10 @@ int main(int argc, char *argv[]){
     Verilated::commandArgs(argc, argv);
     Verilated::traceEverOn(true);
 
+    dut.trace(m_trace,5);
+
+    m_trace -> open("waveform.fst");
+    
     nvboard_bind_all_pins(&dut);
     nvboard_init();
 
