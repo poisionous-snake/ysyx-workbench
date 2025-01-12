@@ -4,6 +4,8 @@ import chisel3.util._
 import chisel3.experimental._
 
 object ALU_op {
+  /*  总计 10 个 操作码，采用二进制编码方式 
+      0000   0001   0010    0011   0100  0101   0110   0111   1000   1001 */
   val add :: sub :: slt :: sltu :: and :: or :: xor :: sll :: srl :: sra :: Nil =
     Enum(10)
 }

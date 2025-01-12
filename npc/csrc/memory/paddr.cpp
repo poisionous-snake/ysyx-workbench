@@ -106,7 +106,6 @@ extern "C" int paddr_read(int raddr) {
 }
 
 extern "C" void paddr_write(int addr, int data, char mask) {
-  printf("addr %x \n", addr);
   int len;
   switch (mask) {
     case 0x01: len = 1; break;
