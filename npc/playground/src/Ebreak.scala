@@ -5,5 +5,5 @@ class Ebreak extends BlackBox with HasBlackBoxPath {
   val io = IO(new Bundle {
     val isEbreak = Input(Bool())
   })
-  addPath("./src/resources/Ebreak.sv")
+  addPath("./playground/src/resources/Ebreak.sv")
 }

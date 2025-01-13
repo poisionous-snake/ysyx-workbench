@@ -17,7 +17,7 @@ class V_LSU extends BlackBox with HasBlackBoxPath {
     val r_data = Output(UInt(32.W))
     val wen = Input(Bool())
   })
-  addPath("./src/resources/lsu-dpic.sv")
+  addPath("./playground/src/resources/lsu-dpic.sv")
 }
 
 class SRAM extends Module {

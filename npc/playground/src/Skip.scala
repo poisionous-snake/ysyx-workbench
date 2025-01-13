@@ -5,6 +5,6 @@ class Skip extends BlackBox with HasBlackBoxPath {
   val io = IO(new Bundle {
     val isSkip = Input(Bool())
   })
-  addPath("./src/resources/skip_ref.sv")
+  addPath("./playground/src/resources/skip_ref.sv")
 }
 
