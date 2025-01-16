@@ -1,4 +1,4 @@
-include "../soc.h"
+#include "../riscv.h"
 #include <am.h>
 #include "stdio.h"
 #include "stdint.h"

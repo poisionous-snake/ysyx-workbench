@@ -35,6 +35,7 @@ static void exec_once(void){
   dut.clock ^= 1;
   dut.eval();
   m_trace -> dump(sim_time);
+  
   sim_time++;
   dut.clock ^= 1;
   dut.eval();
@@ -84,7 +85,7 @@ extern "C" void dpic_ebreak(void) {
 /* Reset npc. */
 void this_cpu_reset(int n) {
   dut.reset = 1;
-  while( n-- > 0 ) exec_once();
+  while( n-- > 0 ) {exec_once(); nvboard_update();}
   dut.reset = 0;
 }
 
