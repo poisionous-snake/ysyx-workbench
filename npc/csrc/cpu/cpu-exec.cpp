@@ -82,7 +82,7 @@ extern "C" void dpic_ebreak(void) {
 }
 
 /* Reset npc. */
-void cpu_reset(int n) {
+void this_cpu_reset(int n) {
   dut.reset = 1;
   while( n-- > 0 ) exec_once();
   dut.reset = 0;
