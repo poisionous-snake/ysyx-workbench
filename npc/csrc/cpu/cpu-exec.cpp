@@ -12,7 +12,7 @@
  */
 #define MAX_INST_TO_PRINT 10
  
-// void nvboard_bind_all_pins(VysyxSoCFull* top);
+void nvboard_bind_all_pins(VysyxSoCFull* top);
 
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
