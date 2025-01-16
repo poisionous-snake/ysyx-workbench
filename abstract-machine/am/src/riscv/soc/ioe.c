@@ -22,9 +22,20 @@ static void __am_uart_tx(AM_UART_TX_T *send) {
 }
 
 static void __am_uart_rx(AM_UART_RX_T *recv) {
-  recv->data = (inb(SERIAL_PORT + 0x5) & (0x1 << 0)) ? inb(SERIAL_PORT) : 0xff;
+  // while(inb(SERIAL_PORT + 0x5) & 0x1) ;
+  // recv -> data = inb(SERIAL_PORT);
+  recv->data = (inb(SERIAL_PORT + 0x5) & 0x1) ? inb(SERIAL_PORT) : 0xff;
 }
 
+// void __am_uart_rx(AM_UART_RX_T * rx) {
+//   while (!(inb(UART_BASE + UART_LS) & UART_LS_DR_FLAG))
+//     ;
+//   rx->data = inb(UART_BASE + UART_RX);
+// }
+
+// void __am_uart_tx(AM_UART_TX_T * tx) {
+//   putch(tx->data);
+// }
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
   [AM_TIMER_CONFIG] = __am_timer_config,
