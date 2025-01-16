@@ -1,7 +1,6 @@
-#include "../soc.h"
-#include "stdio.h"
-#include <am.h>
 #include <stdint.h>
+#include <am.h>
+#include <ysyxsoc.h>
 
 #define KBD_ADDR 0x10011000
 
