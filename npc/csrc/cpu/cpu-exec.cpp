@@ -39,14 +39,12 @@ static void exec_once(void){
   dut.clock ^= 1;
   dut.eval();
   m_trace -> dump(sim_time);
-  
+
   nvboard_update();
 }
 
 static void execute(uint64_t n) {
   for (;n > 0; n--) {
-    // if (!dut.reset)
-    //   nvboard_update();
     exec_once();
     g_nr_guest_inst ++;
 

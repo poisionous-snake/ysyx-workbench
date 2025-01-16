@@ -1,6 +1,6 @@
 #include <common.h>
 #include <nvboard.h>
-// void nvboard_bind_all_pins(VysyxSoCFull* top);
+void nvboard_bind_all_pins(VysyxSoCFull* top);
 void init_monitor(int, char *[]);
 // void engine_start();
 void sdb_mainloop();
@@ -17,8 +17,8 @@ int main(int argc, char *argv[]){
 
     m_trace -> open("waveform.fst");
 
-    // nvboard_bind_all_pins(&dut);
-    // nvboard_init();
+    nvboard_bind_all_pins(&dut);
+    nvboard_init();
 
     /* Initialize the monitor. */
     init_monitor(argc, argv);
@@ -30,7 +30,7 @@ int main(int argc, char *argv[]){
 
     m_trace->close();
 
-    // nvboard_quit();
+    nvboard_quit();
 
     return is_exit_status_bad();
 }
