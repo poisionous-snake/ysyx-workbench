@@ -101,6 +101,8 @@ uint8_t ps2_keymap[256] = {
 
 void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd)
 {
+    // printf("kbd->keydown=%d,,kbd->keycode=%d\n",(code & KEYDOWN_MASK ? true :
+  // false),code & ~KEYDOWN_MASK);
   kbd->keydown = 0;
   uint8_t keycode = inb(KBD_ADDR);
   if (keycode != 0)
