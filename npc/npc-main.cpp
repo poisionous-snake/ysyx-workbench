@@ -6,7 +6,7 @@ void init_monitor(int, char *[]);
 void sdb_mainloop();
 int is_exit_status_bad();
 void display_iring();
-void this_cpu_reset();
+void this_cpu_reset(int);
 VysyxSoCFull dut;
 int main(int argc, char *argv[]){
     /* Initialize verilator. */
