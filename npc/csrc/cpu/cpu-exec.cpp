@@ -83,7 +83,7 @@ extern "C" void dpic_ebreak(void) {
 void this_cpu_reset(int n) {
   dut.reset = 1;
   while( n-- > 0 ) {
-    nvboard_update();
+    //nvboard_update();
     exec_once(); 
   }
   dut.reset = 0;
