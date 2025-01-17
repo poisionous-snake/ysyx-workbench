@@ -75,22 +75,25 @@ void welcome(){
       :
       : "x0"             // 被修改的寄存器
   );
-  printf("%c%c%c%c_%d\n", (ysyx >> 24) & 0xff, (ysyx >> 16) & 0xff, (ysyx >> 8) & 0xff, (ysyx) & 0xff, id);
+  //printf("%c%c%c%c_%d\n", (ysyx >> 24) & 0xff, (ysyx >> 16) & 0xff, (ysyx >> 8) & 0xff, (ysyx) & 0xff, id);
+  putch('y');putch('s');putch('y');putch('x');
+  putch('_');
+  putch('2');putch('3');putch('0');putch('6');putch('0');putch('2');putch('1');putch('7');putch('\n');
   outl(0x10002008L, id); //7段数码管显示学号
 }
 
 void init_uart(){
-  int8_t LC_old = inb(SERIAL_PORT + 3);
-  printf("---%d---", LC_old);
-  // the LC_DL bits should be 0 after reset
-  outb(SERIAL_PORT + 3,LC_old | (1 << 7));
-  outb(SERIAL_PORT + 1, 0);
-  outb(SERIAL_PORT , 1);
-  outb(SERIAL_PORT + 3,LC_old);
-  // outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
-  // outb(SERIAL_PORT + 0x1, 0x00); // divisor
-  // outb(SERIAL_PORT, 0x1);        // 8 * 16 = 128
-  // outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
+  // int8_t LC_old = inb(SERIAL_PORT + 3);
+  // printf("---%d---", LC_old);
+  // // the LC_DL bits should be 0 after reset
+  // outb(SERIAL_PORT + 3,LC_old | (1 << 7));
+  // outb(SERIAL_PORT + 1, 0);
+  // outb(SERIAL_PORT , 1);
+  // outb(SERIAL_PORT + 3,LC_old);
+  outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
+  outb(SERIAL_PORT + 0x1, 0x00); // divisor
+  outb(SERIAL_PORT, 0x1);        // 8 * 16 = 128
+  outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
 }
 
 void _trm_init(){
