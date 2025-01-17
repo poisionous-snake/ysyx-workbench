@@ -12,7 +12,7 @@ AM_SRCS := riscv/soc/start.S \
 CFLAGS    += -fdata-sections -ffunction-sections
 LDFLAGS   += -T $(AM_HOME)/scripts/linker_soc.ld 
 LDFLAGS   += --gc-sections -e _start
-CFLAGS += -DMAINARGS=\"$(mainargs)\"
+CFLAGS    += -DMAINARGS=\"$(mainargs)\"
 
 .PHONY: $(AM_HOME)/am/src/riscv/soc/trm.c
 

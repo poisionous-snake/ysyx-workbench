@@ -80,10 +80,16 @@ void welcome(){
 }
 
 void init_uart(){
-  outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
-  outb(SERIAL_PORT + 0x1, 0x00); // divisor
-  outb(SERIAL_PORT, 0x1);        // 8 * 16 = 128
-  outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
+  int8_t LC_old = inb(SERIAL_PORT + 3);
+  // the LC_DL bits should be 0 after reset
+  outb(SERIAL_PORT + 3,LC_old | (1 << 7));
+  outb(SERIAL_PORT + 1, 0);
+  outb(SERIAL_PORT , 1);
+  outb(SERIAL_PORT + 3,LC_old);
+  // outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
+  // outb(SERIAL_PORT + 0x1, 0x00); // divisor
+  // outb(SERIAL_PORT, 0x1);        // 8 * 16 = 128
+  // outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
 }
 
 void _trm_init(){
