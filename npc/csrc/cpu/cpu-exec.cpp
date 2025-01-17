@@ -32,23 +32,18 @@ static uint32_t sim_time = 0;
 
 static void exec_once(void){
   sim_time++;
-  //dut.clock ^= 1;
-  dut.clock = 1;
-  dut.eval();
+  dut.clock = 0; dut.eval();
   m_trace -> dump(sim_time);
- //nvboard_update();
   sim_time++;
-  //dut.clock ^= 1;
-  dut.clock = 0;
-  dut.eval();
+  dut.clock = 1; dut.eval();
   m_trace -> dump(sim_time);
 }
 
 static void execute(uint64_t n) {
   for (;n > 0; n--) {
-    //nvboard_update();
-    exec_once();
     nvboard_update();
+    exec_once();
+    //nvboard_update();
     g_nr_guest_inst ++;
 
     // if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
@@ -86,11 +81,7 @@ extern "C" void dpic_ebreak(void) {
 /* Reset npc. */
 void this_cpu_reset(int n) {
   dut.reset = 1;
-  dut.clock = 0;
-  while( n-- > 0 ) {
-    //nvboard_update();
-    exec_once(); 
-  }
+  while(n-- > 0) exec_once(); 
   dut.reset = 0;
 }
 
