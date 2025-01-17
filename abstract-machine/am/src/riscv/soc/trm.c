@@ -81,6 +81,7 @@ void welcome(){
 
 void init_uart(){
   int8_t LC_old = inb(SERIAL_PORT + 3);
+  printf("---%d---", LC_old);
   // the LC_DL bits should be 0 after reset
   outb(SERIAL_PORT + 3,LC_old | (1 << 7));
   outb(SERIAL_PORT + 1, 0);
