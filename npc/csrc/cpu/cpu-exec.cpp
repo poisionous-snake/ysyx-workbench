@@ -48,6 +48,7 @@ static void execute(uint64_t n) {
   for (;n > 0; n--) {
     nvboard_update();
     exec_once();
+    nvboard_update();
     g_nr_guest_inst ++;
 
     // if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
