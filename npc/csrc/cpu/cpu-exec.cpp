@@ -32,12 +32,14 @@ static uint32_t sim_time = 0;
 
 static void exec_once(void){
   sim_time++;
-  dut.clock ^= 1;
+  //dut.clock ^= 1;
+  dut.clock = 1;
   dut.eval();
   m_trace -> dump(sim_time);
 
   sim_time++;
-  dut.clock ^= 1;
+  //dut.clock ^= 1;
+  dut.clock = 0;
   dut.eval();
   m_trace -> dump(sim_time);
 }
@@ -71,6 +73,7 @@ void assert_fail_msg() {
   void display_iring(void);//declaration
   display_iring();/*MODIFIED*/
 #endif
+
   statistic();
 }
 
