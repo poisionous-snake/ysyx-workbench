@@ -83,17 +83,13 @@ void welcome(){
 }
 
 void init_uart(){
-  // int8_t LC_old = inb(SERIAL_PORT + 3);
-  // printf("---%d---", LC_old);
-  // // the LC_DL bits should be 0 after reset
-  // outb(SERIAL_PORT + 3,LC_old | (1 << 7));
-  // outb(SERIAL_PORT + 1, 0);
-  // outb(SERIAL_PORT , 1);
-  // outb(SERIAL_PORT + 3,LC_old);
   outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
+  //   uint16_t divisior = 50000000/(16 * 115200); // dummy system clock speed
+  // outb(SERIAL_PORT  + 1, divisior >> 8);
+  // outb(SERIAL_PORT, divisior);
   outb(SERIAL_PORT + 0x1, 0); // divisor
   outb(SERIAL_PORT, 1);        // 8 * 16 = 128
-  outb(SERIAL_PORT + 0x3, 0x03); // 0000 0011 // line control
+  outb(SERIAL_PORT + 0x3, 0x3); // 0000 0011 // line control
 }
 
 void _trm_init(){

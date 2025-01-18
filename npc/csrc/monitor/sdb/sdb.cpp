@@ -6,7 +6,7 @@
 #include "sdb.h"
 
 static int is_batch_mode = false;
-// void this_cpu_reset(int);
+
 void init_regex();
 void init_wp_pool();
 /* We use the `readline' library to provide more flexibility to read from stdin. */

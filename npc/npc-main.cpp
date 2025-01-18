@@ -16,7 +16,7 @@ int main(int argc, char *argv[]){
     dut.trace(m_trace,5);
 
     m_trace -> open("waveform.fst");
-   // this_cpu_reset(50);
+
     nvboard_bind_all_pins(&dut);
     nvboard_init();
 this_cpu_reset(50);
