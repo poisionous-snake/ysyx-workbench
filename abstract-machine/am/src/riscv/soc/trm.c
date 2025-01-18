@@ -51,7 +51,7 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
-  while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0);
+  while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0) ;
   outb(SERIAL_PORT, ch);
 }
 
@@ -83,18 +83,14 @@ void welcome(){
 }
 
 void init_uart(){
-  outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
-  // uint16_t divisior = 50000000/(16 * 115200); // dummy system clock speed
-  // outb(SERIAL_PORT  + 1, divisior >> 8);
-  // outb(SERIAL_PORT, divisior);
-  outb(SERIAL_PORT + 0x1, 0); // divisor
-  outb(SERIAL_PORT, 1);        // 8 * 16 = 128
-  outb(SERIAL_PORT + 0x3, 0x3); // 0000 0011 // line control
+  outb(SERIAL_PORT + 0x3, 0x83); // LCR <= 8N1, DLA
+  outb(SERIAL_PORT + 0x1, 0);    // DLA.MSB
+  outb(SERIAL_PORT + 0x0, 1);    // DLA.LSB
+  outb(SERIAL_PORT + 0x3, 0x3);  // LCR <= 8N1
 }
 
 void _trm_init(){
   init_uart();
-  //ioe_init();
   welcome();
   int ret = main(mainargs);
   halt(ret);
