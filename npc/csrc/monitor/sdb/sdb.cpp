@@ -163,10 +163,7 @@ void sdb_set_batch_mode() {
 }
 
 void sdb_mainloop() {
-
-  // this_cpu_reset(50);
-
-  /*Check batchmode*/
+    /*Check batchmode*/
   if (is_batch_mode) {
     cmd_c(NULL);
     return;
