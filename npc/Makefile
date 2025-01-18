@@ -41,7 +41,7 @@ TOP = ysyxSoCFull
 $(BIN): verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
 	verilator -I/home/yzy/ysyx-workbench/ysyxSoC/perip/uart16550/rtl -I/home/yzy/ysyx-workbench/ysyxSoC/perip/spi/rtl \
-	-sv $(VSRCS)  --autoflush --trace-fst --timescale "1ns/1ns" --no-timing -cc -O3 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
+	-sv $(VSRCS) --trace-fst --timescale "1ns/1ns" --no-timing -cc -O3 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
 	$(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 
