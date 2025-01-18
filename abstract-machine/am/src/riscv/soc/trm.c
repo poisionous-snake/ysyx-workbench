@@ -84,7 +84,7 @@ void welcome(){
 
 void init_uart(){
   outb(SERIAL_PORT + 0x3, 0x80); // 1000 0000 // Line control   80 XX XX XX
-  //   uint16_t divisior = 50000000/(16 * 115200); // dummy system clock speed
+  // uint16_t divisior = 50000000/(16 * 115200); // dummy system clock speed
   // outb(SERIAL_PORT  + 1, divisior >> 8);
   // outb(SERIAL_PORT, divisior);
   outb(SERIAL_PORT + 0x1, 0); // divisor
@@ -94,7 +94,7 @@ void init_uart(){
 
 void _trm_init(){
   init_uart();
-  ioe_init();
+  //ioe_init();
   welcome();
   int ret = main(mainargs);
   halt(ret);
