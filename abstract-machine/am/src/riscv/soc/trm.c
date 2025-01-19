@@ -85,7 +85,7 @@ void welcome(){
 void init_uart(){
   outb(SERIAL_PORT + 0x3, 0x83); // LCR <= 8N1, DLA
   outb(SERIAL_PORT + 0x1, 0);    // DLA.MSB
-  outb(SERIAL_PORT + 0x0, 1);    // DLA.LSB
+  outb(SERIAL_PORT + 0x0, 2);    // DLA.LSB
   outb(SERIAL_PORT + 0x3, 0x3);  // LCR <= 8N1
 }
 
