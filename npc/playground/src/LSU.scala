@@ -151,12 +151,10 @@ class LSU extends Module {
     wstrb << Mux(m_state === sw_wait_ready, io.addr(1, 0), awaddr(1, 0))
   )
   io.axi.awsize := MuxLookup(io.St_T, 0.U)(
-    (
-      Seq(
-        "b10".U -> "b000".U, // sb
-        "b01".U -> "b001".U, // sh
-        "b00".U -> "b010".U  // sw
-      )
+    Seq(
+      "b10".U -> "b000".U, // sb
+      "b01".U -> "b001".U, // sh
+      "b00".U -> "b010".U  // sw
     )
   )
   io.axi.arsize := MuxLookup(io.LD_t, 0.U)(
@@ -205,7 +203,7 @@ class LSU extends Module {
     rdata := temp2
   }
                               //0x1000_0???                          // 0x8                                  0x9  
-  when(io.addr(31,12 ) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
+  when(io.addr(31,12) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
     io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
     io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
     io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)

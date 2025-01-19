@@ -93,7 +93,7 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U
+    io.out.arsize := "b010".U //4byte
     io.out.rready := io.ifu.rready
 
     io.ifu.arready := io.out.arready
@@ -102,7 +102,7 @@ class Arb extends Module {
   }.elsewhen(state === s_lsu_read) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
-    io.out.arsize := io.lsu.arsize
+    io.out.arsize := io.lsu.arsize // 
     io.out.rready := io.lsu.rready
 
     io.lsu.arready := io.out.arready
@@ -111,6 +111,7 @@ class Arb extends Module {
     io.out.awvalid := io.lsu.awvalid
     io.out.wvalid := io.lsu.wvalid
     io.out.awaddr := io.lsu.awaddr
+    io.out.awsize := io.lsu.awsize // 
     io.out.wdata := io.lsu.wdata
     io.out.wstrb := io.lsu.wstrb
     io.out.bready := io.lsu.bready
