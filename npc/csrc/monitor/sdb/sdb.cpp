@@ -35,6 +35,8 @@ static int cmd_c(char *args) {
 
 static int cmd_q(char *args) {
   npc_state.state = NPC_QUIT;
+  // void nvboard_quit(void);
+  // nvboard_quit();
   return -1;
 }
 
