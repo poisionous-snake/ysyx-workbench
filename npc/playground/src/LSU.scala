@@ -217,7 +217,7 @@ class LSU extends Module {
                      io.addr(31, 12) === "b0001_0000_0000_0001_0001".U              //PS2 0x1001_1000~0x1001_1007
                     )
   /* UART BUG FIX */
-  when(io.addr(31, 4) == "b0001_0000_0000_0000_0000_0000_0000".U){
+  when(io.addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U){
     io.axi.wdata := Mux(m_state === sw_wait_ready, Fill(4, io.i_data(7,0)), Fill(4, wdata(7, 0)))
   }
 }
