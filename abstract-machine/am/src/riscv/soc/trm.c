@@ -79,7 +79,7 @@ void welcome(){
   putch('y');putch('s');putch('y');putch('x');
   putch('_');
   putch('2');putch('3');putch('0');putch('6');putch('0');putch('2');putch('1');putch('7');putch('\n');
-  outl(0x10002008L, id); //7段数码管显示学号
+  outl(0x10002008L, 0x23060217L); //7段数码管显示学号
 }
 
 void init_uart(){

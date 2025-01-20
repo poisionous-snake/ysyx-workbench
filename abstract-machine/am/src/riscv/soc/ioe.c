@@ -14,10 +14,10 @@ void __am_gpu_init();
 
 static void __am_timer_config(AM_TIMER_CONFIG_T *cfg) { cfg->present = true; cfg->has_rtc = true; }
 static void __am_input_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = true;  }
-static void __am_uart_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = false;  }
+static void __am_uart_config(AM_INPUT_CONFIG_T *cfg) { cfg->present = true;  }
 
 // static void __am_uart_tx(AM_UART_TX_T *send) {
-//   while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0);
+//   while ((inb(SERIAL_PORT + 0x5) & (0x1 << 5)) == 0x0);
 //   outb(SERIAL_PORT, send->data);
 // }
 
@@ -35,7 +35,7 @@ static void *lut[128] = {
   [AM_INPUT_KEYBRD] = __am_input_keybrd,
 
   [AM_UART_CONFIG]  = __am_uart_config,
-  //[AM_UART_TX] = __am_uart_tx,
+  // [AM_UART_TX] = __am_uart_tx,
   [AM_UART_RX] = __am_uart_rx,
 
   [AM_GPU_CONFIG] = __am_gpu_config,
