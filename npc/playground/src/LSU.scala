@@ -225,7 +225,7 @@ class LSU extends Module {
   val CLINT = RegInit(0.U(64.W))
   CLINT := CLINT + 1.U
   when(io.addr === "h0200_0000".U || io.addr === "h0200_0004".U){
-    io.axi.rdata := CLINT
+    io.o_rdata := CLINT
     m_state := s_BetweenSK12
   }
 }
