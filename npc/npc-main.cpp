@@ -11,15 +11,18 @@ VysyxSoCFull dut;
 int main(int argc, char *argv[]){
     /* Initialize verilator. */
     Verilated::commandArgs(argc, argv);
-#ifndef WAVEON
+
+#ifdef WAVEON
     Verilated::traceEverOn(true);
     dut.trace(m_trace,99);
     m_trace -> open("waveform.fst");
 #endif
-#ifndef NVBOARD
+
+#ifdef NVBOARD
     nvboard_bind_all_pins(&dut);
     nvboard_init();
 #endif
+
     this_cpu_reset(50);
 
     /* Initialize the monitor. */
@@ -29,11 +32,14 @@ int main(int argc, char *argv[]){
     sdb_mainloop();
 
     IFDEF(CONFIG_ITARCE, display_iring());
-#ifndef WAVEON 
+
+#ifdef WAVEON 
     m_trace->close();
 #endif
-#ifndef NVBOARD
+
+#ifdef NVBOARD
     nvboard_quit();
 #endif
+
     return is_exit_status_bad();
 }

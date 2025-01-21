@@ -33,25 +33,27 @@ static uint32_t sim_time = 0;
 static void exec_once(void){
   sim_time++;
   dut.clock = 0; dut.eval();
-
-  IFNDEF(WAVEON, m_trace -> dump(sim_time));
+  IFDEF(WAVEON, m_trace -> dump(sim_time));
 
   sim_time++;
   dut.clock = 1; dut.eval();
-  IFNDEF(WAVEON, m_trace -> dump(sim_time));
+  IFDEF(WAVEON, m_trace -> dump(sim_time));
 }
 
 static void execute(uint64_t n) {
   for (;n > 0; n--) {
-    IFNDEF(NVBOARD, nvboard_update());
+
+    IFDEF(NVBOARD, nvboard_update());
     exec_once();
-    //nvboard_update();
+
     g_nr_guest_inst ++;
 
-    // if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
-    printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg - 4);
-    //   trace_and_difftest(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
-    // }
+#ifdef DIFFTEST
+    if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
+      printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg - 4);
+      trace_and_difftest(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
+    }
+#endif
 
     if (npc_state.state != NPC_RUNNING) break;
   }
