@@ -23,7 +23,7 @@ class CSR extends Module {
   val mvendorid = RegInit(
     "h79737978".U(32.W)
   ) // mvendorid - 从中读出ysyx的ASCII码, 即0x79737978
-  val marchid = RegInit("h23060217".U(32.W)) // 23060217 - 0x15fdef9
+  val marchid = RegInit("h15FDEF9".U(32.W)) // 23060217 - 0x15fdef9
   dontTouch(mstatus)
   dontTouch(mcause)
   dontTouch(mtvec)

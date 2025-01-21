@@ -76,7 +76,7 @@ void welcome(){
       : "x0"             // 被修改的寄存器
   );
   printf("%c%c%c%c_%d\n", (ysyx >> 24) & 0xff, (ysyx >> 16) & 0xff, (ysyx >> 8) & 0xff, (ysyx) & 0xff, id);
-  outl(0x10002008L, id); //7段数码管显示学号
+  outl(0x10002008L, 0x23060217L); //7段数码管显示学号
 }
 
 void init_uart(){
