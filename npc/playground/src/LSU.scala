@@ -220,4 +220,12 @@ class LSU extends Module {
   when(io.addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U){
     io.axi.wdata := Mux(m_state === sw_wait_ready, Fill(4, io.i_data(7,0)), Fill(4, wdata(7, 0)))
   }
+
+  /* CLINT BUG FIX */
+  val CLINT = RegInit(0.U(64.W))
+  CLINT := CLINT + 1.U
+  when(io.addr === "h0200_0000".U || io.addr === "h0200_0004".U){
+    io.axi.rdata := CLINT
+    m_state := s_BetweenSK12
+  }
 }
