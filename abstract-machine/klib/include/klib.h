@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-// #define __NATIVE_USE_KLIB__  // TODO
+#define __NATIVE_USE_KLIB__  // TODO
 
 // string.h
 void  *memset    (void *s, int c, size_t n);
