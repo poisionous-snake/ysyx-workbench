@@ -10,9 +10,6 @@ import LSU._
 import IFU._
 import AXI.Signal
 import Arb._
-import Sram._
-import CLINT._
-import XBAR._
 
 class Top extends Module {
   val io = IO(new Bundle {
