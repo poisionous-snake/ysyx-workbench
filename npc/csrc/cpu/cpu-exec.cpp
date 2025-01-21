@@ -43,7 +43,7 @@ static void exec_once(void){
 
 static void execute(uint64_t n) {
   for (;n > 0; n--) {
-    nvboard_update();
+    IFNDEF(NVBOARD, nvboard_update());
     exec_once();
     //nvboard_update();
     g_nr_guest_inst ++;

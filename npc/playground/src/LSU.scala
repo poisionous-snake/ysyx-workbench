@@ -222,10 +222,10 @@ class LSU extends Module {
   }
 
   /* CLINT BUG FIX */
-  val CLINT = RegInit(0.U(64.W))
-  CLINT := CLINT + 1.U
-  when(io.addr === "h0200_0000".U || io.addr === "h0200_0004".U){
-    io.o_rdata := CLINT
-    m_state := s_BetweenSK12
-  }
+  // val CLINT = RegInit(0.U(64.W))
+  // CLINT := CLINT + 1.U
+  // when(io.addr === "h0200_0000".U || io.addr === "h0200_0004".U){
+  //   io.o_rdata := CLINT
+  //   m_state := s_BetweenSK12
+  // }
 }
