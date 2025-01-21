@@ -33,10 +33,12 @@ static uint32_t sim_time = 0;
 static void exec_once(void){
   sim_time++;
   dut.clock = 0; dut.eval();
-  m_trace -> dump(sim_time);
+
+  IFNDEF(WAVEON, m_trace -> dump(sim_time));
+
   sim_time++;
   dut.clock = 1; dut.eval();
-  m_trace -> dump(sim_time);
+  IFNDEF(WAVEON, m_trace -> dump(sim_time));
 }
 
 static void execute(uint64_t n) {
