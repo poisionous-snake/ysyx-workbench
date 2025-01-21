@@ -65,7 +65,7 @@
 #define CONFIG_SDRAM_SIZE 0x20000000   // 32M  100 000
 
 // #define WAVEON
-// #define NVBOARD
+#define NVBOARD
 // #define DIFFTEST
 
 #endif
