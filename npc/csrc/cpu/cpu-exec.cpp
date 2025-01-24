@@ -52,7 +52,7 @@ static void execute(uint64_t n) {
     g_nr_guest_cycle ++;
 
     if(prev_pc != PC){
-      prev = PC;
+      prev_pc = PC;
       g_nr_guest_inst ++;
     }
     
@@ -72,8 +72,8 @@ static void statistic() {
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
-  printf("CPI = %8f\n", g_nr_guest_cycle*1.0/g_nr_guest_inst);
-  printf("CPI = %8f\n", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+  printf("CPI = %8lf\n", g_nr_guest_cycle*1.0/g_nr_guest_inst);
+  printf("CPI = %8lf\n", g_nr_guest_inst*1.0/g_nr_guest_cycle);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
