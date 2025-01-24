@@ -16,7 +16,10 @@ void nvboard_bind_all_pins(VysyxSoCFull* top);
 
 VerilatedFstC * m_trace = new VerilatedFstC;
 CPU_state cpu = {};
+static uint32_t prev_pc = 0;
+#define PC dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg
 uint64_t g_nr_guest_inst = 0;
+uint64_t g_nr_guest_cycle = 0;
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
 
@@ -46,8 +49,13 @@ static void execute(uint64_t n) {
     IFDEF(NVBOARD, nvboard_update());
     exec_once();
 
-    g_nr_guest_inst ++;
+    g_nr_guest_cycle ++;
 
+    if(prev_pc != PC){
+      prev = PC;
+      g_nr_guest_inst ++;
+    }
+    
 #ifdef DIFFTEST
     if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__difftest_checkpoint){
       printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg - 4);
@@ -63,7 +71,9 @@ static void statistic() {
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
-  Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
+  Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
+  Log("CPI = %8f", g_nr_guest_cycle/g_nr_guest_inst);
+  Log("CPI = %8f", g_nr_guest_inst/g_nr_guest_cycle);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
