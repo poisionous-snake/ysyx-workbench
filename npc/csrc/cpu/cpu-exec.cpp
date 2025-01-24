@@ -73,7 +73,7 @@ static void statistic() {
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
   printf("CPI = %8lf\n", g_nr_guest_cycle*1.0/g_nr_guest_inst);
-  printf("CPI = %8lf\n", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+  printf("IPC = %8lf\n", g_nr_guest_inst*1.0/g_nr_guest_cycle);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
