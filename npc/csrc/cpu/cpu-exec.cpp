@@ -73,13 +73,13 @@ static void statistic() {
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
-  Log("CPI = %8lf\n", g_nr_guest_cycle*1.0/g_nr_guest_inst);
-  Log("IPC = %8lf\n", g_nr_guest_inst*1.0/g_nr_guest_cycle);
-  Log("total ALU instructions %d",        ANSI_FMT(0, ANSI_FG_GREEN));
-  Log("total Load/Store instructions %d", ANSI_FMT(0, ANSI_FG_GREEN));
-  Log("total Branch instructions %d", ANSI_FMT(0, ANSI_FG_GREEN));
-  Log("total Jump instructions %d",   ANSI_FMT(0, ANSI_FG_GREEN));
-  Log("total CSR instructions %d",    ANSI_FMT(0, ANSI_FG_GREEN));
+  Log("CPI = %8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
+  Log("IPC = %8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+  Log("total ALU instructions ANSI_FG_FREEN %d ANSI_NONE", 0);
+  Log("total Load/Store instructions %d", 0);
+  Log("total Branch instructions %d",     0);
+  Log("total Jump instructions %d",       0);
+  Log("total CSR instructions %d",        0);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
