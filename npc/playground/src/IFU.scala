@@ -99,7 +99,9 @@ class IFU extends Module {
       ) // 和下一级握手
     )
   )
+  // TODO IFU取到指令 
 
+  
   when(m_state === s_wait_valid) {
     rdata := io.axi.rdata
   }

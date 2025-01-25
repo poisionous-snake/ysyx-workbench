@@ -39,7 +39,7 @@ class EXU extends Module {
 
   io.o_ready := ready
   io.o_valid := valid
-
+// 
   ready := false.B
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
@@ -58,7 +58,7 @@ class EXU extends Module {
     /* 将时序逻辑元件的写/读使能全部置为0 */
   }.elsewhen(m_state === s_BetweenSK12) {
     io.o_ready := false.B
-    io.o_valid := true.B /* TODO */
+    io.o_valid := true.B
     when(io.i_ready) {
       alu_result := alu.io.result
     }
@@ -68,7 +68,7 @@ class EXU extends Module {
     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
      */
   }
-
+  // TODO EXU 完成计算
   alu.io.data1 := Mux(io.Src1, io.i_pc, io.i_rd1)
   alu.io.data2 := Mux(
     io.Src2,

@@ -116,6 +116,8 @@ class LSU extends Module {
     io.axi.bready := true.B
   }
 
+  //TODO LSU取到数据
+
   /*
     ld_type ->  Word  000    (无需再次操作,但需要标记)
                 Half  001
