@@ -5,6 +5,7 @@
 #include <common.h>
 #include <watchpoint.h>
 #include <nvboard.h>
+#include <utils.h>
 /* The assembly code of instructions executed is only output to the screen
  * when the number of instructions executed is less than this value.
  * This is useful when you use the `si' command.
@@ -75,7 +76,7 @@ static void statistic() {
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
   Log("CPI = %8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
   Log("IPC = %8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
-  Log("total ALU instructions ANSI_FG_FREEN %d ANSI_NONE", 0);
+  Log("total ALU instructions %d", 0);
   Log("total Load/Store instructions %d", 0);
   Log("total Branch instructions %d",     0);
   Log("total Jump instructions %d",       0);
