@@ -46,10 +46,8 @@ class IFU extends Module {
     new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))
   )
   icache.io.axi <> io.axi
-  //icache.io.addrValid := //io.i_valid
   icache.io.addr := pc.io.pc
-  printf("icache.io.inst: 0x%x\n", icache.io.inst)
-
+  
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(

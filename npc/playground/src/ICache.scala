@@ -149,7 +149,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     when(hitVec(i)) { cacheData := dataArray(addr.index)(i) }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
-
+  //   000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
@@ -171,7 +171,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.rready := true.B
   io.instValid := state === s_valid
   // miss update
-  val rdata = RegEnable(io.axi.rdata, io.axi.rvalid)
+  val rdata = io.axi.rvalid
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     dataArray(addr.index)(0) := rdata
