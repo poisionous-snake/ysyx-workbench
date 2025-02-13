@@ -4,6 +4,7 @@ import chisel3.util._
 
 import AXI.Signal
 import PC._
+import ICache._ 
 
 class IFU extends Module {
   val io = IO(new Bundle {
@@ -41,7 +42,11 @@ class IFU extends Module {
   io.axi.wlast := false.B
 
   val pc = Module(new PC)
-
+  val icache = Moduel(new ICache)
+  icache.io.axi <> io.axi
+  icache.io.addrValid := io.i_valid
+  icache.io.addr := pc.io.pc
+  
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(

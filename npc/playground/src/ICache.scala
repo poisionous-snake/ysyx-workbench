@@ -49,12 +49,13 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
     extends Module
     with HasCacheConst
 
-sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
+    extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
   // val valid = Output(Bool())
   // val dirty = Output(Bool())
 
-  def apply(tag: UInt/*, valid: Bool, dirty: Bool*/) = {
+  def apply(tag: UInt /*, valid: Bool, dirty: Bool*/ ) = {
     this.tag := tag
     // this.valid := valid
     // this.dirty := dirty
@@ -62,9 +63,10 @@ sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBund
   }
 }
 
-sealed class Meta 
+sealed class Meta
 
-sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class DataBundle(implicit val cacheConfig: CacheConfig)
+    extends CacheBundle {
   val data = Output(UInt(32.W)) // DataBits
 
   def apply(data: UInt) = {
@@ -143,12 +145,14 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
   val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
-  val hitVec = VecInit(metaArray(addr.index).map(m => m.tag === addr.tag)).asUInt
+  val hitVec = VecInit(
+    metaArray(addr.index).map(m => m.tag === addr.tag)
+  ).asUInt
   val hit = io.addrValid && hitVec.orR
 
   val cacheData = Wire(UInt(32.W))
-  for (i <- 0 until Ways) 
-    when(hitVec(i)) {cacheData := dataArray(addr.index)(i)}
+  for (i <- 0 until Ways)
+    when(hitVec(i)) { cacheData := dataArray(addr.index)(i) }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
 
