@@ -36,7 +36,7 @@ sealed trait HasCacheConst {
 
   def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
   def isSetConflict(a1: UInt, a2: UInt) =
-    (a1.asTyepof(addrBundle).index === a2.asTyepof(addrBundle).index)
+    (a1.asTypeof(addrBundle).index === a2.asTypeof(addrBundle).index)
 }
 
 sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig)
@@ -47,12 +47,12 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
     extends Module
     with HasCacheConst
 
-sealed class MataBundle extends Bundle {
+sealed class MataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
   val valid = Output(Bool())
   val dirty = Output(Bool())
 
-  def apply(tag: UInt, valid: bool, dirty: bool) = {
+  def apply(tag: UInt, valid: Bool, dirty: Bool) = {
     this.tag := tag
     this.valid := valid
     this.dirty := dirty
@@ -60,7 +60,7 @@ sealed class MataBundle extends Bundle {
   }
 }
 
-sealed class DataBundle extends Bundle {
+sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val data = Output(UInt(DataBits.w))
 
   def apply(data: UInt) = {
@@ -70,7 +70,7 @@ sealed class DataBundle extends Bundle {
 }
 
 class SRAMBundleA(val set: UInt) extends Bundle {
-  val setInx = Output(UInt(log2Up(set).w))
+  val setInx = Output(UInt(log2Up(set).W))
 
   def apply(setIdx: UInt) = {
     this.setInx := setIdx
@@ -99,7 +99,7 @@ class SRAMBundleR[T <: Data](private val gen: T, val way: Int = 1)
 class SRAMReadBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1)
 // private 关键字意味着 gen 只能在 SRAMReadBus 类内部访问，而不能在外部访问。
     extends Bundle {
-  val reg = Decoupled(new SRAMBundleA(set))
+  val req = Decoupled(new SRAMBundleA(set))
   val resp = Flipped(new SRAMBundleR(gen, way))
 
   def apply(valid: Bool, setIdx: UInt) = {
@@ -127,7 +127,7 @@ class SRAMTempalte[T <: Data](
   val metaArray = Module(new SRAM)
 }
 
-class ICache(implicit val cacheConfig: cacheConfig) extends Module {
+class ICache(implicit val cacheConfig: cacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new Signal.AXI
     val inst = Output(UInt(32.W))
