@@ -39,7 +39,7 @@ class EXU extends Module {
 
   io.o_ready := ready
   io.o_valid := valid
-// 
+//
   ready := false.B
   valid := false.B
   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)

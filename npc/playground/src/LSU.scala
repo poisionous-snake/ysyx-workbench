@@ -14,9 +14,9 @@ class LSU extends Module {
     val o_rdata = Output(UInt(32.W))
     val valid = Input(Bool()) // both Load  & store from IDU
     val axi = new Signal.AXI
-    val i_valid = Input(Bool())  // from exu
+    val i_valid = Input(Bool()) // from exu
     val o_valid = Output(Bool()) // to wbu
-    val i_ready = Input(Bool())  // from wbu
+    val i_ready = Input(Bool()) // from wbu
     val o_ready = Output(Bool()) // to exu
   })
 
@@ -26,7 +26,7 @@ class LSU extends Module {
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
       1.U -> 0x03.U(8.W), // 0000 0011
-      2.U -> 0x01.U(8.W)  // 0000 0001
+      2.U -> 0x01.U(8.W) // 0000 0001
     )
   )
   /* Full AXI4 initialization */
@@ -116,7 +116,7 @@ class LSU extends Module {
     io.axi.bready := true.B
   }
 
-  //TODO LSU取到数据
+  // TODO LSU取到数据
 
   /*
     ld_type ->  Word  000    (无需再次操作,但需要标记)
@@ -131,16 +131,24 @@ class LSU extends Module {
                 Half  01
                 Byte  10
    */
-  
-  io.axi.araddr := Mux(m_state === sr_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), Cat(araddr(31, 2), "b00".U(2.W)))
-  io.axi.awaddr := Mux(m_state === sw_wait_ready, Cat(io.addr(31, 2), "b00".U(2.W)), Cat(awaddr(31, 2), "b00".U(2.W)))
+
+  io.axi.araddr := Mux(
+    m_state === sr_wait_ready,
+    Cat(io.addr(31, 2), "b00".U(2.W)),
+    Cat(araddr(31, 2), "b00".U(2.W))
+  )
+  io.axi.awaddr := Mux(
+    m_state === sw_wait_ready,
+    Cat(io.addr(31, 2), "b00".U(2.W)),
+    Cat(awaddr(31, 2), "b00".U(2.W))
+  )
   io.axi.wdata := Mux(
     m_state === sw_wait_ready,
     io.i_data << (Mux(
       m_state === sw_wait_ready,
       io.addr(1, 0),
       awaddr(1, 0)
-    ) << 3),                                    
+    ) << 3),
     wdata << (Mux(m_state === sw_wait_ready, io.addr(1, 0), awaddr(1, 0)) << 3)
   )
   io.axi.wstrb := Mux(
@@ -149,14 +157,14 @@ class LSU extends Module {
       m_state === sw_wait_ready,
       io.addr(1, 0),
       awaddr(1, 0)
-    ), 
+    ),
     wstrb << Mux(m_state === sw_wait_ready, io.addr(1, 0), awaddr(1, 0))
   )
   io.axi.awsize := MuxLookup(io.St_T, 0.U)(
     Seq(
       "b10".U -> "b000".U, // sb
       "b01".U -> "b001".U, // sh
-      "b00".U -> "b010".U  // sw
+      "b00".U -> "b010".U // sw
     )
   )
   io.axi.arsize := MuxLookup(io.LD_t, 0.U)(
@@ -165,7 +173,7 @@ class LSU extends Module {
       "b001".U -> "b001".U, // half
       "b010".U -> "b000".U, // byte
       "b011".U -> "b001".U, // unsigned half
-      "b100".U -> "b000".U  // unsigned byte
+      "b100".U -> "b000".U // unsigned byte
     )
   )
 
@@ -173,7 +181,7 @@ class LSU extends Module {
   // val temp2 =
   //     temp >> (Mux(m_state === sr_wait_ready, Mux(io.addr(31,28) =/= "b1000".U, io.addr(1, 0), 0.U), Mux(araddr(31,28)=/="b1000".U, araddr(1, 0), 0.U)) << 3)
   val temp2 =
-      temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
+    temp >> (Mux(m_state === sr_wait_ready, io.addr(1, 0), araddr(1, 0)) << 3)
   // 都移位
   when(m_state =/= sr_wait_valid) {
     /* 不是axi信号，则由寄存器输出，否则由axi信号输出 */
@@ -204,23 +212,47 @@ class LSU extends Module {
     )
     rdata := temp2
   }
-                              //0x1000_0???                          // 0x8                                  0x9  
-  when(io.addr(31,12) === "b0001_0000_0000_0000_0000".U || io.addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U){ //组合回环问题
-    io.axi.araddr := Mux(m_state === sr_wait_ready, io.addr(31, 0), araddr(31, 0))
-    io.axi.awaddr := Mux(m_state === sw_wait_ready, io.addr(31, 0), awaddr(31, 0))
+  // 0x1000_0???                          // 0x8                                  0x9
+  when(
+    io.addr(31, 12) === "b0001_0000_0000_0000_0000".U || io
+      .addr(31, 28) === "b1000".U || io.addr(31, 28) === "b1001".U
+  ) { // 组合回环问题
+    io.axi.araddr := Mux(
+      m_state === sr_wait_ready,
+      io.addr(31, 0),
+      araddr(31, 0)
+    )
+    io.axi.awaddr := Mux(
+      m_state === sw_wait_ready,
+      io.addr(31, 0),
+      awaddr(31, 0)
+    )
     io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
     io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
   }
   val skip = Module(new Skip)
-  skip.io.isSkip := (io.addr(31, 12) === "b0001_0000_0000_0000_0000".U  ||          //UART6550 0x1000_0000~0x1000_0fff
-                     io.addr(31, 12) === "b0001_0000_0000_0000_0001".U ||           //SPI master 0x1000_1000~0x1000_1fff
-                     io.addr(31,  4) === "b0001_0000_0000_0000_0010_0000_0000".U || //GPIO 0x1000_2000~0x1000_200f
-                     io.addr(31, 24) === "b0010_0001".U ||                          //VGA 0x2100_0000~0x211f_ffff 
-                     io.addr(31, 12) === "b0001_0000_0000_0001_0001".U              //PS2 0x1001_1000~0x1001_1007
-                    )
+  skip.io.isSkip := (io.addr(
+    31,
+    12
+  ) === "b0001_0000_0000_0000_0000".U || // UART6550 0x1000_0000~0x1000_0fff
+    io.addr(
+      31,
+      12
+    ) === "b0001_0000_0000_0000_0001".U || // SPI master 0x1000_1000~0x1000_1fff
+    io.addr(31, 4) === "b0001_0000_0000_0000_0010_0000_0000".U || // GPIO 0x1000_2000~0x1000_200f
+    io.addr(31, 24) === "b0010_0001".U || // VGA 0x2100_0000~0x211f_ffff
+    io.addr(
+      31,
+      12
+    ) === "b0001_0000_0000_0001_0001".U // PS2 0x1001_1000~0x1001_1007
+  )
   /* UART BUG FIX */
-  when(io.addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U){
-    io.axi.wdata := Mux(m_state === sw_wait_ready, Fill(4, io.i_data(7,0)), Fill(4, wdata(7, 0)))
+  when(io.addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U) {
+    io.axi.wdata := Mux(
+      m_state === sw_wait_ready,
+      Fill(4, io.i_data(7, 0)),
+      Fill(4, wdata(7, 0))
+    )
   }
 
   /* CLINT BUG FIX */

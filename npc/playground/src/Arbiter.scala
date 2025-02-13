@@ -13,11 +13,11 @@ class Arb extends Module {
   /*   00         01        10            11     */
   val s_idle :: s_ifu :: s_lsu_write :: s_lsu_read :: Nil = Enum(4)
   val state = RegInit(s_idle)
- 
+
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
-        io.ifu.arvalid ,
+        io.ifu.arvalid,
         s_ifu,
         Mux(
           io.lsu.awvalid & io.lsu.wvalid,
@@ -80,20 +80,19 @@ class Arb extends Module {
   io.lsu.bvalid := 0.U
   io.lsu.bresp := 0.U
   io.out.arvalid := 0.U
-  io.out.araddr := 0.U 
-  io.out.rready := 0.U 
+  io.out.araddr := 0.U
+  io.out.rready := 0.U
   io.out.awvalid := 0.U
   io.out.awaddr := 0.U
   io.out.wvalid := 0.U
   io.out.wdata := 0.U
   io.out.wstrb := 0.U
   io.out.bready := 0.U
-  
 
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U //4byte
+    io.out.arsize := "b010".U // 4byte
     io.out.rready := io.ifu.rready
 
     io.ifu.arready := io.out.arready
@@ -102,33 +101,32 @@ class Arb extends Module {
   }.elsewhen(state === s_lsu_read) {
     io.out.arvalid := io.lsu.arvalid
     io.out.araddr := io.lsu.araddr
-    io.out.arsize := io.lsu.arsize // 
+    io.out.arsize := io.lsu.arsize //
     io.out.rready := io.lsu.rready
 
     io.lsu.arready := io.out.arready
     io.lsu.rvalid := io.out.rvalid
-  }.elsewhen(state === s_lsu_write){
+  }.elsewhen(state === s_lsu_write) {
     io.out.awvalid := io.lsu.awvalid
     io.out.wvalid := io.lsu.wvalid
     io.out.awaddr := io.lsu.awaddr
-    io.out.awsize := io.lsu.awsize // 
+    io.out.awsize := io.lsu.awsize //
     io.out.wdata := io.lsu.wdata
     io.out.wstrb := io.lsu.wstrb
     io.out.bready := io.lsu.bready
 
     io.lsu.awready := io.out.awready
     io.lsu.wready := io.out.wready
-    io.lsu.bvalid := io.out.bvalid 
+    io.lsu.bvalid := io.out.bvalid
     io.lsu.bresp := io.out.bresp
   }.otherwise {
-    io.out.araddr := 0.U 
-    io.out.arvalid := false.B 
+    io.out.araddr := 0.U
+    io.out.arvalid := false.B
     io.out.rready := false.B
     io.out.bready := false.B
 
     io.out.awvalid := false.B
     io.out.wvalid := false.B
-
 
     io.ifu.arready := false.B
     io.ifu.rvalid := false.B

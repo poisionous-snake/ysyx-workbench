@@ -5,13 +5,155 @@ import chisel3.util._
 
 import AXI.Signal
 
-class ICache extends Module {
-    val io = IO(new Bundle {
-        val axi = new Signal.AXI
-        val inst = Output(UInt(32.W))
-        val instValid = Output(Bool())
-        val addr = Input(UInt(32.W))
-        val addrValid = Input(Bool())
-    })
+case class CacheConfig(
+    totalSize: Int = 4 * 16, // Bytes
+    ways: Int = 1
+)
 
+sealed trait HasCacheConst {
+  implicit val cacheConfig: CacheConfig
+
+  val TotalSize = cacheConfig.totalSize
+  val Ways = cacheConfig.ways
+  val LineSize = 4 // byte
+  val LineBeats = LineSize / 4 // DTA WIDTH 32
+  val Sets = TotalSize / LineSize / Ways
+  val OffsetBits = log2Up(LineSize)
+  val IndexBits = log2Up(Sets)
+  val WordIndexBits = log2Up(LineBeats)
+  val TagBits = 32 - OffsetBits - IndexBits
+
+  def addrBundle = new Bundle {
+    val tag = UInt(TagBits.W)
+    val index = UInt(IndexBits.W)
+    val WordIndex = UInt(WordIndexBits.W)
+    val byteOffset = UInt(2.W)
+  }
+
+  def getMataIdx(addr: UInt) = addr.asTypeOf(addrBundle).index
+  def getDataIdx(addr: UInt) =
+    Cat(getMataIdx(addr), addr.asTypeOf(addrBundle).WordIndex)
+
+  def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
+  def isSetConflict(a1: UInt, a2: UInt) =
+    (a1.asTyepof(addrBundle).index === a2.asTyepof(addrBundle).index)
+}
+
+sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig)
+    extends Bundle
+    with HasCacheConst
+
+sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
+    extends Module
+    with HasCacheConst
+
+sealed class MataBundle extends Bundle {
+  val tag = Output(UInt(TagBits.W))
+  val valid = Output(Bool())
+  val dirty = Output(Bool())
+
+  def apply(tag: UInt, valid: bool, dirty: bool) = {
+    this.tag := tag
+    this.valid := valid
+    this.dirty := dirty
+    this
+  }
+}
+
+sealed class DataBundle extends Bundle {
+  val data = Output(UInt(DataBits.w))
+
+  def apply(data: UInt) = {
+    this.data := data
+    this
+  }
+}
+
+class SRAMBundleA(val set: UInt) extends Bundle {
+  val setInx = Output(UInt(log2Up(set).w))
+
+  def apply(setIdx: UInt) = {
+    this.setInx := setIdx
+    this
+  }
+}
+
+class SRAMBundleAW[T <: Data](private val gen: T, set: Int, val way: Int = 1)
+    extends SRAMBundleA(set) {
+  val data = Output(gen)
+  val waymask = if (way > 1) Some(UInt(way.W)) else None
+
+  def apply(data: T, setIdx: UInt, waymask: UInt) = {
+    super.apply(setIdx)
+    this.data := data
+    this.waymask.map(_ := waymask) // 如果 this.waymask 是 Some，则执行赋值操作
+    this
+  }
+}
+
+class SRAMBundleR[T <: Data](private val gen: T, val way: Int = 1)
+    extends Bundle {
+  val data = Output(Vec(way, gen))
+}
+
+class SRAMReadBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1)
+// private 关键字意味着 gen 只能在 SRAMReadBus 类内部访问，而不能在外部访问。
+    extends Bundle {
+  val reg = Decoupled(new SRAMBundleA(set))
+  val resp = Flipped(new SRAMBundleR(gen, way))
+
+  def apply(valid: Bool, setIdx: UInt) = {
+    this.req.bits.apply(setIdx)
+    this.req.valid := valid
+    this
+  }
+}
+
+class SRAMTempalte[T <: Data](
+    gen: T,
+    set: Int,
+    way: Int = 1,
+    shouldReset: Boolean = false,
+    holdRead: Boolean = false,
+    singlePort: Boolean = false
+) extends Module {
+  val io = IO(new Bundle {
+    val r = Flipped(new SRAMREADBus(gen, set, way))
+  })
+
+  val wordType = UInt(gen.getWidth.W)
+  val array = SyncReadMem(set, Vec(way, wordType))
+
+  val metaArray = Module(new SRAM)
+}
+
+class ICache(implicit val cacheConfig: cacheConfig) extends Module {
+  val io = IO(new Bundle {
+    val axi = new Signal.AXI
+    val inst = Output(UInt(32.W))
+    val instValid = Output(Bool())
+    val addr = Input(UInt(32.W))
+    val addrValid = Input(Bool())
+  })
+  val metaArray = Module(
+    new SRAMTempalte(new MetaBundle, set = Sets, way = Ways.shouldRest = true)
+  )
+  val dataArray = Moduel(
+    new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
+  )
+
+  val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
+  val state = RegInit(s_idle)
+  state := MuxLookup(state, s_idle)(
+    Seq(
+      s_idle -> Mux(
+        io.addr_valid && hit,
+        s_valid,
+        Mux(io.addr_valid, s_fetching, s_idle)
+      ),
+      s_fetching -> Mux(io.axi.arready, s_wait_data, s_fetching),
+      s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),
+      s_valid -> s_idle // Didn't stay
+    )
+  )
 }

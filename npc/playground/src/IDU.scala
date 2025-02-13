@@ -251,7 +251,7 @@ class IDU extends Module {
       "b00 0 ? 0 0 0 ? ?   ???  ??   111     ??     ?    ????   ?????  0 0"
     )
   )
-  //TODO 译码出各种类别 计算 访存 分支 跳转 CSR 
+  // TODO 译码出各种类别 计算 访存 分支 跳转 CSR
 
   regs.io.rs1 := io.i_inst(19, 15)
   regs.io.rs2 := io.i_inst(24, 20)

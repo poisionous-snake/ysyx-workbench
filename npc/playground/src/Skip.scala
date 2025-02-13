@@ -7,4 +7,3 @@ class Skip extends BlackBox with HasBlackBoxPath {
   })
   addPath("./playground/src/resources/skip_ref.sv")
 }
-

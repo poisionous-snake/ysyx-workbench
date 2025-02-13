@@ -42,13 +42,13 @@ class Top extends Module {
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
 
-  // arb.io.out <> xbar.io.in 
+  // arb.io.out <> xbar.io.in
 
   // xbar.io.out1 <> io.master
   // xbar.io.out2 <> clint.io.axi
 
-  // no xbar and clint 
-  arb.io.out <> io.master 
+  // no xbar and clint
+  arb.io.out <> io.master
 
   /* Multi-Cycle Processor */
   idu.io.multi_rdwen <> wbu.io.multi_rdwen
