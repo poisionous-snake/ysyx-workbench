@@ -140,22 +140,13 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addrValid = Input(Bool())
   })
   val addr = io.addr.asTypeOf(addrBundle)
-  // val metaWay = Wire(Vec(Ways, chiselTypeOf()))
-  // val metaArray = Module(
-  //   new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldReset = true)
-  // )
-  // val dataArray = Module(
-  //   new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
-  // )
-  // val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt
-  // val hit = io.in.valid && hitVec.orR
 
-  // val hit = io.addrVaild && metaArray.io.tag === addr.tag
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
-  val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, (new DataBundle).asUInt)))
-  // val hit = io.addrValid && 
+  val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
+
   val hitVec = VecInit(metaArray(addr.index).map(m => m.tag === addr.tag)).asUInt
   val hit = io.addrValid && hitVec.orR
+
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
