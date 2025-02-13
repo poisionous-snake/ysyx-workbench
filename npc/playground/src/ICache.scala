@@ -138,6 +138,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addr = Input(UInt(32.W))
     val addrValid = Input(Bool())
   })
+  io.axi := DontCare
   val addr = io.addr.asTypeOf(addrBundle)
 
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
