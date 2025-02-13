@@ -11,7 +11,7 @@ object PipelineConnect {
       isFlush: Bool
   ) = {
     val valid = RegInit(false.B)
-    when(rightOutFire) { vlaid := false.B }
+    when(rightOutFire) { valid := false.B }
     when(left.valid && right.ready) { valid := true.B }
     when(isFlush) { valid := false.B }
 
