@@ -170,6 +170,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.arsize := "b010".U // burst size
   io.axi.rready := true.B
   // io.instValid := state === s_valid
+  io.instValid := false.B
   // miss update
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
