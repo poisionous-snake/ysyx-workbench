@@ -145,8 +145,9 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
 
       when(io.addr === "h30000004".U){
-        printf("m.tag %x, addr.tag %x\n", metaArray(addr.index)(0).tag, addr.tag)
+        printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
       }
+      
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
