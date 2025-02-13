@@ -63,8 +63,6 @@ sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
   }
 }
 
-sealed class Meta
-
 sealed class DataBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val data = Output(UInt(32.W)) // DataBits
