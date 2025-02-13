@@ -34,8 +34,6 @@ sealed trait HasCacheConst {
   def getDataIdx(addr: UInt) =
     Cat(getMataIdx(addr), addr.asTypeOf(addrBundle).WordIndex)
 
-// def CacheMetaArrayReadBus() = new SRAMReadBus(new MetaBundle)
-
   def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
   def isSetConflict(a1: UInt, a2: UInt) =
     (a1.asTypeOf(addrBundle).index === a2.asTypeOf(addrBundle).index)
@@ -52,13 +50,9 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
 sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
-  // val valid = Output(Bool())
-  // val dirty = Output(Bool())
 
-  def apply(tag: UInt /*, valid: Bool, dirty: Bool*/ ) = {
+  def apply(tag: UInt) = {
     this.tag := tag
-    // this.valid := valid
-    // this.dirty := dirty
     this
   }
 }
@@ -138,7 +132,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addr = Input(UInt(32.W))
     val addrValid = Input(Bool())
   })
-  io.axi := DontCare
+  io.axi := DontCare // walk around
   val addr = io.addr.asTypeOf(addrBundle)
 
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
@@ -170,7 +164,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
       s_valid -> s_idle // Didn't stay
     )
   )
-  // axi signals
+  // axi read signals
   io.axi.arvalid := state === s_fetching
   io.axi.araddr := io.addr
   io.axi.arsize := "b010".U // burst size
