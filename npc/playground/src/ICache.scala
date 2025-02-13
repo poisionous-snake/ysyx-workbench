@@ -34,6 +34,8 @@ sealed trait HasCacheConst {
   def getDataIdx(addr: UInt) =
     Cat(getMataIdx(addr), addr.asTypeOf(addrBundle).WordIndex)
 
+// def CacheMetaArrayReadBus() = new SRAMReadBus(new MetaBundle)
+
   def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
   def isSetConflict(a1: UInt, a2: UInt) =
     (a1.asTypeOf(addrBundle).index === a2.asTypeOf(addrBundle).index)
@@ -49,16 +51,18 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
 
 sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
-  val valid = Output(Bool())
-  val dirty = Output(Bool())
+  // val valid = Output(Bool())
+  // val dirty = Output(Bool())
 
-  def apply(tag: UInt, valid: Bool, dirty: Bool) = {
+  def apply(tag: UInt/*, valid: Bool, dirty: Bool*/) = {
     this.tag := tag
-    this.valid := valid
-    this.dirty := dirty
+    // this.valid := valid
+    // this.dirty := dirty
     this
   }
 }
+
+sealed class Meta 
 
 sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val data = Output(UInt(32.W)) // DataBits
@@ -126,6 +130,7 @@ class SRAMTemplate[T <: Data](
 
 }
 
+// class ICacheIO(implicit val )
 class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new Signal.AXI
@@ -134,14 +139,21 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addr = Input(UInt(32.W))
     val addrValid = Input(Bool())
   })
-  val metaArray = Module(
-    new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldReset = true)
-  )
-  val dataArray = Module(
-    new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
-  )
-  
-  val hit = true.B
+  val addr = io.addr.asTypeOf(addrBundle)
+  // val metaWay = Wire(Vec(Ways, chiselTypeOf()))
+  // val metaArray = Module(
+  //   new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldReset = true)
+  // )
+  // val dataArray = Module(
+  //   new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
+  // )
+  // val hitVec = VecInit(metaWay.map(m => m.valid && (m.tag === addr.tag) && io.in.valid)).asUInt
+  // val hit = io.in.valid && hitVec.orR
+
+  // val hit = io.addrVaild && metaArray.io.tag === addr.tag
+  val meta = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
+  val data = SyncReadMem(Sets, Vec(Ways, new Databundle))
+  val hit = io.addrVaild && meta(addr.idx)(0).tag === io.addr.tag
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
