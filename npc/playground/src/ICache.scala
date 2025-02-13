@@ -49,7 +49,7 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
     extends Module
     with HasCacheConst
 
-class MetaBundle(implicit val cacheConfig: CacheConfig)
+sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
   // val valid = Output(Bool())
@@ -177,7 +177,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // miss update
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
-    metaArray(addr.index)(0) := addr.tag.asTypeOf(MetaBundle)
+    metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     dataArray(addr.index)(0) := rdata
   }
 }
