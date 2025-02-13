@@ -20,7 +20,7 @@ sealed trait HasCacheConst {
   val Sets = TotalSize / LineSize / Ways
   val OffsetBits = log2Up(LineSize) // 26 6 2  
   val IndexBits = log2Up(Sets)
-  val WordIndexBits = 0 // TODO
+  val WordIndexBits = 0 // TODO: log2Up(LineBeats)
   val TagBits = 32 - OffsetBits - IndexBits
 
   def addrBundle = new Bundle {
@@ -138,9 +138,9 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
   val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
-  // val hitVec = VecInit(
-  //   metaArray(addr.index).map(m => m.tag === addr.tag)
-  // ).asUInt
+  val hitVec = VecInit(
+    metaArray(addr.index).map(m => m.tag === addr.tag)
+  ).asUInt
   // val hit = io.addrValid && hitVec.orR
   val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
   
@@ -150,7 +150,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     when(hitVec(i)) { cacheData := dataArray(addr.index)(i) }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
-  //   000       001            010            011        100
+  //    000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
