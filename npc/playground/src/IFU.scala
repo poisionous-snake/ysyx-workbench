@@ -4,7 +4,7 @@ import chisel3.util._
 
 import AXI.Signal
 import PC._
-import ICache._ 
+import ICache._
 
 class IFU extends Module {
   val io = IO(new Bundle {
@@ -43,7 +43,9 @@ class IFU extends Module {
 
   val pc = Module(new PC)
 
-  val icache = Module(new ICache()(new CacheConfig(totalSize = 4*16, ways = 1)))
+  val icache = Module(
+    new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))
+  )
   icache.io.axi <> io.axi
   icache.io.addrValid := io.i_valid
   icache.io.addr := pc.io.pc
