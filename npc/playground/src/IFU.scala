@@ -104,5 +104,5 @@ class IFU extends Module {
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
    
-  icache.io.addrValid := m_state === s_BeforeSK1
+  icache.io.addrValid := m_state === s_BetweenSK12
 }
