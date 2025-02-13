@@ -138,22 +138,24 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
   val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
-  val hitVec = Vec(Ways, UInt(TagBits.W))
-  hitVec := metaArray(addr.index).map(m => m.tag === addr.tag)
-  val hit = io.addrValid && hitVec.asUInt.orR
-  // val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
+  // val hitVec = VecInit(
+  //   metaArray(addr.index).map(m => m.tag === addr.tag)
+  // ).asUInt
+  // val hit = io.addrValid && hitVec.orR
+  val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
 
-  when(io.addr === "h30000004".U){
-    printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec.asUInt, metaArray(addr.index)(0).tag, addr.tag)
-  }
+  // when(io.addr === "h30000004".U){
+  //   printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
+  // }
       
   val cacheData = Wire(UInt(32.W))
-  cacheData := DontCare
-  for (i <- 0 until Ways)
-    when(hitVec(i).asBool) { 
-      when(io.addr === "h30000004".U){ printf(p"Index $i meets the condition: pc = ${io.addr}\n") }
-      cacheData := dataArray(addr.index)(i) 
-    }
+  // cacheData := DontCare
+  // for (i <- 0 until Ways)
+  //   when(hitVec(i)) { 
+  //     when(io.addr === "h30000004".U){ printf(p"Index $i meets the condition: pc = ${io.addr}\n") }
+  //     cacheData := dataArray(addr.index)(i) 
+  //   }
+  cacheData := dataArray(addr.index)(0)
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
   //    000       001            010            011        100
