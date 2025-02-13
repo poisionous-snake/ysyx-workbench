@@ -20,19 +20,19 @@ sealed trait HasCacheConst {
   val Sets = TotalSize / LineSize / Ways
   val OffsetBits = log2Up(LineSize) // 26 6 2  
   val IndexBits = log2Up(Sets)
-  val WordIndexBits = log2(LineBeats)
+  val WordIndexBits = Log2(LineBeats)
   val TagBits = 32 - OffsetBits - IndexBits
 
   def addrBundle = new Bundle {
     val tag = UInt(TagBits.W)
     val index = UInt(IndexBits.W)
-    // val WordIndex = UInt(WordIndexBits.W)
+    val WordIndex = UInt(WordIndexBits.W)
     val byteOffset = UInt(2.W)
   }
 
   def getMataIdx(addr: UInt) = addr.asTypeOf(addrBundle).index
-  // def getDataIdx(addr: UInt) =
-  //   Cat(getMataIdx(addr), addr.asTypeOf(addrBundle).WordIndex)
+  def getDataIdx(addr: UInt) =
+    Cat(getMataIdx(addr), addr.asTypeOf(addrBundle).WordIndex)
 
   def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
   def isSetConflict(a1: UInt, a2: UInt) =
@@ -147,7 +147,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   //printf("%d", TagBits)
   println(s"My Int variable: $LineBeats $WordIndexBits") // 打印 Int 变量, 仿真时候执行
   printf("%b", io.addr)
-  printf("addr.tag = %b\n",  addr.tag)
+  printf("addr.tag = %x\n",  addr.tag)
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
