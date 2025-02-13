@@ -148,7 +148,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
 
   val cacheData = Wire(UInt(32.W))
   for (i <- 0 until Ways) 
-    when(hitVec(i)) cacheData := dataArray(addr.idx)(i)
+    when(hitVec(i)) {cacheData := dataArray(addr.index)(i)}
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
 
@@ -175,7 +175,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // miss update
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
-    metaArray(addr.idx)(0) := addr.tag
-    dataArray(addr.idx)(0) := rdata
+    metaArray(addr.index)(0) := addr.tag
+    dataArray(addr.index)(0) := rdata
   }
 }
