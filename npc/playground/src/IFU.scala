@@ -79,7 +79,7 @@ class IFU extends Module {
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
   val m_state = RegInit(s_BeforeSK1)
-  io.o_ready := m_state === s_BeforeSK1
+  io.o_ready := true.B
   io.o_valid := icache.io.instValid
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
