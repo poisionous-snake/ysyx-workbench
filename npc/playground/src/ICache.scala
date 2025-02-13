@@ -139,21 +139,20 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
-    metaArray(addr.index).map(m => m.tag === addr.tag)
+    metaArray(addr.index).map(m => m === addr.tag)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
   // val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
 
-      when(io.addr === "h30000004".U){
-        printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
-      }
+  when(io.addr === "h30000004".U){
+    printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
+  }
       
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) { 
-      when(io.addr === "h30000004".U){
-       printf(p"Index $i meets the condition: pc = ${io.addr}\n")}
+      when(io.addr === "h30000004".U){ printf(p"Index $i meets the condition: pc = ${io.addr}\n") }
       cacheData := dataArray(addr.index)(i) 
     }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
