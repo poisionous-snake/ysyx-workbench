@@ -139,12 +139,12 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
   val hitVec = Vec(Ways, UInt(TagBits.W))
-  hitVec = metaArray(addr.index).map(m => m.tag === addr.tag)
+  hitVec := metaArray(addr.index).map(m => m.tag === addr.tag)
   val hit = io.addrValid && hitVec.asUInt.orR
   // val hit = io.addrValid && (addr.tag === metaArray(addr.index)(0).tag)
 
   when(io.addr === "h30000004".U){
-    printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
+    printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec.asUInt, metaArray(addr.index)(0).tag, addr.tag)
   }
       
   val cacheData = Wire(UInt(32.W))
