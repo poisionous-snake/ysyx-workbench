@@ -171,7 +171,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.rready := true.B
   io.instValid := state === s_valid
   // miss update
-  val rdata = RegInit(UInt(32.W))
+  val rdata = Reg(UInt(32.W))
   rdata := io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
