@@ -49,7 +49,7 @@ class IFU extends Module {
   icache.io.axi <> io.axi
   icache.io.addrValid := io.i_valid
   icache.io.addr := pc.io.pc
-  printf(p"cache inst: ${icache.io.inst}\n")
+  printf("Signal value in hex: 0x%x\n", icache.io.inst)
 
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
