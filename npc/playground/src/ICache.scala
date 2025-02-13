@@ -36,7 +36,7 @@ sealed trait HasCacheConst {
 
   def isSameWorld(a1: UInt, a2: UInt) = ((a1 >> 2) === (a2 >> 2))
   def isSetConflict(a1: UInt, a2: UInt) =
-    (a1.asTypeof(addrBundle).index === a2.asTypeof(addrBundle).index)
+    (a1.asTypeOf(addrBundle).index === a2.asTypeOf(addrBundle).index)
 }
 
 sealed abstract class CacheBundle(implicit cacheConfig: CacheConfig)
@@ -118,16 +118,15 @@ class SRAMTempalte[T <: Data](
     singlePort: Boolean = false
 ) extends Module {
   val io = IO(new Bundle {
-    val r = Flipped(new SRAMREADBus(gen, set, way))
+    val r = Flipped(new SRAMReadBus(gen, set, way))
   })
 
   val wordType = UInt(gen.getWidth.W)
   val array = SyncReadMem(set, Vec(way, wordType))
 
-  val metaArray = Module(new SRAM)
 }
 
-class ICache(implicit val cacheConfig: cacheConfig) extends CacheModule {
+class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new Signal.AXI
     val inst = Output(UInt(32.W))
