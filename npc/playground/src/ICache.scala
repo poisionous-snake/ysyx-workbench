@@ -142,7 +142,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   //   metaArray(addr.index).map(m => m.tag === addr.tag)
   // ).asUInt
   // val hit = io.addrValid && hitVec.orR
-  val hit = io.addrValid & (addr.tag === metaArray(addr.index)(0).tag)
+  val hit = io.addrValid & (addr.tag === metaArray(io.addr.asTypeOf(addrBundle).index)(0).tag)
 
   // when(io.addr === "h30000004".U){
   //   printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
