@@ -135,7 +135,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addrValid = Input(Bool())
   })
   val metaArray = Module(
-    new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldRest = true)
+    new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldReset = true)
   )
   val dataArray = Module(
     new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
