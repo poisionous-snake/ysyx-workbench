@@ -177,7 +177,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // miss update
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
-    metaArray(addr.index)(0) := addr.tag
+    metaArray(addr.index)(0) := addr.tag.asTypeOf(MetaBundle)
     dataArray(addr.index)(0) := rdata
   }
 }
