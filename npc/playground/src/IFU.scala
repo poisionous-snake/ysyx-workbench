@@ -32,14 +32,13 @@ class IFU extends Module {
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
-  io.axi.arsize := 0.U(3.W)
   io.axi.arburst := "b01".U // INCR
 
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)
   io.axi.awsize := 0.U(3.W)
   io.axi.awburst := 0.U(2.W)
-  io.axi.wlast := false.B
+  io.axi.wlast := true.B
 
   val pc = Module(new PC)
 
@@ -78,13 +77,13 @@ class IFU extends Module {
   /*      00           01               10                11      */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_BeforeSK1)
+  val m_state = RegInit(s_BetweenSK12)
   io.o_ready := true.B
   io.o_valid := icache.io.instValid
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
 
-  m_state := MuxLookup(m_state, s_BeforeSK1) (
+  m_state := MuxLookup(m_state, s_BetweenSK12) (
     List (
       s_BeforeSK1 -> Mux(
         io.i_valid & io.o_ready , 
