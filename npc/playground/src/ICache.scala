@@ -49,7 +49,7 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
     extends Module
     with HasCacheConst
 
-sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
+class MetaBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
   // val valid = Output(Bool())
