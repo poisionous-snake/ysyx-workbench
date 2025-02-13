@@ -6,8 +6,8 @@ import chisel3.util._
 import AXI.Signal
 
 case class CacheConfig(
-    totalSize: Int = 4 * 16, // Bytes
-    ways: Int = 1
+  totalSize: Int = 4 * 16, // Bytes
+  ways: Int = 1
 )
 
 sealed trait HasCacheConst {
@@ -135,8 +135,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi := DontCare // walk around
   val addr = io.addr.asTypeOf(addrBundle)
 
-  val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
-  val dataArray = SyncReadMem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
+  val metaArray = Mem(Sets, Vec(Ways, new MetaBundle))
+  val dataArray = Mem(Sets, Vec(Ways, Fill(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
     metaArray(addr.index).map(m => m.tag === addr.tag)
