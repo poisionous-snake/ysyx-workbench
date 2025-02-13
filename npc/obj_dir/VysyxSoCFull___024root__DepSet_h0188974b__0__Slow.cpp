@@ -835,6 +835,7 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     for (int __Vi0 = 0; __Vi0 < 2048; ++__Vi0) {
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__mem_ext__DOT__Memory[__Vi0] = 0;
     }
+    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__mem_ext__DOT___R0_en_d0 = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__mem_ext__DOT___R0_addr_d0 = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__state = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_apb__DOT__msdram__DOT__is_read = 0;
@@ -1145,7 +1146,7 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
         }
     }
     vlSelf->__VdfgTmp_hf132a334__0 = 0;
-    vlSelf->__VdfgTmp_hd52bfad7__0 = 0;
+    vlSelf->__VdfgTmp_h2acac689__0 = 0;
     vlSelf->__VdfgTmp_hb3ffb646__0 = 0;
     vlSelf->__VdfgTmp_hb60f0ccf__0 = 0;
     vlSelf->__VdfgTmp_hb3a9665b__0 = 0;
@@ -1154,8 +1155,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     vlSelf->__VdfgTmp_hb3fa01c5__0 = 0;
     vlSelf->__VdfgTmp_hb396eef4__0 = 0;
     vlSelf->__VdfgTmp_hb39b4266__0 = 0;
-    vlSelf->__VdfgTmp_h2ba27a49__0 = 0;
-    vlSelf->__VdfgTmp_h3cbc0442__0 = 0;
+    vlSelf->__VdfgTmp_h933f5b52__0 = 0;
+    vlSelf->__VdfgTmp_he6ddf322__0 = 0;
     vlSelf->__VdfgTmp_ha17ae98a__0 = 0;
     vlSelf->__Vtask_ysyxSoCFull__DOT__asic__DOT__lmrom__DOT__mrom__DOT__mrom_read__2__rdata = 0;
     vlSelf->__Vtableidx2 = 0;
