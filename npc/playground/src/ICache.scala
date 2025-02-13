@@ -142,9 +142,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index).map(m => m.tag === addr.tag)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
-  when(hit === 1.U){
-    printf("pc = %x, addr.idx = %x, hitVec = %b, hit: %x\n", io.addr, addr.index, hitVec, hit)
-  }
+  
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
@@ -173,9 +171,10 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.rready := true.B
   io.instValid := state === s_valid
   // miss update
-  val rdata = io.axi.rdata
+  val rdata = RegInit(UInt(32.W))
+  rdata := io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
-    dataArray(addr.index)(0) := "h12345678".U//rdata
+    dataArray(addr.index)(0) := rdata
   }
 }
