@@ -61,7 +61,7 @@ sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBund
 }
 
 sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-  val data = Output(UInt(DataBits.W))
+  val data = Output(UInt(32.W)) // DataBits
 
   def apply(data: UInt) = {
     this.data := data
@@ -109,7 +109,7 @@ class SRAMReadBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1)
   }
 }
 
-class SRAMTempalte[T <: Data](
+class SRAMTemplate[T <: Data](
     gen: T,
     set: Int,
     way: Int = 1,
@@ -135,20 +135,21 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addrValid = Input(Bool())
   })
   val metaArray = Module(
-    new SRAMTempalte(new MetaBundle, set = Sets, way = Ways.shouldRest = true)
+    new SRAMTemplate(new MetaBundle, set = Sets, way = Ways, shouldRest = true)
   )
   val dataArray = Module(
     new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
   )
-
+  
+  val hit = true.B
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     Seq(
       s_idle -> Mux(
-        io.addr_valid && hit,
+        io.addrValid && hit,
         s_valid,
-        Mux(io.addr_valid, s_fetching, s_idle)
+        Mux(io.addrValid, s_fetching, s_idle)
       ),
       s_fetching -> Mux(io.axi.arready, s_wait_data, s_fetching),
       s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),

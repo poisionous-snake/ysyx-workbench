@@ -15,7 +15,7 @@ object PipelineConnect {
     when(left.valid && right.ready) { valid := true.B }
     when(isFlush) { valid := false.B }
 
-    left.rady := right.ready
+    left.ready := right.ready
     right.bits := RegEnable(left.bits, left.valid && right.ready)
     right.valid := valid
   }
