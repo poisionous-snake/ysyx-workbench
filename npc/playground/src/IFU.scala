@@ -84,32 +84,45 @@ class IFU extends Module {
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
 
-  m_state := MuxLookup(m_state, s_wait_valid)(
-    List(
+  // m_state := MuxLookup(m_state, s_wait_valid)(
+  //   List(
+  //     s_BeforeSK1 -> Mux(
+  //       io.i_valid & io.o_ready, // 和上一级（WBU）握手
+  //       s_wait_ready,
+  //       s_BeforeSK1
+  //     ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
+  //     s_wait_ready -> Mux(
+  //       io.axi.arvalid & io.axi.arready,
+  //       s_wait_valid,
+  //       s_wait_ready
+  //     ),
+  //     s_wait_valid -> Mux(
+  //       io.axi.rvalid & io.axi.rready,
+  //       s_BetweenSK12,
+  //       s_wait_valid
+  //     ),
+  //     s_BetweenSK12 -> Mux(
+  //       io.o_valid & io.i_ready,
+  //       s_BeforeSK1,
+  //       s_BetweenSK12
+  //     ) // 和下一级握手
+  //   )
+  // )
+  // TODO IFU取到指令
+  m_state := MuxLookup(m_state, s_wait_valid) (
+    List (
       s_BeforeSK1 -> Mux(
-        io.i_valid & io.o_ready, // 和上一级（WBU）握手
-        s_wait_ready,
+        io.i_valid & io.o_ready , 
+        s_BetweenSK12, 
         s_BeforeSK1
-      ), // 和上一级握手   ->完成本模块的任务 -> valid拉高 -> 与下一模块握手
-      s_wait_ready -> Mux(
-        io.axi.arvalid & io.axi.arready,
-        s_wait_valid,
-        s_wait_ready
-      ),
-      s_wait_valid -> Mux(
-        io.axi.rvalid & io.axi.rready,
-        s_BetweenSK12,
-        s_wait_valid
       ),
       s_BetweenSK12 -> Mux(
-        io.o_valid & io.i_ready,
+        io.o_valid & io.i_ready & icache.io.instValid, 
         s_BeforeSK1,
         s_BetweenSK12
-      ) // 和下一级握手
+      )
     )
   )
-  // TODO IFU取到指令
-
   when(m_state === s_wait_valid) {
     rdata := io.axi.rdata
   }
