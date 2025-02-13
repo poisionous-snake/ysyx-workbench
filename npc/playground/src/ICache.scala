@@ -141,22 +141,14 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val hitVec = VecInit(
     metaArray(addr.index).map(m => m.tag === addr.tag)
   ).asUInt
-  // val hit = io.addrValid && hitVec.orR
-  val hit = io.addrValid & (addr.tag === metaArray(io.addr.asTypeOf(addrBundle).index)(0).tag)
-  dontTouch(hit)
-  dontTouch(hitVec)
-  // when(io.addr === "h30000004".U){
-  //   printf("hit %x hitVec %x, m.tag %x, addr.tag %x\n", hit, hitVec, metaArray(addr.index)(0).tag, addr.tag)
-  // }
-      
+  val hit = io.addrValid && hitVec.orR
+
   val cacheData = Wire(UInt(32.W))
-  // cacheData := DontCare
-  // for (i <- 0 until Ways)
-  //   when(hitVec(i)) { 
-  //     when(io.addr === "h30000004".U){ printf(p"Index $i meets the condition: pc = ${io.addr}\n") }
-  //     cacheData := dataArray(addr.index)(i) 
-  //   }
-  cacheData := dataArray(addr.index)(0)
+  cacheData := DontCare
+  for (i <- 0 until Ways)
+    when(hitVec(i)) { 
+      cacheData := dataArray(addr.index)(i) 
+    }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData
   //    000       001            010            011        100
