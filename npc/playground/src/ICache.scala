@@ -144,7 +144,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val hit = io.addrValid && hitVec.orR
   printf("addr.tag")
   printf("pc = %x, hit: %x\n", io.addr, hit)
-  printf("%d", TagBits)
+  //printf("%d", TagBits)
+   println(s"My Int variable: $TagBits") // 打印 Int 变量
   printf("addr.tag = %x\n",  addr.tag)
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
