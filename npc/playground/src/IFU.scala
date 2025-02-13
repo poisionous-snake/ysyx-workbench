@@ -43,7 +43,7 @@ class IFU extends Module {
 
   val pc = Module(new PC)
 
-  val icache = Module(new ICache(CacheConfig(totalSize = 4*16, ways = 1)))
+  val icache = Module(new ICache(cacheConfig(totalSize = 4*16, ways = 1)))
   icache.io.axi <> io.axi
   icache.io.addrValid := io.i_valid
   icache.io.addr := pc.io.pc
