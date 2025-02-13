@@ -47,7 +47,7 @@ class IFU extends Module {
     new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))
   )
   icache.io.axi <> io.axi
-  icache.io.addrValid := io.i_valid
+  //icache.io.addrValid := //io.i_valid
   icache.io.addr := pc.io.pc
   printf("icache.io.inst: 0x%x\n", icache.io.inst)
 
@@ -78,13 +78,13 @@ class IFU extends Module {
   /*      00           01               10                11      */
   val s_BeforeSK1 :: s_wait_ready :: s_wait_valid :: s_BetweenSK12 :: Nil =
     Enum(4)
-  val m_state = RegInit(s_wait_ready)
+  val m_state = RegInit(s_BeforeSK1)
   io.o_ready := m_state === s_BeforeSK1
   io.o_valid := icache.io.instValid
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
 
-  m_state := MuxLookup(m_state, s_wait_valid) (
+  m_state := MuxLookup(m_state, s_BeforeSK1) (
     List (
       s_BeforeSK1 -> Mux(
         io.i_valid & io.o_ready , 
@@ -104,9 +104,6 @@ class IFU extends Module {
   io.o_inst := rdata
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
-
-  // io.axi.araddr := pc.io.pc
-  // io.axi.arvalid := m_state === s_wait_ready
-
-  // io.axi.rready := true.B
+   
+  icache.io.addrValid := m_state === s_BeforeSK1
 }
