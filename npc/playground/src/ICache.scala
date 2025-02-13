@@ -148,7 +148,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) { 
-      printf(p"Index $i meets the condition: pc = ${io.addr}\n")
+      when(io.addr === "h80000004".U){
+       printf(p"Index $i meets the condition: pc = ${io.addr}\n")}
       cacheData := dataArray(addr.index)(i) 
     }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
