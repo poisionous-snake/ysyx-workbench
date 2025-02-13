@@ -130,7 +130,6 @@ class SRAMTemplate[T <: Data](
 
 }
 
-// class ICacheIO(implicit val )
 class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new Signal.AXI
@@ -147,6 +146,12 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val hitVec = VecInit(metaArray(addr.index).map(m => m.tag === addr.tag)).asUInt
   val hit = io.addrValid && hitVec.orR
 
+  val cacheData = Wire(UInt(32.W))
+  for (i <- 0 until Ways) 
+    when(hitVec(i)) cacheData := dataArray(addr.idx)(i)
+  // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
+  io.inst := cacheData
+
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
@@ -161,4 +166,16 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
       s_valid -> s_idle // Didn't stay
     )
   )
+  // axi signals
+  io.axi.arvalid := state === s_fetching
+  io.axi.araddr := io.addr
+  io.axi.arsize := "b010".U // burst size
+  io.axi.rready := true.B
+  io.instValid := state === s_valid
+  // miss update
+  val rdata = io.axi.rdata
+  when(io.axi.rvalid && state === s_wait_data) {
+    metaArray(addr.idx)(0) := addr.tag
+    dataArray(addr.idx)(0) := rdata
+  }
 }
