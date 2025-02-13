@@ -18,7 +18,7 @@ sealed trait HasCacheConst {
   val LineSize = 4 // byte
   val LineBeats = LineSize / 4 // DTA WIDTH 32
   val Sets = TotalSize / LineSize / Ways
-  val OffsetBits = log2Up(LineSize)
+  val OffsetBits = log2Up(LineBeats) // 
   val IndexBits = log2Up(Sets)
   val WordIndexBits = log2Up(LineBeats)
   val TagBits = 32 - OffsetBits - IndexBits
@@ -142,6 +142,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index).map(m => m.tag === addr.tag)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
+  printf("addr.tag")
   printf("pc = %x, hit: %x\n", io.addr, hit)
 
   val cacheData = Wire(UInt(32.W))
