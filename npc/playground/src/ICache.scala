@@ -47,7 +47,7 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
     extends Module
     with HasCacheConst
 
-sealed class MataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+sealed class MetaBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
   val valid = Output(Bool())
   val dirty = Output(Bool())
@@ -61,7 +61,7 @@ sealed class MataBundle(implicit val cacheConfig: CacheConfig) extends CacheBund
 }
 
 sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-  val data = Output(UInt(DataBits.w))
+  val data = Output(UInt(DataBits.W))
 
   def apply(data: UInt) = {
     this.data := data
@@ -69,7 +69,7 @@ sealed class DataBundle(implicit val cacheConfig: CacheConfig) extends CacheBund
   }
 }
 
-class SRAMBundleA(val set: UInt) extends Bundle {
+class SRAMBundleA(val set: Int) extends Bundle {
   val setInx = Output(UInt(log2Up(set).W))
 
   def apply(setIdx: UInt) = {
@@ -137,7 +137,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val metaArray = Module(
     new SRAMTempalte(new MetaBundle, set = Sets, way = Ways.shouldRest = true)
   )
-  val dataArray = Moduel(
+  val dataArray = Module(
     new SRAMTemplate(new DataBundle, set = Sets * LineBeats, way = Ways)
   )
 
