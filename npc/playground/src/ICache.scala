@@ -150,7 +150,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
-    when(hitVec(i)) { 
+    when(hitVec(i).asBool) { 
       when(io.addr === "h30000004".U){ printf(p"Index $i meets the condition: pc = ${io.addr}\n") }
       cacheData := dataArray(addr.index)(i) 
     }
