@@ -175,6 +175,6 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   rdata := io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
-    dataArray(addr.index)(0) := rdata
+    dataArray(addr.index)(0) := io.axi.rdata
   }
 }
