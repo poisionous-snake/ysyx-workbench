@@ -141,7 +141,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val hitVec = VecInit(
     metaArray(addr.index).map(m => m.tag === addr.tag)
   ).asUInt
-  val hit = io.addrValid && hitVec.orR
+  val hit = io.addrValid && hitVec.orR && false.B
   
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
