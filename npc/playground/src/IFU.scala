@@ -97,10 +97,7 @@ class IFU extends Module {
       )
     )
   )
-  when(m_state === s_wait_valid) {
-    rdata := io.axi.rdata
-  }
-  io.o_inst := rdata
+  io.o_inst := icache.io.inst
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
    
