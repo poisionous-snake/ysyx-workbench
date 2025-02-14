@@ -23,7 +23,7 @@ checkformat:
 	mill -i __.checkFormat
 
 clean:
-	-rm -rf $(BUILD_DIR) 
+	-rm -rf $(BUILD_DIR)/* 
 	-rm -rf obj_dir
 	-rm -rf waveform.fst
 
