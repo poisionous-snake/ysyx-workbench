@@ -1,7 +1,7 @@
 include $(NVBOARD_HOME)/scripts/nvboard.mk
 BUILD_DIR = ./build
 
-PRJ = main
+PRJ = playground
 
 test:
 	mill -i $(PRJ).test
