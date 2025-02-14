@@ -8,6 +8,7 @@ import Inst._
 import RegFile._
 import Extend._
 import Ebreak._
+import java.util.ResourceBundle
 
 class IDU2EXU extends Bundle {
   val ALUSrc1 = Bool()
@@ -305,4 +306,24 @@ class IDU extends Module {
 
   /* DPI-C Ebreak */
   ebreak.io.isEbreak := output(24).asBool
+
+  // decoder trace
+  
 }
+
+// class DecoderTracer extends BlackBox with hasBlackBoxInline {
+//   val io = IO(new Bundle{
+
+//   }) 
+//   setInline("BlackBoxRealAdd.v",
+//     """module BlackBoxRealAdd(
+//       |    input  [15:0] in1,
+//       |    input  [15:0] in2,
+//       |    output [15:0] out
+//       |);
+//       |always @* begin
+//       |  out <= $realtobits($bitstoreal(in1) + $bitstoreal(in2));
+//       |end
+//       |endmodule
+//     """.stripMargin)
+// }
