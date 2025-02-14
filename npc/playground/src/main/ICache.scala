@@ -6,8 +6,8 @@ import chisel3.util._
 import AXI.Signal
 
 case class CacheConfig(
-  totalSize: Int = 4 * 16, // Bytes
-  ways: Int = 1
+    totalSize: Int = 4 * 16, // Bytes
+    ways: Int = 1
 )
 
 sealed trait HasCacheConst {
@@ -18,7 +18,7 @@ sealed trait HasCacheConst {
   val LineSize = 4 // byte
   val LineBeats = LineSize / 4 // DTA WIDTH 32
   val Sets = TotalSize / LineSize / Ways
-  val OffsetBits = log2Up(LineSize) // 26 6 2  
+  val OffsetBits = log2Up(LineSize) // 26 6 2
   val IndexBits = log2Up(Sets)
   val WordIndexBits = 0 // TODO: log2Up(LineBeats)
   val TagBits = 32 - OffsetBits - IndexBits
@@ -146,8 +146,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
   for (i <- 0 until Ways)
-    when(hitVec(i)) { 
-      cacheData := dataArray(addr.index)(i) 
+    when(hitVec(i)) {
+      cacheData := dataArray(addr.index)(i)
     }
   // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
   io.inst := cacheData

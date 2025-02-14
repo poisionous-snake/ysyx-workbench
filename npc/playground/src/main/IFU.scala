@@ -28,7 +28,7 @@ class IFU extends Module {
   val difftest_checkpoint = RegInit(false.B)
   dontTouch(difftest_checkpoint)
   // difftest_checkpoint := io.i_valid & io.o_ready // good idea, but didn't work expectedly
-   difftest_checkpoint := false.B
+  difftest_checkpoint := false.B
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
   io.axi.arlen := 0.U(8.W)
@@ -47,7 +47,7 @@ class IFU extends Module {
   )
   icache.io.axi <> io.axi
   icache.io.addr := pc.io.pc
-  
+
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(
       Seq(
@@ -81,15 +81,15 @@ class IFU extends Module {
 
   val rdata = RegInit(0.U(32.W)) // rdata stores inst
 
-  m_state := MuxLookup(m_state, s_BetweenSK12) (
-    List (
+  m_state := MuxLookup(m_state, s_BetweenSK12)(
+    List(
       s_BeforeSK1 -> Mux(
-        io.i_valid & io.o_ready , 
-        s_BetweenSK12, 
+        io.i_valid & io.o_ready,
+        s_BetweenSK12,
         s_BeforeSK1
       ),
       s_BetweenSK12 -> Mux(
-        io.i_ready & icache.io.instValid, 
+        io.i_ready & icache.io.instValid,
         s_BeforeSK1,
         s_BetweenSK12
       )
@@ -98,6 +98,6 @@ class IFU extends Module {
   io.o_inst := icache.io.inst
 
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
-   
+
   icache.io.addrValid := m_state === s_BetweenSK12
 }
