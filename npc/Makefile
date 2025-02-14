@@ -6,7 +6,7 @@ PRJ = playground
 test:
 	mill -i $(PRJ).test
 
-verilog:
+verilog: 
 	$(call git_commit, "generate verilog")
 	mkdir -p $(BUILD_DIR)
 	@echo "### Emiting Verilog ###"
