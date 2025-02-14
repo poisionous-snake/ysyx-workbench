@@ -12,6 +12,7 @@ CFLAGS += $(shell sdl2-config --cflags)
 # CFLAGS += -fsanitize=address
 # CFLAGS += $(shell pkg-config --cflags sdl2) $(shell pkg-config --cflags SDL2_image) $(shell pkg-config --cflags SDL2_ttf)
 CFLAGS := $(filter-out -D__STDC_FORMAT_MACROS, $(CFLAGS)) # lib verilator has define this macro
+CFLAGS := $(filter-out -D__STDC_LIMIT_MACROS, $(CFLAGS)) # lib fst verilator has define this macro
 LDFLAGS += -lreadline $(shell llvm-config --libs) # llvm
 # LDFLAGS += -fsanitize=address
 LDFLAGS += -L$(NVBOARD_HOME)/build/ $(NVBOARD_HOME)/build/nvboard.a
