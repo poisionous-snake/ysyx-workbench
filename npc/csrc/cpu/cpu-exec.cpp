@@ -95,8 +95,8 @@ static void statistic() {
   Log("total Branch instructions %ld(%%%8lf)", g_nr_branch_inst, g_nr_branch_inst * 100.0 / g_nr_guest_inst);
   Log("total Jump instructions %ld(%%%8lf)", g_nr_jump_inst, g_nr_jump_inst * 100.0 / g_nr_guest_inst);
 
-  Log("IFU average memory access latency %8lf cycles", 0.0);
-  Log("LSU average memory assess latency %8lf cycles", 0.0);
+  Log("IFU average memory access latency %8lf cycles", g_nr_ifu_latency_cycle * 1.0 / g_nr_guest_inst);
+  Log("LSU average memory assess latency %8lf cycles", g_nr_lsu_latency_cycle * 1.0 / g_nr_guest_inst);
 
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
