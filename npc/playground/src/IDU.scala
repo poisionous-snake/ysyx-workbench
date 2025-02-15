@@ -307,28 +307,28 @@ class IDU extends Module {
   /* DPI-C Ebreak */
   ebreak.io.isEbreak := output(24).asBool
 
-  // decoder trace
-  // val tracer = Module(new DecoderTracer)
-  // tracer.io.clock := clock
-  // tracer.io.valid := io.i_valid & output(0)
-  // tracer.io.MemR := output(30) & ~output(11)// o_LSU_valid & ~MemW
-  // tracer.io.MemW := output(11) // MemW
-  // tracer.io.calculate := ~(isECALL | isMRET | (output(13, 12) === "b10".U).asUInt) & ~(output(30)|output(25)) & (output(16, 14) === "b111".U) & ~output(24)
-  // tracer.io.csr := isECALL | isMRET | (output(13, 12) === "b10".U).asUInt // currenly okay: csrrw csrrs 
-  // tracer.io.J :=  output(25) // pc_sel
-  // tracer.io.B :=  output(16, 14) =/= "b111".U // br_type  
+  decoder trace
+  val tracer = Module(new DecoderTracer)
+  tracer.io.clock := clock
+  tracer.io.valid := io.i_valid & output(0)
+  tracer.io.MemR := output(30) & ~output(11)// o_LSU_valid & ~MemW
+  tracer.io.MemW := output(11) // MemW
+  tracer.io.calculate := ~(isECALL | isMRET | (output(13, 12) === "b10".U).asUInt) & ~(output(30)|output(25)) & (output(16, 14) === "b111".U) & ~output(24)
+  tracer.io.csr := isECALL | isMRET | (output(13, 12) === "b10".U).asUInt // currenly okay: csrrw csrrs 
+  tracer.io.J :=  output(25) // pc_sel
+  tracer.io.B :=  output(16, 14) =/= "b111".U // br_type  
 }
 
-// class DecoderTracer extends BlackBox with HasBlackBoxResource {
-//   val io = IO(new Bundle{
-//     val MemR     = Input(UInt(1.W))       
-//     val MemW     = Input(UInt(1.W))  
-//     val J         = Input(UInt(1.W))
-//     val B         = Input(UInt(1.W))
-//     val calculate = Input(UInt(1.W))     
-//     val csr       = Input(UInt(1.W))    
-//     val valid     = Input(UInt(1.W))      
-//     val clock     = Input(Clock())      
-//   }) 
-//   addResource("/decoder-trace.sv")
-// }
+class DecoderTracer extends BlackBox with HasBlackBoxResource {
+  val io = IO(new Bundle{
+    val MemR     = Input(UInt(1.W))       
+    val MemW     = Input(UInt(1.W))  
+    val J         = Input(UInt(1.W))
+    val B         = Input(UInt(1.W))
+    val calculate = Input(UInt(1.W))     
+    val csr       = Input(UInt(1.W))    
+    val valid     = Input(UInt(1.W))      
+    val clock     = Input(Clock())      
+  }) 
+  addResource("/decoder-trace.sv")
+}
