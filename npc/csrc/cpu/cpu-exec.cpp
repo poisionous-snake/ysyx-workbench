@@ -89,11 +89,11 @@ static void statistic() {
   Log("CPI = %8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
   Log("IPC = %8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
 
-  Log("total Calculation instructions %d(%%%8lf)", g_nr_alu_inst, g_nr_alu_inst * 1.0 / g_nr_guest_inst);
-  Log("total Load/Store instructions %d(%%%8lf)", g_nr_load_store_inst, g_nr_load_store_inst * 1.0 / g_nr_guest_inst);
-  Log("total CSR instructions %d(%%%8lf)", g_nr_csr_inst, g_nr_csr_inst * 1.0 / g_nr_guest_inst);
-  Log("total Branch instructions %d(%%%8lf)", g_nr_branch_inst, g_nr_branch_inst * 1.0 / g_nr_guest_inst);
-  Log("total Jump instructions %d(%%%8lf)", g_nr_jump_inst, g_nr_jump_inst * 1.0 / g_nr_guest_inst);
+  Log("total Calculation instructions %d(%%%8lf)", g_nr_alu_inst, g_nr_alu_inst * 100.0 / g_nr_guest_inst);
+  Log("total Load/Store instructions %d(%%%8lf)", g_nr_load_store_inst, g_nr_load_store_inst * 100.0 / g_nr_guest_inst);
+  Log("total CSR instructions %d(%%%8lf)", g_nr_csr_inst, g_nr_csr_inst * 100.0 / g_nr_guest_inst);
+  Log("total Branch instructions %d(%%%8lf)", g_nr_branch_inst, g_nr_branch_inst * 100.0 / g_nr_guest_inst);
+  Log("total Jump instructions %d(%%%8lf)", g_nr_jump_inst, g_nr_jump_inst * 100.0 / g_nr_guest_inst);
 
   Log("IFU average memory access latency %8lf cycles", 0.0);
   Log("LSU average memory assess latency %8lf cycles", 0.0);

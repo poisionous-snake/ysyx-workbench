@@ -12,11 +12,16 @@ uint64_t g_nr_lsu_latency_cycle = 0;
 
 extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calculate, svBit csr, svBit B, svBit J) {
     // 根据生成的控制信号来区分指令类型
-    if(MemR | MemW) g_nr_load_store_inst++;
-    else if(calculate) g_nr_alu_inst++;
-    else if(csr) g_nr_csr_inst++;
-    else if(B) g_nr_branch_inst++;
-    else if(J) g_nr_jump_inst++;
+    if (MemR | MemW)
+        g_nr_load_store_inst++;
+    else if (calculate)
+        g_nr_alu_inst++;
+    else if (csr)
+        g_nr_csr_inst++;
+    else if (B)
+        g_nr_branch_inst++;
+    else if (J)
+        g_nr_jump_inst++;
 }
 
 extern "C" void lsu_latency_trace() {
