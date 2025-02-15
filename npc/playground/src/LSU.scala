@@ -265,7 +265,7 @@ class LSU extends Module {
 
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
-  lsuTracer.io.r_start := io.i_valid
+  lsuTracer.io.r_start := m_state === s_BetweenSK12
   lsuTracer.io.r_end := m_state === s_BeforeSK1
 }
 

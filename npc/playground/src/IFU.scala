@@ -103,8 +103,8 @@ class IFU extends Module {
 
   val ifuTracer = Module(new IFUTracer)
   ifuTracer.io.clock := clock
-  ifuTracer.io.r_start := io.axi.arvalid
-  ifuTracer.io.r_end := io.axi.rvalid
+  ifuTracer.io.r_start := m_state === s_BeforeSK1
+  ifuTracer.io.r_end := m_state === s_BetweenSK12
 }
 
 //IFU取到指令 LSU取到数据 EXU完成计算
