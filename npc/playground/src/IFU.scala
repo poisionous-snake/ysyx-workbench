@@ -100,4 +100,21 @@ class IFU extends Module {
   pc.io.stall := ~((io.i_valid && io.o_ready) && (m_state === s_BeforeSK1)) // 和WBU握手之后pc才发生变化
 
   icache.io.addrValid := m_state === s_BetweenSK12
+
+  // val ifutracer = Moduel(new TRACE_IFU)
+  // ifu.io.addr := pc.io.pc
+  // ifu.io.f_start := state === s
+  // ifu.io.f_end := state === 
+  // ifu.io.clock := clock 
 }
+
+//IFU取到指令 LSU取到数据 EXU完成计算
+// class TRACE_IFU extends BlackBox with HasBlackBoxResource {
+//   val io = IO(new Bundle {
+//     val addr  = Input(UInt(CVAL.DLEN.W))
+//     val f_start = Input(Bool())
+//     val f_end = Input(Bool())
+//     val clock = Input(Clock())
+//   })
+//   addResource("./trace-ifu.v")
+// }

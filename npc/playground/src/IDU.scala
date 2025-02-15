@@ -94,6 +94,7 @@ class IDU extends Module {
                geu 011
                ge 100
                ne 101
+               nop 111
    */
   /*
     ld_type -> Word  000//无需扩展,但需要标记
@@ -252,7 +253,6 @@ class IDU extends Module {
       "b00 0 ? 0 0 0 ? ?   ???  ??   111     ??     ?    ????   ?????  0 0"
     )
   )
-  // TODO 译码出各种类别 计算 访存 分支 跳转 CSR
 
   regs.io.rs1 := io.i_inst(19, 15)
   regs.io.rs2 := io.i_inst(24, 20)
@@ -308,12 +308,27 @@ class IDU extends Module {
   ebreak.io.isEbreak := output(24).asBool
 
   // decoder trace
-  
+  val tracer = Moduel(new DecoderTracer)
+  tracer.io.clock := clock
+  tracer.io.valid := io.i_valid & output(0)
+  tracer.io.MemR := output(30) & ~output(11)// o_LSU_valid & ~MemW
+  tracer.io.MemW := output(11) // MemW
+  tracer.io.calculate := ~(isECALL | isMRET | (output(13, 12) == "b10.U")) & ~(output(30)|output(25)) & (output(16, 14) === "b111".U) & ~output(24)
+  tracer.io.csr := isECALL | isMRET | (output(13, 12) == "b10.U") // currenly okay: csrrw csrrs 
+  tracer.io.J :=  output(25) // pc_sel
+  tracer.io.B :=  output(16, 14) =/= "b111".U // br_type  
 }
 
 class DecoderTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{
-
+    val MemR     = Input(UInt(1.W))       
+    val MemW     = Input(UInt(1.W))  
+    val J         = Input(UInt(1.W))
+    val B         = Input(UInt(1.W))
+    val calculate = Input(UInt(1.W))     
+    val csr       = Input(UInt(1.W))    
+    val valid     = Input(UInt(1.W))      
+    val clock     = Input(Clock())      
   }) 
   addResource("/decoder-trace.sv")
 }

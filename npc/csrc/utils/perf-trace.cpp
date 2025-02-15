@@ -1,8 +1,29 @@
 #include <common.h>
 #include "svdpi.h"
 
-extern "C" void decoder_trace() {
-    // 根据生成的控制信号来区分类型
+uint64_t g_nr_alu_inst = 0;
+uint64_t g_nr_load_store_inst = 0;
+uint64_t g_nr_csr_inst = 0;
+uint64_t g_nr_branch_inst = 0;
+uint64_t g_nr_jump_inst = 0;
+
+uint64_t g_nr_ifu_latency_cycle = 0;
+uint64_t g_nr_lsu_latency_cycle = 0;
+
+extern "C" void inst_type_trace(svbit MemR, svbit MemW, svbit calcuate, svbit csr, svbit B, svbit J) {
+    // 根据生成的控制信号来区分指令类型
+    if(MemR | MemW) g_nr_load_store_inst++;
+    else if(calculate) g_nr_alu_inst++;
+    else if(csr) g_nr_csr_inst++;
+    else if(B) g_nr_branch_inst++;
+    else if(J) g_nr_jump_inst++;
+}
+
+extern "C" void lsu_latency_trace() {
+
+}
+
+extern "C" void ifu_latency_trace() {
 
 }
 

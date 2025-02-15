@@ -21,6 +21,16 @@ static uint32_t prev_pc = 0;
 #define PC dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg
 uint64_t g_nr_guest_inst = 0;
 uint64_t g_nr_guest_cycle = 0;
+
+extern uint64_t g_nr_alu_inst;
+extern uint64_t g_nr_load_store_inst;
+extern uint64_t g_nr_csr_inst;
+extern uint64_t g_nr_branch_inst;
+extern uint64_t g_nr_jump_inst; 
+
+extern uint64_t g_nr_ifu_latency_cycle;
+extern uint64_t g_nr_lsu_latency_cycle;
+
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
 
@@ -72,15 +82,22 @@ static void statistic() {
   IFNDEF(CONFIG_TARGET_AM, setlocale(LC_NUMERIC, ""));
 #define NUMBERIC_FMT MUXDEF(CONFIG_TARGET_AM, "%", "%'") PRIu64
   Log("host time spent = " NUMBERIC_FMT " us", g_timer);
+
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
+
   Log("CPI = %8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
   Log("IPC = %8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+
   Log("total ALU instructions %d", 0);
   Log("total Load/Store instructions %d", 0);
-  Log("total Branch instructions %d",     0);
-  Log("total Jump instructions %d",       0);
-  Log("total CSR instructions %d",        0);
+  Log("total CSR instructions %d", 0);
+  Log("total Branch instructions %d", 0);
+  Log("total Jump instructions %d", 0);
+
+  Log("IFU average memory access latency %8lf cycles", 0);
+  Log("LSU average memory assess latency %8lf cycles", 0);
+
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
