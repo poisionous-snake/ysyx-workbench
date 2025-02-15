@@ -330,5 +330,5 @@ class DecoderTracer extends BlackBox with HasBlackBoxResource {
     val valid     = Input(UInt(1.W))      
     val clock     = Input(Clock())      
   }) 
-  addResource("/dpic.sv")
+  addResource("/decoder-trace.sv")
 }
