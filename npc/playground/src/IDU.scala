@@ -308,7 +308,7 @@ class IDU extends Module {
   ebreak.io.isEbreak := output(24).asBool
 
   // decoder trace
-  val tracer = Moduel(new DecoderTracer)
+  val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock
   tracer.io.valid := io.i_valid & output(0)
   tracer.io.MemR := output(30) & ~output(11)// o_LSU_valid & ~MemW
