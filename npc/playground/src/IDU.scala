@@ -307,7 +307,7 @@ class IDU extends Module {
   /* DPI-C Ebreak */
   ebreak.io.isEbreak := output(24).asBool
 
-  decoder trace
+  // decoder trace
   val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock
   tracer.io.valid := io.i_valid & output(0)
