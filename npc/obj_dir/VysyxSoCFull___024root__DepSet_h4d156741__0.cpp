@@ -87,6 +87,7 @@ void VysyxSoCFull___024root___eval_triggers__act(VysyxSoCFull___024root* vlSelf)
 
 void VysyxSoCFull___024unit____Vdpiimwrap_ifu_latency_trace_TOP____024unit();
 void VysyxSoCFull___024unit____Vdpiimwrap_inst_type_trace_TOP____024unit(CData/*0:0*/ MemR, CData/*0:0*/ MemW, CData/*0:0*/ calcuate, CData/*0:0*/ csr, CData/*0:0*/ B, CData/*0:0*/ J);
+void VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit();
 extern const VlUnpacked<CData/*0:0*/, 128> VysyxSoCFull__ConstPool__TABLE_h3de247c1_0;
 extern const VlUnpacked<CData/*1:0*/, 128> VysyxSoCFull__ConstPool__TABLE_h00cce6e5_0;
 extern const VlUnpacked<CData/*2:0*/, 256> VysyxSoCFull__ConstPool__TABLE_h89b9ccc5_0;
@@ -1530,7 +1531,7 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__i = 8U;
     }
     if (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu__DOT__lsuTracer__DOT__flag) {
-        VysyxSoCFull___024unit____Vdpiimwrap_ifu_latency_trace_TOP____024unit();
+        VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit();
     }
     if ((1U & ((~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu__DOT__lsuTracer__DOT__start_prev)) 
                & (~ (IData)((0U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu__DOT__m_state))))))) {
