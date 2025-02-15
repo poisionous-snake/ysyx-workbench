@@ -313,8 +313,8 @@ class IDU extends Module {
   tracer.io.valid := io.i_valid & output(0)
   tracer.io.MemR := output(30) & ~output(11)// o_LSU_valid & ~MemW
   tracer.io.MemW := output(11) // MemW
-  tracer.io.calculate := ~(isECALL | isMRET | (output(13, 12) == "b10.U")) & ~(output(30)|output(25)) & (output(16, 14) === "b111".U) & ~output(24)
-  tracer.io.csr := isECALL | isMRET | (output(13, 12) == "b10.U") // currenly okay: csrrw csrrs 
+  tracer.io.calculate := ~(isECALL | isMRET | (output(13, 12) === "b10.U").asUInt) & ~(output(30)|output(25)) & (output(16, 14) === "b111".U) & ~output(24)
+  tracer.io.csr := isECALL | isMRET | (output(13, 12) === "b10.U").asUInt // currenly okay: csrrw csrrs 
   tracer.io.J :=  output(25) // pc_sel
   tracer.io.B :=  output(16, 14) =/= "b111".U // br_type  
 }
