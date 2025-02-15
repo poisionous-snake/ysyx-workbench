@@ -103,7 +103,7 @@ class IFU extends Module {
 
   val ifuTracer = Module(new IFUTracer)
   ifuTracer.io.clock := clock
-  ifuTracer.io.r_start := m_state === s_BeforeSK1
+  ifuTracer.io.r_start := io.i_valid
   ifuTracer.io.r_end := icache.io.instValid
 }
 
