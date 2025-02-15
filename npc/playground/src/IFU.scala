@@ -101,7 +101,7 @@ class IFU extends Module {
 
   icache.io.addrValid := m_state === s_BetweenSK12
 
-  // val ifutracer = Moduel(new TRACE_IFU)
+  val ifuTracer = Moduel(new IFUTracer)
   // ifu.io.addr := pc.io.pc
   // ifu.io.f_start := state === s
   // ifu.io.f_end := state === 
@@ -109,12 +109,9 @@ class IFU extends Module {
 }
 
 //IFU取到指令 LSU取到数据 EXU完成计算
-// class TRACE_IFU extends BlackBox with HasBlackBoxResource {
-//   val io = IO(new Bundle {
-//     val addr  = Input(UInt(CVAL.DLEN.W))
-//     val f_start = Input(Bool())
-//     val f_end = Input(Bool())
-//     val clock = Input(Clock())
-//   })
-//   addResource("./trace-ifu.v")
-// }
+class IFUTracer extends BlackBox with HasBlackBoxResource {
+  val io = IO(new Bundle {
+
+  })
+  addResource("./ifu-trace.sv")
+}

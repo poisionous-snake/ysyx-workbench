@@ -24,11 +24,11 @@ extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calculate, svBit c
         g_nr_jump_inst++;
 }
 
-extern "C" void lsu_latency_trace() {
-
+extern "C" void lsu_latency_trace(void) {
+    g_nr_ifu_latency_cycle++;
 }
 
-extern "C" void ifu_latency_trace() {
-
+extern "C" void ifu_latency_trace(void) {
+    g_nr_lsu_latency_cycle++;
 }
 
