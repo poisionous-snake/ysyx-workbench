@@ -50,6 +50,22 @@ VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_skip_ref_TOP____024unit(
     skip_ref();
 }
 
+extern "C" void ifu_latency_trace();
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_ifu_latency_trace_TOP____024unit() {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_ifu_latency_trace_TOP____024unit\n"); );
+    // Body
+    ifu_latency_trace();
+}
+
+extern "C" void lsu_latency_trace();
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit() {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit\n"); );
+    // Body
+    lsu_latency_trace();
+}
+
 extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calcuate, svBit csr, svBit B, svBit J);
 
 VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_inst_type_trace_TOP____024unit(CData/*0:0*/ MemR, CData/*0:0*/ MemW, CData/*0:0*/ calcuate, CData/*0:0*/ csr, CData/*0:0*/ B, CData/*0:0*/ J) {
