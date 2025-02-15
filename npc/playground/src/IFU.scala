@@ -101,7 +101,7 @@ class IFU extends Module {
 
   icache.io.addrValid := m_state === s_BetweenSK12
 
-  val ifuTracer = Moduel(new IFUTracer)
+  val ifuTracer = Module(new IFUTracer)
   // ifu.io.addr := pc.io.pc
   // ifu.io.f_start := state === s
   // ifu.io.f_end := state === 
