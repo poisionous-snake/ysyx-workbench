@@ -265,15 +265,13 @@ class LSU extends Module {
 
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
-  lsuTracer.io.r_start := m_state === s_BetweenSK12
-  lsuTracer.io.r_end := m_state === s_BeforeSK1
+  lsuTracer.io.state := m_state === s_BeforeSK1
 }
 
 class LSUTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle {
     val clock = Input(Clock())
-    val r_start = Input(UInt(1.W))
-    val r_end = Input(UInt(1.W))
+    val state = Input(UInt(1.W))
   })
   addResource("./lsu-trace.sv")
 }
