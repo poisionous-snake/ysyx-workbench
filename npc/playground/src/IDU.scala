@@ -321,8 +321,8 @@ class IDU extends Module {
 
 class DecoderTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{
-    val MemR     = Input(UInt(1.W))       
-    val MemW     = Input(UInt(1.W))  
+    val MemR      = Input(UInt(1.W))       
+    val MemW      = Input(UInt(1.W))  
     val J         = Input(UInt(1.W))
     val B         = Input(UInt(1.W))
     val calculate = Input(UInt(1.W))     
@@ -330,5 +330,5 @@ class DecoderTracer extends BlackBox with HasBlackBoxResource {
     val valid     = Input(UInt(1.W))      
     val clock     = Input(Clock())      
   }) 
-  addResource("/decoder-trace.sv")
+  addResource("/dpic.sv")
 }
