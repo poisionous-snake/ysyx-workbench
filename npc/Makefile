@@ -69,4 +69,8 @@ wave: sim
 	@echo "### WAVE ###"
 	gtkwave waveform.fst
 
+perf: 
+	find build -type f -name "*.sv" -exec sed -i '/dpic_ebreak()\|skip_ref()\|import\|inst_type_trace\|ifu_latency_trace\|lsu_latency_trace/d' {} +
+	make -C ~/yosys-sta sta
+
 -include ../Makefile
