@@ -190,7 +190,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
 class ICacheTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{
     val clock = Input(Clock())
-    val state = Input(UInt(1.W))
+    val access = Input(UInt(1.W))
     val hit = Input(UInt(1.W))
     val addr = Input(UInt(32.W))
   })
