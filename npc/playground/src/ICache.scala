@@ -149,7 +149,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     when(hitVec(i)) {
       cacheData := dataArray(addr.index)(i)
     }
-  // if miss, firstly load data into cache, next cycle visit cache and resut into a hit.
+  // if miss, firstly load data into cache, next cycle visit cache and result into a hit.
   io.inst := cacheData
   //    000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
@@ -180,8 +180,9 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   }
 
   val icacheTracer = Module(new ICacheTracer)
+  val preState = RegNext(state)
   icacheTracer.io.access := io.addrValid
-  icacheTracer.io.hit := hit
+  icacheTracer.io.hit := preState === "b000".U && state === "b011".U //s_idle -> s_valid
   icacheTracer.io.addr := io.addr
   icacheTracer.io.clock := clock
 }
@@ -189,7 +190,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
 class ICacheTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{
     val clock = Input(Clock())
-    val access = Input(UInt(1.W))
+    val state = Input(UInt(1.W))
     val hit = Input(UInt(1.W))
     val addr = Input(UInt(32.W))
   })
