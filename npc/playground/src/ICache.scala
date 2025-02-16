@@ -16,11 +16,11 @@ sealed trait HasCacheConst {
   val TotalSize = cacheConfig.totalSize
   val Ways = cacheConfig.ways
   val LineSize = 4 * 4 // TODO: byte 
-  val LineBeats = LineSize / 4 // DTA WIDTH 32
+  val LineBeats = LineSize / 4 // DATA WIDTH 32
   val Sets = TotalSize / LineSize / Ways
   val OffsetBits = log2Up(LineSize) // 26 6 2
-  val IndexBits = log2Up(Sets)
-  val WordIndexBits = Log2(LineBeats)
+  val IndexBits = log2Up(Sets) 
+  val WordIndexBits = log2Up(LineBeats) // TODO
   val TagBits = 32 - OffsetBits - IndexBits
 
   def addrBundle = new Bundle {
