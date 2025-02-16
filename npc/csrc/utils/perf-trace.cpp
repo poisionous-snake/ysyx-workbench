@@ -13,7 +13,9 @@ uint64_t g_nr_lsu_latency_cycle = 0;
 uint64_t g_nr_icache_hit = 0;
 uint64_t g_nr_icache_access = 0;
 
+#ifdef CACHESIM
 extern FILE * trace_fp;
+#endif
 
 extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calculate, svBit csr, svBit B, svBit J) {
     // 根据生成的控制信号来区分指令类型
