@@ -101,7 +101,7 @@ static void statistic() {
   Log("IFU average memory access latency %.3lf cycles", g_nr_ifu_latency_cycle * 1.0 / g_nr_guest_inst);
   Log("LSU average memory assess latency %.3lf cycles", g_nr_lsu_latency_cycle * 1.0 / g_nr_load_store_inst);
 
-  Log("ICache hit rate %.3lf%%(" NUMBERIC_FMT "/" NUMBERIC_FMT ")", g_nr_icache_hit * 1.0 / g_nr_icache_access, g_nr_icache_hit, g_nr_icache_access);
+  Log("ICache hit rate %.3lf%%(" NUMBERIC_FMT "/" NUMBERIC_FMT ")", g_nr_icache_hit * 100.0 / g_nr_icache_access, g_nr_icache_hit, g_nr_icache_access);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }
