@@ -20,7 +20,7 @@ sealed trait HasCacheConst {
   val Sets = TotalSize / LineSize / Ways
   val OffsetBits = log2Up(LineSize) // 26 6 2
   val IndexBits = log2Up(Sets)
-  val WordIndexBits = log2(LineBeats)
+  val WordIndexBits = Log2(LineBeats)
   val TagBits = 32 - OffsetBits - IndexBits
 
   def addrBundle = new Bundle {
