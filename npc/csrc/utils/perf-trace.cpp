@@ -47,6 +47,5 @@ extern "C" void icache_trace(svBit access, svBit hit, int addr) {
 #endif
     }
     if(hit) g_nr_icache_hit++;
-    
 }
 

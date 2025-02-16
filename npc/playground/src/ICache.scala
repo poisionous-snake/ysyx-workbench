@@ -171,6 +171,11 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.araddr := io.addr
   io.axi.arsize := "b010".U // burst size
   io.axi.rready := true.B
+  // burst signals 
+  io.axi.arlen := LineBeats - 1 // Burst_Length = AxLEN[7:0] + 1
+  io.axi.arsize := "b010".U // 4-byte 
+  io.axi.arburst := "b01".U // INCR
+  
   io.instValid := state === s_valid
   // miss update
   val rdata = io.axi.rdata
