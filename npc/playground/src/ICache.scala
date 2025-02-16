@@ -147,7 +147,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) {
-      cacheData := dataArray(addr.index)(i)(0)
+      cacheData := dataArray(addr.index)(i)(0) //TODO
     }
   // if miss, firstly load data into cache, next cycle visit cache and result into a hit.
   io.inst := cacheData
@@ -181,7 +181,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
-    dataArray(addr.index)(0) := rdata
+    dataArray(addr.index)(0)(0) := rdata // TODO 
   }
 
   val icacheTracer = Module(new ICacheTracer)
