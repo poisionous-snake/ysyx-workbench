@@ -25,7 +25,7 @@ class Arb extends Module {
           Mux(io.lsu.arvalid, s_lsu_read, s_idle)
         )
       ),
-      s_ifu -> Mux(io.ifu.rvalid, s_idle, s_ifu),
+      s_ifu -> Mux(io.ifu.rlast, s_idle, s_ifu),
       s_lsu_write -> Mux(
         io.lsu.bvalid & io.lsu.bready,
         s_idle,
@@ -55,7 +55,7 @@ class Arb extends Module {
   io.ifu.rvalid := 0.U
   io.ifu.rdata := 0.U
   io.ifu.rresp := 0.U
-  io.ifu.rlast := true.B
+  io.ifu.rlast := false.B 
 
   io.ifu.awready := 0.U
   io.ifu.wready := 0.U

@@ -125,7 +125,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val rdata = io.axi.rdata
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
-    //metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
+    // metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     dataArray(addr.index)(0)(addr.WordIndex) := rdata // TODO 
   }
   when(io.axi.rlast && state === s_wait_data) {
