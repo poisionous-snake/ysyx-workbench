@@ -92,7 +92,10 @@ class Arb extends Module {
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
-    io.out.arsize := "b010".U // 4byte
+    io.out.arlen := io.ifu.arlen
+
+    io.out.arsize := io.ifu.arsize 
+    io.out.arburst := io.ifu.arburst
     io.out.rready := io.ifu.rready
 
     io.ifu.arready := io.out.arready
