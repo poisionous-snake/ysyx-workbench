@@ -120,15 +120,20 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.arsize := "b010".U // 4-byte 
   io.axi.arburst := "b01".U // INCR
   
+  // save addr info for burst transation
+  val burst = RegInit(0.U(WordIndexBits.W))
+
   io.instValid := state === s_valid
   // miss update
   val rdata = io.axi.rdata
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
     // metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
-    dataArray(addr.index)(0)(addr.WordIndex) := rdata // TODO 
+    burst := burst + 1.U
+    dataArray(addr.index)(0)(burst) := rdata // TODO 
   }
   when(io.axi.rlast && state === s_wait_data) {
+    burst := 0.U
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
   }
 
