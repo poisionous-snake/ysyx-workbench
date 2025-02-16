@@ -31,8 +31,6 @@ class IFU extends Module {
   difftest_checkpoint := false.B
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
-  io.axi.arlen := 0.U(8.W)
-  io.axi.arburst := "b01".U // INCR
 
   io.axi.awid := 0.U(4.W)
   io.axi.awlen := 0.U(8.W)

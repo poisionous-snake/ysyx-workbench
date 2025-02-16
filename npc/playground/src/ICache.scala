@@ -67,63 +67,6 @@ sealed class DataBundle(implicit val cacheConfig: CacheConfig)
   }
 }
 
-class SRAMBundleA(val set: Int) extends Bundle {
-  val setInx = Output(UInt(log2Up(set).W))
-
-  def apply(setIdx: UInt) = {
-    this.setInx := setIdx
-    this
-  }
-}
-
-class SRAMBundleAW[T <: Data](private val gen: T, set: Int, val way: Int = 1)
-    extends SRAMBundleA(set) {
-  val data = Output(gen)
-  val waymask = if (way > 1) Some(UInt(way.W)) else None
-
-  def apply(data: T, setIdx: UInt, waymask: UInt) = {
-    super.apply(setIdx)
-    this.data := data
-    this.waymask.map(_ := waymask) // 如果 this.waymask 是 Some，则执行赋值操作
-    this
-  }
-}
-
-class SRAMBundleR[T <: Data](private val gen: T, val way: Int = 1)
-    extends Bundle {
-  val data = Output(Vec(way, gen))
-}
-
-class SRAMReadBus[T <: Data](private val gen: T, val set: Int, val way: Int = 1)
-// private 关键字意味着 gen 只能在 SRAMReadBus 类内部访问，而不能在外部访问。
-    extends Bundle {
-  val req = Decoupled(new SRAMBundleA(set))
-  val resp = Flipped(new SRAMBundleR(gen, way))
-
-  def apply(valid: Bool, setIdx: UInt) = {
-    this.req.bits.apply(setIdx)
-    this.req.valid := valid
-    this
-  }
-}
-
-class SRAMTemplate[T <: Data](
-    gen: T,
-    set: Int,
-    way: Int = 1,
-    shouldReset: Boolean = false,
-    holdRead: Boolean = false,
-    singlePort: Boolean = false
-) extends Module {
-  val io = IO(new Bundle {
-    val r = Flipped(new SRAMReadBus(gen, set, way))
-  })
-
-  val wordType = UInt(gen.getWidth.W)
-  val array = SyncReadMem(set, Vec(way, wordType))
-
-}
-
 class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new Signal.AXI
@@ -147,7 +90,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) {
-      cacheData := dataArray(addr.index)(i)(0) //TODO
+      cacheData := dataArray(addr.index)(i)(addr.WordIndex) // TODO
     }
   // if miss, firstly load data into cache, next cycle visit cache and result into a hit.
   io.inst := cacheData
@@ -162,7 +105,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
         Mux(io.addrValid, s_fetching, s_idle)
       ),
       s_fetching -> Mux(io.axi.arready, s_wait_data, s_fetching),
-      s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),
+      // s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),
+      s_wait_data -> Mux(io.axi.rlast, s_valid, s_wait_data),
       s_valid -> s_idle // Didn't stay
     )
   )
@@ -181,7 +125,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val rdata = io.axi.rdata
   when(io.axi.rvalid && state === s_wait_data) {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
-    dataArray(addr.index)(0)(0) := rdata // TODO 
+    dataArray(addr.index)(0)(addr.WordIndex) := rdata // TODO 
   }
 
   val icacheTracer = Module(new ICacheTracer)
