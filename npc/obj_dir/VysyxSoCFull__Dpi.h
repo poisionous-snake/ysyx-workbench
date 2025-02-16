@@ -20,6 +20,8 @@ extern "C" {
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/perip/flash/flash.v:84:30
     extern void flash_read(int addr, int* data);
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/icache-tracer.sv:2:30
+    extern void icache_trace(svBit access, svBit hit, int addr);
     // DPI import at /home/yzy/ysyx-workbench/npc/build/ifu-trace.sv:2:30
     extern void ifu_latency_trace();
     // DPI import at /home/yzy/ysyx-workbench/npc/build/decoder-trace.sv:2:30

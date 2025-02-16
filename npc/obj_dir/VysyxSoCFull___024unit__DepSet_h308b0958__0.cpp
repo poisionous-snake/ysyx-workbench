@@ -58,6 +58,20 @@ VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_ifu_latency_trace_TOP___
     ifu_latency_trace();
 }
 
+extern "C" void icache_trace(svBit access, svBit hit, int addr);
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_icache_trace_TOP____024unit(CData/*0:0*/ access, CData/*0:0*/ hit, IData/*31:0*/ addr) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_icache_trace_TOP____024unit\n"); );
+    // Body
+    svBit access__Vcvt;
+    for (size_t access__Vidx = 0; access__Vidx < 1; ++access__Vidx) access__Vcvt = access;
+    svBit hit__Vcvt;
+    for (size_t hit__Vidx = 0; hit__Vidx < 1; ++hit__Vidx) hit__Vcvt = hit;
+    int addr__Vcvt;
+    for (size_t addr__Vidx = 0; addr__Vidx < 1; ++addr__Vidx) addr__Vcvt = addr;
+    icache_trace(access__Vcvt, hit__Vcvt, addr__Vcvt);
+}
+
 extern "C" void lsu_latency_trace();
 
 VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit() {
