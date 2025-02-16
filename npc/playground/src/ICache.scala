@@ -147,7 +147,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) {
-      cacheData := dataArray(addr.index)(i)
+      cacheData := dataArray(addr.index)(i)(0)
     }
   // if miss, firstly load data into cache, next cycle visit cache and result into a hit.
   io.inst := cacheData
