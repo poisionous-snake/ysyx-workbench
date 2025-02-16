@@ -99,7 +99,7 @@ static void statistic() {
   Log("total Jump instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_jump_inst, g_nr_jump_inst * 100.0 / g_nr_guest_inst);
 
   Log("IFU average memory access latency %.3lf cycles", g_nr_ifu_latency_cycle * 1.0 / g_nr_guest_inst);
-  Log("LSU average memory assess latency %.3lf cycles", g_nr_lsu_latency_cycle * 1.0 / g_nr_load_store_inst);
+  Log("LSU average memory assess latency %.3lf cycles", g_nr_lsu_latency_cycle * 1.0 - g_nr_guest_inst / g_nr_load_store_inst);
 
   Log("ICache hit rate %.3lf%%(" NUMBERIC_FMT "/" NUMBERIC_FMT ")", g_nr_icache_hit * 100.0 / g_nr_icache_access, g_nr_icache_hit, g_nr_icache_access);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
