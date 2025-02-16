@@ -183,10 +183,12 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   icacheTracer.io.access := io.addrValid
   icacheTracer.io.hit := hit
   icacheTracer.io.addr := io.addr
+  icacheTracer.io.clock := clock
 }
 
 class ICacheTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle{
+    val clock = Input(Clock())
     val access = Input(UInt(1.W))
     val hit = Input(UInt(1.W))
     val addr = Input(UInt(32.W))
