@@ -359,26 +359,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__deq_q_1__DOT__full = 0;
     CData/*0:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__in_wdeq_q__DOT__full;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__in_wdeq_q__DOT__full = 0;
-    CData/*0:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index = 0;
-    CData/*0:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index = 0;
-    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 0;
-    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter = 0;
-    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 0;
-    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter = 0;
-    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 0;
-    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter = 0;
-    CData/*2:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 0;
-    IData/*31:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter = 0;
     VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__0;
     VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__1;
     VlWide<4>/*127:0*/ __Vtemp_h2cdb77e8__2;
@@ -391,26 +371,12 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
     __Vdly__ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__ps2_clk_sync 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lkeyboard__DOT__mps2__DOT__ps2_clk_sync;
     __Vdlyvset__ysyxSoCFull__DOT__asic__DOT__lpsram__DOT__mpsram__DOT__u0__DOT__MR__DOT__data__v0 = 0U;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__v_cnt 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__v_cnt;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__counter 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__counter;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_14 
@@ -443,14 +409,8 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_1;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_0 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_0;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_3 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_3;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state;
-    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state;
     __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_2 
@@ -2212,79 +2172,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
                  & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__m_state)
                      ? (~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__io_o_valid_0))
                      : (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT___m_state_T_1))));
-    if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__reset) {
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 0U;
-    } else {
-        if ((((0U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state)) 
-              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid)) 
-             | (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state)))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-                = ((IData)(0x50U) + vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter);
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__1__KET____DOT__m_delayer__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-                    = (0x1fffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-                                  >> 3U));
-            }
-        } else if (((2U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state)) 
-                    & (0U != vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-                = (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-                   - (IData)(1U));
-        }
-        if ((((0U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state)) 
-              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid)) 
-             | (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state)))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-                = ((IData)(0x50U) + vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter);
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-                    = (0x1fffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-                                  >> 3U));
-            }
-        } else if (((2U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state)) 
-                    & (0U != vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-                = (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-                   - (IData)(1U));
-        }
-        if ((4U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 0U;
-        } else if ((2U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state))) {
-            if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state))) {
-                if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__fin) {
-                    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 0U;
-                }
-            } else if ((0U == vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter)) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 3U;
-            }
-        } else if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state))) {
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__1__KET____DOT__m_delayer__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 2U;
-            }
-        } else if (vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state = 1U;
-        }
-        if ((4U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 0U;
-        } else if ((2U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state))) {
-            if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state))) {
-                if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__fin) {
-                    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 0U;
-                }
-            } else if ((0U == vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter)) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 3U;
-            }
-        } else if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state))) {
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 2U;
-            }
-        } else if (vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state = 1U;
-        }
-    }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__r_full 
         = ((~ (IData)(vlSelf->reset)) & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__ren) 
                                          | ((~ ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4xbar_1_auto_out_2_rready) 
@@ -2754,32 +2641,11 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__exu__DOT__valid 
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT____Vcellinp__cpu__reset) 
            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT___idu_io_o_valid));
-    if (((1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state)) 
-         & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_rlast__d_en))) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__data 
-            = (1U & ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lsdram_axi__DOT__msdram__DOT__u_sdram_axi__DOT__u_axi__DOT__req_out_w) 
-                     >> 4U));
-    }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__ready 
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT____Vcellinp__cpu__reset) 
            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__io_o_ready_0));
-    if (((1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state)) 
-         & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_bvalid))) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__data 
-            = vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_bvalid;
-    }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu_reset_chain__DOT__output_chain__DOT__sync_0 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu_reset_chain__DOT__output_chain__DOT__sync_1;
-    if (((1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state)) 
-         & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__1__KET____DOT__m_delayer__d_en))) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__data 
-            = vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_rdata;
-    }
-    if (((1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state)) 
-         & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__d_en))) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__data 
-            = vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_rdata;
-    }
     if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__accept_write) {
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__wdata_reg_r 
             = vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4frag_auto_out_wdata;
@@ -2954,16 +2820,16 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4yank__DOT__Queue1_BundleMap__DOT__ram_real_last 
             = (1U & (~ (IData)((0U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__len)))));
     }
-    if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT___arFIFOMap_15_T_1) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__arFIFOMap_0_last 
-            = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__requestARIO_0_1;
-    }
     if ((1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__state))) {
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__resp_hold_r 
             = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__pslverr_r) 
                << 1U);
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi42apb__DOT__nodeIn_rdata_r 
             = vlSelf->ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__prdata_r;
+    }
+    if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT___arFIFOMap_15_T_1) {
+        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__arFIFOMap_0_last 
+            = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__requestARIO_0_1;
     }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__w_sel1 
         = (0x7800U == (0x7fffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4frag_auto_out_awaddr 
@@ -3151,14 +3017,9 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__in_awready) 
            & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__deq_q_1__DOT__io_deq_valid_0));
     if (vlSelf->reset) {
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__counter = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__v_cnt = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_0 = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_1 = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_2 = 0U;
@@ -3175,7 +3036,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_13 = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_14 = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15 = 0U;
-        __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__state = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__counter = 0U;
@@ -3224,7 +3084,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__deq_q__DOT__full = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__awIn_0__DOT__wrap_1 = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__deq_q_1__DOT__full = 0U;
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__tasks = 0U;
         __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_3 = 1U;
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__readys_mask_1 = 3U;
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__state_3_0 = 0U;
@@ -3284,13 +3143,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         vlSelf->ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__pslverr_r = 0U;
         vlSelf->ysyxSoCFull__DOT__asic__DOT__apbdelay_delayer__DOT__prdata_r = 0U;
     } else {
-        if (vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_rvalid) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index 
-                = (1U & ((IData)(1U) + (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index)));
-            vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__tasks 
-                = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__tasks) 
-                   | (3U & ((IData)(1U) << (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index))));
-        }
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__unnamedblk1__DOT___v_cnt_T_1 
             = (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__counter));
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__unnamedblk1__DOT___counter_T_6 
@@ -3357,63 +3209,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
                 ? (7U & (vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__unnamedblk1__DOT___GEN 
                          >> (0x1fU & ((IData)(3U) * (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state)))))
                 : 0U);
-        if ((((0U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state)) 
-              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid)) 
-             | (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state)))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-                = ((IData)(0x50U) + vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter);
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_rlast__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-                    = (0x1fffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-                                  >> 3U));
-            }
-        } else if (((2U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state)) 
-                    & (0U != vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-                = (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-                   - (IData)(1U));
-        }
-        if ((4U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 0U;
-        } else if ((2U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state))) {
-            if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state))) {
-                if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_counter__BRA__0__KET____DOT__m_delayer__fin) {
-                    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 0U;
-                }
-            } else if ((0U == vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter)) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 3U;
-            }
-        } else if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state))) {
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_rlast__d_en) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 2U;
-            }
-        } else if (vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_arvalid) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state = 1U;
-        }
-        if ((((0U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state)) 
-              & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_awvalid)) 
-             | (1U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state)))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-                = ((IData)(0x50U) + vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter);
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_bvalid) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-                    = (0x1fffU & (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-                                  >> 3U));
-            }
-        } else if (((2U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state)) 
-                    & (0U != vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-                = (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-                   - (IData)(1U));
-        }
-        if (((0U != (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__valid)) 
-             & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_rready))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index 
-                = (1U & ((IData)(1U) + (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index)));
-            vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__tasks 
-                = ((~ ((IData)(1U) << (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index))) 
-                   & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__tasks));
-        }
         vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__unnamedblk1__DOT__unnamedblk2__DOT___GEN_2 
             = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__nodeOut_bready) 
                & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar_1__DOT__in_0_bvalid));
@@ -3528,23 +3323,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
                 = ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4yank_auto_in_becho_real_last)
                     ? 0U : ((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15) 
                             | (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4yank_auto_in_bresp)));
-        }
-        if ((4U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state))) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 0U;
-        } else if ((2U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state))) {
-            if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state))) {
-                if (vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT____Vcellinp__m_bvalid__fin) {
-                    __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 0U;
-                }
-            } else if ((0U == vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter)) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 3U;
-            }
-        } else if ((1U & (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state))) {
-            if (vlSelf->ysyxSoCFull__DOT__asic__DOT___lsdram_axi_auto_in_bvalid) {
-                __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 2U;
-            }
-        } else if (vlSelf->ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_awvalid) {
-            __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state = 1U;
         }
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__unnamedblk1__DOT___GEN_1 
             = (0x180008U | (((((IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT____Vcellinp__flashXPI__io_apb_out_pready)
@@ -4328,8 +4106,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
            & (5U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu__DOT__m_state)));
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state 
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__counter;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_0 
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_1 
@@ -4362,12 +4138,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_14;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15 
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__error_15;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__counter;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__counter;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__counter;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state 
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__lspi__DOT__flashXPI__DOT__state;
     if (__Vdlyvset__ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__rfifo__DOT__ram__v0) {
@@ -4489,18 +4259,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         vlSelf->ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__vram__DOT__regFile[__Vdlyvdim0__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__vram__DOT__regFile__v0][__Vdlyvdim1__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__vram__DOT__regFile__v0] 
             = __Vdlyvval__ysyxSoCFull__DOT__asic__DOT__lvga__DOT__mvga__DOT__vram__DOT__regFile__v0;
     }
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_rlast__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_bvalid__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__delay_index;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index 
-        = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__task_index;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_3 
         = __Vdly__ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_3;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__idle_2 
@@ -4691,13 +4449,6 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__ren;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu_reset_chain__DOT__output_chain__DOT__sync_1 
         = vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu_reset_chain__DOT__output_chain__DOT__sync_2;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__rdata_buffer[1U] 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__data;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__rdata_buffer[0U] 
-        = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__data;
-    vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__valid 
-        = (((3U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__1__KET____DOT__m_delayer__DOT__state)) 
-            << 1U) | (3U == (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4delay_delayer__DOT__m_counter__BRA__0__KET____DOT__m_delayer__DOT__state)));
     vlSelf->__VdfgTmp_hf132a334__0 = vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__mem_ext__DOT__Memory
         [vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT__mem_ext__DOT___R0_addr_d0];
     vlSelf->ysyxSoCFull__DOT__asic__DOT__axi4ram__DOT___mem_ext_R0_data 
