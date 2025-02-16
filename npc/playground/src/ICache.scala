@@ -100,7 +100,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   state := MuxLookup(state, s_idle)(
     Seq(
       s_idle -> Mux(
-        io.addrValid && hit && io.axi.rlast,
+        io.addrValid && hit,
         s_valid,
         Mux(io.addrValid, s_fetching, s_idle)
       ),
@@ -123,9 +123,13 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.instValid := state === s_valid
   // miss update
   val rdata = io.axi.rdata
+  // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
-    metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
+    //metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     dataArray(addr.index)(0)(addr.WordIndex) := rdata // TODO 
+  }
+  when(io.axi.rlast && state === s_wait_data) {
+    metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
   }
 
   val icacheTracer = Module(new ICacheTracer)
