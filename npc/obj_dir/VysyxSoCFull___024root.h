@@ -920,8 +920,8 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         CData/*0:0*/ ysyxSoCFull__DOT__sdram__DOT____Vcellinp__mem11__we;
         CData/*0:0*/ ysyxSoCFull__DOT__sdram__DOT__unnamedblk1__DOT__sig_read;
         CData/*0:0*/ ysyxSoCFull__DOT__sdram__DOT__unnamedblk1__DOT__sig_write;
-        CData/*0:0*/ __VdfgTmp_h054f7438__0;
-        CData/*3:0*/ __VdfgTmp_hc4779039__0;
+        CData/*0:0*/ __VdfgTmp_hd246f970__0;
+        CData/*3:0*/ __VdfgTmp_hccbdec2c__0;
         CData/*0:0*/ __VdfgTmp_hb3ffb646__0;
         CData/*0:0*/ __VdfgTmp_hb60f0ccf__0;
         CData/*0:0*/ __VdfgTmp_hb3a9665b__0;
@@ -930,8 +930,8 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         CData/*0:0*/ __VdfgTmp_hb3fa01c5__0;
         CData/*0:0*/ __VdfgTmp_hb396eef4__0;
         CData/*0:0*/ __VdfgTmp_hb39b4266__0;
-        CData/*3:0*/ __VdfgTmp_heaef46d4__0;
-        CData/*3:0*/ __VdfgTmp_h380806f7__0;
+        CData/*3:0*/ __VdfgTmp_h479d2b76__0;
+        CData/*3:0*/ __VdfgTmp_hc0feb4c4__0;
         CData/*2:0*/ __VdfgTmp_ha17ae98a__0;
         CData/*1:0*/ __Vtableidx3;
         CData/*7:0*/ __Vtableidx4;
@@ -991,7 +991,7 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         SData/*12:0*/ ysyxSoCFull__DOT__sdram__DOT__row_3;
         SData/*12:0*/ ysyxSoCFull__DOT__sdram__DOT__col;
         SData/*12:0*/ ysyxSoCFull__DOT__sdram__DOT___GEN_0;
-        SData/*11:0*/ __VdfgTmp_hf2d599dc__0;
+        SData/*11:0*/ __VdfgTmp_h57836710__0;
         IData/*31:0*/ ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_awaddr;
         IData/*31:0*/ ysyxSoCFull__DOT__asic__DOT___axi4delay_delayer_out_araddr;
         IData/*31:0*/ ysyxSoCFull__DOT__asic__DOT___axi4frag_auto_out_awaddr;
@@ -1104,7 +1104,7 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         IData/*31:0*/ ysyxSoCFull__DOT__psram__DOT__addr;
         IData/*31:0*/ ysyxSoCFull__DOT__sdram__DOT__data;
         IData/*31:0*/ __VdfgTmp_hf132a334__0;
-        IData/*31:0*/ __VdfgTmp_he6b55581__0;
+        VlWide<4>/*127:0*/ __VdfgTmp_h51761c2a__0;
         IData/*31:0*/ __Vtask_ysyxSoCFull__DOT__asic__DOT__lmrom__DOT__mrom__DOT__mrom_read__6__rdata;
         IData/*16:0*/ __Vdly__ysyxSoCFull__DOT__asic__DOT__lsdram_axi__DOT__msdram__DOT__u_sdram_axi__DOT__u_core__DOT__refresh_timer_q;
         IData/*23:0*/ __Vdly__ysyxSoCFull__DOT__flash__DOT__addr;
@@ -1117,8 +1117,8 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         QData/*36:0*/ ysyxSoCFull__DOT__asic__DOT__axi4frag__DOT__in_wdeq_q__DOT__ram;
         VlUnpacked<CData/*1:0*/, 2> ysyxSoCFull__DOT__asic__DOT__axi4xbar__DOT__awIn_0__DOT__ram_ext__DOT__Memory;
         VlUnpacked<CData/*2:0*/, 2> ysyxSoCFull__DOT__asic__DOT__axi4xbar_1__DOT__awIn_0__DOT__ram_ext__DOT__Memory;
-        VlUnpacked<IData/*25:0*/, 16> ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__metaArray_0_tag_ext__DOT__Memory;
-        VlUnpacked<IData/*31:0*/, 16> ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__dataArray_0_ext__DOT__Memory;
+        VlUnpacked<IData/*25:0*/, 4> ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__metaArray_0_tag_ext__DOT__Memory;
+        VlUnpacked<VlWide<4>/*127:0*/, 4> ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__dataArray_ext__DOT__Memory;
         VlUnpacked<CData/*7:0*/, 16> ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__transmitter__DOT__fifo_tx__DOT__tfifo__DOT__ram;
         VlUnpacked<CData/*2:0*/, 16> ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__fifo;
         VlUnpacked<CData/*7:0*/, 16> ysyxSoCFull__DOT__asic__DOT__luart__DOT__muart__DOT__Uregs__DOT__receiver__DOT__fifo_rx__DOT__rfifo__DOT__ram;

@@ -618,11 +618,11 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__state = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__metaArray_MPORT_en = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__preState = 0;
-    for (int __Vi0 = 0; __Vi0 < 16; ++__Vi0) {
+    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
         vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__metaArray_0_tag_ext__DOT__Memory[__Vi0] = 0;
     }
-    for (int __Vi0 = 0; __Vi0 < 16; ++__Vi0) {
-        vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__dataArray_0_ext__DOT__Memory[__Vi0] = 0;
+    for (int __Vi0 = 0; __Vi0 < 4; ++__Vi0) {
+        VL_ZERO_RESET_W(128, vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__dataArray_ext__DOT__Memory[__Vi0]);
     }
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__icache__DOT__icacheTracer__DOT__prev_access = 0;
     vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__ifuTracer__DOT__start_prev = 0;
@@ -1372,10 +1372,10 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
         }
     }
     vlSelf->__VdfgTmp_hf132a334__0 = 0;
-    vlSelf->__VdfgTmp_he6b55581__0 = 0;
-    vlSelf->__VdfgTmp_hf2d599dc__0 = 0;
-    vlSelf->__VdfgTmp_h054f7438__0 = 0;
-    vlSelf->__VdfgTmp_hc4779039__0 = 0;
+    VL_ZERO_RESET_W(128, vlSelf->__VdfgTmp_h51761c2a__0);
+    vlSelf->__VdfgTmp_h57836710__0 = 0;
+    vlSelf->__VdfgTmp_hd246f970__0 = 0;
+    vlSelf->__VdfgTmp_hccbdec2c__0 = 0;
     vlSelf->__VdfgTmp_hb3ffb646__0 = 0;
     vlSelf->__VdfgTmp_hb60f0ccf__0 = 0;
     vlSelf->__VdfgTmp_hb3a9665b__0 = 0;
@@ -1384,8 +1384,8 @@ VL_ATTR_COLD void VysyxSoCFull___024root___ctor_var_reset(VysyxSoCFull___024root
     vlSelf->__VdfgTmp_hb3fa01c5__0 = 0;
     vlSelf->__VdfgTmp_hb396eef4__0 = 0;
     vlSelf->__VdfgTmp_hb39b4266__0 = 0;
-    vlSelf->__VdfgTmp_heaef46d4__0 = 0;
-    vlSelf->__VdfgTmp_h380806f7__0 = 0;
+    vlSelf->__VdfgTmp_h479d2b76__0 = 0;
+    vlSelf->__VdfgTmp_hc0feb4c4__0 = 0;
     vlSelf->__VdfgTmp_ha17ae98a__0 = 0;
     vlSelf->__Vtask_ysyxSoCFull__DOT__asic__DOT__lmrom__DOT__mrom__DOT__mrom_read__6__rdata = 0;
     vlSelf->__Vtableidx3 = 0;
