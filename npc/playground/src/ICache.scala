@@ -182,7 +182,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val icacheTracer = Module(new ICacheTracer)
   val preState = RegNext(state)
   icacheTracer.io.access := io.addrValid
-  icacheTracer.io.hit := preState === "b000".U && state === "b011".U //s_idle -> s_valid
+  val realHit = preState === "b000".U && state === "b011".U  
+  icacheTracer.io.hit := realHit // s_idle -> s_valid
   icacheTracer.io.addr := io.addr
   icacheTracer.io.clock := clock
 }
