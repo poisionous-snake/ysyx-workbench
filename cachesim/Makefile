@@ -1,3 +1,2 @@
 sim:
-	g++ cachesim.cpp
-	./a.out
+	g++ cachesim.cpp cachesim && ./cachesim

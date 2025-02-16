@@ -13,6 +13,8 @@ uint64_t g_nr_lsu_latency_cycle = 0;
 uint64_t g_nr_icache_hit = 0;
 uint64_t g_nr_icache_access = 0;
 
+extern FILE * trace_fp;
+
 extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calculate, svBit csr, svBit B, svBit J) {
     // 根据生成的控制信号来区分指令类型
     if (MemR | MemW)
@@ -38,7 +40,7 @@ extern "C" void ifu_latency_trace(void) {
 extern "C" void icache_trace(svBit access, svBit hit, int addr) {
     if(access) { 
         g_nr_icache_access++;
-        printf("%8x\n", addr);
+        fprintf(trace_fp, "0x%x\n", addr);
     }
     if(hit) g_nr_icache_hit++;
     
