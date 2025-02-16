@@ -100,7 +100,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   state := MuxLookup(state, s_idle)(
     Seq(
       s_idle -> Mux(
-        io.addrValid && hit,
+        io.addrValid && hit && io.axi.rlast,
         s_valid,
         Mux(io.addrValid, s_fetching, s_idle)
       ),
