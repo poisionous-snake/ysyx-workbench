@@ -1,2 +1,2 @@
 sim:
-	g++ cachesim.cpp cachesim && ./cachesim
+	g++ -o cachesim cachesim.cpp && ./cachesim trace.txt
