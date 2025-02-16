@@ -31,6 +31,9 @@ extern uint64_t g_nr_jump_inst;
 extern uint64_t g_nr_ifu_latency_cycle;
 extern uint64_t g_nr_lsu_latency_cycle;
 
+extern uint64_t g_nr_icache_access;
+extern uint64_t g_nr_icache_hit;
+
 static uint64_t g_timer = 0; // unit: us
 static bool g_print_step = false;
 
@@ -86,18 +89,19 @@ static void statistic() {
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
 
-  Log("CPI = %8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
-  Log("IPC = %8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+  Log("CPI = %.3lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
+  Log("IPC = %.3lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
 
-  Log("total Calculation instructions " NUMBERIC_FMT " (%%%8lf)", g_nr_alu_inst, g_nr_alu_inst * 100.0 / g_nr_guest_inst);
-  Log("total Load/Store instructions " NUMBERIC_FMT " (%%%8lf)", g_nr_load_store_inst, g_nr_load_store_inst * 100.0 / g_nr_guest_inst);
-  Log("total CSR instructions " NUMBERIC_FMT " (%%%8lf)", g_nr_csr_inst, g_nr_csr_inst * 100.0 / g_nr_guest_inst);
-  Log("total Branch instructions " NUMBERIC_FMT " (%%%8lf)", g_nr_branch_inst, g_nr_branch_inst * 100.0 / g_nr_guest_inst);
-  Log("total Jump instructions " NUMBERIC_FMT " (%%%8lf)", g_nr_jump_inst, g_nr_jump_inst * 100.0 / g_nr_guest_inst);
+  Log("total Calculation instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_alu_inst, g_nr_alu_inst * 100.0 / g_nr_guest_inst);
+  Log("total Load/Store instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_load_store_inst, g_nr_load_store_inst * 100.0 / g_nr_guest_inst);
+  Log("total CSR instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_csr_inst, g_nr_csr_inst * 100.0 / g_nr_guest_inst);
+  Log("total Branch instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_branch_inst, g_nr_branch_inst * 100.0 / g_nr_guest_inst);
+  Log("total Jump instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_jump_inst, g_nr_jump_inst * 100.0 / g_nr_guest_inst);
 
-  Log("IFU average memory access latency %8lf cycles", g_nr_ifu_latency_cycle * 1.0 / g_nr_guest_inst);
-  Log("LSU average memory assess latency %8lf cycles", g_nr_lsu_latency_cycle * 1.0 / g_nr_guest_inst);
+  Log("IFU average memory access latency %.3lf cycles", g_nr_ifu_latency_cycle * 1.0 / g_nr_guest_inst);
+  Log("LSU average memory assess latency %.3lf cycles", g_nr_lsu_latency_cycle * 1.0 / g_nr_load_store_inst);
 
+  Log("ICache hit rate %.3lf%%(" NUMBERIC_FMT "/" NUMBERIC_FMT ")", g_nr_icache_hit * 1.0 / g_nr_icache_access, g_nr_icache_hit, g_nr_icache_access);
   if (g_timer > 0) Log("simulation frequency = " NUMBERIC_FMT " inst/s", g_nr_guest_inst * 1000000 / g_timer);
   else Log("Finish running in less than 1 us and can not calculate the simulation frequency");
 }

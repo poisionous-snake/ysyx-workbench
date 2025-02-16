@@ -263,9 +263,9 @@ class LSU extends Module {
   //   m_state := s_BetweenSK12
   // }
 
-  // val lsuTracer = Module(new LSUTracer)
-  // lsuTracer.io.clock := clock
-  // lsuTracer.io.state := m_state === s_BeforeSK1
+  val lsuTracer = Module(new LSUTracer)
+  lsuTracer.io.clock := clock
+  lsuTracer.io.state := m_state === s_BeforeSK1
 }
 
 class LSUTracer extends BlackBox with HasBlackBoxResource {

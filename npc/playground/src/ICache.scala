@@ -178,4 +178,18 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     dataArray(addr.index)(0) := rdata
   }
+
+  val icacheTracer = Module(new ICacheTracer)
+  icacheTracer.io.access := io.addrValid
+  icacheTracer.io.hit := hit
+  icacheTracer.io.addr := io.addr
+}
+
+class ICacheTracer extends BlackBox with HasBlackBoxResource {
+  val io = IO(new Bundle{
+    val access = Input(UInt(1.W))
+    val hit = Input(UInt(1.W))
+    val addr = Input(UInt(32.W))
+  })
+  addResource("/icache-tracer.sv");
 }
