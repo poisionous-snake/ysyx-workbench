@@ -42,7 +42,9 @@ extern "C" void ifu_latency_trace(void) {
 extern "C" void icache_trace(svBit access, svBit hit, int addr) {
     if(access) { 
         g_nr_icache_access++;
+#ifdef CACHESIM
         fprintf(trace_fp, "0x%x\n", addr);
+#endif
     }
     if(hit) g_nr_icache_hit++;
     
