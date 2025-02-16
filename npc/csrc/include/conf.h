@@ -64,9 +64,9 @@
 #define CONFIG_PSRAM_SIZE 0x4000000    // 4M
 #define CONFIG_SDRAM_SIZE 0x20000000   // 32M  100 000
 
-#define WAVEON 1
+// #define WAVEON 1
 // #define NVBOARD 1
 // #define DIFFTEST 1
-#define CACHESIM
+// #define CACHESIM
 
 #endif
