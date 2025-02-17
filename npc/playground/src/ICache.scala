@@ -90,8 +90,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
 
   val wordIndex = addr.WordIndex
-  DontTouch(wordIndex)
-  
+  dontTouch(wordIndex)
+
   for (i <- 0 until Ways)
     when(hitVec(i)) {
       cacheData := dataArray(addr.index)(i)(addr.WordIndex) // TODO
