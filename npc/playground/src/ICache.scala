@@ -116,7 +116,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   )
   // axi read signals
   io.axi.arvalid := state === s_fetching
-  io.axi.araddr := io.addr
+  io.axi.araddr := io.addr(31, WordIndexBits + byteOffset)
   io.axi.arsize := "b010".U // burst size
   io.axi.rready := true.B
   // burst signals 
