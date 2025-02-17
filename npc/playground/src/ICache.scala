@@ -85,7 +85,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val dataArray = Mem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
-    metaArray(addr.index).map(m => m.tag === addr.tag && m.valid)
+    metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
 
