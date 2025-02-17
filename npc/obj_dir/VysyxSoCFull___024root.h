@@ -927,7 +927,7 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         CData/*3:0*/ ysyxSoCFull__DOT__sdram__DOT__u1_sdram_32mx32__DOT__u1_sdram_32mx16__DOT__W_Counter;
         CData/*0:0*/ ysyxSoCFull__DOT__sdram__DOT__u1_sdram_32mx32__DOT__u1_sdram_32mx16__DOT__read_flag;
         CData/*3:0*/ ysyxSoCFull__DOT__sdram__DOT__u1_sdram_32mx32__DOT__u1_sdram_32mx16__DOT__Length;
-        CData/*3:0*/ __VdfgTmp_h07946e9d__0;
+        CData/*3:0*/ __VdfgTmp_h2d1fa524__0;
         CData/*0:0*/ __VdfgTmp_hb3ffb646__0;
         CData/*0:0*/ __VdfgTmp_hb60f0ccf__0;
         CData/*0:0*/ __VdfgTmp_hb3a9665b__0;
@@ -936,8 +936,8 @@ class VysyxSoCFull___024root final : public VerilatedModule {
         CData/*0:0*/ __VdfgTmp_hb3fa01c5__0;
         CData/*0:0*/ __VdfgTmp_hb396eef4__0;
         CData/*0:0*/ __VdfgTmp_hb39b4266__0;
-        CData/*3:0*/ __VdfgTmp_h562c147f__0;
-        CData/*3:0*/ __VdfgTmp_h7647ac78__0;
+        CData/*3:0*/ __VdfgTmp_ha14ade86__0;
+        CData/*3:0*/ __VdfgTmp_h9dea8dd6__0;
         CData/*2:0*/ __VdfgTmp_ha17ae98a__0;
         CData/*1:0*/ __Vtableidx2;
         CData/*7:0*/ __Vtableidx3;
