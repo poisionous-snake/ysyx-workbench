@@ -50,9 +50,11 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
 sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
+  val valid = Output(Bool())
 
-  def apply(tag: UInt) = {
+  def apply(tag: UInt, valid: Boolean) = {
     this.tag := tag
+    this.valid := valid
     this
   }
 }
@@ -74,6 +76,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val instValid = Output(Bool())
     val addr = Input(UInt(32.W))
     val addrValid = Input(Bool())
+    val fenceI = Input(Bool())
   })
   io.axi := DontCare // walk around
   val addr = io.addr.asTypeOf(addrBundle)
@@ -82,7 +85,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val dataArray = Mem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
-    metaArray(addr.index).map(m => m.tag === addr.tag)
+    metaArray(addr.index).map(m => m.tag === addr.tag && m.valid)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
 
@@ -132,13 +135,19 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val rdata = io.axi.rdata
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
-    // metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
     burst := burst + 1.U
     dataArray(addr.index)(0)(burst) := rdata // TODO 
   }
   when(io.axi.rlast && state === s_wait_data) {
     burst := 0.U
-    metaArray(addr.index)(0) := addr.tag.asTypeOf(new MetaBundle)
+    metaArray(addr.index)(0).tag := addr.tag
+    metaArray(addr.index)(0).valid := true.B
+  }
+
+  when(io.fenceI){ 
+    for(i <- 0 until Sets)
+      for (j <- 0 until Ways)
+          metaArray(i)(j).valid := false.B 
   }
 
   val icacheTracer = Module(new ICacheTracer)
