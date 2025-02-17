@@ -50,9 +50,9 @@ sealed abstract class CacheModule(implicit cacheConfig: CacheConfig)
 sealed class MetaBundle(implicit val cacheConfig: CacheConfig)
     extends CacheBundle {
   val tag = Output(UInt(TagBits.W))
-  val valid = Output(Bool())
+  val valid = Output(UInt(1.W))
 
-  def apply(tag: UInt, valid: Boolean) = {
+  def apply(tag: UInt, valid: UInt) = {
     this.tag := tag
     this.valid := valid
     this

@@ -15,6 +15,7 @@ class IFU extends Module {
     val dnpc_CSR = Input(UInt(32.W))
     val isECALL = Input(Bool())
     val isMRET = Input(Bool())
+    val isFENCE_I = Input(Bool())
     val out = Output(UInt(32.W)) // pc
     val o_inst = Output(UInt(32.W)) // inst
     val axi = new Signal.AXI
@@ -45,6 +46,7 @@ class IFU extends Module {
   )
   icache.io.axi <> io.axi
   icache.io.addr := pc.io.pc
+  icache.io.fenceI := io.isFENCE_I
 
   val dnpc =
     MuxLookup(Cat(io.PCSrc_B, io.PCSrc_J, io.isECALL | io.isMRET), 0.U)(

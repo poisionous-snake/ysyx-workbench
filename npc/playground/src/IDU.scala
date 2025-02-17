@@ -32,6 +32,7 @@ class IDU extends Module {
     val i_inst = Input(UInt(32.W))
     val i_WriteData = Input(UInt(32.W))
     val out = Output(new IDU2EXU)
+    val isFENCE_I = Output(Bool())
     val o_ImmExt = Output(UInt(32.W)) //
     val RD1 = Output(UInt(32.W)) //
     val RD2 = Output(UInt(32.W)) //
@@ -304,6 +305,8 @@ class IDU extends Module {
   io.out.CSR_ecall := isECALL
   io.out.CSR_mret := isMRET
 
+  io.isFENCE_I := io.i_inst === "h0000100f".U
+  
   /* DPI-C Ebreak */
   ebreak.io.isEbreak := output(24).asBool
 
