@@ -17,7 +17,7 @@ class IDU2EXU extends Bundle {
     val aluSrc2 = Output(Bool())
     val aluOp = Output(UInt(4.W))
     val pc = Output(UInt(32.W))
-    val brOp = Output(UInt(UInt(3.W)))
+    val brOp = Output(UInt(3.W))
     //LSU
     val needMem = Output(Bool())
     val memW = Output(Bool())

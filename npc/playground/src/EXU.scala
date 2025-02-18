@@ -2,9 +2,6 @@ package core
 import chisel3._
 import chisel3.util._
 
-import ALU._
-import PCTarget._
-
 class EXU extends Module {
   val io = IO(new Bundle {
     val Src1 = Input(Bool())

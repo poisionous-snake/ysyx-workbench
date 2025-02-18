@@ -2,10 +2,6 @@ package core
 import chisel3._
 import chisel3.util._
 
-import AXI.Signal
-import PC._
-import ICache._
-
 class IFU extends Module {
   val io = IO(new Bundle {
     val PCSrc_B = Input(Bool())
