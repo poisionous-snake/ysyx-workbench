@@ -600,6 +600,7 @@ class IDU extends Module {
   io.out.bits.isMRET := output.isMRET
   io.out.bits.csrOp := output.csrOp
   io.out.bits.isJump := output.isJump
+  io.out.bits.regW := output.regW
 
   io.in.ready := state === s_idle // TODO
   io.out.valid := false.B

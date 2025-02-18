@@ -123,7 +123,7 @@ class WBU extends Module {
   csr.io.CSR_rs := io.in.bits.csr
   csr.io.i_WriteData := io.in.bits.data1
   csr.io.CSR_op := io.in.bits.csrOp
-  io.out.bits.dnpcCSR := csr.io.o_CSR_dnpc
+  val dnpcCSR = csr.io.o_CSR_dnpc
 
   /*
     00 -> alu
@@ -140,7 +140,20 @@ class WBU extends Module {
       3.U -> io.in.bits.rdata
     )
   )
-  
+  io.out.bits.dnpc :=
+    MuxLookup(Cat(io.in.bits.isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
+      Seq(
+        "b100".U -> io.in.bits.pcTarget,
+        "b010".U -> io.in.bits.aluRes,
+        "b??1".U -> dnpcCSR,
+        // "b011".U -> dnpcCSR,
+        // "b101".U -> dnpcCSR,
+        // "b111".U -> dnpcCSR
+      )
+    )
+
+  io.out.bits.regW := io.in.bits.regW
+
   io.in.ready := state === s_idle // TODO
   io.out.valid := false.B
 }

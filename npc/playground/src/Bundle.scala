@@ -30,6 +30,7 @@ class IDU2EXU extends Bundle {
     val isMRET = Output(Bool())
     val csrOp = Output(Bool())
     // ??? 
+    val regW = Output(Bool())
     val isJump = Output(Bool())
     val isFENCE_I = Output(Bool())
     val rs1 = Output(UInt(5.W))
@@ -55,6 +56,7 @@ class EXU2LSU extends Bundle {
     val isECALL = Output(Bool())
     val isMRET = Output(Bool())
     val csrOp = Output(Bool())
+    val regW = Output(Bool())
 }
 
 class LSU2WBU extends Bundle {
@@ -68,9 +70,13 @@ class LSU2WBU extends Bundle {
     val isECALL = Output(Bool())
     val isMRET = Output(Bool())
     val csrOp = Output(Bool()) 
+    val regW = Output(Bool())
 }
 
 class WBU2 extends Bundle {
-    val dnpcCSR = Output(UInt(32.W))
+    // IDU
     val wbRes = Output(UInt(32.W))
+    val regW = Output(Bool())
+    // IFU
+    // val isFENCE_I = Output(Bool())
 }
