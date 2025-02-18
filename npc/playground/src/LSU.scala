@@ -358,7 +358,7 @@ class LSU extends Module {
     )
   )
   val wmask = Wire(UInt(8.W))
-  wmask := MuxLookup(io.St_T, "h0".U)(
+  wmask := MuxLookup(io.in.bits.stOp, "h0".U)(
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
       1.U -> 0x03.U(8.W), // 0000 0011
@@ -367,7 +367,7 @@ class LSU extends Module {
   )
   val data = io.axi.rdata >> (addr << 3)
   val rdata = RegEnable(io.axi.rvalid && state === sr_wait_valid, data)
-  io.out.bits.rdata := MuxLookup(io.LD_t, "h0".U)(
+  io.out.bits.rdata := MuxLookup(io.in.bits.ldOp, "h0".U)(
     Seq(
       "b000".U -> rdata,
       "b001".U -> Cat(Fill(16, rdata(15)), rdata(15, 0)), 
@@ -394,13 +394,13 @@ class LSU extends Module {
     addr(31, 12) === "b0001_0000_0000_0001_0001".U // PS2 0x1001_1000~0x1001_1007
   )
   /* UART BUG FIX */
-  when(io.addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U) {
+  when(addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U) {
     io.axi.wdata := Fill(4, io.in.bits.data2(7, 0))
   }
 
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
-  lsuTracer.io.state := m_state === s_BeforeSK1
+  lsuTracer.io.state := state === s_idle
 }
 
 class LSUTracer extends BlackBox with HasBlackBoxResource {
