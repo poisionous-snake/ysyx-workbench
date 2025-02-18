@@ -352,8 +352,8 @@ import chisel3.util.experimental.decode._
 
 class DecodeField extends Bundle {
   val needMem = UInt(1.W) 
-  val isMRET = UInt(1.W) 
-  val isECALL = UInt(1.W) 
+  val isMRET = Bool() 
+  val isECALL = Bool() 
   val csrOp = UInt(1.W) 
   val isLUI = Bool() 
   val isJump = Bool() 
