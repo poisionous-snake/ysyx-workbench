@@ -55,7 +55,7 @@ class EXU2LSU extends Bundle {
 class LSU2WBU extends Bundle {
     val data1 = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
-    val rdata = Outpur(UInt(32.W))
+    val rdata = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val pcTargte = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))

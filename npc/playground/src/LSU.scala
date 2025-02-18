@@ -281,7 +281,7 @@ import chisel3.util._
 class LSU extends Module {
   val io = IO(new Bundle {
     val axi = new AXI
-    val in = Flipped(Decoupled(EXU2LSU))
+    val in = Flipped(Decoupled(new EXU2LSU))
     val out = Decoupled(new LSU2WBU)
   })
   /* AXI4 initialization */
@@ -323,16 +323,16 @@ class LSU extends Module {
     )
   )
 
-  when(m_state === sr_wait_ready) {
+  when(state === sr_wait_ready) {
     io.axi.arvalid := true.B
     io.axi.rready := true.B
-  }.elsewhen(m_state === sr_wait_valid) {
+  }.elsewhen(state === sr_wait_valid) {
     io.axi.rready := true.B
-  }.elsewhen(m_state === sw_wait_ready) {
+  }.elsewhen(state === sw_wait_ready) {
     io.axi.awvalid := true.B
     io.axi.wvalid := true.B
     io.axi.bready := true.B
-  }.elsewhen(m_state === sw_wait_valid) {
+  }.elsewhen(state === sw_wait_valid) {
     io.axi.bready := true.B
   }
 
@@ -357,6 +357,7 @@ class LSU extends Module {
       "b100".U -> "b000".U // unsigned byte
     )
   )
+  val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.St_T, "h0".U)(
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
@@ -379,7 +380,7 @@ class LSU extends Module {
   when(addr(31, 12) === "b0001_0000_0000_0000_0000".U || // 0x1000_0???
       addr(31, 28) === "b1000".U || // 0x8 
       addr(31, 28) === "b1001".U) { // 0x9
-    io.axi.araddr := aaddr
+    io.axi.araddr := addr
     io.axi.awaddr := addr
     io.axi.wdata := io.in.bits.data2
     io.axi.wstrb := wmask
