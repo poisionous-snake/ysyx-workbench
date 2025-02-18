@@ -79,6 +79,6 @@ class WBU2 extends Bundle {
     val regW = Output(Bool())
     // IFU
     val dnpc = Output(UInt(32.W))
-    // val pc
+    val pcSel = Output(Bool())
     // val isFENCE_I = Output(Bool())
 }
