@@ -356,8 +356,8 @@ class DecodeField extends Bundle {
   val isECALL = UInt(1.W) 
   val csrOp = UInt(1.W) 
   val isLUI = Bool() 
-  val isJump = UInt(1.W) 
-  val isEbreak = UInt(1.W) 
+  val isJump = Bool() 
+  val isEbreak = Bool() 
   val aluSrc1 = UInt(1.W) 
   val aluSrc2 = UInt(1.W) 
   val ldOP = UInt(3.W) 
@@ -578,13 +578,13 @@ class IDU extends Module {
   io.out.bits.rs2 := rs2
   io.out.bits.rd := rd
 
-  io.out.bits.csr := Mux(isMRET, "h300".U, io.in.bits.inst(31, 20)) 
+  io.out.bits.csr := Mux(output.isMRET, "h300".U, io.in.bits.inst(31, 20)) 
   io.out.bits.isECALL := output.isECALL
-  io.out.bits.isMRET := ouput.isMRET
+  io.out.bits.isMRET := output.isMRET
 
   io.out.bits.isFENCE_I := io.in.bits.inst === "h0000100f".U
 
-  ebreak.io.isEbreak := ouput.isEbreak
+  ebreak.io.isEbreak := output.isEbreak
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
