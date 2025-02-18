@@ -604,7 +604,7 @@ class IDU extends Module {
   io.out.bits.regW := output.regW
 
   io.in.ready := true.B // TODO
-  io.out.valid := false.B
+  io.out.valid := true.B
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
