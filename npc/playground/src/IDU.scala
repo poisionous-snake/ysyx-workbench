@@ -360,7 +360,7 @@ class DecodeField extends Bundle {
   val isEbreak = Bool() 
   val aluSrc1 = UInt(1.W) 
   val aluSrc2 = UInt(1.W) 
-  val ldOP = UInt(3.W) 
+  val ldOp = UInt(3.W) 
   val stOp = UInt(2.W)
   val brOp = UInt(3.W) 
   val wbSrc = UInt(2.W) 
@@ -590,15 +590,14 @@ class IDU extends Module {
   io.out.bits.aluSrc2 := output.aluSrc2
   io.out.bits.aluOp := output.aluOp
   io.out.bits.pc := io.in.bits.pc
-  io.out.bits.brOp := io.in.bits.brOp
+  io.out.bits.brOp := output.brOp
   io.out.bits.needMem := output.needMem
   io.out.bits.memW := output.memW
   io.out.bits.ldOp := output.ldOp
   io.out.bits.stOp := output.stOp
   io.out.bits.wbSrc := output.wbSrc
-  io.out.bits.csr := output.
-  io.out.bits.isECALL := output.
-  io.out.bits.isMRET := output.
+  io.out.bits.isECALL := output.isECALL
+  io.out.bits.isMRET := output.isMRET
   io.out.bits.csrOp := output.csrOp
 
   // decoder trace
