@@ -120,5 +120,9 @@ class EXU extends Module {
   io.out.bits.wbSrc := io.in.bits.wbSrc
   io.out.bits.isECALL := io.in.bits.isECALL
   io.out.bits.isMRET := io.in.bits.isMRET
+  io.out.bits.csr := io.in.bits.csr
   io.out.bits.csrOp := io.in.bits.csrOp
+
+  io.in.ready := state === s_idle // TODO
+  io.out.valid := false.B
 }

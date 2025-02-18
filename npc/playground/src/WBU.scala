@@ -140,4 +140,7 @@ class WBU extends Module {
       3.U -> io.in.bits.rdata
     )
   )
+  
+  io.in.ready := state === s_idle // TODO
+  io.out.valid := false.B
 }

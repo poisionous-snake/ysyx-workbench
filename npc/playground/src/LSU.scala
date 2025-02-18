@@ -398,6 +398,19 @@ class LSU extends Module {
     io.axi.wdata := Fill(4, io.in.bits.data2(7, 0))
   }
 
+  io.out.bits.data1 := io.in.bits.data1
+  io.out.bits.wbSrc := io.in.bits.wbSrc
+  io.out.bits.pc := io.in.bits.pc
+  io.out.bits.pcTarget := io.in.bits.pcTarget
+  io.out.bits.aluRes := io.in.bits.aluRes
+  io.out.bits.csr := io.in.bits.csr
+  io.out.bits.isECALL := io.in.bits.isECALL
+  io.out.bits.isMRET := io.in.bits.isERET
+  io.out.bits.csrOp := io.in.bits.csrOp
+  
+  io.in.ready := state === s_idle // TODO
+  io.out.valid := false.B
+
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
   lsuTracer.io.state := state === s_idle
