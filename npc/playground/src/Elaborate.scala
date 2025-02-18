@@ -10,7 +10,7 @@ object Elaborate extends App {
     ).reduce(_ + "," + _)
   )
   circt.stage.ChiselStage.emitSystemVerilogFile(
-    new core.IDU(),
+    new core.Top(),
     args = Array(
       "--throw-on-first-error",
       "--split-verilog",

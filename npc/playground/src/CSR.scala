@@ -8,8 +8,8 @@ class CSRIO extends Bundle {
   val CSR_rs = Input(UInt(12.W))
   val CSR_op = Input(Bool())
   val i_WriteData = Input(UInt(32.W))
-  val o_RD = Output(UInt(32.W))
-  val i_pc = Input(UInt(32.W))
+  val rdata = Output(UInt(32.W))
+  val pc = Input(UInt(32.W))
   val o_CSR_dnpc = Output(UInt(32.W))
   val wen = Input(Bool()) // Multi-cycle Processor
 }
@@ -43,7 +43,7 @@ class CSR extends Module {
     )
   )
 
-  io.o_RD := csr_choosen
+  io.rdata := csr_choosen
   when(io.wen) {
     when(io.CSR_rs === "h341".U) {
       mepc := Mux(io.CSR_op, io.i_WriteData, csr_choosen | io.i_WriteData)
@@ -69,7 +69,7 @@ class CSR extends Module {
       )
       mcause := "hb".U
       // store pc
-      mepc := io.i_pc
+      mepc := io.pc
     }
     when(io.isMRET) {
       mstatus := Cat(

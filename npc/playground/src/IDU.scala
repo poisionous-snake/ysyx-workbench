@@ -382,8 +382,8 @@ class IDU extends Module {
   val ebreak = Module(new Ebreak)
 
   val s_idle :: s_fire :: Nil = Enum(2)
-  val m_state = RegInit(s_idle)
-  m_state := MuxLookup(m_state, s_idle)(
+  val state = RegInit(s_idle)
+  state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(io.in.fire, s_fire, s_idle),
       s_fire -> Mux(io.out.fire, s_idle, s_fire)

@@ -1,83 +1,113 @@
+// package core
+// import chisel3._
+// import chisel3.util._
+
+// class EXU extends Module {
+//   val io = IO(new Bundle {
+//     val Src1 = Input(Bool())
+//     val Src2 = Input(Bool())
+//     val i_rd1 = Input(UInt(32.W)) // --+
+//     val i_pc = Input(UInt(32.W)) // ---+----data1
+//     val i_rd2 = Input(UInt(32.W)) // ------+
+//     val i_ImmExt = Input(UInt(32.W)) // ---+----data2
+//     val i_alu_op = Input(UInt(4.W))
+//     val i_br_type = Input(UInt(3.W))
+//     val o_Branch = Output(Bool())
+//     val o_alu_result = Output(UInt(32.W))
+//     val o_pc_taregt = Output(UInt(32.W))
+
+//     val i_valid = Input(Bool()) // from idu
+//     val o_valid = Output(Bool()) // to lsu
+//     val i_ready = Input(Bool()) // from lsu
+//     val o_ready = Output(Bool()) // to idu
+//   })
+//   val alu = Module(new ALU)
+//   val pctarget = Module(new PCTarget)
+
+//   val ready = RegInit(io.o_ready)
+//   val valid = RegInit(io.i_valid)
+
+//   /*-----Multi-cycle Processor-----*/
+//   val alu_result = RegInit(0.U(32.W))
+//   // alu_result := alu.io.result  --> at needed point
+//   io.o_alu_result := alu_result
+
+//   io.o_ready := ready
+//   io.o_valid := valid
+// //
+//   ready := false.B
+//   valid := false.B
+//   val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
+//   val m_state = RegInit(s_BeforeSK1)
+//   // next_sate -> combinational logic
+//   val next_state = WireDefault(m_state)
+//   m_state := MuxLookup(m_state, s_BeforeSK1)(
+//     List(
+//       s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
+//       s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+//     )
+//   )
+//   when(m_state === s_BeforeSK1) {
+//     io.o_valid := false.B
+//     io.o_ready := true.B
+//     /* 将时序逻辑元件的写/读使能全部置为0 */
+//   }.elsewhen(m_state === s_BetweenSK12) {
+//     io.o_ready := false.B
+//     io.o_valid := true.B
+//     when(io.i_ready) {
+//       alu_result := alu.io.result
+//     }
+//     io.tmp_difftest := true.B
+//     /*
+//     先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
+//     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
+//      */
+//   }
+//   // TODO EXU 完成计算
+//   alu.io.data1 := Mux(io.Src1, io.i_pc, io.i_rd1)
+//   alu.io.data2 := Mux(
+//     io.Src2,
+//     io.i_rd2,
+//     io.i_ImmExt
+//   ) // 把选择数据放在ALU外部来做，EXU内部来做 Decoupled
+//   alu.io.alu_op := io.i_alu_op
+//   alu.io.br_type := io.i_br_type
+//   io.o_Branch := alu.io.Branch // diliver to  IFU as PC sel
+//   /*-----Single-cycle Processor-----*/
+//   // io.o_alu_result := alu.io.result
+//   pctarget.io.i_pc := io.i_pc
+//   pctarget.io.i_ImmExt := io.i_ImmExt
+//   io.o_pc_taregt := pctarget.io.o_PCtarget
+// }
 package core
 import chisel3._
 import chisel3.util._
 
 class EXU extends Module {
   val io = IO(new Bundle {
-    val Src1 = Input(Bool())
-    val Src2 = Input(Bool())
-    val i_rd1 = Input(UInt(32.W)) // --+
-    val i_pc = Input(UInt(32.W)) // ---+----data1
-    val i_rd2 = Input(UInt(32.W)) // ------+
-    val i_ImmExt = Input(UInt(32.W)) // ---+----data2
-    val i_alu_op = Input(UInt(4.W))
-    val i_br_type = Input(UInt(3.W))
-    val o_Branch = Output(Bool())
-    val o_alu_result = Output(UInt(32.W))
-    val o_pc_taregt = Output(UInt(32.W))
-
-    val i_valid = Input(Bool()) // from idu
-    val o_valid = Output(Bool()) // to lsu
-    val i_ready = Input(Bool()) // from lsu
-    val o_ready = Output(Bool()) // to idu
-    val tmp_difftest = Output(Bool())
+    val in = Flipped(DecoupledIO(IDU2EXU))
+    val out = Decoupled(EXU2LSU)
   })
-  io.tmp_difftest := false.B
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
-
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
-
-  /*-----Multi-cycle Processor-----*/
-  val alu_result = RegInit(0.U(32.W))
-  // alu_result := alu.io.result  --> at needed point
-  io.o_alu_result := alu_result
-
-  io.o_ready := ready
-  io.o_valid := valid
-//
-  ready := false.B
-  valid := false.B
-  val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
-  val m_state = RegInit(s_BeforeSK1)
-  // next_sate -> combinational logic
-  val next_state = WireDefault(m_state)
-  m_state := MuxLookup(m_state, s_BeforeSK1)(
+  
+  val s_idle :: s_fire :: Nil = Enum(2)
+  val state = RegInit(idle)
+  state := MuxLookup(state, s_idle)(
     List(
-      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
-      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+      s_idle -> Mux(io.in.fire, s_fire, s_idle),
+      s_fire -> Mux(io.out.fire, s_idle, s_fire)
     )
   )
-  when(m_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0 */
-  }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
-    io.o_valid := true.B
-    when(io.i_ready) {
-      alu_result := alu.io.result
-    }
-    io.tmp_difftest := true.B
-    /*
-    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
-    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
-     */
-  }
-  // TODO EXU 完成计算
-  alu.io.data1 := Mux(io.Src1, io.i_pc, io.i_rd1)
-  alu.io.data2 := Mux(
-    io.Src2,
-    io.i_rd2,
-    io.i_ImmExt
-  ) // 把选择数据放在ALU外部来做，EXU内部来做 Decoupled
-  alu.io.alu_op := io.i_alu_op
-  alu.io.br_type := io.i_br_type
-  io.o_Branch := alu.io.Branch // diliver to  IFU as PC sel
-  /*-----Single-cycle Processor-----*/
-  // io.o_alu_result := alu.io.result
-  pctarget.io.i_pc := io.i_pc
-  pctarget.io.i_ImmExt := io.i_ImmExt
-  io.o_pc_taregt := pctarget.io.o_PCtarget
+
+  alu.io.data1 := Mux(io.in.bits.aluSrc1, io.in.bits.pc, io.in.bits.data1)
+  alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)
+  alu.io.alu_op := io.in.bits.aluOp
+  alu.io.br_type := io.in.bits.brOp
+  io.out.bits.isBranch := alu.io.Branch 
+  io.out.bits.aluRes := alu.io.result
+
+  pctarget.io.i_pc := io.in.bits.pc
+  pctarget.io.i_ImmExt := io.in.bits.immExt
+  io.out.bits.pcTargte := pctarget.io.o_PCtarget
 }
