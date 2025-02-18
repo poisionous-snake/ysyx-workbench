@@ -35,7 +35,7 @@ class IDU2EXU extends Bundle {
     val isFENCE_I = Output(Bool())
     val rs1 = Output(UInt(5.W))
     val rs2 = Output(UInt(5.W))
-    val rd = Ouput(UInt(5.W))
+    val rd = Output(UInt(5.W))
 }
 
 class EXU2LSU extends Bundle {
