@@ -126,7 +126,7 @@ class WBU extends Module {
     Seq(
       0.U -> io.in.bits.aluRes,
       1.U -> snpc, 
-      2.U -> csr.io.rdata,
+      2.U -> io.in.bits.dataCSR,
       3.U -> io.in.bits.rdata
     )
   )
