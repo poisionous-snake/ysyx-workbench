@@ -355,7 +355,7 @@ class DecodeField extends Bundle {
   val isMRET = UInt(1.W) 
   val isECALL = UInt(1.W) 
   val csrOp = UInt(1.W) 
-  val isLUI = UInt(1.W) 
+  val isLUI = Bool() 
   val isJump = UInt(1.W) 
   val isEbreak = UInt(1.W) 
   val aluSrc1 = UInt(1.W) 
@@ -560,9 +560,8 @@ class IDU extends Module {
   //val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = decoder(io.in.inst, table)
   val output = new DecodeField
   output := decoder(io.in.bits.inst, table)
-  val (needMem, isMRET, isECALL, csrOp, isLUI, isJump, isEbreak, aluSrc1, aluSrc2, ldOP, stOp, brOp, wbSrc, memW, aluOp, immOp, regW, isIllegal).asTypeOf(new DecodeField) = output
-  val (rs1, rs2, rd) = (Mux(isLUI, 0.U, io.in.bits.inst(19, 15)), Mux(isLUI, 0.U, io.in.bits.inst(24, 20)), io.in.bits.inst(11, 7))
   
+  val (rs1, rs2, rd) = (Mux(output.isLUI, 0.U, io.in.bits.inst(19, 15)), Mux(output.isLUI, 0.U, io.in.bits.inst(24, 20)), io.in.bits.inst(11, 7))
   regs.io.rs1 := rs1
   regs.io.rs2 := rs2
   regs.io.rd := rd
