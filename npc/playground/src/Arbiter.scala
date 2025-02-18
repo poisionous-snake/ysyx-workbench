@@ -1,13 +1,12 @@
-package Arb
+package core
 import chisel3._
 import chisel3.util._
 
-import AXI.Signal
 class Arb extends Module {
   val io = IO(new Bundle {
-    val ifu = Flipped(new Signal.AXI)
-    val lsu = Flipped(new Signal.AXI)
-    val out = new Signal.AXI
+    val ifu = Flipped(new AXI)
+    val lsu = Flipped(new AXI)
+    val out = new AXI
   })
 
   /*   00         01        10            11     */
@@ -55,7 +54,7 @@ class Arb extends Module {
   io.ifu.rvalid := 0.U
   io.ifu.rdata := 0.U
   io.ifu.rresp := 0.U
-  io.ifu.rlast := false.B 
+  io.ifu.rlast := false.B
 
   io.ifu.awready := 0.U
   io.ifu.wready := 0.U
@@ -94,7 +93,7 @@ class Arb extends Module {
     io.out.araddr := io.ifu.araddr
     io.out.arlen := io.ifu.arlen
 
-    io.out.arsize := io.ifu.arsize 
+    io.out.arsize := io.ifu.arsize
     io.out.arburst := io.ifu.arburst
     io.out.rready := io.ifu.rready
 

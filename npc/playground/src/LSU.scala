@@ -1,9 +1,7 @@
-package LSU //load store unit
+package core //load store unit
 import chisel3._
 import chisel3.util._
 
-import AXI.Signal
-import Skip._
 class LSU extends Module {
   val io = IO(new Bundle {
     val LD_t = Input(UInt(3.W)) // 用来给读出的数据作立即数扩展
@@ -13,7 +11,7 @@ class LSU extends Module {
     val i_MemW = Input(Bool()) // 写使能 only Store
     val o_rdata = Output(UInt(32.W))
     val valid = Input(Bool()) // both Load  & store from IDU
-    val axi = new Signal.AXI
+    val axi = new AXI
     val i_valid = Input(Bool()) // from exu
     val o_valid = Output(Bool()) // to wbu
     val i_ready = Input(Bool()) // from wbu

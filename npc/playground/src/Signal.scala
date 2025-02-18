@@ -1,4 +1,4 @@
-package AXI.Signal
+package core
 import chisel3._
 import chisel3.util._
 

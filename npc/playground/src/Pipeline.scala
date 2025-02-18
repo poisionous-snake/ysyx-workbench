@@ -1,4 +1,4 @@
-package utils
+package core
 
 import chisel3._
 import chisel3.util._
@@ -17,6 +17,6 @@ object PipelineConnect {
 
     left.ready := right.ready
     right.bits := RegEnable(left.bits, left.valid && right.ready)
-    right.valid := valid
+    right.valid := valid // && !isFlush
   }
 }

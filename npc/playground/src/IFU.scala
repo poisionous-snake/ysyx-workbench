@@ -1,4 +1,4 @@
-package IFU
+package core
 import chisel3._
 import chisel3.util._
 
@@ -18,7 +18,7 @@ class IFU extends Module {
     val isFENCE_I = Input(Bool())
     val out = Output(UInt(32.W)) // pc
     val o_inst = Output(UInt(32.W)) // inst
-    val axi = new Signal.AXI
+    val axi = new AXI
     val i_valid = Input(Bool()) // from wbu
     val o_valid = Output(Bool()) // to idu
     val i_ready = Input(Bool()) // from idu

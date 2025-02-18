@@ -1,21 +1,12 @@
-package Top
+package core
 import chisel3._
 import chisel3.util._
-
-import DpicStub._
-import EXU._
-import WBU._
-import IDU._
-import LSU._
-import IFU._
-import AXI.Signal
-import Arb._
 
 class Top extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
-    val master = new Signal.AXI
-    val slave = Flipped(new Signal.AXI)
+    val master = new AXI
+    val slave = Flipped(new AXI)
   })
   io.slave.awready := false.B
   io.slave.wready := false.B

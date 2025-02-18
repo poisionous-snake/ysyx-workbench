@@ -1,4 +1,4 @@
-package ICache
+package core
 
 import chisel3._
 import chisel3.util._
@@ -15,11 +15,11 @@ sealed trait HasCacheConst {
 
   val TotalSize = cacheConfig.totalSize
   val Ways = cacheConfig.ways
-  val LineSize = 4 * 4 // TODO: byte 
+  val LineSize = 4 * 4 // TODO: byte
   val LineBeats = LineSize / 4 // DATA WIDTH 32
   val Sets = TotalSize / LineSize / Ways
   val OffsetBits = log2Up(LineSize) // 26 6 2
-  val IndexBits = log2Up(Sets) 
+  val IndexBits = log2Up(Sets)
   val WordIndexBits = log2Up(LineBeats) // TODO
   val TagBits = 32 - OffsetBits - IndexBits
 
@@ -71,7 +71,7 @@ sealed class DataBundle(implicit val cacheConfig: CacheConfig)
 
 class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
-    val axi = new Signal.AXI
+    val axi = new AXI
     val inst = Output(UInt(32.W))
     val instValid = Output(Bool())
     val addr = Input(UInt(32.W))
@@ -122,11 +122,11 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.araddr := Cat(io.addr(31, OffsetBits), Fill(OffsetBits, 0.U(1.W)))
   io.axi.arsize := "b010".U // burst size
   io.axi.rready := true.B
-  // burst signals 
+  // burst signals
   io.axi.arlen := (LineBeats - 1).asUInt // Burst_Length = AxLEN[7:0] + 1
-  io.axi.arsize := "b010".U // 4-byte 
+  io.axi.arsize := "b010".U // 4-byte
   io.axi.arburst := "b01".U // INCR
-  
+
   // save addr info for burst transation
   val burst = RegInit(0.U(WordIndexBits.W))
 
@@ -136,7 +136,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
     burst := burst + 1.U
-    dataArray(addr.index)(0)(burst) := rdata // TODO 
+    dataArray(addr.index)(0)(burst) := rdata // TODO
   }
   when(io.axi.rlast && state === s_wait_data) {
     burst := 0.U
@@ -144,23 +144,23 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index)(0).valid := true.B
   }
 
-  when(io.fenceI){ 
-    for(i <- 0 until Sets)
+  when(io.fenceI) {
+    for (i <- 0 until Sets)
       for (j <- 0 until Ways)
-          metaArray(i)(j).valid := false.B 
+        metaArray(i)(j).valid := false.B
   }
 
   val icacheTracer = Module(new ICacheTracer)
   val preState = RegNext(state)
   icacheTracer.io.access := io.addrValid
-  val realHit = preState === "b000".U && state === "b011".U  
+  val realHit = preState === "b000".U && state === "b011".U
   icacheTracer.io.hit := realHit // s_idle -> s_valid
   icacheTracer.io.addr := io.addr
   icacheTracer.io.clock := clock
 }
 
 class ICacheTracer extends BlackBox with HasBlackBoxResource {
-  val io = IO(new Bundle{
+  val io = IO(new Bundle {
     val clock = Input(Clock())
     val access = Input(UInt(1.W))
     val hit = Input(UInt(1.W))

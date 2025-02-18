@@ -1,4 +1,4 @@
-import Top._
+import core._
 object Elaborate extends App {
   val firtoolOptions = Array(
     "--lowering-options=" + List(
