@@ -140,10 +140,10 @@ class Top extends Module {
   arb.io.lsu <> lsu.io.axi
   arb.io.out <> io.master
 
-  PipelineConnect(ifu.io.out, idu.io.in, ifu.io.out.valid & idu.io.in.ready, false.B)
-  PipelineConnect(idu.io.out, exu.io.in, idu.io.out.valid & exu.io.in.ready, false.B)
-  PipelineConnect(exu.io.out, lsu.io.in, exu.io.out.valid & lsu.io.in.ready, false.B)
-  PipelineConnect(lsu.io.out, wbu.io.in, lsu.io.out.valid & true.B, false.B)
+  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
+  PipelineConnect(exu.io.out, lsu.io.in, wbu.io.out.fire, false.B)
+  PipelineConnect(lsu.io.out, wbu.io.in, false.B, false.B)
 
   ifu.io.pcSel := exu.io.pcSel
   ifu.io.dnpc := exu.io.dnpc
