@@ -350,83 +350,45 @@ import chisel3._
 import chisel3.util._
 import chisel3.util.experimental.decode._
 
-class ID2EX extends Bundle {
-  val ALUSrc1 = Bool()
-  val ALUSrc2 = Bool()
-  val Ld_T = UInt(3.W)
-  val St_T = UInt(2.W)
-  val br_type = UInt(3.W)
-  val MemW = Bool()
-  val WB_Src = UInt(2.W)
-  // val isIllegal = Bool()
-  val ALUCtrl = UInt(4.W)
-  val pc_sel = Bool()
-  val CSR_op = Bool()
-  val CSR_mret = Bool()
-  val CSR_ecall = Bool()
-  val o_LSU_valid = Bool()
+class DecodeField extends Bundle {
+  val needMem = UInt(1.W) 
+  val isMRET = UInt(1.W) 
+  val isECALL = UInt(1.W) 
+  val csrOp = UInt(1.W) 
+  val isLUI = UInt(1.W) 
+  val isJump = UInt(1.W) 
+  val isEbreak = UInt(1.W) 
+  val aluSrc1 = UInt(1.W) 
+  val aluSrc2 = UInt(1.W) 
+  val ldOP = UInt(3.W) 
+  val stOp = UInt(2.W)
+  val brOp = UInt(3.W) 
+  val wbSrc = UInt(2.W) 
+  val memW = UInt(1.W) 
+  val aluOp = UInt(4.W) 
+  val immOp = UInt(5.W) 
+  val regW = UInt(1.W)
+  val isIllegal = UInt(1.W)
 }
-
 class IDU extends Module {
   val io = IO(new Bundle {
-    val i_inst = Input(UInt(32.W))
-    val i_WriteData = Input(UInt(32.W))
-    val out = Output(new ID2EX)
-    val isFENCE_I = Output(Bool())
-    val o_ImmExt = Output(UInt(32.W)) //
-    val RD1 = Output(UInt(32.W)) //
-    val RD2 = Output(UInt(32.W)) //
-    val CSR_rs = Output(UInt(12.W)) //
-    val i_valid = Input(Bool()) // from ifu
-    val o_valid = Output(Bool()) // to exu
-    val i_ready = Input(Bool()) // from exu
-    val o_ready = Output(Bool()) // to ifu
-    val multi_rdwen = Input(Bool()) // 多周期RegFile使能，需要与译码出的rewen相与
+    val in = Flipped(Decoupled(new IFU2IDU))
+    val out = Decoupled(new IDU2EXU)
+    val writeData = Input(UInt(32.W))
+    val rfWen = Input(Bool())
   })
   val regs = Module(new RegFile)
   val extend = Module(new Extend)
   val ebreak = Module(new Ebreak)
 
-  val ready = RegInit(io.o_ready)
-  val valid = RegInit(io.i_valid)
-
-  /*----------Multi-cycle Processor Stage----------*/
-  val RD1 = RegInit(0.U(32.W))
-  val RD2 = RegInit(0.U(32.W))
-  io.RD1 := RD1
-  io.RD2 := RD2
-
-  io.o_ready := ready
-  io.o_valid := valid
-  ready := false.B
-  valid := false.B
-  val s_BeforeSK1 :: s_BetweenSK12 :: Nil = Enum(2)
-  val m_state = RegInit(s_BeforeSK1)
-  val next_state = WireDefault(m_state)
-  m_state := MuxLookup(m_state, s_BeforeSK1)(
+  val s_idle :: s_fire :: Nil = Enum(2)
+  val m_state = RegInit(s_idle)
+  m_state := MuxLookup(m_state, s_idle)(
     List(
-      s_BeforeSK1 -> Mux(io.i_valid & io.o_ready, s_BetweenSK12, s_BeforeSK1),
-      s_BetweenSK12 -> Mux(io.o_valid & io.i_ready, s_BeforeSK1, s_BetweenSK12)
+      s_idle -> Mux(io.in.fire, s_fire, s_idle),
+      s_fire -> Mux(io.out.fire, s_idle, s_fire)
     )
   )
-  when(m_state === s_BeforeSK1) {
-    io.o_valid := false.B
-    io.o_ready := true.B
-    /* 将时序逻辑元件的写/读使能全部置为0
-       保证本模块的状态不会变
-     */
-  }.elsewhen(m_state === s_BetweenSK12) {
-    io.o_ready := false.B
-    // io.o_valid := true.B /* TODO */
-    RD1 := regs.io.OutData1
-    RD2 := regs.io.OutData2
-    io.o_valid := true.B
-
-    /*
-    先完成本模块需要的事务，完成之后将o_valid拉高 (reg)valid = 1
-    同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
-     */
-  }
 
   /*
     br_type -> ltu 000
@@ -595,80 +557,41 @@ class IDU extends Module {
     )
   )
 
-  regs.io.rs1 := io.i_inst(19, 15)
-  regs.io.rs2 := io.i_inst(24, 20)
-  regs.io.rd := io.i_inst(11, 7)
-  val output = Wire(UInt(31.W))
+  //val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = decoder(io.in.inst, table)
+  val output = new DecodeField
+  output := decoder(io.in.inst, table)
+  val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = output
+  regs.io.rs1 := Mux(isLUI, 0.U, io.in.bits.inst(19, 15))
+  regs.io.rs2 := Mux(isLUI, 0.U, io.in.bits.inst(24, 20))
+  regs.io.rd := io.in.bits.inst(11, 7)
+  regs.io.rdwen := regW & io.rfWen
+  regs.io.WriteData := io.writeData 
+  extend.io.ImmSrc := immOp
+  extend.io.Imm := io.in.bits.inst(31, 7)
 
-  output := decoder(io.i_inst, table)
-  val isECALL = Wire(Bool())
-  val isMRET = Wire(Bool())
-  val isLUI = Wire(Bool())
-  io.out.o_LSU_valid := output(30)
-  isMRET := output(29)
-  isECALL := output(28)
-  io.out.CSR_op := output(27)
-  isLUI := output(26).asBool
-  io.out.pc_sel := output(25).asBool
-  // io.out.isEbreak  := output( 24 ).asBool  //1  -> top
-  io.out.ALUSrc1 := output(23).asBool // 1 一些需要asBool掉 -> EXU
-  io.out.ALUSrc2 := output(22).asBool // 1 -> EXU
-  io.out.Ld_T := output(21, 19) // 3 -> EXU 访存
-  io.out.St_T := output(18, 17) // 2 -> EXU 访存-----------+Mask
-  io.out.br_type := output(16, 14) // 3  -> EXU.alu          |
-  io.out.WB_Src := output(13, 12) // 2  -> WB Unit DPI-C    +---
-  io.out.MemW := output(11).asBool // 1  -> -----------------+
-  io.out.ALUCtrl := output(10, 7) // 4  -> EXU.alu
-  // io.out.ImmSrc    := output(  6 ,  2 )    // 5  -> EXU.immExt  -> in IDU
-  // io.out.RegWrite  := output(  1 ).asBool  // 1  -> IDU.RegW
-  // io.out.isIllegal := output(0).asBool // 1  -> Top
+  io.out.bits.immExt := extend.io.ImmExt
 
-  regs.io.rs1 := Mux(isLUI, 0.U, io.i_inst(19, 15))
-  regs.io.rs2 := Mux(isLUI, 0.U, io.i_inst(24, 20))
+  io.out.bits.data1 := regs.io.RD1
+  io.out.bits.data1 := regs.io.RD2
 
-  // PCSrc -> inALU
-  /* 调用DPI-C 机制 */ // 将isEbrak和isIllegal直接接到顶层模块
-  regs.io.rdwen := output(1) & io.multi_rdwen
-  regs.io.WriteData := io.i_WriteData // Expexted from WBU
-  extend.io.ImmSrc := output(6, 2)
-  extend.io.Imm := io.i_inst(31, 7)
+  io.out.bits.csr := Mux(isMRET, "h300".U, io.in.bits.inst(31, 20)) 
+  io.out.bits.isECALL := isECALL
+  io.out.bits.isMRET := isMRET
 
-  io.o_ImmExt := extend.io.ImmExt
-  /*-----Single-cycle Processor Stage-----*/
-  // io.RD1 := regs.io.OutData1
-  // io.RD2 := regs.io.OutData2
+  io.out.bits.isFENCE_I := io.in.bits.inst === "h0000100f".U
 
-  io.RD1 := RD1
-  io.RD2 := RD2
-
-  io.CSR_rs := Mux(isMRET, "h300".U, io.i_inst(31, 20)) //csr
-  io.out.CSR_ecall := isECALL
-  io.out.CSR_mret := isMRET
-
-  io.isFENCE_I := io.i_inst === "h0000100f".U
-
-  /* DPI-C Ebreak */
-  ebreak.io.isEbreak := output(24).asBool
+  ebreak.io.isEbreak := isEbreak
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock
-  tracer.io.valid := io.i_valid & output(0)
-  tracer.io.MemR := output(30) & ~output(11) // o_LSU_valid & ~MemW
-  tracer.io.MemW := output(11) // MemW
-  tracer.io.calculate := ~(isECALL | isMRET | (output(
-    13,
-    12
-  ) === "b10".U).asUInt) & ~(output(30) | output(25)) & (output(
-    16,
-    14
-  ) === "b111".U) & ~output(24)
-  tracer.io.csr := isECALL | isMRET | (output(
-    13,
-    12
-  ) === "b10".U).asUInt // currenly okay: csrrw csrrs
-  tracer.io.J := output(25) // pc_sel
-  tracer.io.B := output(16, 14) =/= "b111".U // br_type
+  tracer.io.valid := io.in.valid & isIllegal
+  tracer.io.MemR := needMem & ~memW
+  tracer.io.MemW := memW 
+  tracer.io.calculate := ~(isECALL | isMRET | (wbSrc === "b10".U)) & ~needMem & brOp === "b111".U & ~isJump
+  tracer.io.csr := isECALL | isMRET | (wbSrc === "b10".U).asUInt // currenly okay: csrrw csrrs
+  tracer.io.J := isJump // pc_sel
+  tracer.io.B := brOp =/= "b111".U // br_type
 }
 
 class DecoderTracer extends BlackBox with HasBlackBoxResource {
@@ -684,5 +607,3 @@ class DecoderTracer extends BlackBox with HasBlackBoxResource {
   })
   addResource("/decoder-trace.sv")
 }
-
-
