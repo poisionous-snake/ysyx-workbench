@@ -601,8 +601,8 @@ class IDU extends Module {
   io.out.bits.csrOp := output.csrOp
   io.out.bits.isJump := output.isJump
 
-  io.in.ready := state === s_idle
-  io.in.valid := false.B
+  io.in.ready := state === s_idle // TODO
+  io.out.valid := false.B
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
