@@ -400,7 +400,7 @@ class LSU extends Module {
 
   io.out.bits.wbSrc := io.in.bits.wbSrc
   io.out.bits.pc := io.in.bits.pc
-  io.out.bits.pcTarget := io.in.bits.pcTarget
+  io.out.bits.dataCSR := io.in.bits.dataCSR
   io.out.bits.aluRes := io.in.bits.aluRes
   io.out.bits.regW := io.in.bits.regW
 

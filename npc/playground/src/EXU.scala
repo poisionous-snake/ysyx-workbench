@@ -87,6 +87,8 @@ class EXU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(DecoupledIO(new IDU2EXU))
     val out = Decoupled(new EXU2LSU)
+    val dnpc = Output(UInt(32.W))
+    val pcSel = Output(Bool())
   })
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
@@ -122,13 +124,15 @@ class EXU extends Module {
   io.out.bits.dataCSR := csr.io.rdata
 
   val dnpcCSR = csr.io.o_CSR_dnpc
-  io.out.bits.dnpc := MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
+  val pcSel = isBranch | io.in.bits.isJump | io.in.bits.isECALL | io.in.bits.isMRET
+  io.out.dnpc := MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
       Seq(
         "b100".U -> pctarget.io.o_PCtarget,
         "b010".U -> alu.io.result,
         "b??1".U -> dnpcCSR
       )
     )
+  io.out.pcSel := pcSel
   
   io.out.bits.data1 := io.in.bits.data1
   io.out.bits.data2 := io.in.bits.data2
