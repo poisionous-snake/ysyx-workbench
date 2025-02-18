@@ -85,14 +85,14 @@ import chisel3.util._
 
 class EXU extends Module {
   val io = IO(new Bundle {
-    val in = Flipped(DecoupledIO(IDU2EXU))
-    val out = Decoupled(EXU2LSU)
+    val in = Flipped(DecoupledIO(new IDU2EXU))
+    val out = Decoupled(new EXU2LSU)
   })
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
   
   val s_idle :: s_fire :: Nil = Enum(2)
-  val state = RegInit(idle)
+  val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(io.in.fire, s_fire, s_idle),

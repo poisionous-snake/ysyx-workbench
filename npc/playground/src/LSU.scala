@@ -305,7 +305,8 @@ class LSU extends Module {
   /*     000        001                010            011              100           101     */
   val s_idle :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_fire :: Nil =
     Enum(6)
-  state := MuxLookup(state, s_BeforeSK1)(
+  val state = RegInit(s_idle)
+  state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.in.fire, 
@@ -314,11 +315,11 @@ class LSU extends Module {
       ),
       /* read */
       sr_wait_ready -> Mux(io.axi.arready, sr_wait_valid, sr_wait_ready),
-      sr_wait_valid -> Mux(io.axi.rvalid, s_BetweenSK12, sr_wait_valid),
+      sr_wait_valid -> Mux(io.axi.rvalid, s_fire, sr_wait_valid),
       /* write */
       sw_wait_ready -> Mux(io.axi.awready & io.axi.wvalid & io.axi.wready, sw_wait_valid, sw_wait_ready),
-      sw_wait_valid -> Mux(io.axi.bvalid, s_BetweenSK12, sw_wait_valid),
-      s_fire -> Mux(io.out.fire, s_BeforeSK1, s_BetweenSK12) 
+      sw_wait_valid -> Mux(io.axi.bvalid, s_fire, sw_wait_valid),
+      s_fire -> Mux(io.out.fire, s_idle, s_fire) 
     )
   )
 

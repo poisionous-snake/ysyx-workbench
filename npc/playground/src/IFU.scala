@@ -122,15 +122,16 @@ import chisel3.util._
 
 class IFU extends Module {
   val io = IO(new Bundle {
-    val out      = Decoupled(new IFU2IDU)
-    val axi      = new AXI
-    val isBranch = Input(Bool())
-    val isJump   = Input(Bool())
-    val isMRET   = Input(Bool())
-    val isECALL  = Input(Bool())
-    val dnpcB    = Input(UInt(32.W))
-    val dnpcJ    = Input(UInt(32.W))
-    val dnpcCSR  = Input(UInt(32.W))
+    val out       = Decoupled(new IFU2IDU)
+    val axi       = new AXI
+    val isBranch  = Input(Bool())
+    val isJump    = Input(Bool())
+    val isMRET    = Input(Bool())
+    val isECALL   = Input(Bool())
+    val isFENCE_I = Input(Bool())
+    val dnpcB     = Input(UInt(32.W))
+    val dnpcJ     = Input(UInt(32.W))
+    val dnpcCSR   = Input(UInt(32.W))
   })
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
