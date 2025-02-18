@@ -149,6 +149,6 @@ class Top extends Module {
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
-  idu.io.writeData := wbu.io.out.wbRes
-  idu.io.rfWen := wbu.io.out.regW
+  idu.io.writeData := wbu.io.out.bits.wbRes
+  idu.io.rfWen := wbu.io.out.bits.regW
 }
