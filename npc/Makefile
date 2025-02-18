@@ -70,7 +70,7 @@ wave: sim
 	gtkwave waveform.fst
 
 perf: 
-	find build -type f -name "*.sv" -exec sed -i '/dpic_ebreak()\|skip_ref()\|inst_type_trace\|ifu_latency_trace\|lsu_latency_trace/d' {} +
+	find build -type f -name "*.sv" -exec sed -i '/dpic_ebreak()\|skip_ref()\|inst_type_trace\|ifu_latency_trace\|lsu_latency_trace|\icache_trace/d' {} +
 	find build -type f -name "*.sv" -exec sed -i -z 's/import "DPI-C" function[^;]*);//g' {} +
 	make -C ~/yosys-sta sta
 
