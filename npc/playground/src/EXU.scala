@@ -90,6 +90,7 @@ class EXU extends Module {
   })
   val alu = Module(new ALU)
   val pctarget = Module(new PCTarget)
+  val csr = Module(new CSR)
   
   val s_idle :: s_fire :: Nil = Enum(2)
   val state = RegInit(s_idle)
@@ -110,7 +111,23 @@ class EXU extends Module {
   pctarget.io.i_pc := io.in.bits.pc
   pctarget.io.i_ImmExt := io.in.bits.immExt
   io.out.bits.pcTarget := pctarget.io.o_PCtarget
-
+  
+  csr.io.wen := true.B // TODO
+  csr.io.pc := io.in.bits.pc
+  csr.io.isECALL := io.in.bits.isECALL
+  csr.io.isMRET := io.in.bits.isMRET
+  csr.io.CSR_rs := io.in.bits.csr
+  csr.io.i_WriteData := io.in.bits.data1
+  csr.io.CSR_op := io.in.bits.csrOp
+  val dnpcCSR = csr.io.o_CSR_dnpc
+  io.out.bits.dnpc := MuxLookup(Cat(io.in.bits.isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
+      Seq(
+        "b100".U -> io.in.bits.pcTarget,
+        "b010".U -> io.in.bits.aluRes,
+        "b??1".U -> dnpcCSR
+      )
+    )
+  
   io.out.bits.data1 := io.in.bits.data1
   io.out.bits.data2 := io.in.bits.data2
   io.out.bits.needMem := io.in.bits.needMem

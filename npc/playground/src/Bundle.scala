@@ -9,7 +9,7 @@ class IFU2IDU extends Bundle {
 }
 
 class IDU2EXU extends Bundle {
-    //EXU
+    // EXU
     val data1 = Output(UInt(32.W))
     val data2 = Output(UInt(32.W))
     val immExt = Output(UInt(32.W))
@@ -18,12 +18,12 @@ class IDU2EXU extends Bundle {
     val aluOp = Output(UInt(4.W))
     val pc = Output(UInt(32.W))
     val brOp = Output(UInt(3.W))
-    //LSU
+    // LSU
     val needMem = Output(Bool())
     val memW = Output(Bool())
     val ldOp = Output(UInt(3.W))
     val stOp = Output(UInt(2.W))
-    //WBU
+    // WBU
     val wbSrc = Output(UInt(2.W))
     val csr = Output(UInt(12.W))
     val isECALL = Output(Bool())
@@ -39,7 +39,7 @@ class IDU2EXU extends Bundle {
 }
 
 class EXU2LSU extends Bundle {
-    //LSU
+    // LSU
     val data1 = Output(UInt(32.W))
     val data2 = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
@@ -49,7 +49,7 @@ class EXU2LSU extends Bundle {
     val memW = Output(Bool())
     val stOp = Output(UInt(2.W))
     val ldOp = Output(UInt(3.W))
-    //WBU
+    // WBU
     val pc = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
     val csr = Output(UInt(12.W))
@@ -57,19 +57,16 @@ class EXU2LSU extends Bundle {
     val isMRET = Output(Bool())
     val csrOp = Output(Bool())
     val regW = Output(Bool())
+    // IFU
+    val dnpc = Output(UInt(32.W))
 }
 
 class LSU2WBU extends Bundle {
-    val data1 = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
     val rdata = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val pcTarget = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
-    val csr = Output(UInt(12.W))
-    val isECALL = Output(Bool())
-    val isMRET = Output(Bool())
-    val csrOp = Output(Bool()) 
     val regW = Output(Bool())
 }
 
@@ -77,8 +74,4 @@ class WBU2 extends Bundle {
     // IDU
     val wbRes = Output(UInt(32.W))
     val regW = Output(Bool())
-    // IFU
-    val dnpc = Output(UInt(32.W))
-    val pcSel = Output(Bool())
-    // val isFENCE_I = Output(Bool())
 }
