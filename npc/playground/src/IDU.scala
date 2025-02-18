@@ -567,7 +567,7 @@ class IDU extends Module {
   regs.io.rd := rd
   regs.io.rdwen := output.regW & io.rfWen
   regs.io.WriteData := io.writeData 
-  extend.io.ImmSrc := immOp
+  extend.io.ImmSrc := output.immOp
   extend.io.Imm := io.in.bits.inst(31, 7)
 
   io.out.bits.immExt := extend.io.ImmExt
@@ -579,23 +579,23 @@ class IDU extends Module {
   io.out.bits.rd := rd
 
   io.out.bits.csr := Mux(isMRET, "h300".U, io.in.bits.inst(31, 20)) 
-  io.out.bits.isECALL := isECALL
-  io.out.bits.isMRET := isMRET
+  io.out.bits.isECALL := output.isECALL
+  io.out.bits.isMRET := ouput.isMRET
 
   io.out.bits.isFENCE_I := io.in.bits.inst === "h0000100f".U
 
-  ebreak.io.isEbreak := isEbreak
+  ebreak.io.isEbreak := ouput.isEbreak
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock
-  tracer.io.valid := io.in.valid & isIllegal
-  tracer.io.MemR := needMem & ~memW
-  tracer.io.MemW := memW 
-  tracer.io.calculate := ~(isECALL | isMRET | (wbSrc === "b10".U)) & ~needMem & brOp === "b111".U & ~isJump
-  tracer.io.csr := isECALL | isMRET | (wbSrc === "b10".U).asUInt // currenly okay: csrrw csrrs
-  tracer.io.J := isJump // pc_sel
-  tracer.io.B := brOp =/= "b111".U // br_type
+  tracer.io.valid := io.in.valid & output.isIllegal
+  tracer.io.MemR := output.needMem & ~output.memW
+  tracer.io.MemW := output.memW 
+  tracer.io.calculate := ~(output.isECALL | output.isMRET | (output.wbSrc === "b10".U)) & ~output.needMem & output.brOp === "b111".U & ~output.isJump
+  tracer.io.csr := output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt // currenly okay: csrrw csrrs
+  tracer.io.J := output.isJump // pc_sel
+  tracer.io.B := output.brOp =/= "b111".U // br_type
 }
 
 class DecoderTracer extends BlackBox with HasBlackBoxResource {
