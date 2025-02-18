@@ -49,6 +49,7 @@ class EXU2LSU extends Bundle {
     val stOp = Output(UInt(2.W))
     val ldOp = Output(UInt(3.W))
     //WBU
+    val pc = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
     val csr = Output(UInt(12.W))
     val isECALL = Output(Bool())

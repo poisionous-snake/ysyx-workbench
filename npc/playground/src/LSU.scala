@@ -405,9 +405,9 @@ class LSU extends Module {
   io.out.bits.aluRes := io.in.bits.aluRes
   io.out.bits.csr := io.in.bits.csr
   io.out.bits.isECALL := io.in.bits.isECALL
-  io.out.bits.isMRET := io.in.bits.isERET
+  io.out.bits.isMRET := io.in.bits.isMRET
   io.out.bits.csrOp := io.in.bits.csrOp
-  
+
   io.in.ready := state === s_idle // TODO
   io.out.valid := false.B
 
