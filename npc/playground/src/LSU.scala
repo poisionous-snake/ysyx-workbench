@@ -337,6 +337,7 @@ class LSU extends Module {
   }
 
   val addr = io.in.bits.aluRes
+  val wmask = Wire(UInt(8.W))
   io.axi.araddr := addr
   io.axi.awaddr := addr
   io.axi.wdata := io.in.bits.data2 << (addr(1, 0) << 3)
@@ -357,7 +358,6 @@ class LSU extends Module {
       "b100".U -> "b000".U // unsigned byte
     )
   )
-  val wmask = Wire(UInt(8.W))
   wmask := MuxLookup(io.in.bits.stOp, "h0".U)(
     Seq(
       0.U -> 0x0f.U(8.W), // 0000 1111
