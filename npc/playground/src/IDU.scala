@@ -599,6 +599,7 @@ class IDU extends Module {
   io.out.bits.isECALL := output.isECALL
   io.out.bits.isMRET := output.isMRET
   io.out.bits.csrOp := output.csrOp
+  io.out.bits.isJump := output.isJump
 
   // decoder trace
   val tracer = Module(new DecoderTracer)

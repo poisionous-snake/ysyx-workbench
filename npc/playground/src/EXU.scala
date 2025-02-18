@@ -110,4 +110,15 @@ class EXU extends Module {
   pctarget.io.i_pc := io.in.bits.pc
   pctarget.io.i_ImmExt := io.in.bits.immExt
   io.out.bits.pcTargte := pctarget.io.o_PCtarget
+
+  io.out.bits.data1 := io.in.bits.data1
+  io.out.bits.data2 := io.in.bits.data2
+  io.out.bits.needMem := io.in.bits.needMem
+  io.out.bits.memW := io.in.bits.memW
+  io.out.bits.stOp := io.in.bits.stOp
+  io.out.bits.ldOp := io.in.bits.ldOp
+  io.out.bits.wbSrc := io.in.bits.wbSrc
+  io.out.bits.isECALL := io.in.bits.isECALL
+  io.out.bits.isMRET := io.in.bits.isMRET
+  io.out.bits.csrOp := io.in.bits.csrOp
 }
