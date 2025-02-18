@@ -142,6 +142,6 @@ class Top extends Module {
 
   PipelineConnect(ifu.io.out, idu.io.in, true.B, false.B)
   PipelineConnect(idu.io.out, exu.io.in, true.B, false.B)
-  PipeLineConnect(exu.io.out, lsu.io.in, true.B, false.B)
-  PipeLineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
+  PipelineConnect(exu.io.out, lsu.io.in, true.B, false.B)
+  PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 }

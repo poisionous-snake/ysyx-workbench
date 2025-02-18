@@ -348,7 +348,7 @@ class LSU extends Module {
       "b00".U -> "b010".U // sw
     )
   )
-  io.axi.arsize := MuxLookup(io.in.bits.ldOP, 0.U)(
+  io.axi.arsize := MuxLookup(io.in.bits.ldOp, 0.U)(
     Seq(
       "b000".U -> "b010".U, // word
       "b001".U -> "b001".U, // half

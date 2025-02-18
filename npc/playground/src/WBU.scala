@@ -104,11 +104,11 @@ import chisel3.util._
 class WBU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new LSU2WBU))
-    val out = Decoupled(WBU2)
+    val out = Decoupled(new WBU2)
   })
   val s_idle :: s_fire :: Nil = Enum(2)
   val state = RegInit(s_idle)
-  m_state := MuxLookup(m_state, s_BeforeSK1)(
+  state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(io.in.fire, s_fire, s_idle),
       s_fire -> Mux(io.out.fire, s_idle, s_fire)
