@@ -124,14 +124,9 @@ class IFU extends Module {
   val io = IO(new Bundle {
     val out       = Decoupled(new IFU2IDU)
     val axi       = new AXI
-    val isBranch  = Input(Bool())
-    val isJump    = Input(Bool())
-    val isMRET    = Input(Bool())
-    val isECALL   = Input(Bool())
+    val pcSel     = Input(Bool())
     val isFENCE_I = Input(Bool())
-    val dnpcB     = Input(UInt(32.W))
-    val dnpcJ     = Input(UInt(32.W))
-    val dnpcCSR   = Input(UInt(32.W))
+    val dnpc      = Input(UInt(32.W))
   })
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
@@ -150,22 +145,10 @@ class IFU extends Module {
   val pc = Module(new PC)
   val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
 
-  val dnpc =
-    MuxLookup(Cat(io.isBranch, io.isJump, io.isECALL | io.isMRET), 0.U)(
-      Seq(
-        "b100".U -> io.dnpcB,
-        "b010".U -> io.dnpcJ,
-        "b001".U -> io.dnpcCSR,
-        "b011".U -> io.dnpcCSR,
-        "b101".U -> io.dnpcCSR,
-        "b111".U -> io.dnpcCSR
-      )
-    )
-
   io.out.valid := icache.io.instValid
 
-  pc.io.PCSrc := io.isJump | io.isBranch | io.isECALL | io.isMRET
-  pc.io.dnpc := dnpc
+  pc.io.PCSrc := io.pcSel
+  pc.io.dnpc := io.dnpc
   pc.io.stall := ~io.out.fire
   io.out.bits.pc := pc.io.pc
 

@@ -129,7 +129,10 @@ class EXU extends Module {
       Seq(
         "b100".U -> pctarget.io.o_PCtarget,
         "b010".U -> alu.io.result,
-        "b??1".U -> dnpcCSR
+        "b001".U -> dnpcCSR,
+        "b011".U -> dnpcCSR,
+        "b101".U -> dnpcCSR,
+        "b111".U -> dnpcCSR
       )
     )
   io.pcSel := pcSel
