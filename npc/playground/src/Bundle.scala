@@ -42,10 +42,9 @@ class EXU2LSU extends Bundle {
     val data1 = Output(UInt(32.W))
     val data2 = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
-    val isBranch = Ouput(Bool())
+    val isBranch = Output(Bool())
     val pcTargte = Output(UInt(32.W))
     //WBU
-    val csr = Output(12.W)
     val wbSrc = Output(UInt(2.W))
     val csr = Output(UInt(12.W))
     val isECALL = Output(Bool())
