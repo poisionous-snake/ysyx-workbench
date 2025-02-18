@@ -44,12 +44,12 @@ class EXU2LSU extends Bundle {
     val data2 = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
     val isBranch = Output(Bool())
-    val pcTarget = Output(UInt(32.W))
     val needMem = Output(Bool())
     val memW = Output(Bool())
     val stOp = Output(UInt(2.W))
     val ldOp = Output(UInt(3.W))
     // WBU
+    val dataCSR = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
     val csr = Output(UInt(12.W))
@@ -57,15 +57,12 @@ class EXU2LSU extends Bundle {
     val isMRET = Output(Bool())
     val csrOp = Output(Bool())
     val regW = Output(Bool())
-    // IFU
-    val dnpc = Output(UInt(32.W))
 }
 
 class LSU2WBU extends Bundle {
     val wbSrc = Output(UInt(2.W))
     val rdata = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
-    val pcTarget = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
     val regW = Output(Bool())
 }

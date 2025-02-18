@@ -111,8 +111,7 @@ class EXU extends Module {
 
   pctarget.io.i_pc := io.in.bits.pc
   pctarget.io.i_ImmExt := io.in.bits.immExt
-  io.out.bits.pcTarget := pctarget.io.o_PCtarget
-  
+
   csr.io.wen := true.B // TODO
   csr.io.pc := io.in.bits.pc
   csr.io.isECALL := io.in.bits.isECALL
@@ -120,11 +119,13 @@ class EXU extends Module {
   csr.io.CSR_rs := io.in.bits.csr
   csr.io.i_WriteData := io.in.bits.data1
   csr.io.CSR_op := io.in.bits.csrOp
+  io.out.bits.dataCSR := csr.io.rdata
+
   val dnpcCSR = csr.io.o_CSR_dnpc
   io.out.bits.dnpc := MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
       Seq(
-        "b100".U -> io.in.bits.pcTarget,
-        "b010".U -> io.in.bits.aluRes,
+        "b100".U -> pctarget.io.o_PCtarget,
+        "b010".U -> alu.io.result,
         "b??1".U -> dnpcCSR
       )
     )
