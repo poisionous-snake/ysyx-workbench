@@ -560,13 +560,13 @@ class IDU extends Module {
   //val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = decoder(io.in.inst, table)
   val output = new DecodeField
   output := decoder(io.in.bits.inst, table)
-  val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = output.map(_.asUInt)
+  val needMem :: isMRET :: isECALL :: csrOp :: isLUI :: isJump :: isEbreak :: aluSrc1 :: aluSrc2 :: ldOP :: stOp :: brOp :: wbSrc :: memW :: aluOp :: immOp :: regW :: isIllegal :: Nil = output
   val (rs1, rs2, rd) = (Mux(isLUI, 0.U, io.in.bits.inst(19, 15)), Mux(isLUI, 0.U, io.in.bits.inst(24, 20)), io.in.bits.inst(11, 7))
   
   regs.io.rs1 := rs1
   regs.io.rs2 := rs2
   regs.io.rd := rd
-  regs.io.rdwen := regW & io.rfWen
+  regs.io.rdwen := output.regW & io.rfWen
   regs.io.WriteData := io.writeData 
   extend.io.ImmSrc := immOp
   extend.io.Imm := io.in.bits.inst(31, 7)
