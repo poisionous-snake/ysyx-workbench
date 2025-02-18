@@ -404,7 +404,7 @@ class LSU extends Module {
   io.out.bits.aluRes := io.in.bits.aluRes
   io.out.bits.regW := io.in.bits.regW
 
-  io.in.ready := state === s_idle // TODO
+  io.in.ready := true.B // TODO
   io.out.valid := false.B
 
   val lsuTracer = Module(new LSUTracer)
