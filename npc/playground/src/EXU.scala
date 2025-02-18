@@ -105,7 +105,8 @@ class EXU extends Module {
   alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)
   alu.io.alu_op := io.in.bits.aluOp
   alu.io.br_type := io.in.bits.brOp
-  io.out.bits.isBranch := alu.io.Branch 
+  val isBranch = alu.io.Branch
+  io.out.bits.isBranch := isBranch 
   io.out.bits.aluRes := alu.io.result
 
   pctarget.io.i_pc := io.in.bits.pc
@@ -120,7 +121,7 @@ class EXU extends Module {
   csr.io.i_WriteData := io.in.bits.data1
   csr.io.CSR_op := io.in.bits.csrOp
   val dnpcCSR = csr.io.o_CSR_dnpc
-  io.out.bits.dnpc := MuxLookup(Cat(io.in.bits.isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
+  io.out.bits.dnpc := MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
       Seq(
         "b100".U -> io.in.bits.pcTarget,
         "b010".U -> io.in.bits.aluRes,
