@@ -374,6 +374,7 @@ class IDU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new IFU2IDU))
     val out = Decoupled(new IDU2EXU)
+    val isFENCE_I = Output(Bool())
     val writeData = Input(UInt(32.W))
     val rfWen = Input(Bool())
   })
@@ -582,7 +583,7 @@ class IDU extends Module {
   io.out.bits.isECALL := output.isECALL
   io.out.bits.isMRET := output.isMRET
 
-  io.out.bits.isFENCE_I := io.in.bits.inst === "h0000100f".U
+  io.isFENCE_I := io.in.bits.inst === "h0000100f".U
 
   ebreak.io.isEbreak := output.isEbreak
 
