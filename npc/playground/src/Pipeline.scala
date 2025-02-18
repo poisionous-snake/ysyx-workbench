@@ -5,10 +5,10 @@ import chisel3.util._
 
 object PipelineConnect {
   def apply[T <: Data](
-      left: DecoupledIO[T],
-      right: DecoupledIO[T],
-      rightOutFire: Bool,
-      isFlush: Bool
+    left: DecoupledIO[T],
+    right: DecoupledIO[T],
+    rightOutFire: Bool,
+    isFlush: Bool
   ) = {
     val valid = RegInit(false.B)
     when(rightOutFire) { valid := false.B }
