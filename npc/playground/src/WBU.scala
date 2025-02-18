@@ -106,14 +106,14 @@ class WBU extends Module {
     val in = Flipped(Decoupled(new LSU2WBU))
     val out = Decoupled(new WBU2)
   })
-  val s_idle :: s_fire :: Nil = Enum(2)
-  val state = RegInit(s_idle)
-  state := MuxLookup(state, s_idle)(
-    List(
-      s_idle -> Mux(io.in.fire, s_fire, s_idle),
-      s_fire -> Mux(io.out.fire, s_idle, s_fire)
-    )
-  )
+  // val s_idle :: s_fire :: Nil = Enum(2)
+  // val state = RegInit(s_idle)
+  // state := MuxLookup(state, s_idle)(
+  //   List(
+  //     s_idle -> Mux(io.in.fire, s_fire, s_idle),
+  //     s_fire -> Mux(io.out.fire, s_idle, s_fire)
+  //   )
+  // )
 
   /*
     00 -> alu
@@ -132,6 +132,6 @@ class WBU extends Module {
   )
   io.out.bits.regW := io.in.bits.regW
 
-  io.in.ready := state === s_idle // TODO
+  io.in.ready := true.B // TODO
   io.out.valid := false.B
 }

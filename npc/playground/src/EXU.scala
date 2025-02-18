@@ -94,14 +94,14 @@ class EXU extends Module {
   val pctarget = Module(new PCTarget)
   val csr = Module(new CSR)
   
-  val s_idle :: s_fire :: Nil = Enum(2)
-  val state = RegInit(s_idle)
-  state := MuxLookup(state, s_idle)(
-    List(
-      s_idle -> Mux(io.in.fire, s_fire, s_idle),
-      s_fire -> Mux(io.out.fire, s_idle, s_fire)
-    )
-  )
+  // val s_idle :: s_fire :: Nil = Enum(2)
+  // val state = RegInit(s_idle)
+  // state := MuxLookup(state, s_idle)(
+  //   List(
+  //     s_idle -> Mux(io.in.fire, s_fire, s_idle),
+  //     s_fire -> Mux(io.out.fire, s_idle, s_fire)
+  //   )
+  // )
 
   alu.io.data1 := Mux(io.in.bits.aluSrc1, io.in.bits.pc, io.in.bits.data1)
   alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)
@@ -151,6 +151,6 @@ class EXU extends Module {
   io.out.bits.pc := io.in.bits.pc
   io.out.bits.regW := io.in.bits.regW
 
-  io.in.ready := state === s_idle // TODO
+  io.in.ready := true.B // TODO
   io.out.valid := false.B
 }

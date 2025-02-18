@@ -12,11 +12,11 @@ object PipelineConnect {
   ) = {
     val valid = RegInit(false.B)
     when(rightOutFire) { valid := false.B }
-    when(left.valid && right.ready) { valid := true.B }
+    when(left.valid && right.ready) { valid := true.B } // in.fire
     when(isFlush) { valid := false.B }
 
     left.ready := right.ready
-    right.bits := RegEnable(left.bits, left.valid && right.ready)
+    right.bits := RegEnable(left.bits, left.valid && right.ready) // in.fire
     right.valid := valid // && !isFlush
   }
 }
