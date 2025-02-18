@@ -573,7 +573,7 @@ class IDU extends Module {
   io.out.bits.immExt := extend.io.ImmExt
 
   io.out.bits.data1 := regs.io.OutData1
-  io.out.bits.data1 := regs.io.OutData2
+  io.out.bits.data2 := regs.io.OutData2
   io.out.bits.rs1 := rs1
   io.out.bits.rs2 := rs2
   io.out.bits.rd := rd
@@ -585,6 +585,21 @@ class IDU extends Module {
   io.out.bits.isFENCE_I := io.in.bits.inst === "h0000100f".U
 
   ebreak.io.isEbreak := output.isEbreak
+
+  io.out.bits.aluSrc1 := output.aluSrc1
+  io.out.bits.aluSrc2 := output.aluSrc2
+  io.out.bits.aluOp := output.aluOp
+  io.out.bits.pc := io.in.bits.pc
+  io.out.bits.brOp := io.in.bits.brOp
+  io.out.bits.needMem := output.needMem
+  io.out.bits.memW := output.memW
+  io.out.bits.ldOp := output.ldOp
+  io.out.bits.stOp := output.stOp
+  io.out.bits.wbSrc := output.wbSrc
+  io.out.bits.csr := output.
+  io.out.bits.isECALL := output.
+  io.out.bits.isMRET := output.
+  io.out.bits.csrOp := output.csrOp
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
