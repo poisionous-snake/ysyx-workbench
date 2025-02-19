@@ -158,10 +158,10 @@ class Top extends Module {
   val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
-  when(isRAW){
-    ifu.io.out.ready := false.B
-    exu.io.in.valid := false.B
-  }
+  // when(isRAW){
+  //   ifu.io.out.ready := false.B
+  //   exu.io.in.valid := false.B
+  // }
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, isRAW)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, isRAW)
