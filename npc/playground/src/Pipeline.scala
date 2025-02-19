@@ -4,7 +4,7 @@ import chisel3._
 import chisel3.util._
 
 class Stage extends Module {
-  val rd = UInt(5.W)
+  val rd = Output(UInt(5.W))
 }
 object PipelineConnect {
   def apply[T <: Data](
