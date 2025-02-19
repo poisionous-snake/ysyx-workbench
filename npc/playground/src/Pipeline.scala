@@ -3,6 +3,9 @@ package core
 import chisel3._
 import chisel3.util._
 
+class Stage extends Module {
+  val rd = UInt(5.W)
+}
 object PipelineConnect {
   def apply[T <: Data](
     left: DecoupledIO[T],
@@ -21,6 +24,12 @@ object PipelineConnect {
   }
 }
 
+object RAWDetection {
+  def conflict(rs: UInt, rd: UInt) = (rs === rd)
+  def conflictWithStage[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
+    conflict(rs1, stage.rd) || conflict(rs2, stage.rd)
+  }
+}
 // def pipelineConnect[T <: Data, T2 <: Data](prevOut: DecoupledIO[T],
 //   thisIn: DecoupledIO[T], thisOut: DecoupledIO[T2]) = {
 //     prevOut.ready := thisIn.ready
@@ -31,6 +40,7 @@ object PipelineConnect {
 // object RAWDetection {
 //   def apply[T <: ]
 // }
+// class A extends Bundle{
 // def conflict(rs: UInt, rd: UInt) = (rs === rd)
 // def conflictWithStage[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
 //   conflict(rs1, stage.rd) || conflict(rs2, stage.rd)
@@ -38,3 +48,4 @@ object PipelineConnect {
 // val isRAW = conflictWithStage(IDU.rs1, IDU.rs2, EXU) ||
 //             conflictWithStage(IDU.rs1, IDU.rs2, LSU) ||
 //             conflictWithStage(IDU.rs1, IDU.rs2, WBU)
+// }

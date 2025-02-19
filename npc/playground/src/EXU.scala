@@ -83,7 +83,7 @@ package core
 import chisel3._
 import chisel3.util._
 
-class EXU extends Module {
+class EXU extends Stage {
   val io = IO(new Bundle {
     val in = Flipped(DecoupledIO(new IDU2EXU))
     val out = Decoupled(new EXU2LSU)
@@ -94,15 +94,7 @@ class EXU extends Module {
   val pctarget = Module(new PCTarget)
   val csr = Module(new CSR)
   
-  // val s_idle :: s_fire :: Nil = Enum(2)
-  // val state = RegInit(s_idle)
-  // state := MuxLookup(state, s_idle)(
-  //   List(
-  //     s_idle -> Mux(io.in.fire, s_fire, s_idle),
-  //     s_fire -> Mux(io.out.fire, s_idle, s_fire)
-  //   )
-  // )
-
+  stage.rd := io.in.bits.rd
   alu.io.data1 := Mux(io.in.bits.aluSrc1, io.in.bits.pc, io.in.bits.data1)
   alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)
   alu.io.alu_op := io.in.bits.aluOp
