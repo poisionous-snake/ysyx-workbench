@@ -55,7 +55,9 @@ class EXU2LSU extends Bundle {
     val isECALL = Output(Bool())
     val isMRET = Output(Bool())
     val csrOp = Output(Bool())
+    //
     val regW = Output(Bool())
+    val rd = Output(UInt(5.W))
 }
 
 class LSU2WBU extends Bundle {
@@ -64,11 +66,14 @@ class LSU2WBU extends Bundle {
     val rdata = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
+    //
     val regW = Output(Bool())
+    val rd = Output(UInt(5.W))
 }
 
 class WBU2 extends Bundle {
     // IDU
     val wbRes = Output(UInt(32.W))
     val regW = Output(Bool())
+    val rd = Ouput(UInt(5.W))
 }

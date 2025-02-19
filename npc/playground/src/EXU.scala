@@ -83,7 +83,7 @@ package core
 import chisel3._
 import chisel3.util._
 
-class EXU extends Stage {
+class EXU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(DecoupledIO(new IDU2EXU))
     val out = Decoupled(new EXU2LSU)
@@ -143,6 +143,7 @@ class EXU extends Stage {
   io.out.bits.csrOp := io.in.bits.csrOp
   io.out.bits.pc := io.in.bits.pc
   io.out.bits.regW := io.in.bits.regW
+  io.out.bits.rd := io.in.bits.rd
 
   io.in.ready := !io.in.valid || io.out.fire
   io.out.valid := io.in.valid

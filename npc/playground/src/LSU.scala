@@ -401,6 +401,7 @@ class LSU extends Module {
   io.out.bits.dataCSR := io.in.bits.dataCSR
   io.out.bits.aluRes := io.in.bits.aluRes
   io.out.bits.regW := io.in.bits.regW
+  io.out.bits.rd := io.in.bits.rd
 
   io.in.ready := !io.in.valid || io.out.fire
   val isRead = needMem && memW

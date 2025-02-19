@@ -3,9 +3,6 @@ package core
 import chisel3._
 import chisel3.util._
 
-class Stage extends Module {
-  val rd = Wire(UInt(5.W))
-}
 object PipelineConnect {
   def apply[T <: Data](
     left: DecoupledIO[T],
@@ -26,8 +23,8 @@ object PipelineConnect {
 
 object conflictWithStage {
   def conflict(rs: UInt, rd: UInt) = (rs === rd)
-  def apply[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
-    conflict(rs1, stage.rd) || conflict(rs2, stage.rd)
+  def apply[T <: Data](rs1: UInt, rs2: UInt, rd: UInt) = {
+    conflict(rs1, rd) || conflict(rs2, rd)
   }
 }
 // def pipelineConnect[T <: Data, T2 <: Data](prevOut: DecoupledIO[T],

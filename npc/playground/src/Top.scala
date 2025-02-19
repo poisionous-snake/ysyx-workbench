@@ -150,9 +150,15 @@ class Top extends Module {
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
   idu.io.writeData := wbu.io.out.bits.wbRes
-  // idu.io.rd := wbu.io.out.bits.rd
+  idu.io.rd := wbu.io.out.bits.rd
   idu.io.rfWen := wbu.io.out.bits.regW
 
-  val isRAW = conflictWithStage(idu.rs1, idu.rs2, exu)
+  val rs1 = idu.out.bits.rs1
+  val rs2 = idu.out.bits.rs2
+  val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd) ||
+              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd) ||
+              conflictWithStage(rs1, rs2, wbu.io.out.bits.rd)
+  dontTouch(isRAW)
+
   wbu.io.out.ready := true.B
 }
