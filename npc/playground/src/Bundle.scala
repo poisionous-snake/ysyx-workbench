@@ -39,10 +39,8 @@ class IDU2EXU extends Bundle {
 
 class EXU2LSU extends Bundle {
     // LSU
-    val data1 = Output(UInt(32.W))
     val data2 = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
-    val isBranch = Output(Bool())
     val needMem = Output(Bool())
     val memW = Output(Bool())
     val stOp = Output(UInt(2.W))
@@ -51,10 +49,6 @@ class EXU2LSU extends Bundle {
     val dataCSR = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
-    val csr = Output(UInt(12.W))
-    val isECALL = Output(Bool())
-    val isMRET = Output(Bool())
-    val csrOp = Output(Bool())
     //
     val regW = Output(Bool())
     val rd = Output(UInt(5.W))

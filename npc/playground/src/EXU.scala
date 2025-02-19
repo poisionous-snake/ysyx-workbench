@@ -99,7 +99,6 @@ class EXU extends Module {
   alu.io.alu_op := io.in.bits.aluOp
   alu.io.br_type := io.in.bits.brOp
   val isBranch = alu.io.Branch
-  io.out.bits.isBranch := isBranch 
   io.out.bits.aluRes := alu.io.result
 
   pctarget.io.i_pc := io.in.bits.pc
@@ -127,18 +126,13 @@ class EXU extends Module {
       )
     )
   io.pcSel := pcSel
-  
-  io.out.bits.data1 := io.in.bits.data1
+
   io.out.bits.data2 := io.in.bits.data2
   io.out.bits.needMem := io.in.bits.needMem
   io.out.bits.memW := io.in.bits.memW
   io.out.bits.stOp := io.in.bits.stOp
   io.out.bits.ldOp := io.in.bits.ldOp
   io.out.bits.wbSrc := io.in.bits.wbSrc
-  io.out.bits.isECALL := io.in.bits.isECALL
-  io.out.bits.isMRET := io.in.bits.isMRET
-  io.out.bits.csr := io.in.bits.csr
-  io.out.bits.csrOp := io.in.bits.csrOp
   io.out.bits.pc := io.in.bits.pc
   io.out.bits.regW := io.in.bits.regW
   io.out.bits.rd := io.in.bits.rd
