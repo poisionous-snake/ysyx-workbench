@@ -132,6 +132,6 @@ class WBU extends Module {
   )
   io.out.bits.regW := io.in.bits.regW
 
-  io.in.ready := true.B // TODO
-  io.out.valid := true.B
+  io.in.ready := !io.in.valid || io.out.fire
+  io.out.valid := io.in.valid
 }

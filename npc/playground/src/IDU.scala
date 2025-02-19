@@ -603,8 +603,8 @@ class IDU extends Module {
   io.out.bits.isJump := output.isJump
   io.out.bits.regW := output.regW
 
-  io.in.ready := true.B // TODO
-  io.out.valid := true.B
+  io.in.ready := !io.in.valid || io.out.fire
+  io.out.valid := io.in.valid
 
   // decoder trace
   val tracer = Module(new DecoderTracer)
