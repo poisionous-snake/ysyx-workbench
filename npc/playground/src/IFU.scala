@@ -149,14 +149,14 @@ class IFU extends Module {
 
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc
-  pc.io.stall := ~io.out.fire
+  pc.io.stall := ~io.out.fire // 
   io.out.bits.pc := pc.io.pc
 
   icache.io.axi <> io.axi
   icache.io.ready := io.out.ready
   icache.io.addr := pc.io.pc
   icache.io.fenceI := io.isFENCE_I
-  icache.io.addrValid := true.B
+  icache.io.addrValid := io.out.fire //
   io.out.bits.inst := icache.io.inst
 
   // val ifuTracer = Module(new IFUTracer)
