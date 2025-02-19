@@ -107,12 +107,12 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     Seq(
       s_idle -> Mux(
         io.addrValid && hit,
-        s_valid,
+        s_idle, //s_valid,
         Mux(io.addrValid, s_fetching, s_idle)
       ),
       s_fetching -> Mux(io.axi.arready, s_wait_data, s_fetching),
       // s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),
-      s_wait_data -> Mux(io.axi.rlast, s_valid, s_wait_data),
+      s_wait_data -> Mux(io.axi.rlast, s_idle, s_wait_data),
       s_valid -> s_idle // Didn't stay
     )
   )
