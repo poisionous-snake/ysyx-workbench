@@ -559,7 +559,7 @@ class IDU extends Module {
   regs.io.rs1 := rs1
   regs.io.rs2 := rs2
   regs.io.rd := io.rd
-  regs.io.rdwen := output.regW & io.rfWen
+  regs.io.rdwen := io.rfWen
   regs.io.WriteData := io.writeData 
   extend.io.ImmSrc := output.immOp
   extend.io.Imm := io.in.bits.inst(31, 7)
