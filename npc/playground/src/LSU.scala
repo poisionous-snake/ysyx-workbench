@@ -303,23 +303,23 @@ class LSU extends Module {
   io.axi.bready := false.B
 
   /*     000        001                010            011              100           101     */
-  val s_idle :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid :: s_fire :: Nil =
+  val s_idle :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid /*:: s_fire*/ :: Nil =
     Enum(6)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
       s_idle -> Mux(
         io.in.fire, 
-        Mux(io.in.bits.needMem, Mux(io.in.bits.memW, sw_wait_ready, sr_wait_ready), s_fire),
-        s_fire
+        Mux(io.in.bits.needMem, Mux(io.in.bits.memW, sw_wait_ready, sr_wait_ready), s_idle),
+        s_idle //s_fire
       ),
       /* read */
       sr_wait_ready -> Mux(io.axi.arready, sr_wait_valid, sr_wait_ready),
-      sr_wait_valid -> Mux(io.axi.rvalid, s_fire, sr_wait_valid),
+      sr_wait_valid -> Mux(io.axi.rvalid, s_idle, sr_wait_valid),
       /* write */
       sw_wait_ready -> Mux(io.axi.awready & io.axi.wvalid & io.axi.wready, sw_wait_valid, sw_wait_ready),
-      sw_wait_valid -> Mux(io.axi.bvalid, s_fire, sw_wait_valid),
-      s_fire -> Mux(io.out.fire, s_idle, s_fire) 
+      sw_wait_valid -> Mux(io.axi.bvalid, s_idle, sw_wait_valid)//,
+      // s_fire -> Mux(io.out.fire, s_idle, s_fire) 
     )
   )
 
@@ -404,8 +404,8 @@ class LSU extends Module {
   io.out.bits.aluRes := io.in.bits.aluRes
   io.out.bits.regW := io.in.bits.regW
 
-  io.in.ready := true.B // TODO
-  io.out.valid := false.B
+  io.in.ready := !io.in.valid || io.out.fire
+  io.out.valid := io.in.valid && (io.axi.rvalid || io.axi.bvalid)
 
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
