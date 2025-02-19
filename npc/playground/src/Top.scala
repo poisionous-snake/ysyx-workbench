@@ -150,6 +150,7 @@ class Top extends Module {
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
   idu.io.writeData := wbu.io.out.bits.wbRes
+  // idu.io.rd := wbu.io.out.bits.rd
   idu.io.rfWen := wbu.io.out.bits.regW
 
   wbu.io.out.ready := true.B
