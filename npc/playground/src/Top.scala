@@ -150,15 +150,15 @@ class Top extends Module {
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
-  idu.io.writeData := wbu.io.out.bits.wbRes
-  idu.io.rd := wbu.io.out.bits.rd
-  idu.io.rfWen := wbu.io.out.bits.regW
+  idu.io.writeData := wbu.io.wb.wbRes
+  idu.io.rd := wbu.io.wb.rd
+  idu.io.rfWen := wbu.io.wb.regW
 
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
   val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
-              conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
+              conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
   dontTouch(isRAW)
   val flushVec = Mux(redirect, "b111".U, 0.U)
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
@@ -168,5 +168,5 @@ class Top extends Module {
 
   idu.io.isRAW := isRAW
 
-  wbu.io.out.ready := true.B
+  // wbu.io.out.ready := true.B
 }
