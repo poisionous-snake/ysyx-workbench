@@ -302,6 +302,8 @@ class LSU extends Module {
   io.axi.rready := false.B
   io.axi.bready := false.B
 
+  val needMem = io.in.bits.needMem
+  val memW = io.in.bits.memW
   /*     000        001                010            011              100           101     */
   val s_idle :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid /*:: s_fire*/ :: Nil =
     Enum(5)
@@ -310,7 +312,7 @@ class LSU extends Module {
     List(
       s_idle -> Mux(
         io.in.fire, 
-        Mux(io.in.bits.needMem, Mux(io.in.bits.memW, sw_wait_ready, sr_wait_ready), s_idle),
+        Mux(needMem, Mux(memW, sw_wait_ready, sr_wait_ready), s_idle),
         s_idle //s_fire
       ),
       /* read */
@@ -405,7 +407,7 @@ class LSU extends Module {
   io.out.bits.regW := io.in.bits.regW
 
   io.in.ready := !io.in.valid || io.out.fire
-  val isRead = io.in.bits.needMem && ~io.in.bits.memW
+  val isRead = needMem && memW
   io.out.valid := (io.in.valid && ~needMem) || (io.in.valid && isRead && io.axi.rvalid) || (io.in.valid && memW && io.axi.bvalid)
 
   val lsuTracer = Module(new LSUTracer)
