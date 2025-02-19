@@ -134,4 +134,7 @@ class WBU extends Module {
 
   io.in.ready := !io.in.valid || io.out.fire
   io.out.valid := io.in.valid
+
+  val difftestCheckpoint = RegInit(false.B)
+  difftestCheckpoint := io.out.fire 
 }
