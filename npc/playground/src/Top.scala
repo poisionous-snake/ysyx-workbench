@@ -155,9 +155,9 @@ class Top extends Module {
 
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
-  val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd) ||
-              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd) ||
-              conflictWithStage(rs1, rs2, wbu.io.out.bits.rd)
+  val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
+              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
+              conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
   dontTouch(isRAW)
 
   wbu.io.out.ready := true.B
