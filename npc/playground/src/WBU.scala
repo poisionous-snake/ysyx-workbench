@@ -104,7 +104,7 @@ import chisel3.util._
 class WBU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new LSU2WBU))
-    val out = Decoupled(new WBU2)
+    val wb = new WriteBackIO
   })
   /*
     00 -> alu
@@ -113,7 +113,7 @@ class WBU extends Module {
     11 -> readdata from Mem
    */
   val snpc = io.in.bits.pc + 4.U
-  io.out.bits.wbRes := MuxLookup(io.in.bits.wbSrc, 0.U(32.W))(
+  io.wb.wbRes := MuxLookup(io.in.bits.wbSrc, 0.U(32.W))(
     Seq(
       0.U -> io.in.bits.aluRes,
       1.U -> snpc, 
@@ -121,11 +121,10 @@ class WBU extends Module {
       3.U -> io.in.bits.rdata
     )
   )
-  io.out.bits.regW := io.in.bits.regW
-  io.out.bits.rd := io.in.bits.rd
+  io.wb.regW := io.in.bits.regW
+  io.wb.rd := io.in.bits.rd
 
-  io.in.ready := !io.in.valid || io.out.fire
-  io.out.valid := io.in.valid
+  io.in.ready := true.B
 
   val difftestCheckpoint = RegInit(false.B)
   dontTouch(difftestCheckpoint)

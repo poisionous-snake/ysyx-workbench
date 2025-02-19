@@ -167,10 +167,6 @@ class Top extends Module {
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 
   idu.io.isRAW := isRAW
-  // when(isRAW){
-  //   ifu.io.out.ready := false.B
-  //   exu.io.in.valid := false.B
-  // }
 
   wbu.io.out.ready := true.B
 }

@@ -65,7 +65,7 @@ class LSU2WBU extends Bundle {
     val rd = Output(UInt(5.W))
 }
 
-class WBU2 extends Bundle {
+class WriteBackIO extends Bundle {
     // IDU
     val wbRes = Output(UInt(32.W))
     val regW = Output(Bool())
