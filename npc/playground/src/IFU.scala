@@ -153,6 +153,7 @@ class IFU extends Module {
   io.out.bits.pc := pc.io.pc
 
   icache.io.axi <> io.axi
+  icache.io.ready := io.out.ready
   icache.io.addr := pc.io.pc
   icache.io.fenceI := io.isFENCE_I
   icache.io.addrValid := true.B
