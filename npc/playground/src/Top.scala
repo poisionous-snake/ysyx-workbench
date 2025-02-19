@@ -131,7 +131,7 @@ class Top extends Module {
   val stub = Module(new DpicStub)
   val ifu = Module(new IFU)
   val idu = Module(new IDU)
-  val exu = Moduel(new EXU)
+  val exu = Module(new EXU)
   val lsu = Module(new LSU)
   val wbu = Module(new WBU)
   val arb = Module(new Arb)
