@@ -304,7 +304,7 @@ class LSU extends Module {
 
   /*     000        001                010            011              100           101     */
   val s_idle :: sr_wait_ready :: sr_wait_valid :: sw_wait_ready :: sw_wait_valid /*:: s_fire*/ :: Nil =
-    Enum(6)
+    Enum(5)
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
