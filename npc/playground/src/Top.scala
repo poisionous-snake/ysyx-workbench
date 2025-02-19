@@ -159,7 +159,7 @@ class Top extends Module {
   val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
-  
+  dontTouch(isRAW)
   val flushVec = Mux(redirect, "b111".U, 0.U)
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
@@ -168,7 +168,7 @@ class Top extends Module {
 
   when(isRAW){
     idu.io.out.ready := false.B 
-    // idu.io.in.valid := false.B
   }
+
   wbu.io.out.ready := true.B
 }
