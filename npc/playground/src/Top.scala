@@ -159,8 +159,8 @@ class Top extends Module {
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
   when(isRAW){
-    idu.io.in.ready := false.B
-    idu.io.out.valid := false.B
+    ifu.io.out.ready := false.B
+    exu.io.in.valid := false.B
   }
 
   wbu.io.out.ready := true.B
