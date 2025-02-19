@@ -94,8 +94,8 @@ class EXU extends Stage {
   val pctarget = Module(new PCTarget)
   val csr = Module(new CSR)
   
-  stage.rd := io.in.bits.rd
-  
+  rd := io.in.bits.rd
+
   alu.io.data1 := Mux(io.in.bits.aluSrc1, io.in.bits.pc, io.in.bits.data1)
   alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)
   alu.io.alu_op := io.in.bits.aluOp
