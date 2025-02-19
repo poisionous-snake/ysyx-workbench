@@ -154,7 +154,7 @@ class Top extends Module {
   idu.io.rd := wbu.io.wb.rd
   idu.io.rfWen := wbu.io.wb.regW
 
-  flushVec := Mux(redirect, "b1111".U, 0.U)
+  val flushVec = Mux(redirect, "b1111".U, 0.U)
 
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
@@ -162,7 +162,7 @@ class Top extends Module {
              (lsu.io.out.valid && conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) )||
               conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
   dontTouch(isRAW)
-  val flushVec = Mux(redirect, "b111".U, 0.U)
+  // val flushVec = Mux(redirect, "b111".U, 0.U)
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, flushVec(0))
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, flushVec(1))
