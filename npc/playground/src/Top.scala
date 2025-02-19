@@ -145,7 +145,8 @@ class Top extends Module {
   // PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, isRAW)
   // PipelineConnect(lsu.io.out, wbu.io.in, true.B, isRAW)
 
-  ifu.io.pcSel := exu.io.pcSel
+  val redirect = exu.io.pcSel
+  ifu.io.pcSel := redirect
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
@@ -158,14 +159,16 @@ class Top extends Module {
   val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
               conflictWithStage(rs1, rs2, wbu.io.out.bits.rd, wbu.io.out.bits.regW)
-  // when(isRAW){
-  //   ifu.io.out.ready := false.B
-  //   exu.io.in.valid := false.B
-  // }
+  
+  val flushVec = Mux(redirect, "b111".U, 0.U)
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, isRAW)
-  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, isRAW)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
+  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 
+  when(isRAW){
+    idu.io.out.ready := false.B 
+    // idu.io.in.valid := false.B
+  }
   wbu.io.out.ready := true.B
 }

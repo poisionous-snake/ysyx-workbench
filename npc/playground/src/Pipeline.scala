@@ -27,22 +27,3 @@ object conflictWithStage {
     (conflict(rs1, rd) || conflict(rs2, rd)) && regW
   }
 }
-// def pipelineConnect[T <: Data, T2 <: Data](prevOut: DecoupledIO[T],
-//   thisIn: DecoupledIO[T], thisOut: DecoupledIO[T2]) = {
-//     prevOut.ready := thisIn.ready
-//     thisIn.bits := RegEnable(prevOut.bits, prevOut.valid && thisIn.ready)
-//     thisIn.valid := ???
-//   }
-
-// object RAWDetection {
-//   def apply[T <: ]
-// }
-// class A extends Bundle{
-// def conflict(rs: UInt, rd: UInt) = (rs === rd)
-// def conflictWithStage[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
-//   conflict(rs1, stage.rd) || conflict(rs2, stage.rd)
-// }
-// val isRAW = conflictWithStage(IDU.rs1, IDU.rs2, EXU) ||
-//             conflictWithStage(IDU.rs1, IDU.rs2, LSU) ||
-//             conflictWithStage(IDU.rs1, IDU.rs2, WBU)
-// }
