@@ -142,7 +142,7 @@ class Top extends Module {
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
-  PipelineConnect(exu.io.out, lsu.io.in, wbu.io.out.fire, false.B)
+  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 
   ifu.io.pcSel := exu.io.pcSel
