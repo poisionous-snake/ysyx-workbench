@@ -310,11 +310,7 @@ class LSU extends Module {
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
-      s_idle -> Mux(
-        io.in.fire, 
-        Mux(needMem, Mux(memW, sw_wait_ready, sr_wait_ready), s_idle),
-        s_idle //s_fire
-      ),
+      s_idle -> Mux(needMem, Mux(memW, sw_wait_ready, sr_wait_ready), s_idle),    
       /* read */
       sr_wait_ready -> Mux(io.axi.arready, sr_wait_valid, sr_wait_ready),
       sr_wait_valid -> Mux(io.axi.rvalid, s_idle, sr_wait_valid),
