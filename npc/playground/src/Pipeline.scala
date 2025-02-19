@@ -23,7 +23,7 @@ object PipelineConnect {
 
 object conflictWithStage {
   def conflict(rs: UInt, rd: UInt) = (rs === rd && rd =/= 0.U)
-  def apply[T <: Data](rs1: UInt, rs2: UInt, rd: UInt, regW: Boolean) = {
+  def apply[T <: Data](rs1: UInt, rs2: UInt, rd: UInt, regW: Bool) = {
     (conflict(rs1, rd) || conflict(rs2, rd)) && regW
   }
 }
