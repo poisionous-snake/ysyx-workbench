@@ -597,7 +597,7 @@ class IDU extends Module {
 
   io.in.ready := !io.in.valid || io.out.fire
   io.out.valid := io.in.valid
-  io.out.valid := io.in.valid & ~io.stall
+ // io.out.valid := io.in.valid & ~io.stall
   // decoder trace
   val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock
