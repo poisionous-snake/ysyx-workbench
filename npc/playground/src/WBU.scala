@@ -121,9 +121,10 @@ class WBU extends Module {
       3.U -> io.in.bits.rdata
     )
   )
-  io.wb.regW := io.in.bits.regW
+  io.wb.regW := io.in.bits.regW && io.in.valid 
   io.wb.rd := io.in.bits.rd
 
+  //dontTouch(io.in.valid)
   io.in.ready := true.B
 
   val difftestCheckpoint = RegInit(false.B)
