@@ -24,9 +24,9 @@ object PipelineConnect {
   }
 }
 
-object RAWDetection {
+object conflictWithStage {
   def conflict(rs: UInt, rd: UInt) = (rs === rd)
-  def conflictWithStage[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
+  def apply[T <: Stage](rs1: UInt, rs2: UInt, stage: T) = {
     conflict(rs1, stage.rd) || conflict(rs2, stage.rd)
   }
 }
