@@ -420,10 +420,10 @@ class LSUTracer extends BlackBox with HasBlackBoxResource {
   addResource("./lsu-trace.sv")
 }
 
-package core
+// package core
 
-import chisel3._
-import chisel3.util._
+// import chisel3._
+// import chisel3.util._
 
 object InstType {
   val normal = 0.U(3.W)
