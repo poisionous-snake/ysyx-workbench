@@ -168,6 +168,7 @@ class Top extends Module {
 
   when(isRAW){
     idu.io.out.ready := false.B 
+    exu.io.in.valid := false.B
   }
 
   wbu.io.out.ready := true.B
