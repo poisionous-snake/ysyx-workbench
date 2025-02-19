@@ -146,7 +146,7 @@ class Top extends Module {
   // PipelineConnect(lsu.io.out, wbu.io.in, true.B, isRAW)
 
   val redirect = exu.io.pcSel
-  ifu.io.pcSel := redirect
+  ifu.io.pcSel := false.B // redirect
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
