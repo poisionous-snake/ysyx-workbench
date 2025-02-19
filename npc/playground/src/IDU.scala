@@ -377,6 +377,7 @@ class IDU extends Module {
     val isFENCE_I = Output(Bool())
     val writeData = Input(UInt(32.W))
     val rfWen = Input(Bool())
+    val rd = Input(UInt(5.W))
   })
   val regs = Module(new RegFile)
   val extend = Module(new Extend)
@@ -565,7 +566,7 @@ class IDU extends Module {
   val (rs1, rs2, rd) = (Mux(output.isLUI, 0.U, io.in.bits.inst(19, 15)), Mux(output.isLUI, 0.U, io.in.bits.inst(24, 20)), io.in.bits.inst(11, 7))
   regs.io.rs1 := rs1
   regs.io.rs2 := rs2
-  regs.io.rd := rd
+  regs.io.rd := io.rd
   regs.io.rdwen := output.regW & io.rfWen
   regs.io.WriteData := io.writeData 
   extend.io.ImmSrc := output.immOp
