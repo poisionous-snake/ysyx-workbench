@@ -129,5 +129,5 @@ class WBU extends Module {
 
   val difftestCheckpoint = RegInit(false.B)
   dontTouch(difftestCheckpoint)
-  // difftestCheckpoint := io.out.fire
+  difftestCheckpoint := io.in.valid
 }
