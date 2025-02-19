@@ -146,7 +146,7 @@ class Top extends Module {
   // PipelineConnect(lsu.io.out, wbu.io.in, true.B, isRAW)
 
   val redirect = exu.io.pcSel
-  ifu.io.pcSel := redirect
+  ifu.io.pcSel := false.B // redirect
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
@@ -164,8 +164,8 @@ class Top extends Module {
   dontTouch(isRAW)
   // val flushVec = Mux(redirect, "b111".U, 0.U)
 
-  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, flushVec(0))
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, flushVec(1))
+  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 
