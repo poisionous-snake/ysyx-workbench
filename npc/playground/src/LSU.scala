@@ -363,8 +363,8 @@ class LSU extends Module {
       2.U -> 0x01.U(8.W) // 0000 0001
     )
   )
-  val data = io.axi.rdata >> (addr << 3)
-  val rdata = RegEnable(data, io.axi.rvalid && state === sr_wait_valid)
+  val rdata = io.axi.rdata >> (addr << 3)
+  //val rdata = RegEnable(data, io.axi.rvalid && state === sr_wait_valid)
   io.out.bits.rdata := MuxLookup(io.in.bits.ldOp, "h0".U)(
     Seq(
       "b000".U -> rdata,
