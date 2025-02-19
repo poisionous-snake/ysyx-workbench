@@ -153,8 +153,8 @@ class Top extends Module {
   idu.io.rd := wbu.io.out.bits.rd
   idu.io.rfWen := wbu.io.out.bits.regW
 
-  val rs1 = idu.out.bits.rs1
-  val rs2 = idu.out.bits.rs2
+  val rs1 = idu.io.out.bits.rs1
+  val rs2 = idu.io.out.bits.rs2
   val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd) ||
               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd) ||
               conflictWithStage(rs1, rs2, wbu.io.out.bits.rd)

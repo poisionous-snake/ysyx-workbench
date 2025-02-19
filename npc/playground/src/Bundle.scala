@@ -75,5 +75,5 @@ class WBU2 extends Bundle {
     // IDU
     val wbRes = Output(UInt(32.W))
     val regW = Output(Bool())
-    val rd = Ouput(UInt(5.W))
+    val rd = Output(UInt(5.W))
 }
