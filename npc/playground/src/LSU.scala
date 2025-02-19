@@ -404,7 +404,7 @@ class LSU extends Module {
   io.out.bits.rd := io.in.bits.rd
 
   io.in.ready := !io.in.valid || io.out.fire
-  val isRead = needMem && memW
+  val isRead = needMem && ~memW
   io.out.valid :=  io.in.valid && (~needMem || (isRead && io.axi.rvalid) || (memW && io.axi.bvalid))
 
   val lsuTracer = Module(new LSUTracer)
