@@ -70,7 +70,7 @@ sealed class DataBundle(implicit val cacheConfig: CacheConfig)
 class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new AXI
-    val ready = Input(UInt(32.W))
+    val ready = Input(Bool())
     val inst = Output(UInt(32.W))
     val instValid = Output(Bool())
     val addr = Input(UInt(32.W))
