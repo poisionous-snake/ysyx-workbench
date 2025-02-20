@@ -72,10 +72,8 @@ static void execute(uint64_t n) {
     
 #ifdef DIFFTEST
     if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestCheckpoint){
-      printf("-------------------------\n");
       printf("Check after pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestPC);
       trace_and_difftest(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
-      printf("----------------------\n");
     }
 #endif
 
