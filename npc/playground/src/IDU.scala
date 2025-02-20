@@ -379,6 +379,7 @@ class IDU extends Module {
     val rfWen = Input(Bool())
     val rd = Input(UInt(5.W))
     val isRAW = Input(Bool())
+    val flush = Input(Bool())
   })
   val regs = Module(new RegFile)
   val extend = Module(new Extend)
@@ -597,7 +598,7 @@ class IDU extends Module {
   io.out.bits.regW := output.regW
 
   io.in.ready := !io.in.valid || io.out.fire
-  io.out.valid := io.in.valid && !io.isRAW // TODO
+  io.out.valid := io.in.valid && !io.isRAW && !io.flush// TODO
   
   // decoder trace
   val tracer = Module(new DecoderTracer)
