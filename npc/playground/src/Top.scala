@@ -167,7 +167,7 @@ class Top extends Module {
   // val flushVec = Mux(redirect, "b111".U, 0.U)
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, redirect)
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, redirect)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire,false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
 
