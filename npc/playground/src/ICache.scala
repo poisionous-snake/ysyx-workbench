@@ -100,6 +100,10 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     }
   // if miss, firstly load data into cache, next cycle visit cache and result into a hit.
   io.inst := cacheData
+
+  val refetch = RegInit(false.B)
+  when(io.pcSel) {refetch := true.B} 
+  when(io.axi.rlast){refetch := false.B}
   //    000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
@@ -112,10 +116,11 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
       ),
       s_fetching -> Mux(io.axi.arready, s_wait_data, s_fetching),
       // s_wait_data -> Mux(io.axi.rvalid, s_valid, s_wait_data),
-      s_wait_data -> Mux(io.axi.rlast, s_valid, s_wait_data),
+      s_wait_data -> Mux(io.axi.rlast, Mux(refetch, s_fetching, s_valid), s_wait_data),
       s_valid -> s_idle // Didn't stay
     )
   )
+
   // axi read signals
   io.axi.arvalid := state === s_fetching
   io.axi.araddr := Cat(io.addr(31, OffsetBits), Fill(OffsetBits, 0.U(1.W)))

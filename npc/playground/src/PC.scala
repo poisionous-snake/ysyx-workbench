@@ -7,6 +7,7 @@ class PCIO extends Bundle {
   val dnpc = Input(UInt(32.W))
   val pc = Output(UInt(32.W))
   val PCSrc = Input(Bool())
+  //val refetch = Ouput(Bool())
 }
 
 class PC extends Module {
@@ -20,6 +21,9 @@ class PC extends Module {
   }.otherwise {
     pcReg := pcReg
   }
-
+  // io.refetch := false.B
+  // when(io.PCSrc && io.dnpc =\= pcReg) {
+  //   io.refetch := true.B
+  // }
   io.pc := pcReg
 }
