@@ -16,11 +16,18 @@ class PC extends Module {
   val snpc = pcReg + 4.U
 
   /* multi-cycle */
-  when(~io.stall) {
-    pcReg := Mux(io.PCSrc, io.dnpc, snpc)
-  }.otherwise {
-    pcReg := pcReg
+  // when(~io.stall) {
+  //   pcReg := Mux(io.PCSrc, io.dnpc, snpc)
+  // }.otherwise {
+  //   pcReg := pcReg
+  // }
+  when(io.PCSrc){
+    pcReg := io.dnpc
   }
+  when(~io.stall){
+    pcReg := snpc
+  }
+
   // io.refetch := false.B
   // when(io.PCSrc && io.dnpc =\= pcReg) {
   //   io.refetch := true.B
