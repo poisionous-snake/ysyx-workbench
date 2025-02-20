@@ -127,6 +127,7 @@ class IFU extends Module {
     val pcSel     = Input(Bool())
     val isFENCE_I = Input(Bool())
     val dnpc      = Input(UInt(32.W))
+    val flush = Input(Bool())
   })
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
@@ -145,7 +146,7 @@ class IFU extends Module {
   val pc = Module(new PC)
   val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
 
-  io.out.valid := icache.io.instValid// && !io.flush
+  io.out.valid := icache.io.instValid && !io.flush
 
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc

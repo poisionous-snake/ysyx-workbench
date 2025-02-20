@@ -167,8 +167,8 @@ class Top extends Module {
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, redirect)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, redirect)
-  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, redirect)
-  PipelineConnect(lsu.io.out, wbu.io.in, true.B, redirect)
+  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
+  PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
 
   idu.io.isRAW := isRAW
 }
