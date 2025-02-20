@@ -88,6 +88,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
+  dontTouch(hit)
 
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
