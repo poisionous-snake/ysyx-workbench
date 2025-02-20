@@ -2,8 +2,8 @@
 #include <cpu/difftest.h>
 #include "../local-include/reg.h"
 
-#define CHECKPC if(ref_r->pc != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg){\
-  printf("difftest fail at pc, expect %#x got %#x\n", ref_r->pc, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);\
+#define CHECKPC if(ref_r->pc != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__npc){\
+  printf("difftest fail at pc, expect %#x got %#x\n", ref_r->pc, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__npc);\
   return false;\
 }
 
