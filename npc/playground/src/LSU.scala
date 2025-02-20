@@ -411,7 +411,7 @@ class LSU extends Module {
   io.out.bits.rd := io.in.bits.rd
   io.out.bits.npc := io.in.bits.npc
 
-  io.in.ready := !io.in.valid || io.out.fire
+  io.in.ready := state === s_idle//!io.in.valid || io.out.fire //TODO
   val isRead = needMem && ~memW
   io.out.valid :=  io.in.valid && (~needMem || (isRead && state === s_valid) || (memW && io.axi.bvalid))
 

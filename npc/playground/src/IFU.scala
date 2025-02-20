@@ -157,7 +157,7 @@ class IFU extends Module {
   icache.io.ready := io.out.ready
   icache.io.addr := pc.io.pc
   icache.io.fenceI := io.isFENCE_I
-  icache.io.addrValid := true.B // TODO
+  icache.io.addrValid := io.out.ready // TODO
   icache.io.refetch := io.pcSel
   io.out.bits.inst := icache.io.inst
 
