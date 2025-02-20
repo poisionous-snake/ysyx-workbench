@@ -155,7 +155,7 @@ class Top extends Module {
   idu.io.rfWen := wbu.io.wb.regW
 
   val flushVec = Mux(redirect, "b1111".U, 0.U)
-  idu.io.flush := redirect
+  //idu.io.flush := redirect
   ifu.io.flush := false.B//redirect
 
   val rs1 = idu.io.out.bits.rs1
@@ -167,7 +167,7 @@ class Top extends Module {
   // val flushVec = Mux(redirect, "b111".U, 0.U)
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, redirect)
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, redirect)//false.B)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire,false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
 
