@@ -310,7 +310,7 @@ class LSU extends Module {
   val state = RegInit(s_idle)
   state := MuxLookup(state, s_idle)(
     List(
-      s_idle -> Mux(needMem, Mux(memW, sw_wait_ready, sr_wait_ready), s_idle),    
+      s_idle -> Mux(needMem, Mux(memW, sw_wait_ready, sr_wait_ready), s_valid),    
       /* read */
       sr_wait_ready -> Mux(io.axi.arready, sr_wait_valid, sr_wait_ready),
       sr_wait_valid -> Mux(io.axi.rvalid, s_valid, sr_wait_valid),
@@ -407,7 +407,7 @@ class LSU extends Module {
 
   io.in.ready := !io.in.valid || io.out.fire
   val isRead = needMem && ~memW
-  io.out.valid :=  io.in.valid && (~needMem || (isRead && io.axi.rvalid) || (memW && io.axi.bvalid))
+  io.out.valid :=  io.in.valid && state === s_valid // (~needMem || (isRead && io.axi.rvalid) || (memW && io.axi.bvalid))
 
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
