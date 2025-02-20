@@ -601,7 +601,7 @@ class IDU extends Module {
   io.out.valid := io.in.valid && !io.flush// TODO
   
   when(io.isRAW) {
-    io.in.valid := false.B
+    io.in.ready := false.B
     io.out.valid := false.B
   }
   // decoder trace
