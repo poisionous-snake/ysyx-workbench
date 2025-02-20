@@ -597,9 +597,13 @@ class IDU extends Module {
   io.out.bits.isJump := output.isJump
   io.out.bits.regW := output.regW
 
-  io.in.ready := (!io.in.valid || io.out.fire) ||  io.flush //wait to be flushed // && !io.isRAW // TODO
-  io.out.valid := io.in.valid && !io.isRAW && !io.flush// TODO
+  io.in.ready := (!io.in.valid || io.out.fire) ||  io.flush  //wait to be flushed // && !io.isRAW // TODO
+  io.out.valid := io.in.valid && !io.flush// TODO
   
+  when(io.isRAW) {
+    io.in.valid := false.B
+    io.out.valid := false.B
+  }
   // decoder trace
   val tracer = Module(new DecoderTracer)
   tracer.io.clock := clock

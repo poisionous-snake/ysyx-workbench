@@ -146,7 +146,7 @@ class IFU extends Module {
   val pc = Module(new PC)
   val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
 
-  io.out.valid := icache.io.instValid && !io.flush // flush -> outvalid = false
+  io.out.valid := icache.io.instValid && !io.flush && !isRAW // flush -> outvalid = false
 
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc
