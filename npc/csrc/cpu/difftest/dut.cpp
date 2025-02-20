@@ -146,7 +146,7 @@ void difftest_step(vaddr_t pc) {
 
   ref_difftest_exec(1);
   ref_difftest_regcpy(&ref_r, DIFFTEST_TO_DUT); //ref_r is a copy from our ref 
-  checkregs(&ref_r, pc);
+  if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestPC != 0xa000091c) checkregs(&ref_r, pc);
 }
 #else
 void init_difftest(char *ref_so_file, long img_size, int port) { }

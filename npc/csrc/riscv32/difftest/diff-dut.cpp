@@ -35,19 +35,12 @@ bool isa_difftest_checkregs(CPU_state *ref_r, vaddr_t pc) {
   if(ref_r->gpr[13] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_13) { Log("a3:REF %0x, NPC %0x",ref_r->gpr[13],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_13); return false;}
   if(ref_r->gpr[14] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14) { Log("a4:REF %0x, NPC %0x",ref_r->gpr[14],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14); return false;}
   if(ref_r->gpr[15] != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15) { Log("a5:REF %0x, NPC %0x",ref_r->gpr[15],dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15); return false;}
-  // CHECKPC;
   // CHECKDIFF(mstatus);
   // CHECKDIFF(mcause);
   // CHECKDIFF(mepc);
   // CHECKDIFF(mtvec);
   return true;
 }
-
-// void diff_init(int img_size){
-//   ref_difftest_memcpy(CONFIG_MROM_BASE, mrom, CONFIG_MROM_SIZE, DIFFTEST_TO_REF);
-//   ref_difftest_memcpy(CONFIG_SRAM_BASE, sram, CONFIG_SRAM_SIZE , DIFFTEST_TO_REF);
-//   ref_difftest_memcpy(CONFIG_FLASH_BASE, flash, CONFIG_FLASH_SIZE, DIFFTEST_TO_REF);
-// }
 
 void isa_difftest_attach() {
 }
