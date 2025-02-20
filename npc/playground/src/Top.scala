@@ -155,7 +155,7 @@ class Top extends Module {
   idu.io.rfWen := wbu.io.wb.regW
 
   val flushVec = Mux(redirect, "b1111".U, 0.U)
-  //idu.io.flush := redirect
+  idu.io.flush := false.B // redirect
   ifu.io.flush := false.B//redirect
 
   val rs1 = idu.io.out.bits.rs1
