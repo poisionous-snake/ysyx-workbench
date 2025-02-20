@@ -119,7 +119,7 @@ void difftest_step(vaddr_t pc) {
   //   return;
   // }
 
-  if (0){//is_skip_ref) {//TODO
+  if (is_skip_ref) {//TODO
     // to skip the checking of an instruction, just copy the reg state to reference design
     printf("skip_ref\n");
     cpu.gpr[ 0] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_0 ;
@@ -138,10 +138,10 @@ void difftest_step(vaddr_t pc) {
     cpu.gpr[13] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_13;
     cpu.gpr[14] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_14;
     cpu.gpr[15] = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__idu__DOT__regs__DOT__regOfVec_15;
-    cpu.pc = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestPC;
+    // cpu.pc = dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestPC;
     ref_difftest_regcpy(&cpu, DIFFTEST_TO_REF);
     is_skip_ref = false;
-    return;
+    //return;
   }
 
   ref_difftest_exec(1);
