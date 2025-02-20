@@ -30,7 +30,7 @@ class Arb extends Module {
         Mux(
           io.lsu.arvalid,
           s_lsu_read,
-          Mux(io.ifu.arvalid, s_ifu_read, s_idle)
+          Mux(io.ifu.arvalid, s_ifu, s_idle)
         )
       ),
       s_ifu -> Mux(io.ifu.rlast, s_idle, s_ifu),
