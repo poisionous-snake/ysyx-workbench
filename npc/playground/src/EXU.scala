@@ -115,8 +115,7 @@ class EXU extends Module {
 
   val dnpcCSR = csr.io.o_CSR_dnpc
   val pcSel = isBranch | io.in.bits.isJump | io.in.bits.isECALL | io.in.bits.isMRET
-  io.dnpc := MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(
-      Seq(
+  val dnpc = MuxLookup(Cat(isBranch, io.in.bits.isJump, io.in.bits.isECALL | io.in.bits.isMRET), 0.U)(Seq(
         "b100".U -> pctarget.io.o_PCtarget,
         "b010".U -> alu.io.result,
         "b001".U -> dnpcCSR,
@@ -125,7 +124,10 @@ class EXU extends Module {
         "b111".U -> dnpcCSR
       )
     )
+  io.dnpc := dnpc
   io.pcSel := pcSel && io.in.valid 
+
+  io.out.bits.npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
 
   io.out.bits.data2 := io.in.bits.data2
   io.out.bits.needMem := io.in.bits.needMem

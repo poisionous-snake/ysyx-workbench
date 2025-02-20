@@ -52,6 +52,8 @@ class EXU2LSU extends Bundle {
     //
     val regW = Output(Bool())
     val rd = Output(UInt(5.W))
+    // debug
+    val npc = Output(UInt(32.W))
 }
 
 class LSU2WBU extends Bundle {
@@ -63,6 +65,8 @@ class LSU2WBU extends Bundle {
     //
     val regW = Output(Bool())
     val rd = Output(UInt(5.W))
+    // debug
+    val npc = Output(UInt(32.W))
 }
 
 class WriteBackIO extends Bundle {

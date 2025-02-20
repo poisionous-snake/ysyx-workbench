@@ -129,8 +129,11 @@ class WBU extends Module {
 
   val difftestCheckpoint = RegInit(false.B)
   val difftestPC = RegInit(0.U(32.W))
+  val npc = RegInit(0.U(32.W))
   dontTouch(difftestCheckpoint)
   dontTouch(difftestPC)
+  dontTouch(npc)
   difftestCheckpoint := io.in.valid
   difftestPC := io.in.bits.pc
+  npc := io.in.bits.npc
 }
