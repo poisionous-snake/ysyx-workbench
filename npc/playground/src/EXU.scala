@@ -125,7 +125,7 @@ class EXU extends Module {
         "b111".U -> dnpcCSR
       )
     )
-  io.pcSel := pcSel
+  io.pcSel := pcSel && io.in.valid 
 
   io.out.bits.data2 := io.in.bits.data2
   io.out.bits.needMem := io.in.bits.needMem
