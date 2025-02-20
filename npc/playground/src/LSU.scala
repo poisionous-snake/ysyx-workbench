@@ -315,7 +315,7 @@ class LSU extends Module {
       sr_wait_ready -> Mux(io.axi.arready, sr_wait_valid, sr_wait_ready),
       sr_wait_valid -> Mux(io.axi.rvalid, s_valid, sr_wait_valid),
       /* write */
-      sw_wait_ready -> Mux(io.axi.awready & io.axi.wvalid & io.axi.wready, sw_wait_valid, sw_wait_ready),
+      sw_wait_ready -> Mux(io.axi.awready & io.axi.wready, sw_wait_valid, sw_wait_ready),
       sw_wait_valid -> Mux(io.axi.bvalid, s_idle, sw_wait_valid),
       s_valid -> s_idle 
     )
