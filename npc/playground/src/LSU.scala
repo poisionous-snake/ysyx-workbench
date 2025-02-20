@@ -393,12 +393,12 @@ class LSU extends Module {
     addr(31, 24) === "b0010_0001".U || // VGA 0x2100_0000~0x211f_ffff
     addr(31, 12) === "b0001_0000_0000_0001_0001".U) // PS2 0x1001_1000~0x1001_1007
   dontTouch(isSkip)
-  skip.io.isSkip := isSkip
+  skip.io.isSkip := isSkip && needMem
   /* UART BUG FIX */
   when(addr(31, 4) === "b0001_0000_0000_0000_0000_0000_0000".U) {
     io.axi.wdata := Fill(4, io.in.bits.data2(7, 0))
   }
-  when(isSkip){
+  when(isSkip && needMem){
   printf("skip addr  = %x at pc = %x", addr, io.in.bits.pc)//TODO
   }
   io.out.bits.wbSrc := io.in.bits.wbSrc
