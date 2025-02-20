@@ -136,5 +136,4 @@ class WBU extends Module {
   difftestCheckpoint := io.in.valid
   difftestPC := io.in.bits.pc
   npc := io.in.bits.npc
-
 }
