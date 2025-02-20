@@ -399,7 +399,7 @@ class LSU extends Module {
     io.axi.wdata := Fill(4, io.in.bits.data2(7, 0))
   }
   when(isSkip && needMem){
-  printf("skip addr  = %x at pc = %x", addr, io.in.bits.pc)//TODO
+    printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc)//TODO
   }
   io.out.bits.wbSrc := io.in.bits.wbSrc
   io.out.bits.pc := io.in.bits.pc
