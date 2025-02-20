@@ -150,7 +150,7 @@ class IFU extends Module {
 
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc
-  pc.io.stall := ~io.out.fire // 
+  pc.io.stall := ~io.in.valid // ~io.out.fire // 
   io.out.bits.pc := pc.io.pc
 
   icache.io.axi <> io.axi
