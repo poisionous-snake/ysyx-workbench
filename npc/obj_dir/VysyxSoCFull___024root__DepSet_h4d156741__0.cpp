@@ -1823,8 +1823,9 @@ VL_INLINE_OPT void VysyxSoCFull___024root___nba_sequent__TOP__0(VysyxSoCFull___0
                                         (vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu_io_in_bits_r_aluRes 
                                          >> 0xcU)))))) 
                            & (~ (IData)(vlSelf->ysyxSoCFull__DOT__asic__DOT____Vcellinp__cpu__reset)))))) {
-        VL_FWRITEF(0x80000002U,"skip addr  = %x",32,
-                   vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu_io_in_bits_r_aluRes);
+        VL_FWRITEF(0x80000002U,"skip addr  = %x at pc = %x",
+                   32,vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu_io_in_bits_r_aluRes,
+                   32,vlSelf->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__lsu_io_in_bits_r_pc);
         if (0x80000002U) { VL_FFLUSH_I(0x80000002U); }
     }
     if (VL_UNLIKELY((1U & ((~ (IData)(vlSelf->reset)) 
