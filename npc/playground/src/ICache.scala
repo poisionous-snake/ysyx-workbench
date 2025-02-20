@@ -76,6 +76,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val addr = Input(UInt(32.W))
     val addrValid = Input(Bool())
     val fenceI = Input(Bool())
+    val refetch = Input(Bool())
   })
   io.axi := DontCare // walk around
   val addr = io.addr.asTypeOf(addrBundle)
@@ -102,7 +103,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.inst := cacheData
 
   val refetch = RegInit(false.B)
-  when(io.pcSel) {refetch := true.B} 
+  when(io.refetch) {refetch := true.B} 
   when(io.axi.rlast){refetch := false.B}
   //    000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
