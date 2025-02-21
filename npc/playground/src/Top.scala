@@ -162,9 +162,23 @@ class Top extends Module {
 
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
-  val isRAW =( conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)) ||
-              ( conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) )||
-              conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
+
+  val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
+  val isRAW = Wire(Bool())
+  when(idu.io.out.valid && idu.out.bits.regW){
+    scoreboard(idu.out.bits.rd) := true.B 
+  }
+  when(wbu.io.wb.regW){
+    scoreboard(wbu.io.wb.rd) := false.B 
+  }
+  // when()
+  when(idu.io.out.valid && (scoreboard(rs1) || scoreboard(rs2))){
+    isRAW = true.B
+  }
+  
+  // val isRAW =( conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)) ||
+  //             ( conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) )||
+  //             conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
   dontTouch(isRAW)
   // val flushVec = Mux(redirect, "b111".U, 0.U)
 
