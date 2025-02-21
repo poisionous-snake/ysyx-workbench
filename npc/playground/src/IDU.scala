@@ -378,7 +378,7 @@ class IDU extends Module {
     val writeData = Input(UInt(32.W))
     val rfWen = Input(Bool())
     val rd = Input(UInt(5.W))
-    // val isRAW = Input(Bool())
+    val isRAW = Input(Bool())
     val flush = Input(Bool())
   })
   val regs = Module(new RegFile)
@@ -597,17 +597,17 @@ class IDU extends Module {
   io.out.bits.isJump := output.isJump
   io.out.bits.regW := output.regW
 
-  val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
-  val isRAW = Wire(Bool())
-  isRAW := scoreboard(rs1) || scoreboard(rs2)
-  when(output.regW  && rd =/= rs1 && rd =/= rs2){
-    scoreboard(rd) := true.B
-  }
-  when(io.regW) { scoreboard(io.rd) := false.B }
-  dontTouch(isRAW)
+  // val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
+  // val isRAW = Wire(Bool())
+  // isRAW := scoreboard(rs1) || scoreboard(rs2)
+  // when(output.regW  && rd =/= rs1 && rd =/= rs2){
+  //   scoreboard(rd) := true.B
+  // }
+  // when(io.regW) { scoreboard(io.rd) := false.B }
+  // dontTouch(isRAW)
 
-  io.in.ready := (!io.in.valid || io.out.fire) && !isRAW // TODO
-  io.out.valid := io.in.valid && !io.flush && !isRAW // TODO
+  io.in.ready := (!io.in.valid || io.out.fire) && !io.isRAW // TODO
+  io.out.valid := io.in.valid && !io.flush && !io.isRAW // TODO
   
   // decoder trace
   val tracer = Module(new DecoderTracer)
