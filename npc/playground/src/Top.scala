@@ -150,27 +150,29 @@ class Top extends Module {
 
   idu.io.flush := redirect
   ifu.io.flush := redirect
+  // idu.io.flush := redirect
+  // ifu.io.flush := redirect
 
-  val rs1 = idu.io.out.bits.rs1
-  val rs2 = idu.io.out.bits.rs2
+  // val rs1 = idu.io.out.bits.rs1
+  // val rs2 = idu.io.out.bits.rs2
 
-  val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
-  val isRAW = Wire(Bool())
-  isRAW := scoreboard(rs1) || scoreboard(rs2)
-  when(idu.io.out.bits.regW  && idu.io.out.bits.rd =/= rs1 && idu.io.out.bits.rd =/= rs2){
-    scoreboard(idu.io.out.bits.rd) := true.B
-  }
-  when(wbu.io.wb.regW) { scoreboard(wbu.io.wb.rd) := false.B }
+  // val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
+  // val isRAW = Wire(Bool())
+  // isRAW := scoreboard(rs1) || scoreboard(rs2)
+  // when(idu.io.out.bits.regW  && idu.io.out.bits.rd =/= rs1 && idu.io.out.bits.rd =/= rs2){
+  //   scoreboard(idu.io.out.bits.rd) := true.B
+  // }
+  // when(wbu.io.wb.regW) { scoreboard(wbu.io.wb.rd) := false.B }
   
-  // val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
-  //             conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
-  //             conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
-  dontTouch(isRAW)
+  // // val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
+  // //             conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
+  // //             conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
+  // dontTouch(isRAW)
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
 
-  idu.io.isRAW := isRAW
+  // idu.io.isRAW := isRAW
 }
