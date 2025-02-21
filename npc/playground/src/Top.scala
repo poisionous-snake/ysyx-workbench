@@ -165,15 +165,9 @@ class Top extends Module {
 
   val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
   val isRAW = Wire(Bool())
-  isRAW := idu.io.out.valid && (scoreboard(rs1) || scoreboard(rs2))
-scoreboard(idu.io.out.bits.rd) := idu.io.out.valid && idu.io.out.bits.regW
-
-    scoreboard(wbu.io.wb.rd) := wbu.io.wb.regW 
-
-  // // when()
-  // when(idu.io.out.valid && (scoreboard(rs1) || scoreboard(rs2))){
-  //   isRAW := true.B
-  // }
+  isRAW := scoreboard(rs1) || scoreboard(rs2)
+  scoreboard(idu.io.out.bits.rd) := idu.io.out.bits.regW
+  when(wbu.io.wb.regW) { scoreboard(wbu.io.wb.rd) := false.B }
   
   // val isRAW =( conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)) ||
   //             ( conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) )||
