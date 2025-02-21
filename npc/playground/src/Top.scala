@@ -139,12 +139,6 @@ class Top extends Module {
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
   arb.io.out <> io.master
-
-  // PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
-  // PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, isRAW)
-  // PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, isRAW)
-  // PipelineConnect(lsu.io.out, wbu.io.in, true.B, isRAW)
-
   val redirect = exu.io.pcSel 
   ifu.io.pcSel := redirect
   ifu.io.dnpc := exu.io.dnpc
@@ -154,9 +148,6 @@ class Top extends Module {
   idu.io.rd := wbu.io.wb.rd
   idu.io.rfWen := wbu.io.wb.regW
 
-  // val flushVec = Mux(redirect, "b1111".U, 0.U)
-  //  idu.io.flush := false.B // redirect
-  //  ifu.io.flush := false.B // redirect
   idu.io.flush := redirect
   ifu.io.flush := redirect
 
@@ -166,17 +157,16 @@ class Top extends Module {
   val scoreboard = RegInit(VecInit(Seq.fill(32)(false.B)))
   val isRAW = Wire(Bool())
   isRAW := scoreboard(rs1) || scoreboard(rs2)
-  scoreboard(idu.io.out.bits.rd) := idu.io.out.bits.regW
+  when(ifu.io.out.fire) { scoreboard(idu.io.out.bits.rd) := idu.io.out.bits.regW }
   when(wbu.io.wb.regW) { scoreboard(wbu.io.wb.rd) := false.B }
   
-  // val isRAW =( conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)) ||
-  //             ( conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) )||
+  // val isRAW = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
+  //             conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
   //             conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
   dontTouch(isRAW)
-  // val flushVec = Mux(redirect, "b111".U, 0.U)
 
-  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)//redirect)//redirect)
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)//redirect)
+  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
 
