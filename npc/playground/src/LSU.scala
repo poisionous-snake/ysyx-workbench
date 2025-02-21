@@ -394,7 +394,7 @@ class LSU extends Module {
     addr(31, 12) === "b0001_0000_0000_0001_0001".U) // PS2 0x1001_1000~0x1001_1007
   dontTouch(isSkip)
   when(isSkip && needMem){
-    printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) //TODO
+    printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) // TODO
   }
   skip.io.isSkip := isSkip && needMem
 
@@ -411,7 +411,7 @@ class LSU extends Module {
   io.out.bits.rd := io.in.bits.rd
   io.out.bits.npc := io.in.bits.npc
 
-  io.in.ready := !io.in.valid || io.out.fire //!io.in.valid || io.out.fire //TODOstate === s_idle //
+  io.in.ready := !io.in.valid || io.out.fire // TODO
   val isRead = needMem && ~memW
   io.out.valid :=  io.in.valid && (~needMem || (isRead && state === s_valid) || (memW && io.axi.bvalid))
 
