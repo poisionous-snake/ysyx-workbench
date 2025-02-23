@@ -1,7 +1,7 @@
 include $(AM_HOME)/scripts/isa/riscv.mk
 include $(AM_HOME)/scripts/platform/ysyxSoC.mk
 COMMON_CFLAGS += -march=rv32e_zicsr -mabi=ilp32e  # overwrite
-LDFLAGS       += -melf32lriscv                    # overwrite
+LDFLAGS       += -melf32lriscv --print-map        # overwrite
 
 NPCFLAGS += -b --diff=$(NEMU_HOME)/build/riscv32-nemu-interpreter-so --elf=$(IMAGE).elf  
 

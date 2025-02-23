@@ -51,13 +51,26 @@ Area heap = RANGE(&_heap_start, &_heap_end);
 static const char mainargs[] = MAINARGS;
 
 void putch(char ch){
-  // while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0) ;
-  // outb(SERIAL_PORT, ch);
+  while ((inb(SERIAL_PORT+0x5) & (0x1 << 5)) == 0x0) ;
+  outb(SERIAL_PORT, ch);
 }
 
-void halt(int code){
-  asm volatile("mv a0, %0; ebreak" : : "r"(code));
-  // should not reach here
+// void halt(int code){
+//   asm volatile("mv a0, %0; ebreak" : : "r"(code));
+//   // should not reach here
+//   while (1);
+// }
+
+void halt(int code) {
+  // code=1;
+  // 将code加载到寄存器a0中，然后执行ebreak
+  __asm__ volatile(
+      "mv a0, %0\n" // 将code加载到a0寄存器
+      "ebreak\n"    // 触发ebreak指令
+      :             // 没有输出操作数
+      : "r"(code)  // 输入操作数，将code传递给寄存器a0
+      : "a0"        // 告诉编译器a0寄存器将被修改
+  );
   while (1);
 }
 
@@ -87,8 +100,8 @@ void init_uart(){
 }
 
 void _trm_init(){
-  // init_uart();
-  // welcome();
+  init_uart();
+  welcome();
   int ret = main(mainargs);
   halt(ret);
 }
