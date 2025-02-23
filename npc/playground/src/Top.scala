@@ -161,9 +161,10 @@ class Top extends Module {
   dontTouch(isRAW)
   val valid = RegNext(ifu.io.out.fire)
   isRAW := scoreboard(rs1) || scoreboard(rs2)
-  when(idu.io.out.bits.regW) {// && idu.io.out.bits.rd =/= rs1 && idu.io.out.bits.rd =/= rs2 && valid){
+  when(idu.io.out.bits.regW && valid) {// && idu.io.out.bits.rd =/= rs1 && idu.io.out.bits.rd =/= rs2 && valid){
     scoreboard(idu.io.out.bits.rd) := true.B
   }
+  // if()
   when(wbu.io.wb.regW) { scoreboard(wbu.io.wb.rd) := false.B }
   idu.io.isRAW := isRAW
 

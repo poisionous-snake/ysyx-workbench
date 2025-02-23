@@ -605,7 +605,7 @@ class IDU extends Module {
   // }
   // when(io.regW) { scoreboard(io.rd) := false.B }
   // dontTouch(isRAW)
-
+  // val fakeRAW 
   io.in.ready := (!io.in.valid || io.out.fire) && !io.isRAW // TODO
   io.out.valid := io.in.valid && !io.flush && !io.isRAW // TODO
   
