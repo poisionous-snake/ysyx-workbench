@@ -416,7 +416,7 @@ class LSU extends Module {
   io.out.valid :=  io.in.valid && (~needMem || (isRead && state === s_valid) || (memW && io.axi.bvalid))
 
   when(state === sw_wait_ready || state ===  sw_wait_valid) {
-    printf("write addr = 0xf000000, write data = %x\n", io.in.bits.data2);
+    printf("write addr = %x, write data = %x\n", addr, io.in.bits.data2)
   }
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
