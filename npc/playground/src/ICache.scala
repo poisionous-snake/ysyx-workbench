@@ -130,7 +130,6 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi.rready := true.B
   // burst signals
   io.axi.arlen := (LineBeats - 1).asUInt // Burst_Length = AxLEN[7:0] + 1
-  io.axi.arsize := "b010".U // 4-byte
   io.axi.arburst := "b01".U // INCR
 
   // save addr info for burst transation
