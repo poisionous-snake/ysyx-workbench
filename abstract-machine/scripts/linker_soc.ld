@@ -30,7 +30,7 @@ SECTIONS {
     _ssbl_section_start = .;
     *(.ssbl)
     _ssbl_section_end = .;
-  } > sram AT > flash : ssbl
+  } > mrom AT > flash : ssbl
   /* text段，ssbl复制的起点 */
   _text_section_src = LOADADDR(.text);
   .text : ALIGN(4) {
