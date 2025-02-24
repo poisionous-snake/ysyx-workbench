@@ -173,8 +173,8 @@ class Top extends Module {
   // val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && exu.io.out.valid) ||
   //              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && lsu.io.out.valid) ||
   //              conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) // && valid
-  val conflict1 = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, Mux(exu.io.out.fire, false.B, exu.io.out.bits.regW))
-  val conflict2 = conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, Mux(lsu.io.out.fire, false.B, lsu.io.out.bits.regW))
+  val conflict1 = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)
+  val conflict2 = conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
   val conflict3 = conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
   dontTouch(conflict1)
   dontTouch(conflict2)
@@ -195,6 +195,12 @@ class Top extends Module {
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B)
 
+  // val reg1 = RegInit(false.B)
+  // val reg2 = RegInit(false.B)
+  // when(exu.io.out.fire) {
+  //   reg1 = false.B
+  // }
+  // when(exu.io.in.valid)
   // when(lsu.io.out.fire){
   //   //isRAW := false.B
   //   lsu.io.out.bits.regW := false.B

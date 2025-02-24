@@ -3,6 +3,11 @@ package core
 import chisel3._
 import chisel3.util._
 
+class MyBundle[T <: Data] extends Bundle {
+//   val bits = gen
+  val regW = Output(Bool()) // 假设 regW 是一个 8 位的 UInt
+}
+
 class IFU2IDU extends Bundle {
     val inst = Output(UInt(32.W))
     val pc = Input(UInt(32.W))
@@ -37,7 +42,7 @@ class IDU2EXU extends Bundle {
     val rd = Output(UInt(5.W))
 }
 
-class EXU2LSU extends Bundle {
+class EXU2LSU extends MyBundle {
     // LSU
     val data2 = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
@@ -50,20 +55,20 @@ class EXU2LSU extends Bundle {
     val pc = Output(UInt(32.W))
     val wbSrc = Output(UInt(2.W))
     //
-    val regW = Output(Bool())
+    //val regW = Output(Bool())
     val rd = Output(UInt(5.W))
     // debug
     val npc = Output(UInt(32.W))
 }
 
-class LSU2WBU extends Bundle {
+class LSU2WBU extends MyBundle {
     val wbSrc = Output(UInt(2.W))
     val dataCSR = Output(UInt(32.W))
     val rdata = Output(UInt(32.W))
     val pc = Output(UInt(32.W))
     val aluRes = Output(UInt(32.W))
     //
-    val regW = Output(Bool())
+    //val regW = Output(Bool())
     val rd = Output(UInt(5.W))
     // debug
     val npc = Output(UInt(32.W))
