@@ -195,11 +195,11 @@ class Top extends Module {
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B)
 
-  when(io.lsu.out.fire){
+  when(lsu.io.out.fire){
     //isRAW := false.B
     lsu.io.out.bits.regW := false.B
   }
-  when(io.exu.io.out.fire) {
+  when(exu.io.out.fire) {
     exu.io.out.bits.regW := false.B
   }
 
