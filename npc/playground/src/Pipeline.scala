@@ -17,6 +17,7 @@ object PipelineConnect {
       s_idle -> Mux(left.valid && right.ready, s_in, s_idle),
       s_in -> Mux(rightOutFire, s_idle, s_in)
     ))
+    right.bits := reg
     when(state === s_in) {
       right.bits := reg
     }.otherwise{
