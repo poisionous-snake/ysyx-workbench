@@ -9,7 +9,7 @@ object PipelineConnect {
     right: DecoupledIO[T],
     rightOutFire: Bool,
   ) = {
-    val s_idle :: s_in  :: Nil = Enum(3)
+    val s_idle :: s_in  :: Nil = Enum(2)
     val state = RegInit(s_idle)
 
     val reg = RegEnable(left.bits, left.valid && right.ready)
