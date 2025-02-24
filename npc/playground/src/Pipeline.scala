@@ -21,9 +21,9 @@ object PipelineConnect {
       right.bits := reg
     }.otherwise{
       //right.bits := 0.U.asTypeOf(right.bits)
-      when(right.bits.isInstanceOf[LSU2WBU]) {
+      when(right.bits.isInstanceOf[LSU2WBU].asBool) {
         right.bits.asInstanceOf[LSU2WBU].regW := false.B
-      }.elsewhen(right.bits.isInstanceOf[EXU2LSU]) {
+      }.elsewhen(right.bits.isInstanceOf[EXU2LSU].asBool) {
         right.bits.asInstanceOf[EXU2LSU].regW := false.B
       }
     }
