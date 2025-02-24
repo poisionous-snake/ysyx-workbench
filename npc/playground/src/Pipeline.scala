@@ -6,13 +6,13 @@ import chisel3.util._
 object PipelineConnect {
   def apply[T <: Data](
     left: DecoupledIO[T],
-    right: DecoupledIO[MyBundle[T]],
+    right: DecoupledIO[T],
     rightOutFire: Bool,
   ) = {
     val valid = RegInit(false.B)
     when(rightOutFire) { 
       valid := false.B 
-      right.bits.regW := 0.U
+      right.bits := RegInit(0.U.asTypeOf(right.bits))
     } // already excepted, right.valid := false
     when(left.valid && right.ready) { valid := true.B } // in.fire
  
