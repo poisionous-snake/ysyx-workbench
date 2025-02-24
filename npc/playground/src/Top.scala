@@ -160,12 +160,12 @@ class Top extends Module {
   dontTouch(isRAW)
   isRAW := scoreboard(rs1).orR || scoreboard(rs2).orR
   when(idu.io.out.bits.regW && valid) {
-    // scoreboard(idu.io.out.bits.rd) := true.B
-    scoreboard(idu.io.out.bits.rd) := scoreboard(idu.io.out.bits.rd) + 1.U
+    scoreboard(idu.io.out.bits.rd) := true.B
+    // scoreboard(idu.io.out.bits.rd) := scoreboard(idu.io.out.bits.rd) + 1.U
   }
   when(wbu.io.wb.regW) { 
-    // scoreboard(wbu.io.wb.rd) := false.B 
-    scoreboard(wbu.io.wb.rd) := scoreboard(wbu.io.wb.rd) - 1.U
+    scoreboard(wbu.io.wb.rd) := false.B 
+    // scoreboard(wbu.io.wb.rd) := scoreboard(wbu.io.wb.rd) - 1.U
   }
   idu.io.isRAW := isRAW
 
