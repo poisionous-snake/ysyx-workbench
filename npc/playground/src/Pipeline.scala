@@ -21,10 +21,15 @@ object PipelineConnect {
       right.bits := reg
     }.otherwise{
       //right.bits := 0.U.asTypeOf(right.bits)
-      when(right.bits.isInstanceOf[LSU2WBU].asBool) {
-        right.bits.asInstanceOf[LSU2WBU].regW := false.B
-      }.elsewhen(right.bits.isInstanceOf[EXU2LSU].asBool) {
-        right.bits.asInstanceOf[EXU2LSU].regW := false.B
+      // when(right.bits.isInstanceOf[LSU2WBU].asBool) {
+      //   right.bits.asInstanceOf[LSU2WBU].regW := false.B
+      // }.elsewhen(right.bits.isInstanceOf[EXU2LSU].asBool) {
+      //   right.bits.asInstanceOf[EXU2LSU].regW := false.B
+      // }
+       right.bits match {
+        case b: EXU2LSU => b.regW := false.B
+        case b: LSU2WBU => b.regW := false.B
+        case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
       }
     }
 
