@@ -125,17 +125,17 @@ class EXU extends Module {
         "b111".U -> dnpcCSR
       )
     )
-  // io.dnpc := dnpc
-  // io.pcSel := pcSel && io.in.valid 
+  io.dnpc := dnpc
+  io.pcSel := pcSel && io.in.valid 
 
-  val npc = RegInit(0.U(32.W))
-  val pcSelReg  = RegInit(0.U(32.W))
-  when(io.in.valid){
-    npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
-    pcSelReg := pcSel
-  }
-  io.dnpc := npc
-  io.pcSel := pcSelReg 
+  // val npc = RegInit(0.U(32.W))
+  // val pcSelReg  = RegInit(0.U(32.W))
+  // when(io.in.valid){
+  //   npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
+  //   pcSelReg := pcSel
+  // }
+  // io.dnpc := npc
+  // io.pcSel := pcSelReg 
 
 
   io.out.bits.npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
