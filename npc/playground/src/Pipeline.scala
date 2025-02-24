@@ -13,11 +13,11 @@ object PipelineConnect {
     val state = RegInit(s_idle)
 
     val reg = RegEnable(left.bits, left.valid && right.ready)
-    state := MuxLookup(state, s_idle)(
+    state := MuxLookup(state, s_idle)(Seq(
       s_idle -> Mux(left.valid && right.ready, s_in, s_idle),
       s_in -> Mux(rightOutFire, s_idle, s_in)
       // s_out -> 
-    )
+    ))
     when(state === s_in) {
       right.bits := reg
     }.otherwise{
