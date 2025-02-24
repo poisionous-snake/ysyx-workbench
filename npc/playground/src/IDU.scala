@@ -616,7 +616,7 @@ class IDU extends Module {
   tracer.io.MemR := output.needMem & ~output.memW
   tracer.io.MemW := output.memW 
   tracer.io.calculate := ~(output.isECALL | output.isMRET | (output.wbSrc === "b10".U)) & ~output.needMem & output.brOp === "b111".U & ~output.isJump
-  tracer.io.csr := output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt // currenly okay: csrrw csrrs
+  tracer.io.csr := output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt // okay for: csrrw csrrs
   tracer.io.J := output.isJump // pc_sel
   tracer.io.B := output.brOp =/= "b111".U // br_type
 }
