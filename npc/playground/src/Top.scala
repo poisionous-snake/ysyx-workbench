@@ -150,12 +150,13 @@ class Top extends Module {
 
   idu.io.flush := redirect
   ifu.io.flush := redirect
-  
+
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
 
   val scoreboard = RegInit(VecInit(Seq.fill(32)(0.U(2.W))))
   val isRAW = Wire(Bool())
+  val valid = RegNext(ifu.io.out.fire)
   dontTouch(isRAW)
   isRAW := scoreboard(rs1).orR || scoreboard(rs2).orR
   when(idu.io.out.bits.regW && valid) {
