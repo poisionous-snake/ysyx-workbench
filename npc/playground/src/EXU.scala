@@ -131,7 +131,7 @@ class EXU extends Module {
   val npc = RegInit(0.U(32.W))
   val pcSelReg  = RegInit(0.U(32.W))
   when(io.in.valid){
-    npc = Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
+    npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
     pcSelReg := pcSel
   }
   io.dnpc := npc
