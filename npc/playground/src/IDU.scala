@@ -608,6 +608,9 @@ class IDU extends Module {
   // val fakeRAW 
   io.in.ready := (!io.in.valid || io.out.fire) && !io.isRAW // TODO
   io.out.valid := io.in.valid && !io.flush && !io.isRAW // TODO
+  // when(io.isRAW){
+  //   io.out.bits.regW := false.B
+  // }
   
   // decoder trace
   val tracer = Module(new DecoderTracer)

@@ -183,8 +183,21 @@ class Top extends Module {
   dontTouch(isRAW)
   idu.io.isRAW := isRAW
 
+  // when(io.lsu.out.fire){
+
+  // }
+  // when(io.exu.io.out.fire) {
+
+  // }
+
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, false.B)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
+
+  // PipelineConnect(ifu.io.out, idu.io.in, idu.io.out)
+  // PipelineConnect(idu.io.out, exu.io.in, exu.io.out)
+  // PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out)
+  // PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
+
 }

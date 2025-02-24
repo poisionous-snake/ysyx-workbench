@@ -8,17 +8,33 @@ object PipelineConnect {
     left: DecoupledIO[T],
     right: DecoupledIO[T],
     rightOutFire: Bool,
-    isFlush: Bool
   ) = {
     val valid = RegInit(false.B)
-    when(rightOutFire) { valid := false.B } // already excepted, right.valid := false
+    when(rightOutFire) { 
+      valid := false.B 
+      right.bits := 0.U
+    } // already excepted, right.valid := false
     when(left.valid && right.ready) { valid := true.B } // in.fire
     when(isFlush) { valid := false.B }
 
     left.ready := right.ready
     right.bits := RegEnable(left.bits, left.valid && right.ready) // in.fire
-    right.valid := valid && !isFlush
+    
+    right.valid := valid
   }
+  // def apply[T <: Data, T2 <: Data](
+  //   prevOut: DecoupledIO[T], // left 
+  //   thisIn: DecoupledIO[T], // right
+  //   thisOut: DecoupledIO[T2]
+  // ) = {
+  //   val valid = RegInit(false.B)
+  //   when(thisIn.out.fire) { valid := false.B }
+  //   when(prevOut.valid && thisIn.ready) { valid := true.B } // in.fire
+  //   prevOut.ready := thisIn.ready
+  //   thisIn.bits := RegEnable(prevOut.bits, prevOut.valid && thisIn.ready)
+  //   when(thisOut.out.fire) { thisIn.out.bits.regW := false.B } // TODO
+  //   thisIn.valid := valid
+  // }
 }
 
 object conflictWithStage {
