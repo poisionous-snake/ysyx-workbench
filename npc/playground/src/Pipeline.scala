@@ -9,15 +9,32 @@ object PipelineConnect {
     right: DecoupledIO[T],
     rightOutFire: Bool,
   ) = {
+    val s_idle :: s_in  :: Nil = Enum(3)
+    val state = RegInit(s_idle)
+
+    val reg = RegEnable(left.bits, left.valid && right.ready)
+    state := MuxLookup(state, s_idle)(
+      s_idle -> Mux(left.valid && right.ready, s_in, s_idle),
+      s_in -> Mux(rightOutFire, s_idle, s_in)
+      // s_out -> 
+    )
+    when(state === s_in) {
+      right.bits := reg
+    }.otherwise{
+      right.bits := 0.U.asTypeOf(right.bits)
+    }
+    // when(state === s_idle) {
+    //   right.bits := 0.U.asTypeOf(right.bits)
+    // }
     val valid = RegInit(false.B)
     when(rightOutFire) { 
       valid := false.B 
-      right.bits := RegInit(0.U.asTypeOf(right.bits))
+      //right.bits := RegInit(0.U.asTypeOf(right.bits))
     } // already excepted, right.valid := false
     when(left.valid && right.ready) { valid := true.B } // in.fire
  
     left.ready := right.ready
-    right.bits := RegEnable(left.bits, left.valid && right.ready) // in.fire
+    //right.bits := RegEnable(left.bits, left.valid && right.ready) // in.fire
     
     right.valid := valid
   }
