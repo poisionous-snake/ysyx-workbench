@@ -170,11 +170,11 @@ class Top extends Module {
   // idu.io.isRAW := isRAW
 
   val valid = RegNext(ifu.io.out.fire)
-  val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && exu.io.out.valid) ||
-               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && lsu.io.out.valid) ||
-               conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) // && valid
-  val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && (idu.io.out.valid || idu.io.in.valid)) ||
-               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && (idu.io.out.vaild || idu.io.in.valid)) ||
+  // val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && exu.io.out.valid) ||
+  //              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && lsu.io.out.valid) ||
+  //              conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) // && valid
+  val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && (exu.io.out.valid || idu.io.in.valid)) ||
+               conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && (lsu.io.out.valid || idu.io.in.valid)) ||
                conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW))
   dontTouch(isRAW)
   idu.io.isRAW := isRAW
