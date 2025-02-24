@@ -12,7 +12,7 @@ object PipelineConnect {
     val valid = RegInit(false.B)
     when(rightOutFire) { 
       valid := false.B 
-      right.bits := 0.U
+      right.bits.regW := 0.U
     } // already excepted, right.valid := false
     when(left.valid && right.ready) { valid := true.B } // in.fire
     // when(isFlush) { valid := false.B }
