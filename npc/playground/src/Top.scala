@@ -172,7 +172,7 @@ class Top extends Module {
   val valid = RegNext(ifu.io.out.fire)
   val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) ||
                conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW) ||
-               conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) && valid
+               conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) // && valid
   dontTouch(isRAW)
   idu.io.isRAW := isRAW
 
