@@ -28,6 +28,12 @@ object PipelineConnect {
         //case b: LSU2WBU => b.regW := false.B
         case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
       }
+      right.bits match {
+        case b: EXU2LSU => b.needMem := false.B
+        //case b: LSU2WBU => b.regW := false.B
+        case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
+      }
+
     }
 
     val valid = RegInit(false.B)
