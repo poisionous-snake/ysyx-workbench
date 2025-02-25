@@ -392,10 +392,7 @@ class LSU extends Module {
     addr(31,  4) === "b0001_0000_0000_0000_0010_0000_0000".U || // GPIO 0x1000_2000~0x1000_200f
     addr(31, 24) === "b0010_0001".U || // VGA 0x2100_0000~0x211f_ffff
     addr(31, 12) === "b0001_0000_0000_0001_0001".U) // PS2 0x1001_1000~0x1001_1007
-  dontTouch(isSkip)
-  // when(isSkip && needMem){
-  //   printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) // TODO
-  // }
+  // dontTouch(isSkip)
   skip.io.isSkip := isSkip && needMem
 
   /* UART BUG FIX */
@@ -414,10 +411,15 @@ class LSU extends Module {
   io.in.ready := !io.in.valid || io.out.fire // TODO
   val isRead = needMem && ~memW
   io.out.valid :=  io.in.valid && (~needMem || (isRead && state === s_valid) || (memW && io.axi.bvalid))
-
+  
+  // debug log
   // when(state === sw_wait_ready || state ===  sw_wait_valid) {
   //   printf("write addr = %x, write data = %x\n", addr, io.in.bits.data2)
   // }
+  // when(isSkip && needMem){
+  //   printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) // TODO
+  // }
+
   val lsuTracer = Module(new LSUTracer)
   lsuTracer.io.clock := clock
   lsuTracer.io.state := state === s_idle

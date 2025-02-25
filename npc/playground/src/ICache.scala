@@ -155,13 +155,14 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
         metaArray(i)(j).valid := false.B
   }
 
-  val icacheTracer = Module(new ICacheTracer)
-  val preState = RegNext(state)
-  icacheTracer.io.access := io.addrValid
-  val realHit = preState === "b000".U && state === "b011".U
-  icacheTracer.io.hit := realHit // s_idle -> s_valid
-  icacheTracer.io.addr := io.addr
-  icacheTracer.io.clock := clock
+  // icache tracer
+  // val icacheTracer = Module(new ICacheTracer)
+  // val preState = RegNext(state)
+  // icacheTracer.io.access := io.addrValid
+  // val realHit = preState === "b000".U && state === "b011".U
+  // icacheTracer.io.hit := realHit // s_idle -> s_valid
+  // icacheTracer.io.addr := io.addr
+  // icacheTracer.io.clock := clock
 }
 
 class ICacheTracer extends BlackBox with HasBlackBoxResource {

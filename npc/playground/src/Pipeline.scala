@@ -17,7 +17,7 @@ object PipelineConnect {
       s_idle -> Mux(left.valid && right.ready, s_in, s_idle),
       s_in -> Mux(rightOutFire, Mux(left.valid && right.ready, s_in, s_idle), s_in)
     ))
-    // right.bits := reg
+
     when(state === s_in) {
       right.bits := reg
     }.otherwise{
@@ -25,15 +25,12 @@ object PipelineConnect {
       right.bits match {
         case b: IDU2EXU => b.regW := false.B
         case b: EXU2LSU => b.regW := false.B
-        //case b: LSU2WBU => b.regW := false.B
         case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
       }
       right.bits match {
         case b: EXU2LSU => b.needMem := false.B
-        //case b: LSU2WBU => b.regW := false.B
-        case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
+        case _ => 
       }
-
     }
 
     val valid = RegInit(false.B)
@@ -41,23 +38,9 @@ object PipelineConnect {
     when(left.valid && right.ready) { valid := true.B } // in.fire
  
     left.ready := right.ready
-    //right.bits := RegEnable(left.bits, left.valid && right.ready) // in.fire
-    
+
     right.valid := valid
   }
-  // def apply[T <: Data, T2 <: Data](
-  //   prevOut: DecoupledIO[T], // left 
-  //   thisIn: DecoupledIO[T], // right
-  //   thisOut: DecoupledIO[T2]
-  // ) = {
-  //   val valid = RegInit(false.B)
-  //   when(thisIn.out.fire) { valid := false.B }
-  //   when(prevOut.valid && thisIn.ready) { valid := true.B } // in.fire
-  //   prevOut.ready := thisIn.ready
-  //   thisIn.bits := RegEnable(prevOut.bits, prevOut.valid && thisIn.ready)
-  //   when(thisOut.out.fire) { thisIn.out.bits.regW := false.B } // TODO
-  //   thisIn.valid := valid
-  // }
 }
 
 object conflictWithStage {

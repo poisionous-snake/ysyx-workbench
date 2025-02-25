@@ -154,64 +154,19 @@ class Top extends Module {
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
 
-  // val scoreboard = RegInit(VecInit(Seq.fill(32)(0.U(2.W))))
-  // val isRAW = Wire(Bool())
-  // val valid = RegNext(ifu.io.out.fire)
-  // dontTouch(isRAW)
-  // isRAW := scoreboard(rs1).orR || scoreboard(rs2).orR
-  // when(idu.io.out.bits.regW && valid) {
-  //   // scoreboard(idu.io.out.bits.rd) := true.B
-  //   scoreboard(idu.io.out.bits.rd) := scoreboard(idu.io.out.bits.rd) + 1.U
-  // }
-  // when(wbu.io.wb.regW) { 
-  //   // scoreboard(wbu.io.wb.rd) := false.B 
-  //   scoreboard(wbu.io.wb.rd) := scoreboard(wbu.io.wb.rd) - 1.U
-  // }
-  // idu.io.isRAW := isRAW
-
   val valid = RegNext(ifu.io.out.fire)
-  // val isRAW = (conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW && exu.io.out.valid) ||
-  //              conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW && lsu.io.out.valid) ||
-  //              conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)) // && valid
   val conflict1 = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)
   val conflict2 = conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
   val conflict3 = conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
-  dontTouch(conflict1)
-  dontTouch(conflict2)
-  dontTouch(conflict3)
+  // dontTouch(conflict1)
+  // dontTouch(conflict2)
+  // dontTouch(conflict3)
   val isRAW = conflict1 || conflict2 || conflict3
-  dontTouch(isRAW)
+  // dontTouch(isRAW)
   idu.io.isRAW := isRAW
-
-  // when(io.lsu.out.fire){
-
-  // }
-  // when(io.exu.io.out.fire) {
-
-  // }
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire)
   PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire)
   PipelineConnect(lsu.io.out, wbu.io.in, true.B)
-
-  // val reg1 = RegInit(false.B)
-  // val reg2 = RegInit(false.B)
-  // when(exu.io.out.fire) {
-  //   reg1 = false.B
-  // }
-  // when(exu.io.in.valid)
-  // when(lsu.io.out.fire){
-  //   //isRAW := false.B
-  //   lsu.io.out.bits.regW := false.B
-  // }
-  // when(exu.io.out.fire) {
-  //   exu.io.out.bits.regW := false.B
-  // }
-
-  // PipelineConnect(ifu.io.out, idu.io.in, idu.io.out)
-  // PipelineConnect(idu.io.out, exu.io.in, exu.io.out)
-  // PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out)
-  // PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B )
-
 }

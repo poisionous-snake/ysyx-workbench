@@ -128,16 +128,6 @@ class EXU extends Module {
   io.dnpc := dnpc
   io.pcSel := pcSel && io.in.valid 
 
-  // val npc = RegInit(0.U(32.W))
-  // val pcSelReg  = RegInit(0.U(32.W))
-  // when(io.in.valid){
-  //   npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
-  //   pcSelReg := pcSel
-  // }
-  // io.dnpc := npc
-  // io.pcSel := pcSelReg 
-
-
   io.out.bits.npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
 
   io.out.bits.data2 := io.in.bits.data2

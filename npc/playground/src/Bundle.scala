@@ -3,11 +3,6 @@ package core
 import chisel3._
 import chisel3.util._
 
-// class MyBundle[T <: Data] extends Bundle {
-// //   val bits = gen
-//   val regW = Output(Bool()) // 假设 regW 是一个 8 位的 UInt
-// }
-
 class IFU2IDU extends Bundle {
     val inst = Output(UInt(32.W))
     val pc = Input(UInt(32.W))

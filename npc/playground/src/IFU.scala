@@ -161,6 +161,7 @@ class IFU extends Module {
   icache.io.refetch := io.pcSel
   io.out.bits.inst := icache.io.inst
 
+  // ifu tracer
   // val ifuTracer = Module(new IFUTracer)
   // ifuTracer.io.clock := clock
   // ifuTracer.io.r_start := m_state === s_BetweenSK12
