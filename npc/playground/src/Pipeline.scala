@@ -17,7 +17,7 @@ object PipelineConnect {
       s_idle -> Mux(left.valid && right.ready, s_in, s_idle),
       s_in -> Mux(rightOutFire, s_idle, s_in)
     ))
-    right.bits := reg
+    // right.bits := reg
     when(state === s_in) {
       right.bits := reg
     }.otherwise{
@@ -27,6 +27,7 @@ object PipelineConnect {
       // }.elsewhen(right.bits.isInstanceOf[EXU2LSU].asBool) {
       //   right.bits.asInstanceOf[EXU2LSU].regW := false.B
       // }
+      right.bits := reg
        right.bits match {
         case b: EXU2LSU => b.regW := false.B
         case b: LSU2WBU => b.regW := false.B
