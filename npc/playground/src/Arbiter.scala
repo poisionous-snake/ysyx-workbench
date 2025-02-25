@@ -15,24 +15,24 @@ class Arb extends Module {
 
   state := MuxLookup(state, s_idle)(
     List(
-      s_idle -> Mux(
-        io.ifu.arvalid,
-        s_ifu,
-        Mux(
-          io.lsu.awvalid & io.lsu.wvalid,
-          s_lsu_write,
-          Mux(io.lsu.arvalid, s_lsu_read, s_idle)
-        )
-      ),
       // s_idle -> Mux(
-      //   io.lsu.awvalid & io.lsu.wvalid,
-      //   s_lsu_write,
+      //   io.ifu.arvalid,
+      //   s_ifu,
       //   Mux(
-      //     io.lsu.arvalid,
-      //     s_lsu_read,
-      //     Mux(io.ifu.arvalid, s_ifu, s_idle)
+      //     io.lsu.awvalid & io.lsu.wvalid,
+      //     s_lsu_write,
+      //     Mux(io.lsu.arvalid, s_lsu_read, s_idle)
       //   )
       // ),
+      s_idle -> Mux(
+        io.lsu.awvalid & io.lsu.wvalid,
+        s_lsu_write,
+        Mux(
+          io.lsu.arvalid,
+          s_lsu_read,
+          Mux(io.ifu.arvalid, s_ifu, s_idle)
+        )
+      ),
       s_ifu -> Mux(io.ifu.rlast, s_idle, s_ifu),
       s_lsu_write -> Mux(
         io.lsu.bvalid & io.lsu.bready,
