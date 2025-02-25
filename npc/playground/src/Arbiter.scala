@@ -97,6 +97,10 @@ class Arb extends Module {
   io.out.wstrb := 0.U
   io.out.bready := 0.U
 
+  //   io.lsu.rdata := io.out.rdata
+  // io.lsu.rresp := io.out.rresp
+  // io.ifu.rdata := io.out.rdata
+  // io.ifu.rresp := io.out.rresp
   when(state === s_ifu) {
     io.out.arvalid := io.ifu.arvalid
     io.out.araddr := io.ifu.araddr
