@@ -28,10 +28,10 @@ object PipelineConnect {
       //   right.bits.asInstanceOf[EXU2LSU].regW := false.B
       // }
       right.bits := reg
-       right.bits match {
+      right.bits match {
         case b: IDU2EXU => b.regW := false.B
         case b: EXU2LSU => b.regW := false.B
-        case b: LSU2WBU => b.regW := false.B
+        //case b: LSU2WBU => b.regW := false.B
         case _ => // 如果不是 IDU2EXU 或 EXU2LSU，不做任何操作
       }
     }
