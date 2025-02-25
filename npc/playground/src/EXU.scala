@@ -99,7 +99,7 @@ class EXU extends Module {
   alu.io.alu_op := io.in.bits.aluOp
   alu.io.br_type := io.in.bits.brOp
   val isBranch = alu.io.Branch
-  dontTouch(isBranch)
+  // dontTouch(isBranch)
   io.out.bits.aluRes := alu.io.result
 
   pctarget.io.i_pc := io.in.bits.pc

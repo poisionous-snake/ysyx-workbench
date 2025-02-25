@@ -88,13 +88,13 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
     metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
   ).asUInt
   val hit = io.addrValid && hitVec.orR
-  dontTouch(hit)
+  // dontTouch(hit)
 
   val cacheData = Wire(UInt(32.W))
   cacheData := DontCare
 
   val wordIndex = addr.WordIndex
-  dontTouch(wordIndex)
+  // dontTouch(wordIndex)
 
   for (i <- 0 until Ways)
     when(hitVec(i)) {
@@ -156,13 +156,13 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   }
 
   // icache tracer
-  // val icacheTracer = Module(new ICacheTracer)
-  // val preState = RegNext(state)
-  // icacheTracer.io.access := io.addrValid
-  // val realHit = preState === "b000".U && state === "b011".U
-  // icacheTracer.io.hit := realHit // s_idle -> s_valid
-  // icacheTracer.io.addr := io.addr
-  // icacheTracer.io.clock := clock
+  val icacheTracer = Module(new ICacheTracer)
+  val preState = RegNext(state)
+  icacheTracer.io.access := io.addrValid
+  val realHit = preState === "b000".U && state === "b011".U
+  icacheTracer.io.hit := realHit // s_idle -> s_valid
+  icacheTracer.io.addr := io.addr
+  icacheTracer.io.clock := clock
 }
 
 class ICacheTracer extends BlackBox with HasBlackBoxResource {
