@@ -50,12 +50,46 @@ VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_skip_ref_TOP____024unit(
     skip_ref();
 }
 
+extern "C" void icache_trace(svBit access, svBit hit, int addr);
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_icache_trace_TOP____024unit(CData/*0:0*/ access, CData/*0:0*/ hit, IData/*31:0*/ addr) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_icache_trace_TOP____024unit\n"); );
+    // Body
+    svBit access__Vcvt;
+    for (size_t access__Vidx = 0; access__Vidx < 1; ++access__Vidx) access__Vcvt = access;
+    svBit hit__Vcvt;
+    for (size_t hit__Vidx = 0; hit__Vidx < 1; ++hit__Vidx) hit__Vcvt = hit;
+    int addr__Vcvt;
+    for (size_t addr__Vidx = 0; addr__Vidx < 1; ++addr__Vidx) addr__Vcvt = addr;
+    icache_trace(access__Vcvt, hit__Vcvt, addr__Vcvt);
+}
+
 extern "C" void lsu_latency_trace();
 
 VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit() {
     VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_lsu_latency_trace_TOP____024unit\n"); );
     // Body
     lsu_latency_trace();
+}
+
+extern "C" void inst_type_trace(svBit MemR, svBit MemW, svBit calcuate, svBit csr, svBit B, svBit J);
+
+VL_INLINE_OPT void VysyxSoCFull___024unit____Vdpiimwrap_inst_type_trace_TOP____024unit(CData/*0:0*/ MemR, CData/*0:0*/ MemW, CData/*0:0*/ calcuate, CData/*0:0*/ csr, CData/*0:0*/ B, CData/*0:0*/ J) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+        VysyxSoCFull___024unit____Vdpiimwrap_inst_type_trace_TOP____024unit\n"); );
+    // Body
+    svBit MemR__Vcvt;
+    for (size_t MemR__Vidx = 0; MemR__Vidx < 1; ++MemR__Vidx) MemR__Vcvt = MemR;
+    svBit MemW__Vcvt;
+    for (size_t MemW__Vidx = 0; MemW__Vidx < 1; ++MemW__Vidx) MemW__Vcvt = MemW;
+    svBit calcuate__Vcvt;
+    for (size_t calcuate__Vidx = 0; calcuate__Vidx < 1; ++calcuate__Vidx) calcuate__Vcvt = calcuate;
+    svBit csr__Vcvt;
+    for (size_t csr__Vidx = 0; csr__Vidx < 1; ++csr__Vidx) csr__Vcvt = csr;
+    svBit B__Vcvt;
+    for (size_t B__Vidx = 0; B__Vidx < 1; ++B__Vidx) B__Vcvt = B;
+    svBit J__Vcvt;
+    for (size_t J__Vidx = 0; J__Vidx < 1; ++J__Vidx) J__Vcvt = J;
+    inst_type_trace(MemR__Vcvt, MemW__Vcvt, calcuate__Vcvt, csr__Vcvt, B__Vcvt, J__Vcvt);
 }
 
 extern "C" void flash_read(int addr, int* data);
