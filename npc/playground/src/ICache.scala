@@ -105,7 +105,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
 
   val refetch = RegInit(false.B)
   when(io.refetch) {refetch := true.B} 
-  when(io.axi.rlast){refetch := false.B}
+  when(io.axi.rlast) {refetch := false.B}
   //    000       001            010            011        100
   val s_idle :: s_fetching :: s_wait_data :: s_valid :: s_error :: Nil = Enum(5)
   val state = RegInit(s_idle)
@@ -159,8 +159,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val icacheTracer = Module(new ICacheTracer)
   val preState = RegNext(state)
   icacheTracer.io.access := io.addrValid
-  val realHit = preState === "b000".U && state === "b011".U
-  icacheTracer.io.hit := realHit // s_idle -> s_valid
+  val realHit = preState === "b000".U && state === "b011".U // s_idle -> s_valid
+  icacheTracer.io.hit := realHit
   icacheTracer.io.addr := io.addr
   icacheTracer.io.clock := clock
 }
