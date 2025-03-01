@@ -82,7 +82,9 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val addr = io.addr.asTypeOf(addrBundle)
 
   val metaArray = Mem(Sets, Vec(Ways, new MetaBundle))
-  val dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
+  val dataArray = Mem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
+  // val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
+  // val dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
     metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
@@ -140,10 +142,12 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val rdata = io.axi.rdata
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
+  // when(state === s_valid) {
     burst := burst + 1.U
     dataArray(addr.index)(0)(burst) := rdata // TODO
   }
   when(io.axi.rlast && state === s_wait_data) {
+  // when(state === s_valid) {
     burst := 0.U
     metaArray(addr.index)(0).tag := addr.tag
     metaArray(addr.index)(0).valid := true.B
