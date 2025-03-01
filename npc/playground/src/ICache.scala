@@ -82,7 +82,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val addr = io.addr.asTypeOf(addrBundle)
 
   val metaArray = Mem(Sets, Vec(Ways, new MetaBundle))
-  val dataArray = Mem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
+  val dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   val hitVec = VecInit(
     metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
