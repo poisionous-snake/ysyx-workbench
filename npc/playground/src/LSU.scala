@@ -420,9 +420,9 @@ class LSU extends Module {
   //   printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) // TODO
   // }
 
-  val lsuTracer = Module(new LSUTracer)
-  lsuTracer.io.clock := clock
-  lsuTracer.io.state := state === s_idle
+  // val lsuTracer = Module(new LSUTracer)
+  // lsuTracer.io.clock := clock
+  // lsuTracer.io.state := state === s_idle
 }
 
 class LSUTracer extends BlackBox with HasBlackBoxResource {

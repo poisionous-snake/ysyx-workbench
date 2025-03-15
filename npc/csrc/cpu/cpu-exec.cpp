@@ -65,17 +65,14 @@ static void execute(uint64_t n) {
 
     g_nr_guest_cycle ++;
 
-    if(prev_pc != PC){
-      prev_pc = PC;
-      g_nr_guest_inst ++;
-    }
+    if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestCheckpoint){ g_nr_guest_inst ++; }
     
 #ifdef DIFFTEST
     if(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestCheckpoint){
-      printf("----------------\n");
+      printf("-------------------------\n");
       printf("Checkpoint: pc=0x%8x\n", dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu__DOT__difftestPC);
       trace_and_difftest(dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);
-      printf("----------------\n");
+      printf("-------------------------\n");
     }
 #endif
 

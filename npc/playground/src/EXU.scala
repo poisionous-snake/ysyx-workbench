@@ -126,7 +126,9 @@ class EXU extends Module {
       )
     )
   io.dnpc := dnpc
-  io.pcSel := pcSel && io.in.valid 
+  // val predictRight = dnpc === io.in.bits.pc + 4.U  // FIXME: poor timing
+  val predictRight = false.B  
+  io.pcSel := (pcSel && !predictRight) && io.in.valid // FIXME 
 
   io.out.bits.npc := Mux(pcSel, dnpc, io.in.bits.pc + 4.U)
 

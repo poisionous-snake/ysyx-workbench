@@ -139,11 +139,16 @@ class Top extends Module {
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi
   arb.io.out <> io.master
-  val redirect = exu.io.pcSel 
+
+  // val predictRight = exu.io.dnpc === exu.io.out.bits.pc + 4.U  
+  // val redirect = exu.io.pcSel && !predictRight // TODO: flush pipeline 
+  val redirect = exu.io.pcSel // FIXME
+  // dnpc update and fence.i
   ifu.io.pcSel := redirect
   ifu.io.dnpc := exu.io.dnpc
   ifu.io.isFENCE_I := idu.io.isFENCE_I
 
+  // reg write 
   idu.io.writeData := wbu.io.wb.wbRes
   idu.io.rd := wbu.io.wb.rd
   idu.io.rfWen := wbu.io.wb.regW
@@ -154,7 +159,6 @@ class Top extends Module {
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
 
-  val valid = RegNext(ifu.io.out.fire)
   val conflict1 = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)
   val conflict2 = conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
   val conflict3 = conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
@@ -165,8 +169,8 @@ class Top extends Module {
   // dontTouch(isRAW)
   idu.io.isRAW := isRAW
 
-  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire)
-  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire)
-  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire)
-  PipelineConnect(lsu.io.out, wbu.io.in, true.B)
+  PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, redirect)
+  PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)
+  PipelineConnect(exu.io.out, lsu.io.in, lsu.io.out.fire, false.B)
+  PipelineConnect(lsu.io.out, wbu.io.in, true.B, false.B)
 }

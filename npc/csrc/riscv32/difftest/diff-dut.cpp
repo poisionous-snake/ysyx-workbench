@@ -7,11 +7,6 @@
   return false;\
 }
 
-#define MUTLTI_CYCLE_CHECKPC if((ref_r->pc != dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg + 4  ) && (ref_r->pc != 0x80000004)){\
-  printf("difftest fail at pc, expect %#x got %#x\n", ref_r->pc, dut.rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu__DOT__pc__DOT__pcReg);\
-  return false;\
-}
-
 #define CHECKDIFF(p) if(ref_r->csr.p != dut.rootp->){\
   printf("difftest fail at " #p ", expect %#x got %#x\n", ref_r->csr.p, cpu.csr.p);\
   return false;\

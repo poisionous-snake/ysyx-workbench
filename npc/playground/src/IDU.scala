@@ -417,9 +417,9 @@ class IDU extends Module {
     RW -> 1
    */
   val table = TruthTable( //  PC->1 RS1->0| RS2->1 IMM->0
-    Map( // Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
-      // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
-      // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
+    Map(//Ecall+CSR_op ALUSrc1                                        RegWrite  1->write, 0->Don't Write
+   // Mret-+ | | Ebreak+ | +-ALUSrc2                                UJBSI  |
+  // valid+| | | LUI J | | |  Ld_T St_T br_type WB_Src MemW ALUCtrl ImmSrc |isIllagal
       Inst.LUI -> BitPat(
         "b00 0 ?   1 0 0 0 0   ???  ??   111     00     ?    0000   10000  1 1 "
       ),
@@ -596,20 +596,22 @@ class IDU extends Module {
   io.out.bits.csrOp := output.csrOp
   io.out.bits.isJump := output.isJump
   io.out.bits.regW := output.regW
+  
+  io.in.ready := (!io.in.valid || io.out.fire) && !io.isRAW
+  io.out.valid := io.in.valid && !io.isRAW && !io.flush
 
-  io.in.ready := (!io.in.valid || io.out.fire) && !io.isRAW // TODO
-  io.out.valid := io.in.valid && !io.flush && !io.isRAW // TODO
+  // when(io.out.fire){ printf("IDU out valid pc: %x\n", io.out.bits.pc); }
 
   // decoder trace
-  val tracer = Module(new DecoderTracer)
-  tracer.io.clock := clock
-  tracer.io.valid := io.in.valid & output.isIllegal
-  tracer.io.MemR := output.needMem & ~output.memW
-  tracer.io.MemW := output.memW 
-  tracer.io.calculate := ~(output.isECALL | output.isMRET | (output.wbSrc === "b10".U)) & ~output.needMem & output.brOp === "b111".U & ~output.isJump
-  tracer.io.csr := output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt // okay for: csrrw csrrs
-  tracer.io.J := output.isJump // pc_sel
-  tracer.io.B := output.brOp =/= "b111".U // br_type
+  // val tracer = Module(new DecoderTracer)
+  // tracer.io.clock := clock
+  // tracer.io.valid := io.in.valid & output.isIllegal
+  // tracer.io.MemR := output.needMem & ~output.memW
+  // tracer.io.MemW := output.memW 
+  // tracer.io.calculate := ~(output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt) & ~output.needMem & output.brOp === "b111".U & ~output.isJump
+  // tracer.io.csr := output.isECALL | output.isMRET | (output.wbSrc === "b10".U).asUInt // okay for: csrrw csrrs
+  // tracer.io.J := output.isJump // pc_sel
+  // tracer.io.B := output.brOp =/= "b111".U // br_type
 }
 
 class DecoderTracer extends BlackBox with HasBlackBoxResource {

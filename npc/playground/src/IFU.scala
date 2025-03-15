@@ -114,6 +114,71 @@
 //   addResource("./ifu-trace.sv")
 // }
 
+// package core
+
+// import chisel3._
+// import chisel3.util._
+
+
+// class IFU extends Module {
+//   val io = IO(new Bundle {
+//     val out       = Decoupled(new IFU2IDU)
+//     val axi       = new AXI
+//     val pcSel     = Input(Bool())
+//     val isFENCE_I = Input(Bool())
+//     val dnpc      = Input(UInt(32.W))
+//     val flush = Input(Bool())
+//   })
+//   /* Full AXI4 initialization */
+//   io.axi.arid := 0.U(4.W)
+//   io.axi.awid := 0.U(4.W)
+//   io.axi.awlen := 0.U(8.W)
+//   io.axi.awsize := 0.U(3.W)
+//   io.axi.awburst := 0.U(2.W)
+//   io.axi.wlast := true.B
+//   io.axi.awvalid := false.B
+//   io.axi.bready := false.B
+//   io.axi.wvalid := false.B
+//   io.axi.wdata := 0.U
+//   io.axi.wstrb := 0.U
+//   io.axi.awaddr := 0.U
+
+//   val pc = Module(new PC)
+//   val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
+//   // val icache = Module(new PipelinedICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
+//   io.out.valid := icache.io.instValid && !io.flush // TODO
+
+//   pc.io.PCSrc := io.pcSel
+//   pc.io.dnpc := io.dnpc
+//   pc.io.stall :=  ~io.out.fire //&& ~io.pcSel
+//   io.out.bits.pc := pc.io.pc
+
+//   icache.io.axi <> io.axi
+//   icache.io.ready := io.out.ready
+//   icache.io.addr := pc.io.pc
+//   icache.io.fenceI := io.isFENCE_I
+//   icache.io.addrValid := io.out.ready && !io.flush// TODO
+//   icache.io.refetch := io.pcSel && (pc.io.pc =/= io.dnpc)
+//   icache.io.outFire := io.out.fire
+//   io.out.bits.inst := icache.io.inst
+
+//   // //ifu tracer
+//   // val ifuTracer = Module(new IFUTracer)
+//   // ifuTracer.io.clock := clock
+//   // ifuTracer.io.r_start := io.out.ready && !io.flush
+//   // ifuTracer.io.r_end := io.out.valid
+// }
+
+// //IFU取到指令 LSU取到数据 EXU完成计算
+// class IFUTracer extends BlackBox with HasBlackBoxResource {
+//   val io = IO(new Bundle {
+//     val clock = Input(Clock())
+//     val r_start = Input(UInt(1.W))
+//     val r_end = Input(UInt(1.W))
+//   })
+//   addResource("./ifu-trace.sv")
+// }
+
 package core
 
 import chisel3._
@@ -127,7 +192,7 @@ class IFU extends Module {
     val pcSel     = Input(Bool())
     val isFENCE_I = Input(Bool())
     val dnpc      = Input(UInt(32.W))
-    val flush = Input(Bool())
+    val flush     = Input(Bool())
   })
   /* Full AXI4 initialization */
   io.axi.arid := 0.U(4.W)
@@ -144,28 +209,27 @@ class IFU extends Module {
   io.axi.awaddr := 0.U
 
   val pc = Module(new PC)
-  val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
-
-  io.out.valid := icache.io.instValid && !io.flush // TODO
-
+  // val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Unpipelined
+  val icache = Module(new PipelinedICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Pipelined
+  io.out.valid := icache.io.out.valid && !io.flush // TODO
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc
-  pc.io.stall :=  ~io.out.fire //&& ~io.pcSel
-  io.out.bits.pc := pc.io.pc
+  pc.io.stall :=  ~icache.io.s1Fire
+  io.out.bits.pc := icache.io.out.bits.addr
 
   icache.io.axi <> io.axi
-  icache.io.ready := io.out.ready
-  icache.io.addr := pc.io.pc
-  icache.io.fenceI := io.isFENCE_I
-  icache.io.addrValid := io.out.ready && !io.flush// TODO
-  icache.io.refetch := io.pcSel
-  io.out.bits.inst := icache.io.inst
+  icache.io.out.ready := io.out.ready
+  icache.io.in.addr := pc.io.pc
+
+  icache.io.flush := io.flush 
+  icache.io.in.valid := io.out.ready && !io.flush // TODO
+  io.out.bits.inst := icache.io.out.bits.rdata
 
   // ifu tracer
   // val ifuTracer = Module(new IFUTracer)
   // ifuTracer.io.clock := clock
-  // ifuTracer.io.r_start := m_state === s_BetweenSK12
-  // ifuTracer.io.r_end := m_state === s_BeforeSK1
+  // ifuTracer.io.r_start := io.out.ready && !io.flush
+  // ifuTracer.io.r_end := io.out.valid
 }
 
 //IFU取到指令 LSU取到数据 EXU完成计算
