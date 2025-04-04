@@ -10,7 +10,7 @@ AM_SRCS := riscv/soc/start.S \
            platform/dummy/mpe.c
 
 CFLAGS    += -fdata-sections -ffunction-sections
-LDFLAGS   += -T $(AM_HOME)/scripts/linker_soc.ld 
+LDFLAGS   += -T $(AM_HOME)/scripts/linker_soc_rtt.ld 
 LDFLAGS   += --gc-sections -e _start
 CFLAGS    += -DMAINARGS=\"$(mainargs)\"
 

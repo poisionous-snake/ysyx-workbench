@@ -159,15 +159,42 @@ class Top extends Module {
   val rs1 = idu.io.out.bits.rs1
   val rs2 = idu.io.out.bits.rs2
 
-  val conflict1 = conflictWithStage(rs1, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW)
-  val conflict2 = conflictWithStage(rs1, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
-  val conflict3 = conflictWithStage(rs1, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
-  // dontTouch(conflict1)
-  // dontTouch(conflict2)
-  // dontTouch(conflict3)
-  val isRAW = conflict1 || conflict2 || conflict3
-  // dontTouch(isRAW)
-  idu.io.isRAW := isRAW
+  // exu conflict
+  val conflict1Rs1 = conflictWithStage(rs1, 0.U, exu.io.out.bits.rd, exu.io.out.bits.regW) 
+  val conflict1Rs2 = conflictWithStage(0.U, rs2, exu.io.out.bits.rd, exu.io.out.bits.regW) 
+  val conflict1 = conflict1Rs1 || conflict1Rs2
+  // lsu conflict
+  val conflict2Rs1 = conflictWithStage(rs1, 0.U, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
+  val conflict2Rs2 = conflictWithStage(0.U, rs2, lsu.io.out.bits.rd, lsu.io.out.bits.regW)
+  val conflict2 = conflict2Rs1 || conflict2Rs2
+  // wbu conflict
+  val conflict3Rs1 = conflictWithStage(rs1, 0.U, wbu.io.wb.rd, wbu.io.wb.regW)
+  val conflict3Rs2 = conflictWithStage(0.U, rs2, wbu.io.wb.rd, wbu.io.wb.regW)
+  val conflict3 = conflict3Rs1 || conflict3Rs2
+
+  val needbypass1 = conflict1Rs1 || conflict2Rs1 || conflict3Rs1 
+  val needbypass2 = conflict1Rs2 || conflict2Rs2 || conflict3Rs2
+  // only need to tell idu rs1/rs2 and bypass data
+  // priority: exu > lsu > wbu
+  val bypassData1 = Mux(conflict1Rs1, exu.io.out.bits.aluRes, 
+                    Mux(conflict2Rs1, lsu.io.out.bits.rdata, 
+                    Mux(conflict3Rs1, wbu.io.wb.wbRes, 0.U)))
+  val bypassData2 = Mux(conflict1Rs2, exu.io.out.bits.aluRes, 
+                    Mux(conflict2Rs2, lsu.io.out.bits.rdata, 
+                    Mux(conflict3Rs2, wbu.io.wb.wbRes, 0.U)))
+  
+  idu.io.needbypass1 := needbypass1
+  idu.io.needbypass2 := needbypass2
+  idu.io.bypassData1 := bypassData1
+  idu.io.bypassData2 := bypassData2
+  /*
+   * 如果ID阶段未检测到RAW冒险, 则无需阻塞流水线, 这与上文的简单流水线一致
+   * 如果ID阶段检测到了RAW冒险, 并且存在某个阶段满足转发条件, 则无需阻塞流水线, 同时将转发的数据作为**ID阶段的输出**
+   * 如果ID阶段检测到了RAW冒险, 但不存在满足转发条件的阶段, 则需要阻塞流水线
+   */
+  // idu.io.isRAW := conflict1 || conflict2 || conflict3
+  // exu conflict but no valid bypass data until lsu gets rdata
+  idu.io.isRAW := conflict2 || (conflict1 && (exu.io.out.bits.needMem && ~exu.io.out.bits.memW))
 
   PipelineConnect(ifu.io.out, idu.io.in, idu.io.out.fire, redirect)
   PipelineConnect(idu.io.out, exu.io.in, exu.io.out.fire, false.B)

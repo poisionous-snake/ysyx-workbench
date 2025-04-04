@@ -2,9 +2,7 @@
 // DESCRIPTION: Verilator output: Design implementation internals
 // See VysyxSoCFull.h for the primary calling header
 
-#include "verilated.h"
-#include "verilated_dpi.h"
-
+#include "VysyxSoCFull__pch.h"
 #include "VysyxSoCFull___024unit.h"
 
 VL_ATTR_COLD void VysyxSoCFull___024unit___ctor_var_reset(VysyxSoCFull___024unit* vlSelf) {

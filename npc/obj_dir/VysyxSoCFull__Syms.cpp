@@ -1,7 +1,7 @@
 // Verilated -*- C++ -*-
 // DESCRIPTION: Verilator output: Symbol table implementation internals
 
-#include "VysyxSoCFull__Syms.h"
+#include "VysyxSoCFull__pch.h"
 #include "VysyxSoCFull.h"
 #include "VysyxSoCFull___024root.h"
 #include "VysyxSoCFull___024unit.h"

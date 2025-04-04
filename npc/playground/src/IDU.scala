@@ -380,6 +380,11 @@ class IDU extends Module {
     val rd = Input(UInt(5.W))
     val isRAW = Input(Bool())
     val flush = Input(Bool())
+    // Bypass 
+    val needbypass1 = Input(Bool())
+    val needbypass2 = Input(Bool())
+    val bypassData1 = Input(UInt(32.W))
+    val bypassData2 = Input(UInt(32.W))
   })
   val regs = Module(new RegFile)
   val extend = Module(new Extend)
@@ -567,8 +572,11 @@ class IDU extends Module {
 
   io.out.bits.immExt := extend.io.ImmExt
 
-  io.out.bits.data1 := regs.io.OutData1
-  io.out.bits.data2 := regs.io.OutData2
+  dontTouch(regs.io.OutData1)
+  dontTouch(regs.io.OutData2)
+  // exu pypass has higer priority 
+  io.out.bits.data1 := Mux(io.needbypass1, io.bypassData1, regs.io.OutData1) 
+  io.out.bits.data2 := Mux(io.needbypass2, io.bypassData2, regs.io.OutData2)
   io.out.bits.rs1 := rs1
   io.out.bits.rs2 := rs2
   io.out.bits.rd := rd
