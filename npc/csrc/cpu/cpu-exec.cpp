@@ -88,8 +88,8 @@ static void statistic() {
   Log("total guest cycles = " NUMBERIC_FMT, g_nr_guest_cycle);
   Log("total guest instructions = " NUMBERIC_FMT, g_nr_guest_inst);
 
-  Log("CPI = %.3lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
-  Log("IPC = %.3lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
+  Log("CPI = %.8lf", g_nr_guest_cycle*1.0/g_nr_guest_inst);
+  Log("IPC = %.8lf", g_nr_guest_inst*1.0/g_nr_guest_cycle);
 
   Log("total Calculation instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_alu_inst, g_nr_alu_inst * 100.0 / g_nr_guest_inst);
   Log("total Load/Store instructions " NUMBERIC_FMT " (%.3lf%%)", g_nr_load_store_inst, g_nr_load_store_inst * 100.0 / g_nr_guest_inst);

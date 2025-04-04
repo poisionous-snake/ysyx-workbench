@@ -67,7 +67,7 @@
 // #define WAVEON 1
 #define DIFFTEST 1
 // #define NVBOARD 1
-// #define CACHESIM 1 
+#define CACHESIM 1 
 
 
 #endif

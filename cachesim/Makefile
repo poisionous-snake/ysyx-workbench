@@ -7,3 +7,6 @@ report: sim
 plot: report
 	python3 ./plot/plot.py 
 
+check: report
+	python3 check.py report.txt
+
