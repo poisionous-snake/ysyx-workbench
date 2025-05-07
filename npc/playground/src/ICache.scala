@@ -184,19 +184,20 @@ class Stage1In extends Bundle {
   val valid = Input(Bool())
 }
 
-// class Stage1Out(implicit val cacheConfig: CacheConfig) extends CacheBundle {
-//   val addr = Output(UInt(32.W))
-//   val wordIndex = Output(UInt(WordIndexBits.W))
-//   val index = Output(UInt(IndexBits.W))
-//   val tag = Output(UInt(TagBits.W))
-// }
-
-// Srage2: Tag Access
 class Stage1Out(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val addr = Output(UInt(32.W))
   val wordIndex = Output(UInt(WordIndexBits.W))
   val index = Output(UInt(IndexBits.W))
   val tag = Output(UInt(TagBits.W))
+}
+
+// Srage2: Tag Access
+class Stage2Out(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+  val addr = Output(UInt(32.W))
+  val wordIndex = Output(UInt(WordIndexBits.W))
+  val index = Output(UInt(IndexBits.W))
+  val tag = Output(UInt(TagBits.W))
+  val hit = Output(Bool())
 }
 
 // Stage3: Data Access
@@ -256,6 +257,7 @@ class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.out.bits.addr := io.in.bits.addr
   io.out.bits.index := io.in.bits.index
   io.out.bits.tag := io.in.bits.tag 
+  io.out.bits.hit := metaArray(index)(0).tag === tag && metaArray(index)(0).valid === 1.U
 
   io.in.ready := !io.in.valid || io.out.fire
   io.out.valid := io.in.valid && !io.flush
@@ -415,8 +417,7 @@ class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule
   s3.io.axi <> io.axi
   s1.io.in := io.in
   s2.io.metaArrayWrite <> s3.io.metaArrayWrite
-  // PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush) 
-  s1.io.out <> s2.io.in
+  PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush)
   PipelineConnect(s2.io.out, s3.io.in, s3.io.out.fire, io.flush)
   PipelineConnect(s3.io.out, s4.io.in, s4.io.out.fire, io.flush)
   s4.io.out <> io.out
