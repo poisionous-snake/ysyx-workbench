@@ -225,6 +225,7 @@ class Stage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val in = new Stage1In
     val out = Decoupled(new Stage1Out)
     val flush = Input(Bool())
+    val index = Output(UInt(TagBits.W))
   })
   val addr = io.in.addr.asTypeOf(addrBundle)
   io.out.bits.addr := io.in.addr
@@ -232,6 +233,8 @@ class Stage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.out.bits.index := addr.index 
   io.out.bits.tag := addr.tag
   io.out.valid := io.in.valid && !io.flush
+
+  io.index := addr.index
 }
 
 class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
@@ -239,25 +242,25 @@ class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
     val in = Flipped(Decoupled(new Stage1Out))
     val out = Decoupled(new Stage2Out)
     val metaArrayWrite = Flipped(new metaArrayWriteBundle)
-    val metaArrayTag = Output(UInt(TagBits.W))
+    val index = Input(UInt(IndexBits.W))
     val flush = Input(Bool())
   })
 
   val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
-  val index = io.in.bits.index
-  val tag = io.in.bits.tag
-  
-  io.metaArrayTag := metaArray(index)(0).tag
+  val tag = metaArray(io.index)(0).tag
+
   when(io.metaArrayWrite.valid) {
     metaArray(io.metaArrayWrite.index)(0).tag := io.metaArrayWrite.tag
     metaArray(io.metaArrayWrite.index)(0).valid := true.B
   }
+  
+  val hit = io.in.bits.tag === tag && metaArray(io.index)(0).valid === 1.U
 
   io.out.bits.wordIndex := io.in.bits.wordIndex
   io.out.bits.addr := io.in.bits.addr
   io.out.bits.index := io.in.bits.index
   io.out.bits.tag := io.in.bits.tag 
-  io.out.bits.hit := metaArray(index)(0).tag === tag && metaArray(index)(0).valid === 1.U
+  io.out.bits.hit := hit
 
   io.in.ready := !io.in.valid || io.out.fire
   io.out.valid := io.in.valid && !io.flush
@@ -266,7 +269,6 @@ class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
 class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new Stage2Out))
-    val metaArrayTag = Input(UInt(TagBits.W))
     val out = Decoupled(new Stage3Out)
     val axi = new AXI
     val metaArrayWrite = new metaArrayWriteBundle
@@ -281,7 +283,7 @@ class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val index = io.in.bits.index 
   val tag = io.in.bits.tag
 
-  val hit = io.metaArrayTag === io.in.bits.tag && io.in.valid
+  val hit = io.in.bits.hit
   dontTouch(hit)
 
   io.out.bits.hit := hit
@@ -407,7 +409,7 @@ class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule
   s2.io.flush := io.flush
   s3.io.flush := io.flush 
   s4.io.flush := io.flush
-  s3.io.metaArrayTag := s2.io.metaArrayTag
+  s2.io.index := s1.io.index
 
   s4.io.inFire := s3.io.out.fire 
   for (i <- 0 until LineBeats) {
