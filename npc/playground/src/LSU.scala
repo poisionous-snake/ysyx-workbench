@@ -228,7 +228,7 @@
 //     io.axi.wdata := Mux(m_state === sw_wait_ready, io.i_data, wdata)
 //     io.axi.wstrb := Mux(m_state === sw_wait_ready, wmask, wstrb)
 //   }
-//   val skip = Module(new Skip)
+//   val skip = Module(new ysyx_23060217_Skip)
 //   skip.io.isSkip := (io.addr(
 //     31,
 //     12
@@ -261,7 +261,7 @@
 //   //   m_state := s_BetweenSK12
 //   // }
 
-//   val lsuTracer = Module(new LSUTracer)
+//   val lsuTracer = Module(new ysyx_23060217_LSUTracer)
 //   lsuTracer.io.clock := clock
 //   lsuTracer.io.state := m_state === s_BeforeSK1
 // }
@@ -278,7 +278,7 @@ package core //load store unit
 import chisel3._
 import chisel3.util._
 
-class LSU extends Module {
+class ysyx_23060217_LSU extends Module {
   val io = IO(new Bundle {
     val axi = new AXI
     val in = Flipped(Decoupled(new EXU2LSU))
@@ -386,7 +386,7 @@ class LSU extends Module {
     io.axi.wstrb := wmask
   }
 
-  val skip = Module(new Skip)
+  val skip = Module(new ysyx_23060217_Skip)
   val isSkip = (addr(31, 12) === "b0001_0000_0000_0000_0000".U || // UART6550 0x1000_0000~0x1000_0fff
     addr(31, 12) === "b0001_0000_0000_0000_0001".U || // SPI master 0x1000_1000~0x1000_1fff
     addr(31,  4) === "b0001_0000_0000_0000_0010_0000_0000".U || // GPIO 0x1000_2000~0x1000_200f
@@ -420,12 +420,12 @@ class LSU extends Module {
   //   printf("skip addr = %x at pc = %x\n", addr, io.in.bits.pc) // TODO
   // }
 
-  // val lsuTracer = Module(new LSUTracer)
+  // val lsuTracer = Module(new ysyx_23060217_LSUTracer)
   // lsuTracer.io.clock := clock
   // lsuTracer.io.state := state === s_idle
 }
 
-class LSUTracer extends BlackBox with HasBlackBoxResource {
+class ysyx_23060217_LSUTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle {
     val clock = Input(Clock())
     val state = Input(UInt(1.W))

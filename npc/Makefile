@@ -11,6 +11,7 @@ verilog:
 	mkdir -p $(BUILD_DIR)
 	@echo "### Emiting Verilog ###"
 	mill --mill-version 0.12.5 -i $(PRJ).runMain Elaborate
+	sed -i '/firrtl_black_box_resource_files.f/, $$d' $(BUILD_DIR)/ysyx_23060217.sv
 	@echo "### Finished ###"
 
 help:
@@ -40,8 +41,12 @@ TOP = ysyxSoCFull
 
 $(BIN): verilog $(VSRCS) $(CSRCS) 
 	@echo "### VERILATING ###"
-	verilator -I/home/yzy/ysyx-workbench/ysyxSoC/perip/uart16550/rtl -I/home/yzy/ysyx-workbench/ysyxSoC/perip/spi/rtl \
-	-sv $(VSRCS) --autoflush --x-assign fast --x-initial fast --trace-fst --timescale "1ns/1ns" --no-timing -cc -O3 --top-module ysyxSoCFull $(addprefix -CFLAGS , $(CFLAGS)) \
+	verilator --lint-only \
+	-I/home/yzy/ysyx-workbench/ysyxSoC/perip/uart16550/rtl -I/home/yzy/ysyx-workbench/ysyxSoC/perip/spi/rtl \
+	-sv $(VSRCS) --autoflush --x-assign fast --x-initial fast --trace-fst --timescale "1ns/1ns" --no-timing -cc -O3 --top-module ysyxSoCFull \
+	-Wall \
+	-Wno-DECLFILENAME \
+	$(addprefix -CFLAGS , $(CFLAGS)) \
 	$(addprefix -LDFLAGS , $(LDFLAGS)) --exe $(CSRCS)  
     
 build: $(BIN) 

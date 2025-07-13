@@ -7,7 +7,7 @@ class ExtendIO extends Bundle {
   val ImmExt = Output(UInt(32.W)) // one-hot encoding
 }
 
-class Extend extends Module {
+class ysyx_23060217_Extend extends Module {
   val io = IO(new ExtendIO)
   // R-type doesn't have imm, so we only need five bits to encode in one-hot
   // U J B S I

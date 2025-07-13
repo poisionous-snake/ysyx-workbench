@@ -16,7 +16,7 @@ import chisel3.util._
   +--------->| == |-------------->| predictor |           +-----+
              +----+    is branch  +-----------+
  */
-class BPU extends Module {
+class ysyx_23060217_BPU extends Module {
     val io = IO(new Bundle{
         val pc = Input(UInt(32.W))
         val pnpc = Output(UInt(32.W))

@@ -16,21 +16,21 @@ extern "C" {
 
 
     // DPI IMPORTS
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:12:30
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/ysyx_23060217.sv:2924:30
     extern void dpic_ebreak();
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/perip/flash/flash.v:84:30
     extern void flash_read(int addr, int* data);
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:6862:30
     extern void mrom_read(int raddr, int* rdata);
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:2:29
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/ysyx_23060217.sv:2914:29
     extern int paddr_read(int raddr);
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:6:30
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/ysyx_23060217.sv:2918:30
     extern void paddr_write(int waddr, int wdata, char wmask);
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:6903:30
     extern void psram_read(int addr, int* data);
     // DPI import at /home/yzy/ysyx-workbench/ysyxSoC/build/ysyxSoCFull.v:6887:30
     extern void psram_write(int addr, int data);
-    // DPI import at /home/yzy/ysyx-workbench/npc/build/dpic.sv:14:30
+    // DPI import at /home/yzy/ysyx-workbench/npc/build/ysyx_23060217.sv:2926:30
     extern void skip_ref();
 
 #ifdef __cplusplus

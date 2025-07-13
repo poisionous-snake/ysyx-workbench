@@ -21,8 +21,8 @@
 //     val i_ready = Input(Bool()) // from lsu
 //     val o_ready = Output(Bool()) // to idu
 //   })
-//   val alu = Module(new ALU)
-//   val pctarget = Module(new PCTarget)
+//   val alu = Module(new ysyx_23060217_ALU)
+//   val pctarget = Module(new ysyx_23060217_PCTarget)
 
 //   val ready = RegInit(io.o_ready)
 //   val valid = RegInit(io.i_valid)
@@ -83,16 +83,16 @@ package core
 import chisel3._
 import chisel3.util._
 
-class EXU extends Module {
+class ysyx_23060217_EXU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(DecoupledIO(new IDU2EXU))
     val out = Decoupled(new EXU2LSU)
     val dnpc = Output(UInt(32.W))
     val pcSel = Output(Bool())
   })
-  val alu = Module(new ALU)
-  val pctarget = Module(new PCTarget)
-  val csr = Module(new CSR)
+  val alu = Module(new ysyx_23060217_ALU)
+  val pctarget = Module(new ysyx_23060217_PCTarget)
+  val csr = Module(new ysyx_23060217_CSR)
   
   alu.io.data1 := Mux(io.in.bits.aluSrc1, io.in.bits.pc, io.in.bits.data1)
   alu.io.data2 := Mux(io.in.bits.aluSrc2, io.in.bits.data2, io.in.bits.immExt)

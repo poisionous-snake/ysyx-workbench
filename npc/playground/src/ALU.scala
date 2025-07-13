@@ -19,7 +19,7 @@ class ALUIO extends Bundle {
   val result = Output(UInt(32.W))
 }
 
-class ALU extends Module {
+class ysyx_23060217_ALU extends Module {
   val io = IO(new ALUIO)
 
   val adder1 = Wire(UInt(32.W))

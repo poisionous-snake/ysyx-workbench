@@ -64,7 +64,7 @@
 //     同时使用寄存器储存本模块的输出(将寄存器的写使能置0(置1的条件是out.SK == 1))
 //      */
 //   }
-//   val csr = Module(new CSR)
+//   val csr = Module(new ysyx_23060217_CSR)
 //   csr.io.wen := multi_csr_wen
 //   csr.io.i_pc := io.WB_snpc
 //   csr.io.isECALL := io.isECALL
@@ -101,7 +101,7 @@ package core
 import chisel3._
 import chisel3.util._
 
-class WBU extends Module {
+class ysyx_23060217_WBU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new LSU2WBU))
     val wb = new WriteBackIO

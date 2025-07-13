@@ -31,7 +31,7 @@
 //   val io = IO(new Bundle {
 //     val i_inst = Input(UInt(32.W))
 //     val i_WriteData = Input(UInt(32.W))
-//     val out = Output(new ID2EX)
+//     val out = Output(new ysyx_23060217_ID2EX)
 //     val isFENCE_I = Output(Bool())
 //     val o_ImmExt = Output(UInt(32.W)) //
 //     val RD1 = Output(UInt(32.W)) //
@@ -43,9 +43,9 @@
 //     val o_ready = Output(Bool()) // to ifu
 //     val multi_rdwen = Input(Bool()) // 多周期RegFile使能，需要与译码出的rewen相与
 //   })
-//   val regs = Module(new RegFile)
-//   val extend = Module(new Extend)
-//   val ebreak = Module(new Ebreak)
+//   val regs = Module(new ysyx_23060217_RegFile)
+//   val extend = Module(new ysyx_23060217_Extend)
+//   val ebreak = Module(new ysyx_23060217_Ebreak)
 
 //   val ready = RegInit(io.o_ready)
 //   val valid = RegInit(io.i_valid)
@@ -311,7 +311,7 @@
 //   ebreak.io.isEbreak := output(24).asBool
 
 //   // decoder trace
-//   val tracer = Module(new DecoderTracer)
+//   val tracer = Module(new ysyx_23060217_DecoderTracer)
 //   tracer.io.clock := clock
 //   tracer.io.valid := io.i_valid & output(0)
 //   tracer.io.MemR := output(30) & ~output(11) // o_LSU_valid & ~MemW
@@ -370,7 +370,7 @@ class DecodeField extends Bundle {
   val regW = UInt(1.W)
   val isIllegal = UInt(1.W)
 }
-class IDU extends Module {
+class ysyx_23060217_IDU extends Module {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new IFU2IDU))
     val out = Decoupled(new IDU2EXU)
@@ -386,9 +386,9 @@ class IDU extends Module {
     val bypassData1 = Input(UInt(32.W))
     val bypassData2 = Input(UInt(32.W))
   })
-  val regs = Module(new RegFile)
-  val extend = Module(new Extend)
-  val ebreak = Module(new Ebreak)
+  val regs = Module(new ysyx_23060217_RegFile)
+  val extend = Module(new ysyx_23060217_Extend)
+  val ebreak = Module(new ysyx_23060217_Ebreak)
 
   /*
     br_type -> ltu 000
@@ -611,7 +611,7 @@ class IDU extends Module {
   // when(io.out.fire){ printf("IDU out valid pc: %x\n", io.out.bits.pc); }
 
   // decoder trace
-  // val tracer = Module(new DecoderTracer)
+  // val tracer = Module(new ysyx_23060217_DecoderTracer)
   // tracer.io.clock := clock
   // tracer.io.valid := io.in.valid & output.isIllegal
   // tracer.io.MemR := output.needMem & ~output.memW
@@ -622,7 +622,7 @@ class IDU extends Module {
   // tracer.io.B := output.brOp =/= "b111".U // br_type
 }
 
-class DecoderTracer extends BlackBox with HasBlackBoxResource {
+class ysyx_23060217_DecoderTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle {
     val MemR = Input(UInt(1.W))
     val MemW = Input(UInt(1.W))

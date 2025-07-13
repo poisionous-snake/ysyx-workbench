@@ -36,10 +36,10 @@
 //   io.axi.awburst := 0.U(2.W)
 //   io.axi.wlast := true.B
 
-//   val pc = Module(new PC)
+//   val pc = Module(new ysyx_23060217_PC)
 
 //   val icache = Module(
-//     new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))
+//     new ysyx_23060217_ICache()(new ysyx_23060217_CacheConfig(totalSize = 4 * 16, ways = 1))
 //   )
 //   icache.io.axi <> io.axi
 //   icache.io.addr := pc.io.pc
@@ -98,7 +98,7 @@
 
 //   icache.io.addrValid := m_state === s_BetweenSK12
 
-//   val ifuTracer = Module(new IFUTracer)
+//   val ifuTracer = Module(new ysyx_23060217_IFUTracer)
 //   ifuTracer.io.clock := clock
 //   ifuTracer.io.r_start := m_state === s_BetweenSK12
 //   ifuTracer.io.r_end := m_state === s_BeforeSK1
@@ -122,7 +122,7 @@
 
 // class IFU extends Module {
 //   val io = IO(new Bundle {
-//     val out       = Decoupled(new IFU2IDU)
+//     val out       = Decoupled(new ysyx_23060217_IFU2IDU)
 //     val axi       = new AXI
 //     val pcSel     = Input(Bool())
 //     val isFENCE_I = Input(Bool())
@@ -143,9 +143,9 @@
 //   io.axi.wstrb := 0.U
 //   io.axi.awaddr := 0.U
 
-//   val pc = Module(new PC)
-//   val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
-//   // val icache = Module(new PipelinedICache()(new CacheConfig(totalSize = 4 * 16, ways = 1)))
+//   val pc = Module(new ysyx_23060217_PC)
+//   val icache = Module(new ysyx_23060217_ICache()(new ysyx_23060217_CacheConfig(totalSize = 4 * 16, ways = 1)))
+//   // val icache = Module(new ysyx_23060217_PipelinedICache()(new ysyx_23060217_CacheConfig(totalSize = 4 * 16, ways = 1)))
 //   io.out.valid := icache.io.instValid && !io.flush // TODO
 
 //   pc.io.PCSrc := io.pcSel
@@ -163,7 +163,7 @@
 //   io.out.bits.inst := icache.io.inst
 
 //   // //ifu tracer
-//   // val ifuTracer = Module(new IFUTracer)
+//   // val ifuTracer = Module(new ysyx_23060217_IFUTracer)
 //   // ifuTracer.io.clock := clock
 //   // ifuTracer.io.r_start := io.out.ready && !io.flush
 //   // ifuTracer.io.r_end := io.out.valid
@@ -185,7 +185,7 @@ import chisel3._
 import chisel3.util._
 
 
-class IFU extends Module {
+class ysyx_23060217_IFU extends Module {
   val io = IO(new Bundle {
     val out       = Decoupled(new IFU2IDU)
     val axi       = new AXI
@@ -208,9 +208,9 @@ class IFU extends Module {
   io.axi.wstrb := 0.U
   io.axi.awaddr := 0.U
 
-  val pc = Module(new PC)
-  // val icache = Module(new ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Unpipelined
-  val icache = Module(new PipelinedICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Pipelined
+  val pc = Module(new ysyx_23060217_PC)
+  // val icache = Module(new ysyx_23060217_ICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Unpipelined
+  val icache = Module(new ysyx_23060217_PipelinedICache()(new CacheConfig(totalSize = 4 * 16, ways = 1))) // Pipelined
   io.out.valid := icache.io.out.valid && !io.flush // TODO
   pc.io.PCSrc := io.pcSel
   pc.io.dnpc := io.dnpc
@@ -226,7 +226,7 @@ class IFU extends Module {
   io.out.bits.inst := icache.io.out.bits.rdata
 
   // ifu tracer
-  // val ifuTracer = Module(new IFUTracer)
+  // val ifuTracer = Module(new ysyx_23060217_IFUTracer)
   // ifuTracer.io.clock := clock
   // ifuTracer.io.r_start := io.out.ready && !io.flush
   // ifuTracer.io.r_end := io.out.valid

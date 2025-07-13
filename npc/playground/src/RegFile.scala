@@ -12,7 +12,7 @@ class RegFileIO extends Bundle {
   val rdwen = Input(Bool())
 }
 
-class RegFile extends Module {
+class ysyx_23060217_RegFile extends Module {
   val io = IO(new RegFileIO)
   val regOfVec = Reg(
     Vec(16, UInt(32.W))

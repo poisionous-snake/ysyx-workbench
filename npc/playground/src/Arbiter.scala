@@ -2,7 +2,7 @@ package core
 import chisel3._
 import chisel3.util._
 
-class Arb extends Module {
+class ysyx_23060217_Arb extends Module {
   val io = IO(new Bundle {
     val ifu = Flipped(new AXI)
     val lsu = Flipped(new AXI)

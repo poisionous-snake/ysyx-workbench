@@ -67,7 +67,7 @@ sealed class DataBundle(implicit val cacheConfig: CacheConfig)
   }
 }
 
-class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val axi = new AXI
     val ready = Input(Bool())
@@ -82,8 +82,8 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.axi := DontCare // walk around
   val addr = io.addr.asTypeOf(addrBundle)
   
-  val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
-  val dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
+  val ysyx_23060217_metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
+  val ysyx_23060217_dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   // see 《SuperScalar RISC Processor Design》 P24
   // 000     001(Tag Access)  010          011          100(Data Access) 101(Result Drive) 110 
@@ -91,7 +91,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val state = RegInit(s_idle)
 
   val hitVec = VecInit(
-    metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
+    ysyx_23060217_metaArray(addr.index).map(m => m.tag === addr.tag && m.valid === 1.U)
   ).asUInt
   val hit = hitVec.orR 
   val hitfake = hitVec.orR
@@ -102,7 +102,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   cacheData := DontCare
   for (i <- 0 until Ways)
     when(hitVec(i)) {
-      cacheData := dataArray(addr.index)(i)(addr.WordIndex) // TODO
+      cacheData := ysyx_23060217_dataArray(addr.index)(i)(addr.WordIndex) // TODO
     }
   io.inst := cacheData
 
@@ -144,18 +144,18 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // rvalid in burst transaction
   when(io.axi.rvalid && state === s_wait_data) {
     burst := burst + 1.U
-    dataArray(addr.index)(0)(burst) := rdata // TODO
+    ysyx_23060217_dataArray(addr.index)(0)(burst) := rdata // TODO
   }
   when(io.axi.rlast && state === s_wait_data) {
     burst := 0.U
-    metaArray(addr.index)(0).tag := addr.tag
-    metaArray(addr.index)(0).valid := true.B
+    ysyx_23060217_metaArray(addr.index)(0).tag := addr.tag
+    ysyx_23060217_metaArray(addr.index)(0).valid := true.B
   }
 
   when(io.fenceI) {
     for (i <- 0 until Sets)
       for (j <- 0 until Ways)
-        metaArray(i)(j).valid := false.B
+        ysyx_23060217_metaArray(i)(j).valid := false.B
   }
 
   // icache tracer
@@ -165,7 +165,7 @@ class ICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   dontTouch(state1)
   state0 := state1
   state1 := state
-  val icacheTracer = Module(new ICacheTracer)
+  val icacheTracer = Module(new ysyx_23060217_ICacheTracer)
   icacheTracer.io.access := state1 === s_idle && state === s_judge
   icacheTracer.io.hit := state0 === s_idle && state1 === s_judge && state === s_data_access
   icacheTracer.io.addr := io.addr
@@ -214,13 +214,13 @@ class Stage4Out extends Bundle {
   val rdata = Output(UInt(32.W))
 }
 
-class metaArrayWriteBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
+class ysyx_23060217_metaArrayWriteBundle(implicit val cacheConfig: CacheConfig) extends CacheBundle {
   val index = Output(UInt(IndexBits.W))
   val tag = Output(UInt(TagBits.W))
   val valid = Output(Bool())
 }
 
-class Stage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_Stage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val in = new Stage1In
     val out = Decoupled(new Stage1Out)
@@ -237,24 +237,24 @@ class Stage1(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.index := addr.index
 }
 
-class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new Stage1Out))
     val out = Decoupled(new Stage2Out)
-    val metaArrayWrite = Flipped(new metaArrayWriteBundle)
+    val ysyx_23060217_metaArrayWrite = Flipped(new ysyx_23060217_metaArrayWriteBundle)
     val index = Input(UInt(IndexBits.W))
     val flush = Input(Bool())
   })
 
-  val metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
-  val tag = metaArray(io.index)(0).tag
+  val ysyx_23060217_metaArray = SyncReadMem(Sets, Vec(Ways, new MetaBundle))
+  val tag = ysyx_23060217_metaArray(io.index)(0).tag
 
-  when(io.metaArrayWrite.valid) {
-    metaArray(io.metaArrayWrite.index)(0).tag := io.metaArrayWrite.tag
-    metaArray(io.metaArrayWrite.index)(0).valid := true.B
+  when(io.ysyx_23060217_metaArrayWrite.valid) {
+    ysyx_23060217_metaArray(io.ysyx_23060217_metaArrayWrite.index)(0).tag := io.ysyx_23060217_metaArrayWrite.tag
+    ysyx_23060217_metaArray(io.ysyx_23060217_metaArrayWrite.index)(0).valid := true.B
   }
   
-  val hit = io.in.bits.tag === tag && metaArray(io.index)(0).valid === 1.U
+  val hit = io.in.bits.tag === tag && ysyx_23060217_metaArray(io.index)(0).valid === 1.U
 
   io.out.bits.wordIndex := io.in.bits.wordIndex
   io.out.bits.addr := io.in.bits.addr
@@ -266,17 +266,17 @@ class Stage2(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.out.valid := io.in.valid && !io.flush
 }
 
-class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new Stage2Out))
     val out = Decoupled(new Stage3Out)
     val axi = new AXI
-    val metaArrayWrite = new metaArrayWriteBundle
+    val ysyx_23060217_metaArrayWrite = new ysyx_23060217_metaArrayWriteBundle
     val flush = Input(Bool())
     val cacheDataVec = Output(Vec(LineBeats, UInt(32.W)))
   })
   io.axi := DontCare
-  val dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
+  val ysyx_23060217_dataArray = SyncReadMem(Sets, Vec(Ways, Vec(LineBeats, UInt(32.W))))
 
   val addr = io.in.bits.addr
   val wordIndex = io.in.bits.wordIndex
@@ -290,10 +290,10 @@ class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.out.bits.wordIndex := wordIndex
 
   val cacheData = Wire(UInt(32.W))
-  cacheData := dataArray(index)(0)(wordIndex)
+  cacheData := ysyx_23060217_dataArray(index)(0)(wordIndex)
   dontTouch(cacheData)
   val cacheDataVec = Wire(Vec(LineBeats, UInt(32.W)))
-  cacheDataVec := dataArray(index)(0)
+  cacheDataVec := ysyx_23060217_dataArray(index)(0)
   dontTouch(cacheDataVec)
   for (i <- 0 until LineBeats) {
     io.cacheDataVec(i) := cacheDataVec(i)
@@ -328,26 +328,26 @@ class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val dataLatch = RegInit(0.U(32.W))
   val rdata = io.axi.rdata
 
-  io.metaArrayWrite.valid := false.B
-  io.metaArrayWrite.index := DontCare
-  io.metaArrayWrite.tag := DontCare
+  io.ysyx_23060217_metaArrayWrite.valid := false.B
+  io.ysyx_23060217_metaArrayWrite.index := DontCare
+  io.ysyx_23060217_metaArrayWrite.tag := DontCare
   val axiDataLatch = RegInit(VecInit(Seq.fill(LineBeats)(0.U(32.W))))
-  // FIXME: Data should be written to dataArray together
+  // FIXME: Data should be written to ysyx_23060217_dataArray together
   when(io.axi.rvalid && state === s_wait_data) {
     burst := burst + 1.U
     axiDataLatch(burst) := rdata
   }
   when(io.axi.rlast && state === s_wait_data) {
     burst := 0.U
-    // dataArray update 
-    dataArray(index)(0)(0) := axiDataLatch(0)
-    dataArray(index)(0)(1) := axiDataLatch(1)
-    dataArray(index)(0)(2) := axiDataLatch(2)
-    dataArray(index)(0)(3) := rdata
-    // metaArray update
-    io.metaArrayWrite.valid := true.B
-    io.metaArrayWrite.index := index
-    io.metaArrayWrite.tag := tag
+    // ysyx_23060217_dataArray update 
+    ysyx_23060217_dataArray(index)(0)(0) := axiDataLatch(0)
+    ysyx_23060217_dataArray(index)(0)(1) := axiDataLatch(1)
+    ysyx_23060217_dataArray(index)(0)(2) := axiDataLatch(2)
+    ysyx_23060217_dataArray(index)(0)(3) := rdata
+    // ysyx_23060217_metaArray update
+    io.ysyx_23060217_metaArrayWrite.valid := true.B
+    io.ysyx_23060217_metaArrayWrite.index := index
+    io.ysyx_23060217_metaArrayWrite.tag := tag
   }
   
   when(burst === io.in.bits.wordIndex) {
@@ -366,7 +366,7 @@ class Stage3(implicit val cacheConfig: CacheConfig) extends CacheModule {
   io.in.ready := (!io.in.valid || io.out.fire) && (state === s_idle || (io.axi.rlast && state === s_wait_data))
 }
 
-class Stage4(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_Stage4(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle {
     val in = Flipped(Decoupled(new Stage3Out))
     val out = Decoupled(new Stage4Out)
@@ -393,7 +393,7 @@ class Stage4(implicit val cacheConfig: CacheConfig) extends CacheModule {
   // when(io.out.fire){ printf("pc = %x, inst = %x\n",io.in.bits.addr, io.in.bits.rdata) }
 }
 
-class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
+class ysyx_23060217_PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule {
   val io = IO(new Bundle{
     val in = new Stage1In
     val out = Decoupled(new Stage4Out)
@@ -401,10 +401,10 @@ class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule
     val s1Fire = Output(Bool())
     val flush = Input(Bool())
   })
-  val s1 = Module(new Stage1)
-  val s2 = Module(new Stage2)
-  val s3 = Module(new Stage3)
-  val s4 = Module(new Stage4)
+  val s1 = Module(new ysyx_23060217_Stage1)
+  val s2 = Module(new ysyx_23060217_Stage2)
+  val s3 = Module(new ysyx_23060217_Stage3)
+  val s4 = Module(new ysyx_23060217_Stage4)
   s1.io.flush := io.flush
   s2.io.flush := io.flush
   s3.io.flush := io.flush 
@@ -418,7 +418,7 @@ class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule
 
   s3.io.axi <> io.axi
   s1.io.in := io.in
-  s2.io.metaArrayWrite <> s3.io.metaArrayWrite
+  s2.io.ysyx_23060217_metaArrayWrite <> s3.io.ysyx_23060217_metaArrayWrite
   PipelineConnect(s1.io.out, s2.io.in, s2.io.out.fire, io.flush)
   PipelineConnect(s2.io.out, s3.io.in, s3.io.out.fire, io.flush)
   PipelineConnect(s3.io.out, s4.io.in, s4.io.out.fire, io.flush)
@@ -426,7 +426,7 @@ class PipelinedICache(implicit val cacheConfig: CacheConfig) extends CacheModule
   io.s1Fire := s1.io.out.fire
 }
 
-class ICacheTracer extends BlackBox with HasBlackBoxResource {
+class ysyx_23060217_ICacheTracer extends BlackBox with HasBlackBoxResource {
   val io = IO(new Bundle {
     val clock = Input(Clock())
     val access = Input(UInt(1.W))

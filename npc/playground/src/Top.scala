@@ -20,15 +20,15 @@
 //   io.slave.rlast := true.B
 //   io.slave.rid := 0.U(4.W)
 
-//   val stub = Module(new DpicStub)
-//   val ifu = Module(new IFU)
-//   val idu = Module(new IDU)
-//   val exu = Module(new EXU)
-//   val lsu = Module(new LSU)
-//   val wbu = Module(new WBU)
-//   val arb = Module(new Arb)
-//   // val xbar = Module(new XBAR)
-//   // val clint = Module(new CLINT)
+//   val stub = Module(new ysyx_23060217_DpicStub)
+//   val ifu = Module(new ysyx_23060217_IFU)
+//   val idu = Module(new ysyx_23060217_IDU)
+//   val exu = Module(new ysyx_23060217_EXU)
+//   val lsu = Module(new ysyx_23060217_LSU)
+//   val wbu = Module(new ysyx_23060217_WBU)
+//   val arb = Module(new ysyx_23060217_Arb)
+//   // val xbar = Module(new ysyx_23060217_XBAR)
+//   // val clint = Module(new ysyx_23060217_CLINT)
 //   /* SoC */
 //   arb.io.ifu <> ifu.io.axi
 //   arb.io.lsu <> lsu.io.axi
@@ -110,7 +110,7 @@ package core
 import chisel3._
 import chisel3.util._
 
-class Top extends Module {
+class ysyx_23060217 extends Module {
   val io = IO(new Bundle {
     val interrupt = Input(Bool())
     val master = new AXI
@@ -128,13 +128,13 @@ class Top extends Module {
   io.slave.rlast := true.B
   io.slave.rid := 0.U(4.W)
 
-  val stub = Module(new DpicStub)
-  val ifu = Module(new IFU)
-  val idu = Module(new IDU)
-  val exu = Module(new EXU)
-  val lsu = Module(new LSU)
-  val wbu = Module(new WBU)
-  val arb = Module(new Arb)
+  val stub = Module(new ysyx_23060217_DpicStub)
+  val ifu = Module(new ysyx_23060217_IFU)
+  val idu = Module(new ysyx_23060217_IDU)
+  val exu = Module(new ysyx_23060217_EXU)
+  val lsu = Module(new ysyx_23060217_LSU)
+  val wbu = Module(new ysyx_23060217_WBU)
+  val arb = Module(new ysyx_23060217_Arb)
 
   arb.io.ifu <> ifu.io.axi
   arb.io.lsu <> lsu.io.axi

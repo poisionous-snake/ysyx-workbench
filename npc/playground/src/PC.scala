@@ -10,7 +10,7 @@ class PCIO extends Bundle {
   //val refetch = Ouput(Bool())
 }
 
-class PC extends Module {
+class ysyx_23060217_PC extends Module {
   val io = IO(new PCIO)
   val pcReg = RegInit(0x30000000L.U(32.W)) // TODO
   val snpc = pcReg + 4.U

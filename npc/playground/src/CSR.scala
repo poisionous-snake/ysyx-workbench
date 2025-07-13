@@ -14,7 +14,7 @@ class CSRIO extends Bundle {
   val wen = Input(Bool()) // Multi-cycle Processor
 }
 
-class CSR extends Module {
+class ysyx_23060217_CSR extends Module {
   val io = IO(new CSRIO)
   val mstatus = RegInit("h00001800".U(32.W)) //
   val mcause = RegInit(0.U(32.W))
